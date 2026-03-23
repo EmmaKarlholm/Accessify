@@ -1,3 +1,5 @@
+using Aspire.Hosting;
+
 var builder = DistributedApplication.CreateBuilder(args);
 
 var pgUser = builder
@@ -36,6 +38,11 @@ var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WaitFor(cache)
     .WaitFor(postgres)
     .WaitFor(rabbitmq);
+
+var crawler = builder.AddProject<Projects.Crawler>("crawler")
+    .WithReference(postgres)
+    .WithReference(rabbitmq)
+    .WaitFor(postgres);
 
 var webfrontend = builder.AddViteApp("webfrontend", "../frontend")
     .WithReference(server)
