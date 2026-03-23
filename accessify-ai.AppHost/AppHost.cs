@@ -41,9 +41,7 @@ var realTime = builder.AddProject<Projects.RealTime>("real-time")
     .WithReference(rabbitmq)
     .WaitFor(rabbitmq);
 
-var webfrontend = builder.AddViteApp("webfrontend", "../frontend")
-    .WithReference(server)
-    .WaitFor(server);
+
 
 var crawler = builder.AddProject<Projects.Crawler>("crawler")
     .WithReference(postgres)
