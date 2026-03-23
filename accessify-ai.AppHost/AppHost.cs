@@ -42,7 +42,6 @@ var realTime = builder.AddProject<Projects.RealTime>("real-time")
     .WaitFor(rabbitmq);
 
 
-
 var crawler = builder.AddProject<Projects.Crawler>("crawler")
     .WithReference(postgres)
     .WithReference(rabbitmq)
@@ -59,12 +58,15 @@ var migrationService = builder.AddProject<Projects.MigrationService>("migration-
     .WithReference(postgres)
     .WaitFor(postgres);
 
+var webfrontend = builder.AddJavaScriptApp("frontend", "../frontend")
+    .WithHttpEndpoint(env: "PORT");
+
 var proxy = builder.AddProject<Projects.Proxy>("proxy")
+    .WithExternalHttpEndpoints()
+    .WithReference(webfrontend)
     .WithReference(server)
     .WithReference(realTime)
-    .WaitFor(server)
-    .WaitFor(realTime);
-
-server.PublishWithContainerFiles(webfrontend, "wwwroot");
+    .WaitFor(webfrontend)
+    .WaitFor(server);
 
 builder.Build().Run();
