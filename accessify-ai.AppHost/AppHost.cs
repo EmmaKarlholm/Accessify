@@ -1,17 +1,48 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
+var pgUser = builder
+    .AddParameter("pg-user", "postgres");
+
+var pgPassword = builder
+    .AddParameter("pg-password", "postgres");
+
+var postgres = builder
+    .AddPostgres("database")
+    .WithContainerName("postgresAccessifyContainer")
+    .WithLifetime(ContainerLifetime.Persistent)
+    .WithHostPort(5432)
+    .WithUserName(pgUser)
+    .WithPassword(pgPassword)
+    .WithDataVolume()
+    .WithPgAdmin()
+    .AddDatabase("accessify-db");
+
+var rabbitmq = builder
+    .AddRabbitMQ("messageBroker")
+    .WithContainerName("messageBrokerContainer")
+    .WithLifetime(ContainerLifetime.Persistent)
+    .WithManagementPlugin();
+
+
+
 var cache = builder.AddRedis("cache");
 
 var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WithReference(cache)
-    .WaitFor(cache)
     .WithHttpHealthCheck("/health")
-    .WithExternalHttpEndpoints();
+    .WithExternalHttpEndpoints()
+    .WithReference(postgres)
+    .WithReference(rabbitmq)
+    .WaitFor(cache)
+    .WaitFor(postgres)
+    .WaitFor(rabbitmq);
 
 var webfrontend = builder.AddViteApp("webfrontend", "../frontend")
     .WithReference(server)
     .WaitFor(server);
 
 server.PublishWithContainerFiles(webfrontend, "wwwroot");
+
+
 
 builder.Build().Run();

@@ -10,10 +10,17 @@
 
   <ItemGroup>
     <ProjectReference Include="..\accessify-ai.Server\accessify-ai.Server.csproj" />
+    <ProjectReference Include="..\Crawler\Crawler.csproj" />
+    <ProjectReference Include="..\MigrationService\MigrationService.csproj" />
+    <ProjectReference Include="..\Proxy\Proxy.csproj" />
+    <ProjectReference Include="..\RealTime\RealTime.csproj" />
+    <ProjectReference Include="..\AccessibilityEngine\AccessibilityEngine.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.JavaScript" Version="13.1.3" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.2.0" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.2.0" />
     <PackageReference Include="Aspire.Hosting.Redis" Version="13.1.3" />
   </ItemGroup>
 </Project>
