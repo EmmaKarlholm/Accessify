@@ -25,8 +25,6 @@ var rabbitmq = builder
     .WithLifetime(ContainerLifetime.Persistent)
     .WithManagementPlugin();
 
-
-
 var cache = builder.AddRedis("cache");
 
 var server = builder.AddProject<Projects.accessify_ai_Server>("server")
@@ -39,17 +37,36 @@ var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WaitFor(postgres)
     .WaitFor(rabbitmq);
 
-var crawler = builder.AddProject<Projects.Crawler>("crawler")
-    .WithReference(postgres)
+var realTime = builder.AddProject<Projects.RealTime>("real-time")
     .WithReference(rabbitmq)
-    .WaitFor(postgres);
+    .WaitFor(rabbitmq);
 
 var webfrontend = builder.AddViteApp("webfrontend", "../frontend")
     .WithReference(server)
     .WaitFor(server);
 
+var crawler = builder.AddProject<Projects.Crawler>("crawler")
+    .WithReference(postgres)
+    .WithReference(rabbitmq)
+    .WaitFor(postgres)
+    .WaitFor(rabbitmq);
+
+var accessibilityEngine = builder.AddProject<Projects.AccessibilityEngine>("accessibility-engine")
+    .WithReference(postgres)
+    .WithReference(rabbitmq)
+    .WaitFor(postgres)
+    .WaitFor(rabbitmq);
+
+var migrationService = builder.AddProject<Projects.MigrationService>("migration-service")
+    .WithReference(postgres)
+    .WaitFor(postgres);
+
+var proxy = builder.AddProject<Projects.Proxy>("proxy")
+    .WithReference(server)
+    .WithReference(realTime)
+    .WaitFor(server)
+    .WaitFor(realTime);
+
 server.PublishWithContainerFiles(webfrontend, "wwwroot");
-
-
 
 builder.Build().Run();
