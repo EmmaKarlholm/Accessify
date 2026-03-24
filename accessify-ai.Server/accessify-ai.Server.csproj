@@ -18,4 +18,9 @@
     <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.14.0" />
     <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.14.0" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\accessify-ai.BackendCore\accessify-ai.BackendCore.csproj" />
+    <ProjectReference Include="..\accessify-ai.Infrastructure\accessify-ai.Infrastructure.csproj" />
+  </ItemGroup>
 </Project>
