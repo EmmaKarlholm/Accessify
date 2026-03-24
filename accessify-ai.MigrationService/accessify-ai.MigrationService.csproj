@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>dotnet-AccessibilityEngine-0c701a02-37c5-46c4-9b21-f31dcb10a46d</UserSecretsId>
+    <UserSecretsId>dotnet-accessify-ai.MigrationService-a493fd35-e6da-49db-b49d-db3d6ac5c434</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

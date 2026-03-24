@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>dotnet-Crawler-eb6ffa8a-e295-46da-ac1f-36c468df977f</UserSecretsId>
+    <UserSecretsId>dotnet-accessify-ai.Crawler-eb6ffa8a-e295-46da-ac1f-36c468df977f</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

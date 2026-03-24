@@ -37,31 +37,31 @@ var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WaitFor(postgres)
     .WaitFor(rabbitmq);
 
-var realTime = builder.AddProject<Projects.RealTime>("real-time")
+var realTime = builder.AddProject<Projects.accessify_ai_RealTime>("real-time")
     .WithReference(rabbitmq)
     .WaitFor(rabbitmq);
 
 
-var crawler = builder.AddProject<Projects.Crawler>("crawler")
+var crawler = builder.AddProject<Projects.accessify_ai_Crawler>("crawler")
     .WithReference(postgres)
     .WithReference(rabbitmq)
     .WaitFor(postgres)
     .WaitFor(rabbitmq);
 
-var accessibilityEngine = builder.AddProject<Projects.AccessibilityEngine>("accessibility-engine")
+var accessibilityEngine = builder.AddProject<Projects.accessify_ai_AccessibilityEngine>("accessibility-engine")
     .WithReference(postgres)
     .WithReference(rabbitmq)
     .WaitFor(postgres)
     .WaitFor(rabbitmq);
 
-var migrationService = builder.AddProject<Projects.MigrationService>("migration-service")
+var migrationService = builder.AddProject<Projects.accessify_ai_MigrationService>("migration-service")
     .WithReference(postgres)
     .WaitFor(postgres);
 
-var webfrontend = builder.AddJavaScriptApp("frontend", "../frontend")
+var webfrontend = builder.AddJavaScriptApp("frontend", "../accessify-ai.frontend")
     .WithHttpEndpoint(env: "PORT");
 
-var proxy = builder.AddProject<Projects.Proxy>("proxy")
+var proxy = builder.AddProject<Projects.accessify_ai_Proxy>("proxy")
     .WithExternalHttpEndpoints()
     .WithReference(webfrontend)
     .WithReference(server)
