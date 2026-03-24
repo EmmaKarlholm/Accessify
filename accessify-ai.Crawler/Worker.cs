@@ -1,4 +1,4 @@
-namespace AccessibilityEngine;
+namespace accessify_ai.Crawler;
 
 public class Worker(ILogger<Worker> logger) : BackgroundService
 {

@@ -1,4 +1,4 @@
-namespace MigrationService;
+namespace accessify_ai.MigrationService;
 
 public class Worker(ILogger<Worker> logger) : BackgroundService
 {
