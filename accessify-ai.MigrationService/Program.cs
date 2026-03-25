@@ -4,7 +4,7 @@ using accessify_ai.Infrastructure.Data;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-builder.AddNpgsqlDbContext<AccessifyDbContext>("accesify-db");
+builder.AddNpgsqlDbContext<AccessifyDbContext>("accessify-db");
 builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();
