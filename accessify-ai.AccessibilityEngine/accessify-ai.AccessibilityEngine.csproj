@@ -11,9 +11,4 @@
     <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="13.1.3" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.4" />
   </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\accessify-ai.BackendCore\accessify-ai.BackendCore.csproj" />
-    <ProjectReference Include="..\accessify-ai.Infrastructure\accessify-ai.Infrastructure.csproj" />
-  </ItemGroup>
 </Project>
