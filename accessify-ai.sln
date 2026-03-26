@@ -17,10 +17,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "accessify-ai.Proxy", "acces
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "accessify-ai.RealTime", "accessify-ai.RealTime\accessify-ai.RealTime.csproj", "{4C9531FE-1C82-4D33-9597-635CEAEE699F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "accessify-ai.BackendCore", "accessify-ai.BackendCore\accessify-ai.BackendCore.csproj", "{D0E6ADCF-76FE-4B64-8AA7-FFCBAAF9A027}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "accessify-ai.Infrastructure", "accessify-ai.Infrastructure\accessify-ai.Infrastructure.csproj", "{D798E465-9334-47F1-ACB1-F1452A78A6E7}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "accessify-ai.AccessibilityEngineMigrationService", "accessify-ai.AccessibilityEngineMigrationService\accessify-ai.AccessibilityEngineMigrationService.csproj", "{5DC95E67-93B5-4A98-8CFF-5D8F1F3DA23A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "accessify-ai.CrawlerMigrationService", "accessify-ai.CrawlerMigrationService\accessify-ai.CrawlerMigrationService.csproj", "{6A37B938-D3ED-43C7-8CB3-9791D5FFB60C}"
