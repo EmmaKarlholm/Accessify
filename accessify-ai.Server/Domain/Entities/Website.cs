@@ -4,5 +4,7 @@
     {
         public int Id { get; set; }
         public string BaseUrl { get; set; } = string.Empty;
+
+        public ICollection<Scan> Scans { get; set; } = new List<Scan>();
     }
 }
