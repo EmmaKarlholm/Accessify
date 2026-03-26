@@ -29,7 +29,7 @@ namespace accessify_ai.Infrastructure.Data
                 .HasOne(s => s.User)
                 .WithMany(u => u.Scans)
                 .HasForeignKey(s => s.UserId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
