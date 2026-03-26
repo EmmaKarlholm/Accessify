@@ -2,7 +2,7 @@ namespace AccessibilityEngine.Domain.Entities
 {
     public class Violation
     {
-        public Guid ViolationId { get; set; }
+        public Guid Id { get; set; }
         public string Impact { get; set; } = string.Empty;
         public string Tags { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;

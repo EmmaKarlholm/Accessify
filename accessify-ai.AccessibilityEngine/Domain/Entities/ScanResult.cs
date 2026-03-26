@@ -2,7 +2,7 @@ namespace AccessibilityEngine.Domain.Entities
 {
     public class ScanResult
     {
-        public Guid ScanResultId { get; set; }
+        public Guid Id { get; set; }
         public string BaseUrl { get; set; } = string.Empty;
         public string Status { get; set;} = string.Empty;
 
