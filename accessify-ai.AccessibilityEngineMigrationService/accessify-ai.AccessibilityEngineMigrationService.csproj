@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-accessify_ai.AccessibilityEngineMigrationService-64ba7ec9-2f47-46d2-88f2-b27ac1eee2e7</UserSecretsId>
+    <RootNamespace>accessify_ai.AccessibilityEngineMigrationService</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="13.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\accessify-ai.Infrastructure\accessify-ai.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

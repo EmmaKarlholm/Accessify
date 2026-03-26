@@ -27,6 +27,16 @@ var rabbitmq = builder
 
 var cache = builder.AddRedis("cache");
 
+//TODO: add the actual databases once we have them instead of using the one from infrastructure as a placeholder
+var accessibilityMigrator = builder.AddProject<Projects.accessify_ai_AccessibilityEngineMigrationService>("accessibility-migrator")
+.WithReference(postgres);
+
+var crawlerMigrator = builder.AddProject<Projects.accessify_ai_CrawlerMigrationService>("crawler-migrator")
+    .WithReference(postgres);
+
+var serverMigrator = builder.AddProject<Projects.accessify_ai_ServerMigrationService>("server-migrator")
+    .WithReference(postgres);
+
 var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WithReference(cache)
     .WithHttpHealthCheck("/health")
@@ -34,7 +44,7 @@ var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WithReference(serverDb)
     .WithReference(rabbitmq)
     .WaitFor(cache)
-    .WaitFor(serverDb)
+    .WaitFor(serverMigrator)
     .WaitFor(rabbitmq);
 
 var realTime = builder.AddProject<Projects.accessify_ai_RealTime>("real-time")
@@ -44,16 +54,16 @@ var realTime = builder.AddProject<Projects.accessify_ai_RealTime>("real-time")
 var crawler = builder.AddProject<Projects.accessify_ai_Crawler>("crawler")
     .WithReference(crawlerDb)
     .WithReference(rabbitmq)
-    .WaitFor(crawlerDb)
+    .WaitFor(crawlerMigrator)
     .WaitFor(rabbitmq);
 
 var accessibilityEngine = builder.AddProject<Projects.accessify_ai_AccessibilityEngine>("accessibility-engine")
     .WithReference(accessibilityEngineDb)
     .WithReference(rabbitmq)
-    .WaitFor(accessibilityEngineDb)
+    .WaitFor(accessibilityMigrator)
     .WaitFor(rabbitmq);
 
-
+//TODO: remove this since we are using one for each microservice.
 var migrationService = builder.AddProject<Projects.accessify_ai_MigrationService>("migration-service")
     .WithReference(serverDb)
     .WaitFor(serverDb);
