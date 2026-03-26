@@ -21,10 +21,10 @@ namespace AccessibilityEngine.Infrastructure.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Violation>()
-                .HasKey(v => v.ViolationId);
+                .HasKey(v => v.Id);
 
             modelBuilder.Entity<ScanResult>()
-                .HasKey(sr => sr.ScanResultId);
+                .HasKey(sr => sr.Id);
 
         }
     }
