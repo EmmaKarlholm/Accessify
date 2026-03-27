@@ -3,6 +3,7 @@
     public class Scan
     {
         public int Id { get; set; }
+		public int SequenceId { get; set; }
 		public int Passes { get; set; }
 		public DateTime ScanDate { get; set; } = DateTime.UtcNow;
 
