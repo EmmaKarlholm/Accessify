@@ -15,7 +15,6 @@ public class Worker(
         try
         {
             using var scope = serviceProvider.CreateScope();
-            //TODO: Replace  with the actual context for this project
             var dbContext = scope.ServiceProvider.GetRequiredService<AccessibilityEngineDbContext>();
 
             await dbContext.Database.MigrateAsync(stoppingToken);
