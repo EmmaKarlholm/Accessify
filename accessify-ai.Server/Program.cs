@@ -21,8 +21,6 @@ builder.Services.AddProblemDetails();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.AddNpgsqlDbContext<ServerDbContext>("server-db");
-
 var serverDbConnectionString = builder.Configuration.GetConnectionString("server-db");
 
 var postgresDbString = new NpgsqlConnectionStringBuilder(serverDbConnectionString)
