@@ -10,20 +10,29 @@
     <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="13.1.3" />
     <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="13.1.3" />
 <<<<<<< HEAD
+<<<<<<< HEAD
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.5" />
 =======
     <PackageReference Include="FluentValidation" Version="12.1.1" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
 >>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
+=======
+    <PackageReference Include="FluentValidation" Version="12.1.1" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
+>>>>>>> d25a776de9e326a9f62ab762a97f8e17e5c449cc
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.5" />
     <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.1.0" />
     <PackageReference Include="Microsoft.Extensions.ServiceDiscovery" Version="10.1.0" />
 <<<<<<< HEAD
+<<<<<<< HEAD
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.1" />
 =======
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0-preview.2" />
 >>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
+=======
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0-preview.2" />
+>>>>>>> d25a776de9e326a9f62ab762a97f8e17e5c449cc
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.14.0" />
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.14.0" />
     <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.14.0" />
@@ -33,5 +42,13 @@
     <PackageReference Include="WolverineFx.EntityFrameworkCore" Version="5.24.0" />
     <PackageReference Include="WolverineFx.Postgresql" Version="5.24.0" />
     <PackageReference Include="WolverineFx.RabbitMQ" Version="5.24.0" />
+<<<<<<< HEAD
+=======
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\accessify-ai.BackendCore\accessify-ai.BackendCore.csproj" />
+    <ProjectReference Include="..\accessify-ai.Infrastructure\accessify-ai.Infrastructure.csproj" />
+>>>>>>> d25a776de9e326a9f62ab762a97f8e17e5c449cc
   </ItemGroup>
 </Project>
