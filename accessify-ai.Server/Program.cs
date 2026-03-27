@@ -1,6 +1,10 @@
 using Scalar.AspNetCore;
 using accessify_ai.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Wolverine;
+using Wolverine.EntityFrameworkCore;
+using Wolverine.ErrorHandling;
+using Wolverine.RabbitMQ;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +21,22 @@ builder.Services.AddOpenApi();
 
 builder.AddNpgsqlDbContext<ServerDbContext>("server-db");
 
+builder.Host.UseWolverine(opts =>
+{
+
+    opts.UseEntityFrameworkCoreTransactions();
+
+    // Enroll all listeners and senders into durable messaging
+    opts.Policies.UseDurableInboxOnAllListeners();
+    opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
+
+    // Rabbitmq as default transport
+    opts.UseRabbitMqUsingNamedConnection("messageBroker").AutoProvision();
+
+    // Retry database exceptions a few times before moving to the error queue
+    opts.Policies.OnException<Npgsql.NpgsqlException>()
+        .RetryTimes(3).Then.MoveToErrorQueue();
+});
 
 var app = builder.Build();
 
@@ -44,9 +64,16 @@ if (app.Environment.IsDevelopment())
 
 app.UseOutputCache();
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 1a6359b (solved merge conflicts)
 app.MapDefaultEndpoints();
 
 //app.UseFileServer();
 
+<<<<<<< HEAD
 app.Run();
+=======
+app.Run();
+>>>>>>> 1a6359b (solved merge conflicts)
