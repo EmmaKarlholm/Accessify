@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using accessify_ai.Infrastructure.Data;
+using AccessibilityEngine.Infrastructure.Data;
 
 namespace accessify_ai.AccessibilityEngineMigrationService;
 
@@ -16,7 +16,7 @@ public class Worker(
         {
             using var scope = serviceProvider.CreateScope();
             //TODO: Replace  with the actual context for this project
-            var dbContext = scope.ServiceProvider.GetRequiredService<AccessifyDbContext>();
+            var dbContext = scope.ServiceProvider.GetRequiredService<AccessibilityEngineDbContext>();
 
             await dbContext.Database.MigrateAsync(stoppingToken);
 

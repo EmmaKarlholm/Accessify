@@ -3,7 +3,7 @@ using accessify_ai.Infrastructure.Data;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-builder.AddNpgsqlDbContext<CrawlerDbContext>("CrawlerDbContext");
+builder.AddNpgsqlDbContext<CrawlerDbContext>("crawler-db");
 
 builder.Services.AddHostedService<Worker>();
 

@@ -1,10 +1,9 @@
 using accessify_ai.AccessibilityEngineMigrationService;
-using accessify_ai.Infrastructure.Data;
+using AccessibilityEngine.Infrastructure.Data;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-// Register the actual dbcontext when we have it, for now using the one from infrastructure as a placeholder
-builder.AddNpgsqlDbContext<AccessifyDbContext>("AccessifyDbContext");
+builder.AddNpgsqlDbContext<AccessibilityEngineDbContext>("accessibility-engine-db");
 
 builder.Services.AddHostedService<Worker>();
 
