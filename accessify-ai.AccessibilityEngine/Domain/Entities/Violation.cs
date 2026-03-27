@@ -1,3 +1,5 @@
+using AccessibilityEngine.Domain.ValueObjects;
+
 namespace AccessibilityEngine.Domain.Entities
 {
     public class Violation
@@ -9,7 +11,7 @@ namespace AccessibilityEngine.Domain.Entities
         public string Description { get; set; } = string.Empty;
         public string Help { get; set; } = string.Empty;
         public string HelpUrl { get; set; } = string.Empty;
-        public string Nodes { get; set; } = string.Empty; // TODO: Tech debt. Should be JSON, not just a string.
+        public List<AxeNode> Nodes { get; set; } = new(); 
 
         public Guid ScanResultId { get; set; }
         public ScanResult ScanResult { get; set; } = null!;
