@@ -14,18 +14,37 @@ namespace AccessibilityEngine.Infrastructure.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Violation>()
-                .HasOne(v => v.ScanResult)
-                .WithMany(sr => sr.Violations)
-                .HasForeignKey(v => v.ScanResultId)
-                .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Violation>(builder =>
+            {
+                builder
+                    .HasOne(v => v.ScanResult)
+                    .WithMany(sr => sr.Violations)
+                    .HasForeignKey(v => v.ScanResultId)
+                    .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder.Entity<Violation>()
-                .HasKey(v => v.Id);
+                builder
+                    .HasKey(v => v.Id);
 
-            modelBuilder.Entity<ScanResult>()
-                .HasKey(sr => sr.Id);
+                builder
+                    .Property(e => e.SequenceId)
+                    .ValueGeneratedOnAdd();
 
+                builder
+                    .HasIndex(e => e.SequenceId);
+            });
+
+            modelBuilder.Entity<ScanResult>(builder =>
+            {
+                builder
+                    .HasKey(sr => sr.Id);
+
+                builder
+                    .Property(sr => sr.SequenceId)
+                    .ValueGeneratedOnAdd();
+
+                builder
+                    .HasIndex(sr => sr.SequenceId);
+            });
         }
     }
 }

@@ -13,23 +13,42 @@ namespace accessify_ai.Infrastructure.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Scan>()
-                .HasKey(s => s.Id);
+            modelBuilder.Entity<Website>(builder =>
+            {
+                builder
+                    .HasKey(w => w.Id);
 
-            modelBuilder.Entity<Website>()
-                .HasKey(w => w.Id);
+                builder
+                    .Property(e => e.SequenceId)
+                    .ValueGeneratedOnAdd();
 
-            modelBuilder.Entity<Scan>()
-                .HasOne(s => s.Website)
-                .WithMany(w => w.Scans)
-                .HasForeignKey(s => s.WebsiteId)
-                .OnDelete(DeleteBehavior.Cascade);
+                builder
+                    .HasIndex(e => e.SequenceId);
+            });
 
-            modelBuilder.Entity<Scan>()
-                .HasOne(s => s.User)
-                .WithMany(u => u.Scans)
-                .HasForeignKey(s => s.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Scan>(builder =>
+            {
+                builder.HasKey(s => s.Id);
+
+                builder
+                    .HasOne(s => s.Website)
+                    .WithMany(w => w.Scans)
+                    .HasForeignKey(s => s.WebsiteId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                builder
+                    .HasOne(s => s.User)
+                    .WithMany(u => u.Scans)
+                    .HasForeignKey(s => s.UserId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                builder
+                    .Property(e => e.SequenceId)
+                    .ValueGeneratedOnAdd();
+
+                builder
+                    .HasIndex(e => e.SequenceId);
+            });
         }
     }
 }

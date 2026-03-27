@@ -14,17 +14,36 @@ namespace accessify_ai.Infrastructure.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<CrawlTarget>()
-                .HasKey(ct => ct.Id);
+            modelBuilder.Entity<CrawlTarget>(builder =>
+            {
+                builder
+                    .HasKey(ct => ct.Id);
 
-            modelBuilder.Entity<SubPage>()
-                .HasKey(sp => sp.Id);
+                builder
+                    .Property(e => e.SequenceId)
+                    .ValueGeneratedOnAdd();
 
-            modelBuilder.Entity<SubPage>()
-                .HasOne(sp => sp.CrawlTarget)
-                .WithMany(ct => ct.SubPages)
-                .HasForeignKey(sp => sp.CrawlTargetId)
-                .OnDelete(DeleteBehavior.Cascade);
+                builder
+                    .HasIndex(e => e.SequenceId);
+            });
+
+            modelBuilder.Entity<SubPage>(builder =>
+            {
+                builder.HasKey(sp => sp.Id);
+
+                builder
+                    .HasOne(sp => sp.CrawlTarget)
+                    .WithMany(ct => ct.SubPages)
+                    .HasForeignKey(sp => sp.CrawlTargetId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                builder
+                    .Property(e => e.SequenceId)
+                    .ValueGeneratedOnAdd();
+
+                builder
+                    .HasIndex(e => e.SequenceId);
+            });
         }
     }
 }
