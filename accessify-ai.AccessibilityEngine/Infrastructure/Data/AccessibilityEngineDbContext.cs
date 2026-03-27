@@ -45,6 +45,13 @@ namespace AccessibilityEngine.Infrastructure.Data
                 builder
                     .HasIndex(sr => sr.SequenceId);
             });
+
+            modelBuilder.Entity<Violation>(builder =>
+            {
+                builder
+                    .Property(v => v.Nodes)
+                    .HasColumnType("jsonb");
+            });
         }
     }
 }
