@@ -5,8 +5,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddHostedService<Worker>();
 
-builder.Services.AddDbContext<CrawlerDbContext>(options =>
-	options.UseNpgsql(builder.Configuration.GetConnectionString("CrawlerDb")));
+builder.AddNpgsqlDbContext<CrawlerDbContext>("crawler-db");
 
 var host = builder.Build();
 host.Run();

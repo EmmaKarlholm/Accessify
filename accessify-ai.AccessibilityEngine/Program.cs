@@ -6,8 +6,7 @@ using accessify_ai.AccessibilityEngine;
 var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddHostedService<Worker>();
 
-builder.Services.AddDbContext<AccessibilityEngineDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("AccessibilityEngineDb")));
+builder.AddNpgsqlDbContext<AccessibilityEngineDbContext>("accessibility-engine-db");
 
 var host = builder.Build();
 host.Run();

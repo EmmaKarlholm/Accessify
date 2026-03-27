@@ -14,8 +14,7 @@ builder.Services.AddProblemDetails();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<ServerDbContext>(options =>
-	options.UseNpgsql(builder.Configuration.GetConnectionString("ServerDb")));
+builder.AddNpgsqlDbContext<ServerDbContext>("server-db");
 
 
 var app = builder.Build();
