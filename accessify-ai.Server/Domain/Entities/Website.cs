@@ -2,7 +2,7 @@
 {
     public class Website
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         public int SequenceId { get; set; }
         public string BaseUrl { get; set; } = string.Empty;
 
