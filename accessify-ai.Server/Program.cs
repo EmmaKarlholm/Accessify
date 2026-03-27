@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 using Scalar.AspNetCore;
 using accessify_ai.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+=======
+>>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
 using Wolverine.ErrorHandling;
@@ -19,8 +22,11 @@ builder.Services.AddProblemDetails();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+<<<<<<< HEAD
 builder.AddNpgsqlDbContext<ServerDbContext>("server-db");
 
+=======
+>>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
 builder.Host.UseWolverine(opts =>
 {
 
@@ -65,15 +71,21 @@ if (app.Environment.IsDevelopment())
 app.UseOutputCache();
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 >>>>>>> 1a6359b (solved merge conflicts)
+=======
+>>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
 app.MapDefaultEndpoints();
 
 //app.UseFileServer();
 
 <<<<<<< HEAD
 app.Run();
+<<<<<<< HEAD
 =======
 app.Run();
 >>>>>>> 1a6359b (solved merge conflicts)
+=======
+>>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
