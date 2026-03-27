@@ -1,5 +1,9 @@
 using accessify_ai.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Wolverine;
+using Wolverine.EntityFrameworkCore;
+using Wolverine.ErrorHandling;
+using Wolverine.RabbitMQ;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +20,22 @@ builder.Services.AddOpenApi();
 
 builder.AddNpgsqlDbContext<ServerDbContext>("server-db");
 
+builder.Host.UseWolverine(opts =>
+{
+
+    opts.UseEntityFrameworkCoreTransactions();
+
+    // Enroll all listeners and senders into durable messaging
+    opts.Policies.UseDurableInboxOnAllListeners();
+    opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
+
+    // Rabbitmq as default transport
+    opts.UseRabbitMqUsingNamedConnection("messageBroker").AutoProvision();
+
+    // Retry database exceptions a few times before moving to the error queue
+    opts.Policies.OnException<Npgsql.NpgsqlException>()
+        .RetryTimes(3).Then.MoveToErrorQueue();
+});
 
 var app = builder.Build();
 
@@ -29,31 +49,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseOutputCache();
 
-string[] summaries = ["Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"];
-
-var api = app.MapGroup("/api");
-api.MapGet("weatherforecast", () =>
-{
-    var forecast = Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.CacheOutput(p => p.Expire(TimeSpan.FromSeconds(5)))
-.WithName("GetWeatherForecast");
-
 app.MapDefaultEndpoints();
 
 app.UseFileServer();
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
