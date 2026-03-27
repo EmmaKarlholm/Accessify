@@ -3,8 +3,7 @@ using accessify_ai.Infrastructure.Data;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-// Register the actual dbcontext when we have it, for now using the one from infrastructure as a placeholder
-builder.AddNpgsqlDbContext<AccessifyDbContext>("AccessifyDbContext");
+builder.AddNpgsqlDbContext<CrawlerDbContext>("CrawlerDbContext");
 
 builder.Services.AddHostedService<Worker>();
 
