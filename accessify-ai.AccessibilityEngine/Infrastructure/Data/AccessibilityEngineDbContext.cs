@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using AccessibilityEngine.Domain.Entities;
+using AccessibilityEngine.Domain.ValueObjects;
 
 namespace AccessibilityEngine.Infrastructure.Data
 {
@@ -51,6 +52,21 @@ namespace AccessibilityEngine.Infrastructure.Data
                 builder
                     .Property(v => v.Nodes)
                     .HasColumnType("jsonb");
+            });
+
+            modelBuilder.Entity<AxeNode>(builder =>
+            {
+                builder
+                    .Property(a => a.Any)
+                    .HasColumnType("jsonb");    
+
+                builder
+                    .Property(a => a.All)
+                    .HasColumnType("jsonb");   
+
+                builder
+                    .Property(a => a.None)
+                    .HasColumnType("jsonb");           
             });
         }
     }
