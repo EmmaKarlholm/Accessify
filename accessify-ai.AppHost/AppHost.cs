@@ -27,15 +27,14 @@ var rabbitmq = builder
 
 var cache = builder.AddRedis("cache");
 
-//TODO: add the actual databases once we have them instead of using the one from infrastructure as a placeholder
 var accessibilityMigrator = builder.AddProject<Projects.accessify_ai_AccessibilityEngineMigrationService>("accessibility-migrator")
-.WithReference(postgres);
+    .WithReference(accessibilityEngineDb);
 
 var crawlerMigrator = builder.AddProject<Projects.accessify_ai_CrawlerMigrationService>("crawler-migrator")
-    .WithReference(postgres);
+    .WithReference(crawlerDb);
 
 var serverMigrator = builder.AddProject<Projects.accessify_ai_ServerMigrationService>("server-migrator")
-    .WithReference(postgres);
+    .WithReference(serverDb);
 
 var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WithReference(cache)

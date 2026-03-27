@@ -16,7 +16,7 @@ public class Worker(
         {
             using var scope = serviceProvider.CreateScope();
             //TODO: Replace  with the actual context for this project
-            var dbContext = scope.ServiceProvider.GetRequiredService<AccessifyDbContext>();
+            var dbContext = scope.ServiceProvider.GetRequiredService<CrawlerDbContext>();
 
             await dbContext.Database.MigrateAsync(stoppingToken);
 
