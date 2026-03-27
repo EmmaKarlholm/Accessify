@@ -1,17 +1,7 @@
-<<<<<<< HEAD
 using Scalar.AspNetCore;
 using accessify_ai.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
-=======
 using Npgsql;
->>>>>>> 9a273db (updated all packages and fixed final wolverine setup. Also fixed dbcontext to use wolverine)
-=======
-using Npgsql;
->>>>>>> 9a273db2ae5e930818f27042f8b3ef1faa1b26ca
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
 using Wolverine.ErrorHandling;
@@ -31,13 +21,8 @@ builder.Services.AddProblemDetails();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 builder.AddNpgsqlDbContext<ServerDbContext>("server-db");
-=======
-=======
->>>>>>> 9a273db2ae5e930818f27042f8b3ef1faa1b26ca
+
 var serverDbConnectionString = builder.Configuration.GetConnectionString("server-db");
 
 var postgresDbString = new NpgsqlConnectionStringBuilder(serverDbConnectionString)
@@ -50,14 +35,7 @@ builder.Services.AddDbContextWithWolverineIntegration<ServerDbContext>(options =
 {
     options.UseNpgsql(postgresDbString);
 });
-<<<<<<< HEAD
->>>>>>> 9a273db (updated all packages and fixed final wolverine setup. Also fixed dbcontext to use wolverine)
 
-=======
->>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
-=======
-
->>>>>>> 9a273db2ae5e930818f27042f8b3ef1faa1b26ca
 builder.Host.UseWolverine(opts =>
 {
     opts.PersistMessagesWithPostgresql(postgresDbString);
@@ -109,28 +87,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseOutputCache();
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-=======
->>>>>>> 1a6359b (solved merge conflicts)
-=======
->>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
-=======
->>>>>>> 9a273db2ae5e930818f27042f8b3ef1faa1b26ca
 app.MapDefaultEndpoints();
 
 //app.UseFileServer();
 
-<<<<<<< HEAD
 app.Run();
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-app.Run();
->>>>>>> 1a6359b (solved merge conflicts)
-=======
->>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
-=======
->>>>>>> 9a273db2ae5e930818f27042f8b3ef1faa1b26ca
