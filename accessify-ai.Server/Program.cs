@@ -1,4 +1,6 @@
 using Scalar.AspNetCore;
+using accessify_ai.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,9 @@ builder.Services.AddProblemDetails();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.AddNpgsqlDbContext<ServerDbContext>("server-db");
+
 
 var app = builder.Build();
 
