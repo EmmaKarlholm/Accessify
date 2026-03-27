@@ -2,11 +2,16 @@
 using Scalar.AspNetCore;
 using accessify_ai.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+<<<<<<< HEAD
 =======
 >>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
+=======
+using Npgsql;
+>>>>>>> 9a273db (updated all packages and fixed final wolverine setup. Also fixed dbcontext to use wolverine)
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
 using Wolverine.ErrorHandling;
+using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,12 +28,28 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 builder.AddNpgsqlDbContext<ServerDbContext>("server-db");
+=======
+var serverDbConnectionString = builder.Configuration.GetConnectionString("server-db");
+
+var postgresDbString = new NpgsqlConnectionStringBuilder(serverDbConnectionString)
+{
+    MaxPoolSize = 30,
+    ApplicationName = "accessify-ai-server"
+}.ConnectionString;
+
+builder.Services.AddDbContextWithWolverineIntegration<ServerDbContext>(options =>
+{
+    options.UseNpgsql(postgresDbString);
+});
+>>>>>>> 9a273db (updated all packages and fixed final wolverine setup. Also fixed dbcontext to use wolverine)
 
 =======
 >>>>>>> d25a776 (added packages and simple wolverine setup, still need to add database)
 builder.Host.UseWolverine(opts =>
 {
+    opts.PersistMessagesWithPostgresql(postgresDbString);
 
     opts.UseEntityFrameworkCoreTransactions();
 
@@ -36,8 +57,15 @@ builder.Host.UseWolverine(opts =>
     opts.Policies.UseDurableInboxOnAllListeners();
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
 
-    // Rabbitmq as default transport
-    opts.UseRabbitMqUsingNamedConnection("messageBroker").AutoProvision();
+    // Rabbitmq as default transport. Create an exchange and queue for the server and bind them together
+    opts.UseRabbitMqUsingNamedConnection("messageBroker")
+    .AutoProvision()
+    .BindExchange("accessify.events.exchange")
+    .ToQueue("accessify_server_queue");
+
+    // Publish all messages to the exchange and listen to the queue
+    opts.PublishAllMessages().ToRabbitExchange("accessify.events.exchange");
+    opts.ListenToRabbitQueue("accessify_server_queue");
 
     // Retry database exceptions a few times before moving to the error queue
     opts.Policies.OnException<Npgsql.NpgsqlException>()
