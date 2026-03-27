@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Worker">
 
-  <RootNamespace>accessify_ai.AccessibilityEngine</RootNamespace>
   <PropertyGroup>
+    <RootNamespace>accessify_ai.AccessibilityEngine</RootNamespace>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
