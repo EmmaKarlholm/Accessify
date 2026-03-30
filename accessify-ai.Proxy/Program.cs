@@ -6,7 +6,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("CorsPolicy", policy =>
     {
-        if (allowedOrigins != null)
+        if (allowedOrigins != null && allowedOrigins.Length > 0)
         {
             // TODO: Consider if we should allow all headers
             //       and methods.
