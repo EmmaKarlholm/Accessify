@@ -12,7 +12,7 @@ namespace accessify_ai.Server.Presentation.Users
             group.MapPost("/", async (CreateUserCommand cmd, IMessageBus bus, CancellationToken ct) =>
             {
                 await bus.InvokeAsync(cmd, ct);
-                return Results.Created("User account has successfully been created", cmd);
+                return Results.Created();
             });
         } 
     }
