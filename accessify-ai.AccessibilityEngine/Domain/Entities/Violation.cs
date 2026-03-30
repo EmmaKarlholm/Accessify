@@ -8,7 +8,7 @@ namespace AccessibilityEngine.Domain.Entities
         public int SequenceId { get; set; }
         public string Impact { get; set; } = string.Empty;
         public string RuleId { get; set; } = string.Empty; //"id" in axe-core
-        public List<string> Tags { get; set; } = new();
+        public ICollection<string> Tags { get; set; } = new List<string>();
         public string Description { get; set; } = string.Empty;
         public string Help { get; set; } = string.Empty;
         public string HelpUrl { get; set; } = string.Empty;
