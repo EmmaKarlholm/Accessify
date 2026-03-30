@@ -8,11 +8,11 @@ namespace accessify_ai.Infrastructure.Data.Interfaces
         public Task<User> CreateUser(string username, string name, string email, string password);
 
         // READ
-        public Task<User> GetUserById(string userId);
+        public Task<User?> GetUserById(string userId);
         public Task<ICollection<User>> GetUsersByName(string name);
-        public Task<User> GetUserByEmail(string email);
+        public Task<User?> GetUserByEmail(string email);
         public Task<ICollection<User>> GetAllUsers();
-        public Task<User> GetUserByUsername(string username);
+        public Task<User?> GetUserByUsername(string username);
 
         // UPDATE
         public Task<User> UpdateUsernameById(string userId, string name);
