@@ -13,7 +13,17 @@ namespace accessify_ai.Infrastructure.Data.Repositories
         }
         public async Task<User> CreateUser(string username, string name, string email, string password)
         {
-            throw new NotImplementedException();
+            var newUser = new User
+            {
+                UserName = username,
+                FullName = name,
+                Email = email,
+                PasswordHash = password
+            };
+
+            _dbContext.Users.Add(newUser);
+            await _dbContext.SaveChangesAsync();
+            return newUser;
         }
 
         public async Task<User?> GetUserByUsername(string username)
