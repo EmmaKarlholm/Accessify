@@ -3,17 +3,17 @@ using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Users
 {
-    public static class UserEndpoints 
+    public static class UserEndpoints
     {
         public static void MapUserEndpoints(this IEndpointRouteBuilder app)
         {
             var group = app.MapGroup("/api/users").WithTags("Users");
-            
+
             group.MapPost("/", async (CreateUserCommand cmd, IMessageBus bus, CancellationToken ct) =>
             {
                 await bus.InvokeAsync(cmd, ct);
                 return Results.Created();
             });
-        } 
+        }
     }
 }

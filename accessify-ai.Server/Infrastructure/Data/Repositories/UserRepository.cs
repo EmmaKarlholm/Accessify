@@ -1,5 +1,6 @@
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace accessify_ai.Infrastructure.Data.Repositories
 {
@@ -20,24 +21,24 @@ namespace accessify_ai.Infrastructure.Data.Repositories
             throw new NotImplementedException();
         }
 
-        Task<ICollection<User>> IUserRepository.GetAllUsers()
+        Task<List<User>> IUserRepository.GetAllUsers()
         {
-            throw new NotImplementedException();
+            return _dbContext.Users.ToListAsync();
         }
 
-        Task<User> IUserRepository.GetUserByEmail(string email)
+        Task<User?> IUserRepository.GetUserByEmail(string email)
         {
-            throw new NotImplementedException();
+            return _dbContext.Users.FirstOrDefaultAsync(u => u.Email == email);
         }
 
-        Task<User> IUserRepository.GetUserById(string userId)
+        Task<User?> IUserRepository.GetUserById(string userId)
         {
-            throw new NotImplementedException();
+            return _dbContext.Users.FindAsync(userId).AsTask();
         }
 
-        Task<ICollection<User>> IUserRepository.GetUsersByName(string name)
+        Task<List<User>> IUserRepository.GetUsersByName(string name)
         {
-            throw new NotImplementedException();
+            return _dbContext.Users.Where(u => u.FullName.Contains(name)).ToListAsync();
         }
 
         Task<User> IUserRepository.UpdateUserEmailById(string userId, string email)
