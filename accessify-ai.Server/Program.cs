@@ -7,6 +7,7 @@ using Wolverine.EntityFrameworkCore;
 using Wolverine.ErrorHandling;
 using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
+using accessify_ai.Server.Presentation.Users;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -87,6 +88,8 @@ app.UseOutputCache();
 
 app.MapDefaultEndpoints();
 
-//app.UseFileServer();
+app.MapUserEndpoints();
+
+app.UseFileServer();
 
 app.Run();
