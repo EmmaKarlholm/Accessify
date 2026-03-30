@@ -4,14 +4,22 @@ namespace accessify_ai.Infrastructure.Data.Interfaces
 {
     public interface IUserRepository
     {
-        Task<User> CreateUser(string name, string email, string password);
-        Task<User?> GetUserById(string userId);
-        Task<User?> GetUserByEmail(string email);
-        Task<User> DeleteUserById(string userId);
-        Task<User> UpdateUsernameById(string userId, string name);
-        Task<User> UpdateUserEmailById(string userId, string email);
-        Task<User> UpdateUserPasswordById(string userId, string password);
-        Task<List<User>> GetAllUsers();
-        Task<List<User>> GetUsersByName(string name);
+        // CREATE
+        public Task<User> CreateUser(string username, string name, string email, string password);
+
+        // READ
+        public Task<User?> GetUserById(string userId);
+        public Task<ICollection<User>> GetUsersByName(string name);
+        public Task<User?> GetUserByEmail(string email);
+        public Task<ICollection<User>> GetAllUsers();
+        public Task<User?> GetUserByUsername(string username);
+
+        // UPDATE
+        public Task<User> UpdateUsernameById(string userId, string name);
+        public Task<User> UpdateUserEmailById(string userId, string email);
+        public Task<User> UpdateUserPasswordById(string userId, string password);
+
+        // DELETE
+        public Task<User> DeleteUserById(string userId);
     }
 }

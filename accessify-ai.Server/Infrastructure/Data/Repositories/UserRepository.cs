@@ -11,47 +11,52 @@ namespace accessify_ai.Infrastructure.Data.Repositories
         {
             _dbContext = dbContext;
         }
-        Task<User> IUserRepository.CreateUser(string name, string email, string password)
+        public async Task<User> CreateUser(string username, string name, string email, string password)
         {
             throw new NotImplementedException();
         }
 
-        Task<User> IUserRepository.DeleteUserById(string userId)
+        public async Task<User?> GetUserByUsername(string username)
         {
             throw new NotImplementedException();
         }
 
-        Task<List<User>> IUserRepository.GetAllUsers()
-        {
-            return _dbContext.Users.ToListAsync();
-        }
-
-        Task<User?> IUserRepository.GetUserByEmail(string email)
-        {
-            return _dbContext.Users.FirstOrDefaultAsync(u => u.Email == email);
-        }
-
-        Task<User?> IUserRepository.GetUserById(string userId)
-        {
-            return _dbContext.Users.FindAsync(userId).AsTask();
-        }
-
-        Task<List<User>> IUserRepository.GetUsersByName(string name)
-        {
-            return _dbContext.Users.Where(u => u.FullName.Contains(name)).ToListAsync();
-        }
-
-        Task<User> IUserRepository.UpdateUserEmailById(string userId, string email)
+        public async Task<User> DeleteUserById(string userId)
         {
             throw new NotImplementedException();
         }
 
-        Task<User> IUserRepository.UpdateUsernameById(string userId, string name)
+        public async Task<ICollection<User>> GetAllUsers()
+        {
+            return await _dbContext.Users.ToListAsync();
+        }
+
+        public async Task<User?> GetUserByEmail(string email)
+        {
+            return await _dbContext.Users.FirstOrDefaultAsync(u => u.Email == email);
+        }
+
+        public async Task<User?> GetUserById(string userId)
+        {
+            return await _dbContext.Users.FindAsync(userId).AsTask();
+        }
+
+        public async Task<ICollection<User>> GetUsersByName(string name)
+        {
+            return await _dbContext.Users.Where(u => u.FullName.Contains(name)).ToListAsync();
+        }
+
+        public async Task<User> UpdateUserEmailById(string userId, string email)
         {
             throw new NotImplementedException();
         }
 
-        Task<User> IUserRepository.UpdateUserPasswordById(string userId, string password)
+        public async Task<User> UpdateUsernameById(string userId, string name)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<User> UpdateUserPasswordById(string userId, string password)
         {
             throw new NotImplementedException();
         }
