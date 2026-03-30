@@ -3,14 +3,6 @@ using accessify_ai.Server.Domain.Entities;
 
 namespace accessify_ai.Server.Business.Handlers
 {
-
-    public class DuplicateEmailException : Exception
-    {
-        public DuplicateEmailException(string email)
-            : base($"A user with the email '{email}' already exists.")
-        {
-        }
-    }
     public record CreateUserCommand
     (
         string username,
@@ -25,6 +17,11 @@ namespace accessify_ai.Server.Business.Handlers
         string email,
         string username
     );
+    public record CreateUserResult
+    (
+        UserResponseDto? UserResponse,
+        string? DuplicateError
+    );
     public class CreateUserHandler
     {
         private readonly IUserRepository _userRepository;
@@ -34,39 +31,34 @@ namespace accessify_ai.Server.Business.Handlers
             _userRepository = userRepository;
         }
 
-        public async Task<UserResponseDto> HandleAsync(CreateUserCommand cmd, CancellationToken ct)
+        public async Task<CreateUserResult> HandleAsync(CreateUserCommand cmd, CancellationToken ct)
         {
-            /* TODO:
-            3. Call the password service to generate password.
-            4. Create UserResponeDto.
-            5. Return DTO.
-            */
-
+            // TODO: Update the duplication checks to make only ONE database call instead of two. 
+            // We need to make a new method that checks both at the same time in IUserRepository 
+            // to be more efficient
             if(_userRepository.GetUserByEmail(cmd.email) != null)
             {
-                // Return that email is already in use.
+                return new CreateUserResult(null, $"The email {cmd.email} is already in use");
             }
-
             if (_userRepository.GetUserByUsername(cmd.username) != null)
             {
-                // Return that username is already in use.
+                return new CreateUserResult(null, $"The username {cmd.username} is already in use");
             }
 
             // TODO: Create a passwordService and call it here to generate a password!
 
-            var newUser = _userRepository.CreateUser(cmd.username, cmd.name, cmd.email, /*string passwordHash*/);
+            // TODO: insert hashed password (will be implemented)
+            var newUser = await _userRepository.CreateUser(cmd.username, cmd.name, cmd.email, cmd.password)
+                ?? throw new InvalidOperationException("Not able to create user");
 
+            var newUserDto = new UserResponseDto
+            (
+                newUser.Id,
+                newUser.Email ?? throw new InvalidOperationException("Created user is missing email"),
+                newUser.UserName ?? throw new InvalidOperationException("Created user is missing username")
+            );
 
-
-            var dto = new UserResponseDto
-            {
-                id = newUser.Id,
-                email = newUser.Email,
-                username = newUser.UserName
-            };
-
-            return dto;
-
+            return new CreateUserResult(newUserDto, null);
         }
     }
 }
