@@ -4,7 +4,6 @@
 	{
 		public Guid Id { get; set; }
 		public int SequenceId { get; set; }
-		public int Passes { get; set; }
 		public DateTime ScanDate { get; set; } = DateTime.UtcNow;
 
 		public Guid WebsiteId { get; set; }
