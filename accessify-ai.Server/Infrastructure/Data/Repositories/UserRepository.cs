@@ -10,7 +10,7 @@ namespace accessify_ai.Infrastructure.Data.Repositories
         {
             _dbContext = dbContext;
         }
-        public Task<User> CreateUser(string name, string email, string password)
+        public Task<User> CreateUser(string username, string name, string email, string password)
         {
             throw new NotImplementedException();
         }

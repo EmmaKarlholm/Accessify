@@ -5,7 +5,7 @@ namespace accessify_ai.Infrastructure.Data.Interfaces
     public interface IUserRepository
     {
         // CREATE
-        public Task<User> CreateUser(string name, string email, string password);
+        public Task<User> CreateUser(string username, string name, string email, string password);
 
         // READ
         public Task<User> GetUserById(string userId);
