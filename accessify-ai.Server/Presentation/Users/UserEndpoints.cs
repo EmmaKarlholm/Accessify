@@ -1,4 +1,4 @@
-using static accessify_ai.Server.Business.Handlers.CreateUserHandler;
+using accessify_ai.Server.Business.Handlers;
 using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Users
