@@ -5,6 +5,11 @@ namespace accessify_ai.Infrastructure.Data.Repositories
 {
     public class UserRepository : IUserRepository
     {
+        private readonly ServerDbContext _dbContext;
+        public UserRepository(ServerDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
         Task<User> IUserRepository.CreateUser(string name, string email, string password)
         {
             throw new NotImplementedException();
