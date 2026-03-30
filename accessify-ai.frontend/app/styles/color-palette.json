@@ -1,0 +1,1202 @@
+{
+  "error": {
+    "base": {
+      "name": "error",
+      "hex": "#bc3636"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "error-shade-100",
+        "hex": "#a93131"
+      },
+      {
+        "step": 200,
+        "name": "error-shade-200",
+        "hex": "#962b2b"
+      },
+      {
+        "step": 300,
+        "name": "error-shade-300",
+        "hex": "#842626"
+      },
+      {
+        "step": 400,
+        "name": "error-shade-400",
+        "hex": "#712020"
+      },
+      {
+        "step": 500,
+        "name": "error-shade-500",
+        "hex": "#5e1b1b"
+      },
+      {
+        "step": 600,
+        "name": "error-shade-600",
+        "hex": "#4b1616"
+      },
+      {
+        "step": 700,
+        "name": "error-shade-700",
+        "hex": "#381010"
+      },
+      {
+        "step": 800,
+        "name": "error-shade-800",
+        "hex": "#260b0b"
+      },
+      {
+        "step": 900,
+        "name": "error-shade-900",
+        "hex": "#130505"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "error-tint-100",
+        "hex": "#c34a4a"
+      },
+      {
+        "step": 200,
+        "name": "error-tint-200",
+        "hex": "#c95e5e"
+      },
+      {
+        "step": 300,
+        "name": "error-tint-300",
+        "hex": "#d07272"
+      },
+      {
+        "step": 400,
+        "name": "error-tint-400",
+        "hex": "#d78686"
+      },
+      {
+        "step": 500,
+        "name": "error-tint-500",
+        "hex": "#de9b9b"
+      },
+      {
+        "step": 600,
+        "name": "error-tint-600",
+        "hex": "#e4afaf"
+      },
+      {
+        "step": 700,
+        "name": "error-tint-700",
+        "hex": "#ebc3c3"
+      },
+      {
+        "step": 800,
+        "name": "error-tint-800",
+        "hex": "#f2d7d7"
+      },
+      {
+        "step": 900,
+        "name": "error-tint-900",
+        "hex": "#f8ebeb"
+      }
+    ]
+  },
+  "success": {
+    "base": {
+      "name": "success",
+      "hex": "#56a559"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "success-shade-100",
+        "hex": "#4d9550"
+      },
+      {
+        "step": 200,
+        "name": "success-shade-200",
+        "hex": "#458447"
+      },
+      {
+        "step": 300,
+        "name": "success-shade-300",
+        "hex": "#3c743e"
+      },
+      {
+        "step": 400,
+        "name": "success-shade-400",
+        "hex": "#346335"
+      },
+      {
+        "step": 500,
+        "name": "success-shade-500",
+        "hex": "#2b532d"
+      },
+      {
+        "step": 600,
+        "name": "success-shade-600",
+        "hex": "#224224"
+      },
+      {
+        "step": 700,
+        "name": "success-shade-700",
+        "hex": "#1a321b"
+      },
+      {
+        "step": 800,
+        "name": "success-shade-800",
+        "hex": "#112112"
+      },
+      {
+        "step": 900,
+        "name": "success-shade-900",
+        "hex": "#091109"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "success-tint-100",
+        "hex": "#67ae6a"
+      },
+      {
+        "step": 200,
+        "name": "success-tint-200",
+        "hex": "#78b77a"
+      },
+      {
+        "step": 300,
+        "name": "success-tint-300",
+        "hex": "#89c08b"
+      },
+      {
+        "step": 400,
+        "name": "success-tint-400",
+        "hex": "#9ac99b"
+      },
+      {
+        "step": 500,
+        "name": "success-tint-500",
+        "hex": "#abd2ac"
+      },
+      {
+        "step": 600,
+        "name": "success-tint-600",
+        "hex": "#bbdbbd"
+      },
+      {
+        "step": 700,
+        "name": "success-tint-700",
+        "hex": "#cce4cd"
+      },
+      {
+        "step": 800,
+        "name": "success-tint-800",
+        "hex": "#ddedde"
+      },
+      {
+        "step": 900,
+        "name": "success-tint-900",
+        "hex": "#eef6ee"
+      }
+    ]
+  },
+  "warning": {
+    "base": {
+      "name": "warning",
+      "hex": "#e4910c"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "warning-shade-100",
+        "hex": "#cd830b"
+      },
+      {
+        "step": 200,
+        "name": "warning-shade-200",
+        "hex": "#b6740a"
+      },
+      {
+        "step": 300,
+        "name": "warning-shade-300",
+        "hex": "#a06608"
+      },
+      {
+        "step": 400,
+        "name": "warning-shade-400",
+        "hex": "#895707"
+      },
+      {
+        "step": 500,
+        "name": "warning-shade-500",
+        "hex": "#724906"
+      },
+      {
+        "step": 600,
+        "name": "warning-shade-600",
+        "hex": "#5b3a05"
+      },
+      {
+        "step": 700,
+        "name": "warning-shade-700",
+        "hex": "#442c04"
+      },
+      {
+        "step": 800,
+        "name": "warning-shade-800",
+        "hex": "#2e1d02"
+      },
+      {
+        "step": 900,
+        "name": "warning-shade-900",
+        "hex": "#170f01"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "warning-tint-100",
+        "hex": "#e79c24"
+      },
+      {
+        "step": 200,
+        "name": "warning-tint-200",
+        "hex": "#e9a73d"
+      },
+      {
+        "step": 300,
+        "name": "warning-tint-300",
+        "hex": "#ecb255"
+      },
+      {
+        "step": 400,
+        "name": "warning-tint-400",
+        "hex": "#efbd6d"
+      },
+      {
+        "step": 500,
+        "name": "warning-tint-500",
+        "hex": "#f2c886"
+      },
+      {
+        "step": 600,
+        "name": "warning-tint-600",
+        "hex": "#f4d39e"
+      },
+      {
+        "step": 700,
+        "name": "warning-tint-700",
+        "hex": "#f7deb6"
+      },
+      {
+        "step": 800,
+        "name": "warning-tint-800",
+        "hex": "#fae9ce"
+      },
+      {
+        "step": 900,
+        "name": "warning-tint-900",
+        "hex": "#fcf4e7"
+      }
+    ]
+  },
+  "extra-one": {
+    "base": {
+      "name": "extra-one",
+      "hex": "#d8afb8"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "extra-one-shade-100",
+        "hex": "#c29ea6"
+      },
+      {
+        "step": 200,
+        "name": "extra-one-shade-200",
+        "hex": "#ad8c93"
+      },
+      {
+        "step": 300,
+        "name": "extra-one-shade-300",
+        "hex": "#977b81"
+      },
+      {
+        "step": 400,
+        "name": "extra-one-shade-400",
+        "hex": "#82696e"
+      },
+      {
+        "step": 500,
+        "name": "extra-one-shade-500",
+        "hex": "#6c585c"
+      },
+      {
+        "step": 600,
+        "name": "extra-one-shade-600",
+        "hex": "#56464a"
+      },
+      {
+        "step": 700,
+        "name": "extra-one-shade-700",
+        "hex": "#413537"
+      },
+      {
+        "step": 800,
+        "name": "extra-one-shade-800",
+        "hex": "#2b2325"
+      },
+      {
+        "step": 900,
+        "name": "extra-one-shade-900",
+        "hex": "#161212"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "extra-one-tint-100",
+        "hex": "#dcb7bf"
+      },
+      {
+        "step": 200,
+        "name": "extra-one-tint-200",
+        "hex": "#e0bfc6"
+      },
+      {
+        "step": 300,
+        "name": "extra-one-tint-300",
+        "hex": "#e4c7cd"
+      },
+      {
+        "step": 400,
+        "name": "extra-one-tint-400",
+        "hex": "#e8cfd4"
+      },
+      {
+        "step": 500,
+        "name": "extra-one-tint-500",
+        "hex": "#ecd7dc"
+      },
+      {
+        "step": 600,
+        "name": "extra-one-tint-600",
+        "hex": "#efdfe3"
+      },
+      {
+        "step": 700,
+        "name": "extra-one-tint-700",
+        "hex": "#f3e7ea"
+      },
+      {
+        "step": 800,
+        "name": "extra-one-tint-800",
+        "hex": "#f7eff1"
+      },
+      {
+        "step": 900,
+        "name": "extra-one-tint-900",
+        "hex": "#fbf7f8"
+      }
+    ]
+  },
+  "extra-two": {
+    "base": {
+      "name": "extra-two",
+      "hex": "#f9e3e0"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "extra-two-shade-100",
+        "hex": "#e0ccca"
+      },
+      {
+        "step": 200,
+        "name": "extra-two-shade-200",
+        "hex": "#c7b6b3"
+      },
+      {
+        "step": 300,
+        "name": "extra-two-shade-300",
+        "hex": "#ae9f9d"
+      },
+      {
+        "step": 400,
+        "name": "extra-two-shade-400",
+        "hex": "#958886"
+      },
+      {
+        "step": 500,
+        "name": "extra-two-shade-500",
+        "hex": "#7d7270"
+      },
+      {
+        "step": 600,
+        "name": "extra-two-shade-600",
+        "hex": "#645b5a"
+      },
+      {
+        "step": 700,
+        "name": "extra-two-shade-700",
+        "hex": "#4b4443"
+      },
+      {
+        "step": 800,
+        "name": "extra-two-shade-800",
+        "hex": "#322d2d"
+      },
+      {
+        "step": 900,
+        "name": "extra-two-shade-900",
+        "hex": "#191716"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "extra-two-tint-100",
+        "hex": "#fae6e3"
+      },
+      {
+        "step": 200,
+        "name": "extra-two-tint-200",
+        "hex": "#fae9e6"
+      },
+      {
+        "step": 300,
+        "name": "extra-two-tint-300",
+        "hex": "#fbebe9"
+      },
+      {
+        "step": 400,
+        "name": "extra-two-tint-400",
+        "hex": "#fbeeec"
+      },
+      {
+        "step": 500,
+        "name": "extra-two-tint-500",
+        "hex": "#fcf1f0"
+      },
+      {
+        "step": 600,
+        "name": "extra-two-tint-600",
+        "hex": "#fdf4f3"
+      },
+      {
+        "step": 700,
+        "name": "extra-two-tint-700",
+        "hex": "#fdf7f6"
+      },
+      {
+        "step": 800,
+        "name": "extra-two-tint-800",
+        "hex": "#fef9f9"
+      },
+      {
+        "step": 900,
+        "name": "extra-two-tint-900",
+        "hex": "#fefcfc"
+      }
+    ]
+  },
+  "secondary": {
+    "base": {
+      "name": "secondary",
+      "hex": "#424a3c"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "secondary-shade-100",
+        "hex": "#3b4336"
+      },
+      {
+        "step": 200,
+        "name": "secondary-shade-200",
+        "hex": "#353b30"
+      },
+      {
+        "step": 300,
+        "name": "secondary-shade-300",
+        "hex": "#2e342a"
+      },
+      {
+        "step": 400,
+        "name": "secondary-shade-400",
+        "hex": "#282c24"
+      },
+      {
+        "step": 500,
+        "name": "secondary-shade-500",
+        "hex": "#21251e"
+      },
+      {
+        "step": 600,
+        "name": "secondary-shade-600",
+        "hex": "#1a1e18"
+      },
+      {
+        "step": 700,
+        "name": "secondary-shade-700",
+        "hex": "#141612"
+      },
+      {
+        "step": 800,
+        "name": "secondary-shade-800",
+        "hex": "#0d0f0c"
+      },
+      {
+        "step": 900,
+        "name": "secondary-shade-900",
+        "hex": "#070706"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "secondary-tint-100",
+        "hex": "#555c50"
+      },
+      {
+        "step": 200,
+        "name": "secondary-tint-200",
+        "hex": "#686e63"
+      },
+      {
+        "step": 300,
+        "name": "secondary-tint-300",
+        "hex": "#7b8077"
+      },
+      {
+        "step": 400,
+        "name": "secondary-tint-400",
+        "hex": "#8e928a"
+      },
+      {
+        "step": 500,
+        "name": "secondary-tint-500",
+        "hex": "#a1a59e"
+      },
+      {
+        "step": 600,
+        "name": "secondary-tint-600",
+        "hex": "#b3b7b1"
+      },
+      {
+        "step": 700,
+        "name": "secondary-tint-700",
+        "hex": "#c6c9c5"
+      },
+      {
+        "step": 800,
+        "name": "secondary-tint-800",
+        "hex": "#d9dbd8"
+      },
+      {
+        "step": 900,
+        "name": "secondary-tint-900",
+        "hex": "#ecedec"
+      }
+    ]
+  },
+  "primary": {
+    "base": {
+      "name": "primary",
+      "hex": "#eceee0"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "primary-shade-100",
+        "hex": "#d4d6ca"
+      },
+      {
+        "step": 200,
+        "name": "primary-shade-200",
+        "hex": "#bdbeb3"
+      },
+      {
+        "step": 300,
+        "name": "primary-shade-300",
+        "hex": "#a5a79d"
+      },
+      {
+        "step": 400,
+        "name": "primary-shade-400",
+        "hex": "#8e8f86"
+      },
+      {
+        "step": 500,
+        "name": "primary-shade-500",
+        "hex": "#767770"
+      },
+      {
+        "step": 600,
+        "name": "primary-shade-600",
+        "hex": "#5e5f5a"
+      },
+      {
+        "step": 700,
+        "name": "primary-shade-700",
+        "hex": "#474743"
+      },
+      {
+        "step": 800,
+        "name": "primary-shade-800",
+        "hex": "#2f302d"
+      },
+      {
+        "step": 900,
+        "name": "primary-shade-900",
+        "hex": "#181816"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "primary-tint-100",
+        "hex": "#eef0e3"
+      },
+      {
+        "step": 200,
+        "name": "primary-tint-200",
+        "hex": "#f0f1e6"
+      },
+      {
+        "step": 300,
+        "name": "primary-tint-300",
+        "hex": "#f2f3e9"
+      },
+      {
+        "step": 400,
+        "name": "primary-tint-400",
+        "hex": "#f4f5ec"
+      },
+      {
+        "step": 500,
+        "name": "primary-tint-500",
+        "hex": "#f6f7f0"
+      },
+      {
+        "step": 600,
+        "name": "primary-tint-600",
+        "hex": "#f7f8f3"
+      },
+      {
+        "step": 700,
+        "name": "primary-tint-700",
+        "hex": "#f9faf6"
+      },
+      {
+        "step": 800,
+        "name": "primary-tint-800",
+        "hex": "#fbfcf9"
+      },
+      {
+        "step": 900,
+        "name": "primary-tint-900",
+        "hex": "#fdfdfc"
+      }
+    ]
+  },
+  "accent": {
+    "base": {
+      "name": "accent",
+      "hex": "#8bae6b"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "accent-shade-100",
+        "hex": "#7d9d60"
+      },
+      {
+        "step": 200,
+        "name": "accent-shade-200",
+        "hex": "#6f8b56"
+      },
+      {
+        "step": 300,
+        "name": "accent-shade-300",
+        "hex": "#617a4b"
+      },
+      {
+        "step": 400,
+        "name": "accent-shade-400",
+        "hex": "#536840"
+      },
+      {
+        "step": 500,
+        "name": "accent-shade-500",
+        "hex": "#465736"
+      },
+      {
+        "step": 600,
+        "name": "accent-shade-600",
+        "hex": "#38462b"
+      },
+      {
+        "step": 700,
+        "name": "accent-shade-700",
+        "hex": "#2a3420"
+      },
+      {
+        "step": 800,
+        "name": "accent-shade-800",
+        "hex": "#1c2315"
+      },
+      {
+        "step": 900,
+        "name": "accent-shade-900",
+        "hex": "#0e110b"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "accent-tint-100",
+        "hex": "#97b67a"
+      },
+      {
+        "step": 200,
+        "name": "accent-tint-200",
+        "hex": "#a2be89"
+      },
+      {
+        "step": 300,
+        "name": "accent-tint-300",
+        "hex": "#aec697"
+      },
+      {
+        "step": 400,
+        "name": "accent-tint-400",
+        "hex": "#b9cea6"
+      },
+      {
+        "step": 500,
+        "name": "accent-tint-500",
+        "hex": "#c5d7b5"
+      },
+      {
+        "step": 600,
+        "name": "accent-tint-600",
+        "hex": "#d1dfc4"
+      },
+      {
+        "step": 700,
+        "name": "accent-tint-700",
+        "hex": "#dce7d3"
+      },
+      {
+        "step": 800,
+        "name": "accent-tint-800",
+        "hex": "#e8efe1"
+      },
+      {
+        "step": 900,
+        "name": "accent-tint-900",
+        "hex": "#f3f7f0"
+      }
+    ]
+  },
+  "extra-three": {
+    "base": {
+      "name": "extra-three",
+      "hex": "#bd6a6e"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "extra-three-shade-100",
+        "hex": "#aa5f63"
+      },
+      {
+        "step": 200,
+        "name": "extra-three-shade-200",
+        "hex": "#975558"
+      },
+      {
+        "step": 300,
+        "name": "extra-three-shade-300",
+        "hex": "#844a4d"
+      },
+      {
+        "step": 400,
+        "name": "extra-three-shade-400",
+        "hex": "#714042"
+      },
+      {
+        "step": 500,
+        "name": "extra-three-shade-500",
+        "hex": "#5f3537"
+      },
+      {
+        "step": 600,
+        "name": "extra-three-shade-600",
+        "hex": "#4c2a2c"
+      },
+      {
+        "step": 700,
+        "name": "extra-three-shade-700",
+        "hex": "#392021"
+      },
+      {
+        "step": 800,
+        "name": "extra-three-shade-800",
+        "hex": "#261516"
+      },
+      {
+        "step": 900,
+        "name": "extra-three-shade-900",
+        "hex": "#130b0b"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "extra-three-tint-100",
+        "hex": "#c4797d"
+      },
+      {
+        "step": 200,
+        "name": "extra-three-tint-200",
+        "hex": "#ca888b"
+      },
+      {
+        "step": 300,
+        "name": "extra-three-tint-300",
+        "hex": "#d1979a"
+      },
+      {
+        "step": 400,
+        "name": "extra-three-tint-400",
+        "hex": "#d7a6a8"
+      },
+      {
+        "step": 500,
+        "name": "extra-three-tint-500",
+        "hex": "#deb5b7"
+      },
+      {
+        "step": 600,
+        "name": "extra-three-tint-600",
+        "hex": "#e5c3c5"
+      },
+      {
+        "step": 700,
+        "name": "extra-three-tint-700",
+        "hex": "#ebd2d4"
+      },
+      {
+        "step": 800,
+        "name": "extra-three-tint-800",
+        "hex": "#f2e1e2"
+      },
+      {
+        "step": 900,
+        "name": "extra-three-tint-900",
+        "hex": "#f8f0f1"
+      }
+    ]
+  },
+  "extra-four": {
+    "base": {
+      "name": "extra-four",
+      "hex": "#e4b4af"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "extra-four-shade-100",
+        "hex": "#cda29e"
+      },
+      {
+        "step": 200,
+        "name": "extra-four-shade-200",
+        "hex": "#b6908c"
+      },
+      {
+        "step": 300,
+        "name": "extra-four-shade-300",
+        "hex": "#a07e7b"
+      },
+      {
+        "step": 400,
+        "name": "extra-four-shade-400",
+        "hex": "#896c69"
+      },
+      {
+        "step": 500,
+        "name": "extra-four-shade-500",
+        "hex": "#725a58"
+      },
+      {
+        "step": 600,
+        "name": "extra-four-shade-600",
+        "hex": "#5b4846"
+      },
+      {
+        "step": 700,
+        "name": "extra-four-shade-700",
+        "hex": "#443635"
+      },
+      {
+        "step": 800,
+        "name": "extra-four-shade-800",
+        "hex": "#2e2423"
+      },
+      {
+        "step": 900,
+        "name": "extra-four-shade-900",
+        "hex": "#171212"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "extra-four-tint-100",
+        "hex": "#e7bcb7"
+      },
+      {
+        "step": 200,
+        "name": "extra-four-tint-200",
+        "hex": "#e9c3bf"
+      },
+      {
+        "step": 300,
+        "name": "extra-four-tint-300",
+        "hex": "#eccbc7"
+      },
+      {
+        "step": 400,
+        "name": "extra-four-tint-400",
+        "hex": "#efd2cf"
+      },
+      {
+        "step": 500,
+        "name": "extra-four-tint-500",
+        "hex": "#f2dad7"
+      },
+      {
+        "step": 600,
+        "name": "extra-four-tint-600",
+        "hex": "#f4e1df"
+      },
+      {
+        "step": 700,
+        "name": "extra-four-tint-700",
+        "hex": "#f7e9e7"
+      },
+      {
+        "step": 800,
+        "name": "extra-four-tint-800",
+        "hex": "#faf0ef"
+      },
+      {
+        "step": 900,
+        "name": "extra-four-tint-900",
+        "hex": "#fcf8f7"
+      }
+    ]
+  },
+  "extra-five": {
+    "base": {
+      "name": "extra-five",
+      "hex": "#ccbcbd"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "extra-five-shade-100",
+        "hex": "#b8a9aa"
+      },
+      {
+        "step": 200,
+        "name": "extra-five-shade-200",
+        "hex": "#a39697"
+      },
+      {
+        "step": 300,
+        "name": "extra-five-shade-300",
+        "hex": "#8f8484"
+      },
+      {
+        "step": 400,
+        "name": "extra-five-shade-400",
+        "hex": "#7a7171"
+      },
+      {
+        "step": 500,
+        "name": "extra-five-shade-500",
+        "hex": "#665e5f"
+      },
+      {
+        "step": 600,
+        "name": "extra-five-shade-600",
+        "hex": "#524b4c"
+      },
+      {
+        "step": 700,
+        "name": "extra-five-shade-700",
+        "hex": "#3d3839"
+      },
+      {
+        "step": 800,
+        "name": "extra-five-shade-800",
+        "hex": "#292626"
+      },
+      {
+        "step": 900,
+        "name": "extra-five-shade-900",
+        "hex": "#141313"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "extra-five-tint-100",
+        "hex": "#d1c3c4"
+      },
+      {
+        "step": 200,
+        "name": "extra-five-tint-200",
+        "hex": "#d6c9ca"
+      },
+      {
+        "step": 300,
+        "name": "extra-five-tint-300",
+        "hex": "#dbd0d1"
+      },
+      {
+        "step": 400,
+        "name": "extra-five-tint-400",
+        "hex": "#e0d7d7"
+      },
+      {
+        "step": 500,
+        "name": "extra-five-tint-500",
+        "hex": "#e6dede"
+      },
+      {
+        "step": 600,
+        "name": "extra-five-tint-600",
+        "hex": "#ebe4e5"
+      },
+      {
+        "step": 700,
+        "name": "extra-five-tint-700",
+        "hex": "#f0ebeb"
+      },
+      {
+        "step": 800,
+        "name": "extra-five-tint-800",
+        "hex": "#f5f2f2"
+      },
+      {
+        "step": 900,
+        "name": "extra-five-tint-900",
+        "hex": "#faf8f8"
+      }
+    ]
+  },
+  "information": {
+    "base": {
+      "name": "information",
+      "hex": "#333333"
+    },
+    "shades": [
+      {
+        "step": 100,
+        "name": "information-shade-100",
+        "hex": "#2e2e2e"
+      },
+      {
+        "step": 200,
+        "name": "information-shade-200",
+        "hex": "#292929"
+      },
+      {
+        "step": 300,
+        "name": "information-shade-300",
+        "hex": "#242424"
+      },
+      {
+        "step": 400,
+        "name": "information-shade-400",
+        "hex": "#1f1f1f"
+      },
+      {
+        "step": 500,
+        "name": "information-shade-500",
+        "hex": "#1a1a1a"
+      },
+      {
+        "step": 600,
+        "name": "information-shade-600",
+        "hex": "#141414"
+      },
+      {
+        "step": 700,
+        "name": "information-shade-700",
+        "hex": "#0f0f0f"
+      },
+      {
+        "step": 800,
+        "name": "information-shade-800",
+        "hex": "#0a0a0a"
+      },
+      {
+        "step": 900,
+        "name": "information-shade-900",
+        "hex": "#050505"
+      }
+    ],
+    "tints": [
+      {
+        "step": 100,
+        "name": "information-tint-100",
+        "hex": "#474747"
+      },
+      {
+        "step": 200,
+        "name": "information-tint-200",
+        "hex": "#5c5c5c"
+      },
+      {
+        "step": 300,
+        "name": "information-tint-300",
+        "hex": "#707070"
+      },
+      {
+        "step": 400,
+        "name": "information-tint-400",
+        "hex": "#858585"
+      },
+      {
+        "step": 500,
+        "name": "information-tint-500",
+        "hex": "#999999"
+      },
+      {
+        "step": 600,
+        "name": "information-tint-600",
+        "hex": "#adadad"
+      },
+      {
+        "step": 700,
+        "name": "information-tint-700",
+        "hex": "#c2c2c2"
+      },
+      {
+        "step": 800,
+        "name": "information-tint-800",
+        "hex": "#d6d6d6"
+      },
+      {
+        "step": 900,
+        "name": "information-tint-900",
+        "hex": "#ebebeb"
+      }
+    ]
+  }
+}
