@@ -14,6 +14,15 @@ namespace accessify_ai.Server.Presentation.Users
                 await bus.InvokeAsync(cmd, ct);
                 return Results.Created();
             });
+
+            group.MapPost("/login", async (LoginRequest request, IAuthService authService) => {
+                var result = await authService.LoginAsync(request);
+
+                if (!result.Success)
+                    return Results.BadRequest(result.Message);
+
+                return Results.Ok(result);
+            });
         }
     }
 }
