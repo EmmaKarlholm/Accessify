@@ -1,5 +1,29 @@
 var builder = WebApplication.CreateBuilder(args);
 
+var allowedOrigins = builder.Configuration.GetSection("AllowedOrigins").Get<string[]>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsPolicy", policy =>
+    {
+        if (allowedOrigins != null && allowedOrigins.Length > 0)
+        {
+            // TODO: Consider if we should allow all headers
+            //       and methods.
+            //       Credentials are required for SignalR.
+            policy
+                .WithOrigins(allowedOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials();
+        }
+        else
+        {
+            throw new InvalidOperationException("Proxy failed to read AllowedOrigins. Array is null");
+        }
+    });
+});
+
 builder.Services
     .AddServiceDiscovery()
     .AddReverseProxy()
@@ -14,6 +38,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.UseCors("CorsPolicy");
 
 app.MapReverseProxy();
 
