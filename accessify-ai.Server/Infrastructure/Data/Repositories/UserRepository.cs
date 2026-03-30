@@ -10,47 +10,52 @@ namespace accessify_ai.Infrastructure.Data.Repositories
         {
             _dbContext = dbContext;
         }
-        Task<User> IUserRepository.CreateUser(string name, string email, string password)
+        public Task<User> CreateUser(string name, string email, string password)
         {
             throw new NotImplementedException();
         }
 
-        Task<User> IUserRepository.DeleteUserById(string userId)
+        public Task<User> GetUserByUsername(string username)
         {
             throw new NotImplementedException();
         }
 
-        Task<ICollection<User>> IUserRepository.GetAllUsers()
+        public Task<User> DeleteUserById(string userId)
         {
             throw new NotImplementedException();
         }
 
-        Task<User> IUserRepository.GetUserByEmail(string email)
+        public Task<ICollection<User>> GetAllUsers()
         {
             throw new NotImplementedException();
         }
 
-        Task<User> IUserRepository.GetUserById(string userId)
+        public Task<User> GetUserByEmail(string email)
         {
             throw new NotImplementedException();
         }
 
-        Task<ICollection<User>> IUserRepository.GetUsersByName(string name)
+        public Task<User> GetUserById(string userId)
         {
             throw new NotImplementedException();
         }
 
-        Task<User> IUserRepository.UpdateUserEmailById(string userId, string email)
+        public Task<ICollection<User>> GetUsersByName(string name)
         {
             throw new NotImplementedException();
         }
 
-        Task<User> IUserRepository.UpdateUsernameById(string userId, string name)
+        public Task<User> UpdateUserEmailById(string userId, string email)
         {
             throw new NotImplementedException();
         }
 
-        Task<User> IUserRepository.UpdateUserPasswordById(string userId, string password)
+        public Task<User> UpdateUsernameById(string userId, string name)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<User> UpdateUserPasswordById(string userId, string password)
         {
             throw new NotImplementedException();
         }
