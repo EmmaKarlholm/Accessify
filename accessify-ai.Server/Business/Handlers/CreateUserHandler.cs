@@ -53,7 +53,7 @@ namespace accessify_ai.Server.Business.Handlers
 
             var newUserDto = new UserResponseDto
             (
-                newUser.Id,
+                newUser.Id ?? throw new InvalidOperationException("Created user is missing id"),
                 newUser.Email ?? throw new InvalidOperationException("Created user is missing email"),
                 newUser.UserName ?? throw new InvalidOperationException("Created user is missing username")
             );

@@ -11,8 +11,19 @@ namespace accessify_ai.Server.Presentation.Users
             
             group.MapPost("/", async (CreateUserCommand cmd, IMessageBus bus, CancellationToken ct) =>
             {
-                await bus.InvokeAsync(cmd, ct);
-                return Results.Created();
+                var result = await bus.InvokeAsync<CreateUserResult>(cmd, ct);
+
+                if (result.DuplicateError != null)
+                {
+                    return Results.Conflict(result.DuplicateError);
+                }
+
+                if (result.UserResponse == null)
+                {
+                    return Results.BadRequest("Failed to create user.");
+                }
+
+                return Results.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
             });
         } 
     }
