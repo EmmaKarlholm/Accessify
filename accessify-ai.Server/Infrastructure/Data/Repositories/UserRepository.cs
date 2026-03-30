@@ -1,5 +1,6 @@
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace accessify_ai.Infrastructure.Data.Repositories
 {
@@ -22,22 +23,22 @@ namespace accessify_ai.Infrastructure.Data.Repositories
 
         public Task<User> DeleteUserById(string userId)
         {
-            throw new NotImplementedException();
+            return _dbContext.Users.ToListAsync();
         }
 
         public Task<ICollection<User>> GetAllUsers()
         {
-            throw new NotImplementedException();
+            return _dbContext.Users.FirstOrDefaultAsync(u => u.Email == email);
         }
 
         public Task<User> GetUserByEmail(string email)
         {
-            throw new NotImplementedException();
+            return _dbContext.Users.FindAsync(userId).AsTask();
         }
 
         public Task<User> GetUserById(string userId)
         {
-            throw new NotImplementedException();
+            return _dbContext.Users.Where(u => u.FullName.Contains(name)).ToListAsync();
         }
 
         public Task<ICollection<User>> GetUsersByName(string name)

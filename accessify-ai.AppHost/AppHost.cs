@@ -66,6 +66,8 @@ var proxy = builder.AddProject<Projects.accessify_ai_Proxy>("proxy")
     .WithReference(webfrontend)
     .WithReference(server)
     .WithReference(realTime)
+    .WithEnvironment("AllowedOrigins__0", webfrontend.GetEndpoint("http"))
+    .WithEnvironment("AllowedOrigins__1", webfrontend.GetEndpoint("https"))
     .WaitFor(webfrontend)
     .WaitFor(server);
 
