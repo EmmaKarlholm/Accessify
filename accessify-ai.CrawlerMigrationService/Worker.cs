@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using accessify_ai.Infrastructure.Data;
-using accessify_ai.Crawler.Infrastructure.Data;
+using accessify_ai.Crawler;
 
 namespace accessify_ai.CrawlerMigrationService;
 
