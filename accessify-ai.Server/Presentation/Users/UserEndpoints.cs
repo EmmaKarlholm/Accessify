@@ -18,12 +18,12 @@ namespace accessify_ai.Server.Presentation.Users
                     return Results.Conflict(result.DuplicateError);
                 }
 
-                if (result.UserResponse == null)
+                if (result.SignInResult == null || !result.SignInResult.Succeeded)
                 {
                     return Results.BadRequest("Failed to create user.");
                 }
 
-                return Results.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
+                return Results.Created($"/api/users/{result.userId}", result.SignInResult);
             });
 
             group.MapPost("/login", async (LoginRequest request, IAuthService authService) => {

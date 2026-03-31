@@ -1,6 +1,7 @@
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Domain.Entities;
 using JasperFx.Core.Reflection;
+using Microsoft.AspNetCore.Identity;
 
 namespace accessify_ai.Server.Business.Handlers
 {
@@ -20,16 +21,19 @@ namespace accessify_ai.Server.Business.Handlers
     );
     public record CreateUserResult
     (
-        UserResponseDto? UserResponse,
+        string? userId,
+        SignInResult? SignInResult,
         string? DuplicateError
     );
     public class CreateUserHandler
     {
         private readonly IUserRepository _userRepository;
+        private readonly SignInManager<User> _signInManager;
 
-        public CreateUserHandler(IUserRepository userRepository)
+        public CreateUserHandler(IUserRepository userRepository, SignInManager<User> signInManager)
         {
             _userRepository = userRepository;
+            _signInManager = signInManager;
         }
 
         public async Task<CreateUserResult> HandleAsync(CreateUserCommand cmd, CancellationToken ct)
@@ -41,10 +45,10 @@ namespace accessify_ai.Server.Business.Handlers
             if (existingUsers.Any())
             {
                 if (existingUsers.Any(u => u.UserName == cmd.username))
-                    return new CreateUserResult(null, $"The username {cmd.username} is already in use.");
+                    return new CreateUserResult(null, null, $"The username {cmd.username} is already in use.");
 
                 if (existingUsers.Any(u => u.Email == cmd.email))
-                    return new CreateUserResult(null, $"The email {cmd.email} is already in use");
+                    return new CreateUserResult(null, null, $"The email {cmd.email} is already in use");
             }
 
             var newUser = new User
@@ -59,17 +63,12 @@ namespace accessify_ai.Server.Business.Handlers
             if (!result.Succeeded)
             {
                 var errorMessages = string.Join(", ", result.Errors.Select(e => e.Description));
-                return new CreateUserResult(null, $"Not able to create user: {errorMessages}");
+                return new CreateUserResult(null, null, $"Not able to create user: {errorMessages}");
             }
 
-            var newUserDto = new UserResponseDto
-            (
-                newUser.Id ?? throw new InvalidOperationException("Created user is missing id"),
-                newUser.Email ?? throw new InvalidOperationException("Created user is missing email"),
-                newUser.UserName ?? throw new InvalidOperationException("Created user is missing username")
-            );
+            var signInResult = await _signInManager.PasswordSignInAsync(cmd.username, cmd.password, true, false);
 
-            return new CreateUserResult(newUserDto, null);
+            return new CreateUserResult(newUser.Id, signInResult, null);
         }
     }
 }
