@@ -40,7 +40,15 @@ builder.Services.AddDbContextWithWolverineIntegration<ServerDbContext>(options =
 builder.Services.AddIdentity<User, IdentityRole>(options =>
 {
     options.User.RequireUniqueEmail = true;
-});
+
+    // Change password rules here:
+    options.Password.RequiredLength = 12;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireDigit = true;
+    options.Password.RequireNonAlphanumeric = false;
+})
+.AddEntityFrameworkStores<ServerDbContext>();
 
 builder.Host.UseWolverine(opts =>
 {
