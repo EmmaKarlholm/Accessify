@@ -14,19 +14,10 @@ namespace accessify_ai.Infrastructure.Data.Repositories
             _dbContext = dbContext;
             _userManager = userManager;
         }
-        public async Task<User> CreateUser(string username, string name, string email, string password)
+        public async Task<IdentityResult> CreateUser(User user, string password)
         {
-            var newUser = new User
-            {
-                UserName = username,
-                FullName = name,
-                Email = email,
-                PasswordHash = password
-            };
-
-            _dbContext.Users.Add(newUser);
-            await _dbContext.SaveChangesAsync();
-            return newUser;
+            IdentityResult result = await _userManager.CreateAsync(user, password);
+            return result;
         }
 
         public async Task<User?> GetUserByUsername(string username)
