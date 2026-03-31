@@ -12,13 +12,6 @@ namespace accessify_ai.Server.Business.Handlers
         string email,
         string password
     );
-
-    public record UserResponseDto
-    (
-        string id,
-        string email,
-        string username
-    );
     public record CreateUserResult
     (
         string? userId,
