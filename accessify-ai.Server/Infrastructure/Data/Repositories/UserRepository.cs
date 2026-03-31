@@ -1,5 +1,6 @@
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace accessify_ai.Infrastructure.Data.Repositories
@@ -7,9 +8,11 @@ namespace accessify_ai.Infrastructure.Data.Repositories
     public class UserRepository : IUserRepository
     {
         private readonly ServerDbContext _dbContext;
-        public UserRepository(ServerDbContext dbContext)
+        private readonly UserManager<User> _userManager;
+        public UserRepository(ServerDbContext dbContext, UserManager<User> userManager)
         {
             _dbContext = dbContext;
+            _userManager = userManager;
         }
         public async Task<User> CreateUser(string username, string name, string email, string password)
         {
