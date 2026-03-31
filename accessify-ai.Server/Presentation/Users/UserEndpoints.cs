@@ -20,7 +20,7 @@ namespace accessify_ai.Server.Presentation.Users
 
                 if (result.SignInResult == null || !result.SignInResult.Succeeded)
                 {
-                    return Results.BadRequest("Failed to create user.");
+                    return Results.BadRequest("User sign-in failed");
                 }
 
                 return Results.Created($"/api/users/{result.userId}", result.SignInResult);
