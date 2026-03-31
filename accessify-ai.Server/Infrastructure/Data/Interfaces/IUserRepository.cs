@@ -12,6 +12,7 @@ namespace accessify_ai.Infrastructure.Data.Interfaces
         public Task<User?> GetUserById(string userId);
         public Task<ICollection<User>> GetUsersByName(string name);
         public Task<User?> GetUserByEmail(string email);
+        public Task<ICollection<User>> GetUsersByEmailOrUsername(string name, string email);
         public Task<ICollection<User>> GetAllUsers();
         public Task<User?> GetUserByUsername(string username);
 

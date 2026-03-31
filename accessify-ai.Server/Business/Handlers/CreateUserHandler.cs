@@ -1,5 +1,6 @@
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Domain.Entities;
+using JasperFx.Core.Reflection;
 
 namespace accessify_ai.Server.Business.Handlers
 {
@@ -33,16 +34,17 @@ namespace accessify_ai.Server.Business.Handlers
 
         public async Task<CreateUserResult> HandleAsync(CreateUserCommand cmd, CancellationToken ct)
         {
-            // TODO: Update the duplication checks to make only ONE database call instead of two. 
-            // We need to make a new method that checks both at the same time in IUserRepository 
-            // to be more efficient
-            if(_userRepository.GetUserByEmail(cmd.email) != null)
+            // Makes one call to database to check if Username or Email already exists
+            var existingUsers = await _userRepository.GetUsersByEmailOrUsername(cmd.username, cmd.email);
+
+            // Returns error message depending on what collided
+            if (existingUsers.Any())
             {
-                return new CreateUserResult(null, $"The email {cmd.email} is already in use");
-            }
-            if (_userRepository.GetUserByUsername(cmd.username) != null)
-            {
-                return new CreateUserResult(null, $"The username {cmd.username} is already in use");
+                if (existingUsers.Any(u => u.UserName == cmd.username))
+                    return new CreateUserResult(null, $"The username {cmd.username} is already in use.");
+
+                if (existingUsers.Any(u => u.Email == cmd.email))
+                    return new CreateUserResult(null, $"The email {cmd.email} is already in use");
             }
 
             var newUser = new User

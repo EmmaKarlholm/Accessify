@@ -25,6 +25,11 @@ namespace accessify_ai.Infrastructure.Data.Repositories
             throw new NotImplementedException();
         }
 
+        public async Task<ICollection<User>> GetUsersByEmailOrUsername(string username, string email)
+        {
+            return await _dbContext.Users.Where(u => u.UserName == username || u.Email == email).ToListAsync();
+        }
+
         public async Task<User> DeleteUserById(string userId)
         {
             throw new NotImplementedException();
