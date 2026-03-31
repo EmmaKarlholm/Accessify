@@ -1,11 +1,12 @@
 using accessify_ai.Server.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 
 namespace accessify_ai.Infrastructure.Data.Interfaces
 {
     public interface IUserRepository
     {
         // CREATE
-        public Task<User> CreateUser(string username, string name, string email, string password);
+        public Task<IdentityResult> CreateUser(User user, string password);
 
         // READ
         public Task<User?> GetUserById(string userId);
