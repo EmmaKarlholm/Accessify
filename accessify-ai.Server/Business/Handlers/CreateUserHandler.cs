@@ -45,9 +45,6 @@ namespace accessify_ai.Server.Business.Handlers
                 return new CreateUserResult(null, $"The username {cmd.username} is already in use");
             }
 
-            // TODO: Create a passwordService and call it here to generate a password!
-
-            // TODO: insert hashed password (will be implemented)
             var newUser = new User
             {
                 UserName = cmd.username,
