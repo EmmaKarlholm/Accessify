@@ -12,11 +12,18 @@ namespace accessify_ai.Server.Business.Handlers
         string email,
         string password
     );
+    public record UserResponseDto
+    (
+        string id,
+        string username,
+        string fullname,
+        string email
+    )
     public record CreateUserResult
     (
-        string? userId,
+        UserResponseDto? UserResponse,
         SignInResult? SignInResult,
-        string? DuplicateError
+        List<IdentityError> IdentityError
     );
     public class CreateUserHandler
     {
@@ -31,19 +38,6 @@ namespace accessify_ai.Server.Business.Handlers
 
         public async Task<CreateUserResult> HandleAsync(CreateUserCommand cmd, CancellationToken ct)
         {
-            // Makes one call to database to check if Username or Email already exists
-            var existingUsers = await _userRepository.GetUsersByEmailOrUsername(cmd.username, cmd.email);
-
-            // Returns error message depending on what collided
-            if (existingUsers.Any())
-            {
-                if (existingUsers.Any(u => u.UserName == cmd.username))
-                    return new CreateUserResult(null, null, $"The username {cmd.username} is already in use.");
-
-                if (existingUsers.Any(u => u.Email == cmd.email))
-                    return new CreateUserResult(null, null, $"The email {cmd.email} is already in use");
-            }
-
             var newUser = new User
             {
                 UserName = cmd.username,
@@ -55,13 +49,20 @@ namespace accessify_ai.Server.Business.Handlers
 
             if (!result.Succeeded)
             {
-                var errorMessages = string.Join(", ", result.Errors.Select(e => e.Description));
-                return new CreateUserResult(null, null, $"Not able to create user: {errorMessages}");
+                return new CreateUserResult(null, null, result.Errors.ToList());
             }
 
-            var signInResult = await _signInManager.PasswordSignInAsync(cmd.username, cmd.password, true, false);
+            var signInResult = await _signInManager.PasswordSignInAsync(newUser.UserName, cmd.password, true, false);
 
-            return new CreateUserResult(newUser.Id, signInResult, null);
+            var userResponse = new UserResponseDto
+            (
+                newUser.Id,
+                newUser.UserName,
+                newUser.FullName,
+                newUser.Email
+            );
+
+            return new CreateUserResult(userResponse, signInResult, result.Errors.ToList());
         }
     }
 }
