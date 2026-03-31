@@ -48,8 +48,20 @@ namespace accessify_ai.Server.Business.Handlers
             // TODO: Create a passwordService and call it here to generate a password!
 
             // TODO: insert hashed password (will be implemented)
-            var newUser = await _userRepository.CreateUser(cmd.username, cmd.name, cmd.email, cmd.password)
-                ?? throw new InvalidOperationException("Not able to create user");
+            var newUser = new User
+            {
+                UserName = cmd.username,
+                FullName = cmd.name,
+                Email = cmd.email
+            };
+
+            var result = await _userRepository.CreateUser(newUser, cmd.password);
+
+            if (!result.Succeeded)
+            {
+                var errorMessages = string.Join(", ", result.Errors.Select(e => e.Description));
+                return new CreateUserResult(null, $"Not able to create user: {errorMessages}");
+            }
 
             var newUserDto = new UserResponseDto
             (
