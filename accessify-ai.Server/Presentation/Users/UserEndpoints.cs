@@ -18,11 +18,10 @@ namespace accessify_ai.Server.Presentation.Users
 
                 if (!validationResult.IsValid)
                 {
-                    // Displays errors complying with RFC 7807 standard
                     return Results.ValidationProblem(validationResult.ToDictionary());
                 }
-                
-                var cmd = new CreateUserCommand 
+
+                var cmd = new CreateUserCommand
                 (
                     req.username,
                     req.name,
