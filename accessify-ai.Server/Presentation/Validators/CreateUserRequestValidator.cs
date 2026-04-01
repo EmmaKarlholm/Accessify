@@ -13,7 +13,7 @@ namespace accessify_ai.Server.Presentation.Validators
 
             RuleFor(u => u.name)
                 .NotEmpty().WithMessage("Full name is required")
-                .Length(1, 100).WithMessage("Name must be between 1 and 100 characters");;
+                .Length(1, 100).WithMessage("Name must be between 1 and 100 characters");
 
             RuleFor(u => u.email)
                 .NotEmpty().WithMessage("Email is required")
