@@ -26,13 +26,13 @@ namespace accessify_ai.Server.Presentation.Users
                 return Results.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
             });
 
-            group.MapPost("/login", async (LoginRequest request, IAuthService authService) => {
-                var result = await authService.LoginAsync(request);
+            group.MapPost("/login", async (/*LoginRequest request, IAuthService authService*/) => {
+                //var result = await authService.LoginAsync(request);
 
-                if (!result.Success)
-                    return Results.BadRequest(result.Message);
+                //if (!result.Success)
+                //    return Results.BadRequest(result.Message);
 
-                return Results.Ok(result);
+                //return Results.Ok(result);
             });
         }
     }
