@@ -22,7 +22,7 @@ namespace accessify_ai.Server.Business.Handlers
     (
         UserResponseDto? UserResponse,
         SignInResult? SignInResult,
-        List<IdentityError> IdentityError
+        List<IdentityError> IdentityErrors
     );
     public class CreateUserHandler
     {
