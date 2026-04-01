@@ -1,4 +1,5 @@
-using accessify_ai.Server.Business.Handlers;
+using accessify_ai.Server.Domain.Commands.UserCommands;
+using accessify_ai.Server.Domain.DTOs.UserDtos;
 using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Users
