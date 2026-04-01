@@ -1,5 +1,7 @@
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Presentation.Validators;
+using FluentValidation;
 using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Users
@@ -10,8 +12,23 @@ namespace accessify_ai.Server.Presentation.Users
         {
             var group = app.MapGroup("/api/users").WithTags("Users");
 
-            group.MapPost("/", async (CreateUserCommand cmd, IMessageBus bus, CancellationToken ct) =>
+            group.MapPost("/", async (CreateUserRequest req, IValidator<CreateUserRequest> validator, IMessageBus bus, CancellationToken ct) =>
             {
+                var validationResult = await validator.ValidateAsync(req, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return Results.ValidationProblem(validationResult.ToDictionary());
+                }
+
+                var cmd = new CreateUserCommand
+                (
+                    req.username,
+                    req.name,
+                    req.email,
+                    req.password
+                );
+
                 var result = await bus.InvokeAsync<CreateUserResult>(cmd, ct);
 
                 if (result.IdentityErrors != null && result.IdentityErrors.Count > 0)

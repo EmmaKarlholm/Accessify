@@ -9,7 +9,9 @@ using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
 using accessify_ai.Server.Presentation.Users;
 using accessify_ai.Server.Domain.Entities;
+using accessify_ai.Server.Presentation.Validators;
 using Microsoft.AspNetCore.Identity;
+using FluentValidation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,6 +51,9 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
     options.Password.RequireNonAlphanumeric = false;
 })
 .AddEntityFrameworkStores<ServerDbContext>();
+
+// Add FluentValidation validators
+builder.Services.AddValidatorsFromAssemblyContaining<CreateUserRequestValidator>();
 
 builder.Host.UseWolverine(opts =>
 {

@@ -13,6 +13,14 @@ namespace accessify_ai.Infrastructure.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            modelBuilder.Entity<User>(builder =>
+            {
+                builder
+                    .Property(u => u.FullName)
+                    .IsRequired()
+                    .HasMaxLength(100);
+            });
+
             modelBuilder.Entity<Website>(builder =>
             {
                 builder
