@@ -1,29 +1,11 @@
 using accessify_ai.Infrastructure.Data.Interfaces;
+using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
 namespace accessify_ai.Server.Business.Handlers
 {
-    public record CreateUserCommand
-    (
-        string username,
-        string name,
-        string email,
-        string password
-    );
-    public record UserResponseDto
-    (
-        string id,
-        string username,
-        string fullname,
-        string email
-    );
-    public record CreateUserResult
-    (
-        UserResponseDto? UserResponse,
-        SignInResult? SignInResult,
-        List<IdentityError> IdentityErrors
-    );
     public class CreateUserHandler
     {
         private readonly IUserRepository _userRepository;
@@ -53,7 +35,7 @@ namespace accessify_ai.Server.Business.Handlers
 
             var signInResult = await _signInManager.PasswordSignInAsync(newUser.UserName, cmd.password, true, false);
 
-            var userResponse = new UserResponseDto
+            var userResponse = new CreateUserResponse
             (
                 newUser.Id,
                 newUser.UserName,

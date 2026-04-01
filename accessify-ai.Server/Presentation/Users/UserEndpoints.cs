@@ -1,4 +1,5 @@
-using accessify_ai.Server.Business.Handlers;
+using accessify_ai.Server.Domain.Commands.UserCommands;
+using accessify_ai.Server.Domain.DTOs.UserDtos;
 using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Users
@@ -13,8 +14,8 @@ namespace accessify_ai.Server.Presentation.Users
             {
                 var result = await bus.InvokeAsync<CreateUserResult>(cmd, ct);
 
-                if (result.IdentityError != null && result.IdentityError.Count > 0)
-                    return Results.Conflict(result.IdentityError);
+                if (result.IdentityErrors != null && result.IdentityErrors.Count > 0)
+                    return Results.Conflict(result.IdentityErrors);
 
                 if (result.SignInResult == null || !result.SignInResult.Succeeded)
                     return Results.BadRequest("User sign-in failed");
