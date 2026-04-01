@@ -8,6 +8,8 @@ using Wolverine.ErrorHandling;
 using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
 using accessify_ai.Server.Presentation.Users;
+using accessify_ai.Server.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +36,19 @@ builder.Services.AddDbContextWithWolverineIntegration<ServerDbContext>(options =
 {
     options.UseNpgsql(postgresDbString);
 });
+
+builder.Services.AddIdentity<User, IdentityRole>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+
+    // Change password rules here:
+    options.Password.RequiredLength = 12;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireDigit = true;
+    options.Password.RequireNonAlphanumeric = false;
+})
+.AddEntityFrameworkStores<ServerDbContext>();
 
 builder.Host.UseWolverine(opts =>
 {

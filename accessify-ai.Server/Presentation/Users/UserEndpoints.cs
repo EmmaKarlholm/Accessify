@@ -13,15 +13,15 @@ namespace accessify_ai.Server.Presentation.Users
             {
                 var result = await bus.InvokeAsync<CreateUserResult>(cmd, ct);
 
-                if (result.DuplicateError != null)
-                {
-                    return Results.Conflict(result.DuplicateError);
-                }
+                if (result.IdentityError != null && result.IdentityError.Count > 0)
+                    return Results.Conflict(result.IdentityError);
+
+                if (result.SignInResult == null || !result.SignInResult.Succeeded)
+                    return Results.BadRequest("User sign-in failed");
 
                 if (result.UserResponse == null)
-                {
-                    return Results.BadRequest("Failed to create user.");
-                }
+                    return Results.BadRequest("User response is null");
+
 
                 return Results.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
             });

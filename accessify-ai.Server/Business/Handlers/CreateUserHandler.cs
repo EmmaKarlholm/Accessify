@@ -1,5 +1,6 @@
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 
 namespace accessify_ai.Server.Business.Handlers
 {
@@ -10,55 +11,57 @@ namespace accessify_ai.Server.Business.Handlers
         string email,
         string password
     );
-
     public record UserResponseDto
     (
         string id,
-        string email,
-        string username
+        string username,
+        string fullname,
+        string email
     );
     public record CreateUserResult
     (
         UserResponseDto? UserResponse,
-        string? DuplicateError
+        SignInResult? SignInResult,
+        List<IdentityError> IdentityErrors
     );
     public class CreateUserHandler
     {
         private readonly IUserRepository _userRepository;
+        private readonly SignInManager<User> _signInManager;
 
-        public CreateUserHandler(IUserRepository userRepository)
+        public CreateUserHandler(IUserRepository userRepository, SignInManager<User> signInManager)
         {
             _userRepository = userRepository;
+            _signInManager = signInManager;
         }
 
         public async Task<CreateUserResult> HandleAsync(CreateUserCommand cmd, CancellationToken ct)
         {
-            // TODO: Update the duplication checks to make only ONE database call instead of two. 
-            // We need to make a new method that checks both at the same time in IUserRepository 
-            // to be more efficient
-            if(_userRepository.GetUserByEmail(cmd.email) != null)
+            var newUser = new User
             {
-                return new CreateUserResult(null, $"The email {cmd.email} is already in use");
-            }
-            if (_userRepository.GetUserByUsername(cmd.username) != null)
+                UserName = cmd.username,
+                FullName = cmd.name,
+                Email = cmd.email
+            };
+
+            var result = await _userRepository.CreateUser(newUser, cmd.password);
+
+            if (!result.Succeeded)
             {
-                return new CreateUserResult(null, $"The username {cmd.username} is already in use");
+                return new CreateUserResult(null, null, result.Errors.ToList());
             }
 
-            // TODO: Create a passwordService and call it here to generate a password!
+            var signInResult = await _signInManager.PasswordSignInAsync(newUser.UserName, cmd.password, true, false);
 
-            // TODO: insert hashed password (will be implemented)
-            var newUser = await _userRepository.CreateUser(cmd.username, cmd.name, cmd.email, cmd.password)
-                ?? throw new InvalidOperationException("Not able to create user");
-
-            var newUserDto = new UserResponseDto
+            var userResponse = new UserResponseDto
             (
-                newUser.Id ?? throw new InvalidOperationException("Created user is missing id"),
-                newUser.Email ?? throw new InvalidOperationException("Created user is missing email"),
-                newUser.UserName ?? throw new InvalidOperationException("Created user is missing username")
+                newUser.Id,
+                newUser.UserName,
+                newUser.FullName,
+                newUser.Email
             );
 
-            return new CreateUserResult(newUserDto, null);
+            return new CreateUserResult(userResponse, signInResult, result.Errors.ToList());
         }
     }
 }
