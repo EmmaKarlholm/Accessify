@@ -12,6 +12,8 @@ using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Presentation.Validators;
 using Microsoft.AspNetCore.Identity;
 using FluentValidation;
+using accessify_ai.Infrastructure.Data.Interfaces;
+using accessify_ai.Infrastructure.Data.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -79,6 +81,10 @@ builder.Host.UseWolverine(opts =>
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
 });
+
+// Scoped services
+
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 var app = builder.Build();
 
