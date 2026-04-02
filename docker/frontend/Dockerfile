@@ -12,7 +12,7 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci
 
-COPY ..
+COPY . .
 
 FROM node:20-alpine AS runtime
 WORKDIR /app
