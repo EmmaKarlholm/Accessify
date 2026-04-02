@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 # dev-up.sh – Starting infra-services (postgres, rabbitmq, redis)
 #
@@ -192,3 +191,4 @@ echo ""
 echo "  Stop:        ./scripts/dev-down.sh"
 echo "  Stop+clear:  ./scripts/dev-down.sh --reset"
 echo ""
+
