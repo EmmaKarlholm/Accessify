@@ -6,18 +6,10 @@ using Microsoft.AspNetCore.Identity;
 
 namespace accessify_ai.Server.Business.Handlers
 {
-    public class CreateUserHandler
+    public static class CreateUserHandler
     {
-        private readonly IUserRepository _userRepository;
-        private readonly SignInManager<User> _signInManager;
 
-        public CreateUserHandler(IUserRepository userRepository, SignInManager<User> signInManager)
-        {
-            _userRepository = userRepository;
-            _signInManager = signInManager;
-        }
-
-        public async Task<CreateUserResult> HandleAsync(CreateUserCommand cmd, CancellationToken ct)
+        public static async Task<CreateUserResult> HandleAsync(CreateUserCommand cmd, IUserRepository _userRepository, SignInManager<User> _signInManager, CancellationToken ct)
         {
             var newUser = new User
             {
