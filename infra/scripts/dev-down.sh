@@ -18,10 +18,11 @@ command -v docker >/dev/null 2>&1 || {
 }
 
 if [[ "${1:-}" == "--reset" ]]; then
-  warn ""Wipes volumes - all local data is removed.""
+  warn "Wipes volumes - all local data is removed."
   docker compose -f "${COMPOSE_FILE}" down -v --remove-orphans
-  info "Containers and vollumes is removed"
+  info "Containers and volumes is removed"
 else
   docker compose -f "${COMPOSE_FILE}" down --remove-orphans
   info "Containers stopped. Volumes preserved."
 fi
+
