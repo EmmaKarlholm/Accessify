@@ -1,3 +1,4 @@
+
 # Full-stack compose – Accessify AI (all services containerized)
 #
 # Used by CI/CD (end-to-end testing + staging deploy).
@@ -206,4 +207,3 @@ volumes:
   postgres_full_data:
   rabbitmq_full_data:
   redis_full_data:
-
