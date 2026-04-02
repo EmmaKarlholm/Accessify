@@ -6,3 +6,5 @@
  */
 
 export * from './createUserRequest';
+export * from './createUserResponse';
+export * from './identityError';

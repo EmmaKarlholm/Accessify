@@ -5,20 +5,34 @@
  * OpenAPI spec version: 1.0.0
  */
 import type {
-  CreateUserRequest
+  CreateUserRequest,
+  CreateUserResponse,
+  IdentityError
 } from './models';
 
-export type postApiUsersResponse200 = {
-  data: void
-  status: 200
+export type postApiUsersResponse201 = {
+  data: CreateUserResponse
+  status: 201
 }
 
-export type postApiUsersResponseSuccess = (postApiUsersResponse200) & {
+export type postApiUsersResponse400 = {
+  data: string
+  status: 400
+}
+
+export type postApiUsersResponse409 = {
+  data: IdentityError[]
+  status: 409
+}
+
+export type postApiUsersResponseSuccess = (postApiUsersResponse201) & {
   headers: Headers;
 };
-;
+export type postApiUsersResponseError = (postApiUsersResponse400 | postApiUsersResponse409) & {
+  headers: Headers;
+};
 
-export type postApiUsersResponse = (postApiUsersResponseSuccess)
+export type postApiUsersResponse = (postApiUsersResponseSuccess | postApiUsersResponseError)
 
 export const getPostApiUsersUrl = () => {
 
