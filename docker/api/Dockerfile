@@ -21,4 +21,4 @@ ENV ASPNETCORE_URLS=http://+:5000
 ENV ASPNETCORE_ENVIRONMENT=Production
 
 USER appuser
-ENTRYPOINT ["dotnet", "Accessify.Api.dll"]
+ENTRYPOINT ["dotnet", "accessify-ai.Server.dll"]

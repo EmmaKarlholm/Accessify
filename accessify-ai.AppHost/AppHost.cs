@@ -62,11 +62,6 @@ var accessibilityEngine = builder.AddProject<Projects.accessify_ai_Accessibility
     .WaitFor(accessibilityMigrator)
     .WaitFor(rabbitmq);
 
-//TODO: remove this since we are using one for each microservice.
-var migrationService = builder.AddProject<Projects.accessify_ai_MigrationService>("migration-service")
-    .WithReference(serverDb)
-    .WaitFor(serverDb);
-
 var webfrontend = builder.AddJavaScriptApp("frontend", "../accessify-ai.frontend")
     .WithHttpEndpoint(env: "PORT");
 
@@ -76,7 +71,6 @@ var proxy = builder.AddProject<Projects.accessify_ai_Proxy>("proxy")
     .WithReference(server)
     .WithReference(realTime)
     .WithEnvironment("AllowedOrigins__0", webfrontend.GetEndpoint("http"))
-    .WithEnvironment("AllowedOrigins__1", webfrontend.GetEndpoint("https"))
     .WaitFor(webfrontend)
     .WaitFor(server);
 
