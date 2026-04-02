@@ -19,14 +19,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\accessify-ai.AccessibilityEngine\accessify-ai.AccessibilityEngine.csproj" />
+    <ProjectReference
+      Include="..\accessify-ai.AccessibilityEngine\accessify-ai.AccessibilityEngine.csproj" />
     <ProjectReference Include="..\accessify-ai.Crawler\accessify-ai.Crawler.csproj" />
-    <ProjectReference Include="..\accessify-ai.MigrationService\accessify-ai.MigrationService.csproj" />
     <ProjectReference Include="..\accessify-ai.Proxy\accessify-ai.Proxy.csproj" />
     <ProjectReference Include="..\accessify-ai.RealTime\accessify-ai.RealTime.csproj" />
     <ProjectReference Include="..\accessify-ai.Server\accessify-ai.Server.csproj" />
-    <ProjectReference Include="..\accessify-ai.AccessibilityEngineMigrationService\accessify-ai.AccessibilityEngineMigrationService.csproj" />
-    <ProjectReference Include="..\accessify-ai.CrawlerMigrationService\accessify-ai.CrawlerMigrationService.csproj" />
-    <ProjectReference Include="..\accessify-ai.ServerMigrationService\accessify-ai.ServerMigrationService.csproj" />
+    <ProjectReference
+      Include="..\accessify-ai.AccessibilityEngineMigrationService\accessify-ai.AccessibilityEngineMigrationService.csproj" />
+    <ProjectReference
+      Include="..\accessify-ai.CrawlerMigrationService\accessify-ai.CrawlerMigrationService.csproj" />
+    <ProjectReference
+      Include="..\accessify-ai.ServerMigrationService\accessify-ai.ServerMigrationService.csproj" />
   </ItemGroup>
 </Project>

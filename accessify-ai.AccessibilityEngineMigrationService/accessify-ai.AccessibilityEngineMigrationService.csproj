@@ -4,7 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>dotnet-accessify_ai.AccessibilityEngineMigrationService-64ba7ec9-2f47-46d2-88f2-b27ac1eee2e7</UserSecretsId>
+    <UserSecretsId>
+      dotnet-accessify_ai.AccessibilityEngineMigrationService-64ba7ec9-2f47-46d2-88f2-b27ac1eee2e7</UserSecretsId>
     <RootNamespace>accessify_ai.AccessibilityEngineMigrationService</RootNamespace>
   </PropertyGroup>
 
@@ -13,7 +14,7 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.5" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\accessify-ai.AccessibilityEngine\accessify-ai.AccessibilityEngine.csproj" />
-    <ProjectReference Include="..\accessify-ai.Infrastructure\accessify-ai.Infrastructure.csproj" />
+    <ProjectReference
+      Include="..\accessify-ai.AccessibilityEngine\accessify-ai.AccessibilityEngine.csproj" />
   </ItemGroup>
 </Project>
