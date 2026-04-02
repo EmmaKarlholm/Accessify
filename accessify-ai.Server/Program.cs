@@ -14,6 +14,8 @@ using Microsoft.AspNetCore.Identity;
 using FluentValidation;
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Infrastructure.Data.Repositories;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using accessify_ai.Server.Domain.Commands.UserCommands;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +26,10 @@ builder.AddRedisClientBuilder("cache")
 
 // Add services to the container.
 builder.Services.AddProblemDetails();
+
+// Adding auth services
+
+builder.Services.AddAuthorization();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -54,6 +60,25 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
 })
 .AddEntityFrameworkStores<ServerDbContext>();
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.Name = "accessify_auth";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.Strict;
+
+    options.Events.OnRedirectToLogin = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return Task.CompletedTask;
+    };
+});
+
 // Add FluentValidation validators
 builder.Services.AddValidatorsFromAssemblyContaining<CreateUserRequestValidator>();
 
@@ -73,13 +98,16 @@ builder.Host.UseWolverine(opts =>
     .BindExchange("accessify.events.exchange")
     .ToQueue("accessify_server_queue");
 
-    // Publish all messages to the exchange and listen to the queue
-    opts.PublishAllMessages().ToRabbitExchange("accessify.events.exchange");
+    // Listen to server queue for incoming messages
     opts.ListenToRabbitQueue("accessify_server_queue");
 
     // Retry database exceptions a few times before moving to the error queue
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
+
+    // Register local commands
+    opts.PublishMessage<CreateUserCommand>()
+        .Locally();
 });
 
 // Scoped services
@@ -88,7 +116,8 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 var app = builder.Build();
 
-
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Configure the HTTP request pipeline.
 app.UseExceptionHandler();

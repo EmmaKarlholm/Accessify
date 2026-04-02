@@ -1,7 +1,10 @@
+using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Presentation.Validators;
 using FluentValidation;
+using Microsoft.AspNetCore.Identity;
 using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Users
@@ -12,7 +15,7 @@ namespace accessify_ai.Server.Presentation.Users
         {
             var group = app.MapGroup("/api/users").WithTags("Users");
 
-            group.MapPost("/", async (CreateUserRequest req, IValidator<CreateUserRequest> validator, IMessageBus bus, CancellationToken ct) =>
+            group.MapPost("/", async (CreateUserRequest req, IValidator<CreateUserRequest> validator, IMessageBus bus, SignInManager<User> signInManager, IUserRepository userRepository, CancellationToken ct) =>
             {
                 var validationResult = await validator.ValidateAsync(req, ct);
 
@@ -34,17 +37,21 @@ namespace accessify_ai.Server.Presentation.Users
                 if (result.IdentityErrors != null && result.IdentityErrors.Count > 0)
                     return Results.Conflict(result.IdentityErrors);
 
-                if (result.SignInResult == null || !result.SignInResult.Succeeded)
-                    return Results.BadRequest("User sign-in failed");
-
                 if (result.UserResponse == null)
                     return Results.BadRequest("User response is null");
 
+                var user = await userRepository.GetUserById(result.UserResponse.id);
 
-                return Results.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
+                if (user != null)
+                {
+                    await signInManager.SignInAsync(user, true);
+                }
+
+                return TypedResults.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
             });
 
-            group.MapPost("/login", async (/*LoginRequest request, IAuthService authService*/) => {
+            group.MapPost("/login", async (/*LoginRequest request, IAuthService authService*/) =>
+            {
                 //var result = await authService.LoginAsync(request);
 
                 //if (!result.Success)
