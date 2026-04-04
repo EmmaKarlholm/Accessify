@@ -2,6 +2,8 @@ using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
 using accessify_ai.Server.Presentation.Validators;
 using FluentValidation;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Users
@@ -12,13 +14,14 @@ namespace accessify_ai.Server.Presentation.Users
         {
             var group = app.MapGroup("/api/users").WithTags("Users");
 
-            group.MapPost("/", async (CreateUserRequest req, IValidator<CreateUserRequest> validator, IMessageBus bus, CancellationToken ct) =>
+            group.MapPost("/", async Task<Results<ValidationProblem, Conflict<List<IdentityError>>, BadRequest<string>, Created<CreateUserResponse>>>
+            (CreateUserRequest req, IValidator<CreateUserRequest> validator, IMessageBus bus, CancellationToken ct) =>
             {
                 var validationResult = await validator.ValidateAsync(req, ct);
 
                 if (!validationResult.IsValid)
                 {
-                    return Results.ValidationProblem(validationResult.ToDictionary());
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
                 }
 
                 var cmd = new CreateUserCommand
@@ -32,19 +35,20 @@ namespace accessify_ai.Server.Presentation.Users
                 var result = await bus.InvokeAsync<CreateUserResult>(cmd, ct);
 
                 if (result.IdentityErrors != null && result.IdentityErrors.Count > 0)
-                    return Results.Conflict(result.IdentityErrors);
+                    return TypedResults.Conflict(result.IdentityErrors);
 
                 if (result.SignInResult == null || !result.SignInResult.Succeeded)
-                    return Results.BadRequest("User sign-in failed");
+                    return TypedResults.BadRequest("User sign-in failed");
 
                 if (result.UserResponse == null)
-                    return Results.BadRequest("User response is null");
+                    return TypedResults.BadRequest("User response is null");
 
 
-                return Results.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
+                return TypedResults.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
             });
 
-            group.MapPost("/login", async (/*LoginRequest request, IAuthService authService*/) => {
+            group.MapPost("/login", async (/*LoginRequest request, IAuthService authService*/) =>
+            {
                 //var result = await authService.LoginAsync(request);
 
                 //if (!result.Success)
