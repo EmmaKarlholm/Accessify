@@ -23,9 +23,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../ui/dialog"
+import { CreateUserRequest } from "@/lib/api/generated/models"
 
 const formSchema = z.object({
   username: z.string().min(1, "You need to fill in a username."),
+  fullname: z.string().min(1, "You need to fill in a name"),
   password: z.string().min(12, "Password must be at least 12 characters."),
   confirmPassword:  z.string().min(12, "Password must be at least 12 characters."),
   email: z.email("Input must be an email").min(1, "You need to fill in an email"),
@@ -49,6 +51,7 @@ export function RegistrationForm ({
     resolver: zodResolver(formSchema),
       defaultValues: {
         username: "",
+        fullname: "",
         email: "",
         password: "",
         confirmPassword: "",
@@ -57,7 +60,12 @@ export function RegistrationForm ({
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    console.log(data)
+    const newUser : CreateUserRequest = {
+      username: data.username,
+      name: data.fullname,
+      email: data.email,
+      password: data.password
+    }
   }
 
   return (
@@ -81,6 +89,26 @@ export function RegistrationForm ({
                     id="form-register-username"
                     aria-invalid={fieldState.invalid}
                     placeholder="Type in a username..."
+                    autoComplete="off"
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]}/>
+                  )}
+                  </Field>
+              )}
+            />
+
+            <Controller 
+              name="fullname"
+              control={form.control}
+              render={({ field, fieldState}) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="form-register-fullname">Full name</FieldLabel>
+                  <Input 
+                    {...field}
+                    id="form-register-fullname"
+                    aria-invalid={fieldState.invalid}
+                    placeholder="Type in your full name..."
                     autoComplete="off"
                   />
                   {fieldState.invalid && (
