@@ -14,7 +14,7 @@ builder.Services.AddCors(options =>
             //       Credentials are required for SignalR.
             policy
                 .WithOrigins(trimmedOrigins)
-                .SetIsOriginAllowed(origin => true)
+                .SetIsOriginAllowed(origin => true) //FOR DEV ONLY, REMOVE IN PRODUCTION
                 .AllowAnyHeader()
                 .AllowAnyMethod()
                 .AllowCredentials();
