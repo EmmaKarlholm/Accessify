@@ -53,21 +53,6 @@ namespace AccessibilityEngine.Infrastructure.Data
                     .Property(v => v.Nodes)
                     .HasColumnType("jsonb");
             });
-
-            modelBuilder.Entity<AxeNode>(builder =>
-            {
-                builder
-                    .Property(a => a.Any)
-                    .HasColumnType("jsonb");    
-
-                builder
-                    .Property(a => a.All)
-                    .HasColumnType("jsonb");   
-
-                builder
-                    .Property(a => a.None)
-                    .HasColumnType("jsonb");           
-            });
         }
     }
 }
