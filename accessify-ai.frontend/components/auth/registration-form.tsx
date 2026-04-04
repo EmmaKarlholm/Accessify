@@ -27,7 +27,7 @@ import {
 const formSchema = z.object({
   username: z.string().min(1, "You need to fill in a username."),
   password: z.string().min(1, "You need to fill in a password."),
-  confirmPasswrod:  z.string().min(1, "You need to fill in a password."),
+  confirmPassword:  z.string().min(1, "You need to fill in a password."),
   email: z.string().min(1, "You need to fill in an email"),
   checkbox: z.boolean()
 })
@@ -45,7 +45,7 @@ export function RegistrationForm ({
         username: "",
         email: "",
         password: "",
-        confirmPasswrod: "",
+        confirmPassword: "",
         checkbox: false
       }
   })
@@ -126,7 +126,7 @@ export function RegistrationForm ({
             />
 
             <Controller 
-              name="confirmPasswrod"
+              name="confirmPassword"
               control={form.control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
