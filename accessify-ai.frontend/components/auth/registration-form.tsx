@@ -73,7 +73,7 @@ export function RegistrationForm ({
               control={form.control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-register">Username</FieldLabel>
+                  <FieldLabel htmlFor="form-register-username">Username</FieldLabel>
                   <Input 
                     {...field}
                     id="form-register-username"
@@ -93,10 +93,10 @@ export function RegistrationForm ({
               control={form.control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-register">Email</FieldLabel>
+                  <FieldLabel htmlFor="form-register-email">Email</FieldLabel>
                   <Input 
                     {...field}
-                    id="form-register-username"
+                    id="form-register-email"
                     aria-invalid={fieldState.invalid}
                     placeholder="Type in an email..."
                     autoComplete="off"
@@ -113,10 +113,10 @@ export function RegistrationForm ({
               control={form.control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-register">Password</FieldLabel>
+                  <FieldLabel htmlFor="form-register-password">Password</FieldLabel>
                   <Input 
                     {...field}
-                    id="form-register-username"
+                    id="form-register-password"
                     type="password"
                     aria-invalid={fieldState.invalid}
                     placeholder="Type in a secure password..."
@@ -134,10 +134,10 @@ export function RegistrationForm ({
               control={form.control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-register">Repeat Password</FieldLabel>
+                  <FieldLabel htmlFor="form-register-confirmpw">Repeat Password</FieldLabel>
                   <Input 
                     {...field}
-                    id="form-register-username"
+                    id="form-register-confirmpw"
                     type="password"
                     aria-invalid={fieldState.invalid}
                     placeholder="Repeat the password..."
