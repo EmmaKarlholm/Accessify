@@ -29,7 +29,10 @@ const formSchema = z.object({
   password: z.string().min(12, "Password must be at least 12 characters."),
   confirmPassword:  z.string().min(12, "Password must be at least 12 characters."),
   email: z.email("Input must be an email").min(1, "You need to fill in an email"),
-  checkbox: z.boolean()
+
+  checkbox: z.boolean().refine((value) => value === true, {
+    error: "You must accept the Terms of Service",
+  })
 }).refine((data) => data.password === data.confirmPassword, {
   error: "Passwords do not match.",
   path: ["confirmPassword"],
@@ -154,17 +157,20 @@ export function RegistrationForm ({
               <Controller
                 name="checkbox"
                 control={form.control}
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id="form-register-tos"
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
-                    <label htmlFor="form-register-tos">
-                      {/*TODO: LINK THIS TO TOS PAGE*/}
-                      I accept <span className="text-decoration-line: underline">Terms of Service*</span>
-                    </label>
+                      <Checkbox
+                        id="form-register-tos"
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                      <label htmlFor="form-register-tos">
+                        {/*TODO: LINK THIS TO TOS PAGE*/}
+                        I accept <span className="text-decoration-line: underline">Terms of Service*</span>
+                      </label>
+                      {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]}/>
+                      )}
                   </div>
                 )}
               />
