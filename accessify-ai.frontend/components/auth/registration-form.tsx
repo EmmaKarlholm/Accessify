@@ -70,7 +70,7 @@ export function RegistrationForm ({
               control={form.control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-login">Username</FieldLabel>
+                  <FieldLabel htmlFor="form-register">Username</FieldLabel>
                   <Input 
                     {...field}
                     id="form-register-username"
@@ -90,7 +90,7 @@ export function RegistrationForm ({
               control={form.control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-login">Email</FieldLabel>
+                  <FieldLabel htmlFor="form-register">Email</FieldLabel>
                   <Input 
                     {...field}
                     id="form-register-username"
@@ -110,7 +110,7 @@ export function RegistrationForm ({
               control={form.control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-login">Password</FieldLabel>
+                  <FieldLabel htmlFor="form-register">Password</FieldLabel>
                   <Input 
                     {...field}
                     id="form-register-username"
@@ -131,7 +131,7 @@ export function RegistrationForm ({
               control={form.control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-login">Repeat Password</FieldLabel>
+                  <FieldLabel htmlFor="form-register">Repeat Password</FieldLabel>
                   <Input 
                     {...field}
                     id="form-register-username"
@@ -158,7 +158,7 @@ export function RegistrationForm ({
                       checked={field.value}
                       onCheckedChange={field.onChange}
                     />
-                    <label htmlFor="form-login-signedin">
+                    <label htmlFor="form-register-tos">
                       {/*TODO: LINK THIS TO TOS PAGE*/}
                       I accept <span className="text-decoration-line: underline">Terms of Service*</span>
                     </label>
