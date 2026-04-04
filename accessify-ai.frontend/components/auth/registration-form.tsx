@@ -59,13 +59,27 @@ export function RegistrationForm ({
       }
   })
 
-  function onSubmit(data: z.infer<typeof formSchema>) {
+  async function onSubmit(data: z.infer<typeof formSchema>) {
     const newUser : CreateUserRequest = {
       username: data.username,
       name: data.fullname,
       email: data.email,
       password: data.password
     }
+
+    const headers: Headers = new Headers() 
+      headers.set('Content-Type', 'application/json')
+    
+    await fetch(
+      `${process.env.NEXT_PUBLIC_PROXY_URL}/api/users`, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(newUser)
+      }
+    )
+    .then(res => {
+      console.log(res)
+    })
   }
 
   return (
