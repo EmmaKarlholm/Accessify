@@ -114,6 +114,7 @@ export function RegistrationForm ({
                   <Input 
                     {...field}
                     id="form-register-username"
+                    type="password"
                     aria-invalid={fieldState.invalid}
                     placeholder="Type in a secure password..."
                     autoComplete="off"
@@ -134,6 +135,7 @@ export function RegistrationForm ({
                   <Input 
                     {...field}
                     id="form-register-username"
+                    type="password"
                     aria-invalid={fieldState.invalid}
                     placeholder="Repeat the password..."
                     autoComplete="off"
