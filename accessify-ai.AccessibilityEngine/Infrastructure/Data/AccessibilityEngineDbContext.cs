@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using AccessibilityEngine.Domain.Entities;
-using AccessibilityEngine.Domain.ValueObjects;
 
 namespace AccessibilityEngine.Infrastructure.Data
 {
