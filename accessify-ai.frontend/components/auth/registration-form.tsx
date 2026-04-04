@@ -66,8 +66,7 @@ export function RegistrationForm ({
         
         <DialogContent>
           <DialogHeader className="text-center text-3xl">
-            <DialogTitle>Register</DialogTitle>
-            <DialogDescription>Enter a username, email and password</DialogDescription>
+            <DialogTitle>Create an Accessify account</DialogTitle>
           </DialogHeader>
 
           <FieldGroup>
