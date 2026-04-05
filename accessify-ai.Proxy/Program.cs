@@ -8,11 +8,13 @@ builder.Services.AddCors(options =>
     {
         if (allowedOrigins != null && allowedOrigins.Length > 0)
         {
+            var trimmedOrigins = allowedOrigins.Select(o => o.TrimEnd('/')).ToArray();
             // TODO: Consider if we should allow all headers
             //       and methods.
             //       Credentials are required for SignalR.
             policy
-                .WithOrigins(allowedOrigins)
+                .WithOrigins(trimmedOrigins)
+                .SetIsOriginAllowed(origin => true) //FOR DEV ONLY, REMOVE IN PRODUCTION
                 .AllowAnyHeader()
                 .AllowAnyMethod()
                 .AllowCredentials();
