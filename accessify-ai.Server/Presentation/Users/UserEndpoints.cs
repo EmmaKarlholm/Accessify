@@ -1,6 +1,5 @@
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
-using accessify_ai.Server.Presentation.Validators;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
@@ -47,14 +46,46 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
             });
 
-            group.MapPost("/login", async (/*LoginRequest request, IAuthService authService*/) =>
+            group.MapPost("/login", async (LoginUserRequest request, IValidator<LoginUserRequest> validator, IMessageBus bus, CancellationToken ct) =>
             {
-                //var result = await authService.LoginAsync(request);
+                var validationResult = await validator.ValidateAsync(request, ct);
 
-                //if (!result.Success)
-                //    return Results.BadRequest(result.Message);
+                if (!validationResult.IsValid)
+                {
+                    return Results.ValidationProblem(validationResult.ToDictionary());
+                }
 
-                //return Results.Ok(result);
+                var cmd = new LoginUserCommand
+                (
+                    request.email,
+                    request.username,
+                    request.password
+                );
+
+
+                var result = await bus.InvokeAsync<SignInResult>(cmd, ct);
+
+                if (result.IsLockedOut)
+                {
+                    return Results.Unauthorized();
+                }
+
+                if (result.RequiresTwoFactor)
+                {
+                    return Results.StatusCode(412);
+                }
+
+                if (!result.Succeeded)
+                {
+                    return Results.Unauthorized();
+                }
+
+                if (result.Succeeded)
+                {
+                    return Results.Ok();
+                }
+
+                return Results.BadRequest("Unknown error.");
             });
         }
     }
