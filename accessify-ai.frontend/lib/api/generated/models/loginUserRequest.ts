@@ -5,9 +5,7 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export interface CreateUserResponse {
-  id: string;
+export interface LoginUserRequest {
   username: string;
-  fullname: string;
-  email: string;
+  password: string;
 }
