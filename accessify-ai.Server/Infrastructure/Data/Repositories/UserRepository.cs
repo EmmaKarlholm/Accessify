@@ -22,7 +22,7 @@ namespace accessify_ai.Infrastructure.Data.Repositories
 
         public async Task<User?> GetUserByUsername(string username)
         {
-            throw new NotImplementedException();
+            return await _dbContext.Users.FirstOrDefaultAsync(u => u.UserName == username);
         }
 
         public async Task<ICollection<User>> GetUsersByEmailOrUsername(string username, string email)

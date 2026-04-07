@@ -27,7 +27,7 @@ namespace accessify_ai.Server.Business.Handlers
 
             var signInResult = await _signInManager.PasswordSignInAsync(newUser.UserName, cmd.password, true, false);
 
-            var userResponse = new CreateUserResponse
+            var userResponse = new UserDTO
             (
                 newUser.Id,
                 newUser.UserName,

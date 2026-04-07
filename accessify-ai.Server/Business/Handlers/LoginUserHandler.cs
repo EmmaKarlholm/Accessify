@@ -18,41 +18,26 @@ namespace accessify_ai.Server.Business.Handlers
             _signInManager = signInManager;
         }
 
-        public async Task<SignInResult> HandleAsync(LoginUserCommand cmd, CancellationToken ct)
+        public async Task<LoginUserResult> HandleAsync(LoginUserCommand cmd, CancellationToken ct)
         {
-            bool suppliedEmail;
-
-            if (!string.IsNullOrEmpty(cmd.email))
-            {
-                suppliedEmail = true;
-            }
-            else if (!string.IsNullOrEmpty(cmd.username))
-            {
-                suppliedEmail = false;
-            }
-            else
-            {
-                return SignInResult.Failed;
-            }
-
-            var user = (suppliedEmail
-                ? await _userRepository.GetUserByEmail(cmd.email)
-                : await _userRepository.GetUserByUsername(cmd.username)
-            );
-
-            if (user == null
-                || user.UserName == null
-                || user.Email == null)
-            {
-                return SignInResult.Failed;
-            }
-
-            return await _signInManager.PasswordSignInAsync(
-                userName: user.UserName,
+            var userResult = await _signInManager.PasswordSignInAsync(
+                userName: cmd.username,
                 password: cmd.password,
                 isPersistent: true,
-                lockoutOnFailure: false
-            );
+                lockoutOnFailure: false);
+
+            if (!userResult.Succeeded)
+            {
+                return new(null, SignInResult.Failed);
+            }
+            var user = await _userRepository.GetUserByUsername(cmd.username);
+
+            if (user == null)
+            {
+                return new(null, SignInResult.Failed);
+            }
+
+            return new(new(user.Id, user.UserName!, user.FullName, user.Email!), userResult);
         }
     }
 }
