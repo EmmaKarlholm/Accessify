@@ -24,6 +24,8 @@ import {
 } from "../ui/dialog"
 import { CreateUserRequest } from "@/lib/api/generated/models"
 
+type AuthForm = "login" | "register"
+
 const formSchema = z
   .object({
     username: z.string().min(1, "You need to fill in a username."),
@@ -47,9 +49,11 @@ const formSchema = z
 export function RegistrationForm({
   open,
   onOpenChangeAction,
+  onSwitchAuthFormAction,
 }: {
   open: boolean
   onOpenChangeAction: (open: boolean) => void
+  onSwitchAuthFormAction: (target: AuthForm) => void
 }) {
   const router = useRouter()
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -262,8 +266,14 @@ export function RegistrationForm({
               <p>Already a user?</p>
             </Field>
             <Field orientation="horizontal" className="flex justify-center">
-              {/*TODO: Make this switch to login form and close registration form*/}
-              <a className="text-decoration-line: underline" href="">
+              <a
+                href="#"
+                className="cursor-pointer underline"
+                onClick={(e) => {
+                  e.preventDefault()
+                  onSwitchAuthFormAction("login")
+                }}
+              >
                 Sign In
               </a>
             </Field>
