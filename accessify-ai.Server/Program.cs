@@ -16,6 +16,7 @@ using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Infrastructure.Data.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using accessify_ai.Server.Domain.Commands.UserCommands;
+using Microsoft.CodeAnalysis.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,6 +58,10 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
     options.Password.RequireLowercase = true;
     options.Password.RequireDigit = true;
     options.Password.RequireNonAlphanumeric = false;
+
+    // Lockout rules for users
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+    options.Lockout.MaxFailedAccessAttempts = 5;
 })
 .AddEntityFrameworkStores<ServerDbContext>();
 
