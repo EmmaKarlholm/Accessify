@@ -1,4 +1,5 @@
 "use server"
+<<<<<<< HEAD
 
 import { cookies } from "next/headers"
 import { LoginUserResult } from "@/lib/api/generated/models"
@@ -21,3 +22,5 @@ export async function loginAction(formData: any) {
     return { success: false, errors: [] }
   }
 }
+=======
+>>>>>>> 3b3ab98 (added auth file)
