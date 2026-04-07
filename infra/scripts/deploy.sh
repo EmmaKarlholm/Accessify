@@ -5,7 +5,7 @@ set -e
 export PORTAINER_API_URL="https://portainer.doe25.swarm.chas-lab.dev/api"
 export PORTAINER_TOKEN=$(curl -X POST "${PORTAINER_API_URL}/auth" --json '{"Username": "'"${PORTAINER_USERNAME}"'", "Password": "'"${PORTAINER_PASSWORD}"'"}' | jq -r '.jwt')
 
-export STACK_NAME="${CI_PROJECT_NAMESPACE_SLUG}-${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}"
+export STACK_NAME="${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}"
 echo "About to create a stack named: $STACK_NAME"
 
 # Endpoint ID
