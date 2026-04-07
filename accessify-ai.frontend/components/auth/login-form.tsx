@@ -1,7 +1,6 @@
 "use client"
 import * as React from "react"
 import * as z from "zod"
-import { signIn } from "next-auth/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -24,7 +23,6 @@ import {
 } from "../ui/dialog"
 import { useRouter } from "next/navigation"
 import { loginAction } from "@/app/actions/auth"
-import { error } from "node:console"
 
 const formSchema = z.object({
   username: z.string().min(1, "You need to fill in your username."),

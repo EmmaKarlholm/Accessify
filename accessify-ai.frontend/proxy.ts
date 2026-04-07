@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
 export function proxy(request: NextRequest) {
+  // Intercept all requests and check if they are authenticated, redirect them to correct page
   const token = request.cookies.get("accessify_auth")?.value
   const isLoginPage = request.nextUrl.pathname.startsWith("/login")
 
