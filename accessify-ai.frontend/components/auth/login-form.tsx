@@ -54,16 +54,23 @@ export function LoginForm({
 
   async function onSubmit(formData: z.infer<typeof formSchema>) {
     setIsLoading(true)
+
     const result = await loginAction(formData)
 
-    toast.success("Logged in!")
-
     if (!result.success) {
-      toast.error("failed to log in")
+      form.setError("password", {
+        type: "server",
+        message:
+          "The email or password you entered doesn't match our records. Please check and try again",
+      })
+      setIsLoading(false)
+      return
     }
 
+    toast.success("Logged in!")
     router.push("/")
     router.refresh()
+    setIsLoading(false)
   }
 
   return (

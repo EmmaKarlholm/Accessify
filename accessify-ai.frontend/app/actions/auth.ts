@@ -17,11 +17,11 @@ export async function loginAction(formData: {
     headers: { "Content-Type": "application/json" },
   })
 
-  const loginUserResult: LoginUserResult = await result.json()
-
   if (!result.ok) {
-    return { success: false, errors: loginUserResult.signInResult }
+    return { success: false }
   }
+
+  const loginUserResult: LoginUserResult = await result.json()
 
   const rawCookies = result.headers.getSetCookie()
 
