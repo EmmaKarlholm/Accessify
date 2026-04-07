@@ -15,7 +15,7 @@ dotnet build:
   image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}
   script:
    - dotnet restore $SOLUTION_FILE
-   - dotnet build $SOLUTION_FILE --configration Release --no-restore
+   - dotnet build $SOLUTION_FILE --configuration Release --no-restore
   rules:
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "dev"
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
