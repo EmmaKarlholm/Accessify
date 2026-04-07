@@ -2,7 +2,6 @@
 {
     public record LoginUserRequest
     (
-        string email,
         string username,
         string password
     );

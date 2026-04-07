@@ -74,7 +74,6 @@ namespace accessify_ai.Server.Presentation.Users
                     }
 
                     var cmd = new LoginUserCommand(
-                        request.email,
                         request.username,
                         request.password
                     );

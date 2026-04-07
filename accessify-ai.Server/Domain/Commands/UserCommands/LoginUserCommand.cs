@@ -2,7 +2,6 @@
 {
     public record LoginUserCommand
     (
-        string email,
         string username,
         string password
     );
