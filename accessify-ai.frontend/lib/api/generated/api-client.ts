@@ -6,12 +6,14 @@
  */
 import type {
   CreateUserRequest,
-  CreateUserResponse,
-  IdentityError
+  IdentityError,
+  LoginUserRequest,
+  LoginUserResult,
+  UserDTO
 } from './models';
 
 export type postApiUsersResponse201 = {
-  data: CreateUserResponse
+  data: UserDTO
   status: 201
 }
 
@@ -63,16 +65,23 @@ export const postApiUsers = async (createUserRequest: CreateUserRequest, options
 
 
 export type postApiUsersLoginResponse200 = {
-  data: void
+  data: LoginUserResult
   status: 200
+}
+
+export type postApiUsersLoginResponse400 = {
+  data: string
+  status: 400
 }
 
 export type postApiUsersLoginResponseSuccess = (postApiUsersLoginResponse200) & {
   headers: Headers;
 };
-;
+export type postApiUsersLoginResponseError = (postApiUsersLoginResponse400) & {
+  headers: Headers;
+};
 
-export type postApiUsersLoginResponse = (postApiUsersLoginResponseSuccess)
+export type postApiUsersLoginResponse = (postApiUsersLoginResponseSuccess | postApiUsersLoginResponseError)
 
 export const getPostApiUsersLoginUrl = () => {
 
@@ -82,14 +91,15 @@ export const getPostApiUsersLoginUrl = () => {
   return `/api/api/users/login`
 }
 
-export const postApiUsersLogin = async ( options?: RequestInit): Promise<postApiUsersLoginResponse> => {
+export const postApiUsersLogin = async (loginUserRequest: LoginUserRequest, options?: RequestInit): Promise<postApiUsersLoginResponse> => {
 
   const res = await fetch(getPostApiUsersLoginUrl(),
   {
     ...options,
-    method: 'POST'
-
-
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      loginUserRequest,)
   }
 )
 

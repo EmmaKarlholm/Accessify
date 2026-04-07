@@ -6,5 +6,8 @@
  */
 
 export * from './createUserRequest';
-export * from './createUserResponse';
 export * from './identityError';
+export * from './loginUserRequest';
+export * from './loginUserResult';
+export * from './signInResult';
+export * from './userDTO';
