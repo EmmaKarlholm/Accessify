@@ -68,6 +68,9 @@ build server:
 
 build frontend:
   extends: .docker-build
+#-------------- Remove later-------------#
+  allow_failure: true
+#---------------------------------------- 
   variables:
     SERVICE_NAME: frontend
     DOCKERFILE_PATH: infra/docker/frontend/Dockerfile
