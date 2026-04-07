@@ -61,7 +61,7 @@ build server:
   variables:
     SERVICE_NAME: server
     DOCKERFILE_PATH: infra/docker/api/Dockerfile
-    BUILD_CONTEXT: ./accessify-ai.Server
+    BUILD_CONTEXT: ./
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
@@ -71,7 +71,7 @@ build frontend:
   variables:
     SERVICE_NAME: frontend
     DOCKERFILE_PATH: infra/docker/frontend/Dockerfile
-    BUILD_CONTEXT: ./accessify-ai.frontend
+    BUILD_CONTEXT: ./
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
@@ -81,7 +81,7 @@ build proxy:
   variables:
     SERVICE_NAME: proxy
     DOCKERFILE_PATH: infra/docker/proxy/Dockerfile
-    BUILD_CONTEXT: ./accessify-ai.Proxy
+    BUILD_CONTEXT: ./
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
@@ -91,7 +91,7 @@ build crawler:
   variables:
     SERVICE_NAME: crawler
     DOCKERFILE_PATH: infra/docker/crawler/Dockerfile
-    BUILD_CONTEXT: ./accessify-ai.Crawler
+    BUILD_CONTEXT: ./
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
@@ -101,7 +101,7 @@ build realtime:
   variables:
     SERVICE_NAME: realtime
     DOCKERFILE_PATH: infra/docker/realtime/Dockerfile
-    BUILD_CONTEXT: ./accessify-ai.RealTime
+    BUILD_CONTEXT: ./
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
@@ -111,7 +111,7 @@ build accessibility-engine:
   variables:
     SERVICE_NAME: accessibility-engine
     DOCKERFILE_PATH: infra/docker/accessibility-engine/Dockerfile
-    BUILD_CONTEXT: ./accessify-ai.AccessibilityEngine
+    BUILD_CONTEXT: ./
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
