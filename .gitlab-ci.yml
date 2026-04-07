@@ -21,7 +21,7 @@ dotnet build:
     - if: $CI_COMMIT_BRANCH == "dev"
     - if: $CI_COMMIT_BRANCH == "main"
 
-# Docker Build 
+# Docker Build Template 
 .docker-build:
   stage: build
   image: docker:29
@@ -42,7 +42,7 @@ dotnet build:
       -f ${DOCKERFILE_PATH}
       ${BUILD_CONTEXT}
 
-# Build Utils Image
+# Build Utils Image 
 build utils:
   stage: build
   image: docker:29
@@ -55,7 +55,7 @@ build utils:
         - infra/docker/Dockerfile.utils
     - when: manual
 
-# Build Service images
+# Build Service Images 
 build server:
   extends: .docker-build
   variables:
@@ -71,7 +71,7 @@ build frontend:
   variables:
     SERVICE_NAME: frontend
     DOCKERFILE_PATH: infra/docker/frontend/Dockerfile
-    BUILD_CONTEXT: ./
+    BUILD_CONTEXT: ./accessify-ai.frontend
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
@@ -126,7 +126,7 @@ build migration:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
 
-# Deploy to Swarm via portainer
+# Deploy to Swarm via Portainer
 deploy app:
   stage: deploy
   image: ${CI_REGISTRY_IMAGE}/utils:latest
@@ -152,3 +152,4 @@ stop review:
   rules:
     - if: $CI_MERGE_REQUEST_IID
       when: manual
+
