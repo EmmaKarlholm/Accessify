@@ -1,9 +1,8 @@
 "use server"
-<<<<<<< HEAD
 
 import { cookies } from "next/headers"
 import { LoginUserResult } from "@/lib/api/generated/models"
-import { success } from "zod"
+import setCookieParser from "set-cookie-parser"
 
 export async function loginAction(formData: any) {
   const result = await fetch("/api/users/login", {
@@ -14,13 +13,31 @@ export async function loginAction(formData: any) {
 
   const loginUserResult: LoginUserResult = await result.json()
 
-  if (result.status === 409) {
-    return { success: false, errors: loginUserResult. }
+  if (!result.ok) {
+    return { success: false, errors: loginUserResult.signInResult }
   }
 
-  if (!result.ok) {
-    return { success: false, errors: [] }
-  }
+  const rawCookies = result.headers.getSetCookie()
+
+  const parsedCookies = setCookieParser.parse(rawCookies)
+
+  const cookieStore = await cookies()
+  parsedCookies.forEach((c) => {
+    cookieStore.set({
+      name: c.name,
+      value: c.value,
+      httpOnly: c.httpOnly,
+      secure: c.secure,
+      maxAge: c.maxAge,
+      path: c.path,
+      expires: c.expires,
+      sameSite: c.sameSite as any,
+    })
+  })
+
+  cookieStore.set("UserData", JSON.stringify(loginUserResult.userResponse), {
+    path: "/",
+  })
+
+  return { success: true }
 }
-=======
->>>>>>> 3b3ab98 (added auth file)

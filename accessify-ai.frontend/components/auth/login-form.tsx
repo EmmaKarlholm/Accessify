@@ -23,6 +23,8 @@ import {
   DialogTitle,
 } from "../ui/dialog"
 import { useRouter } from "next/navigation"
+import { loginAction } from "@/app/actions/auth"
+import { error } from "node:console"
 
 const formSchema = z.object({
   username: z.string().min(1, "You need to fill in your username."),
@@ -50,6 +52,16 @@ export function LoginForm({
 
   async function onSubmit(formData: z.infer<typeof formSchema>) {
     setIsLoading(true)
+    const result = await loginAction(formData)
+
+    toast.success("Logged in!")
+
+    if (!result.success) {
+      toast.error("failed to log in")
+    }
+
+    router.push("/")
+    router.refresh()
   }
 
   return (
