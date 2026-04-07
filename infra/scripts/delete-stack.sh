@@ -8,7 +8,7 @@ export PORTAINER_TOKEN=$(curl -X POST "${PORTAINER_API_URL}/auth" --json '{"User
 export ENDPOINT_ID=$(curl "${PORTAINER_API_URL}/endpoints" -H "Authorization: Bearer ${PORTAINER_TOKEN}" | jq -r '.[] | select(.Name == "local-swarm") | .Id')
 echo "Targeting endpoint with Id ${ENDPOINT_ID}"
 
-export STACK_NAME="${CI_PROJECT_NAMESPACE_SLUG}-${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}"
+export STACK_NAME="${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}"
 
 export STACK_ID=$(curl "${PORTAINER_API_URL}/stacks" -H "Authorization: Bearer ${PORTAINER_TOKEN}" | jq -r --arg name "$STACK_NAME" --argjson endpoint "$ENDPOINT_ID" '.[] | select(.Name == $name and .EndpointId == $endpoint) | .Id')
 
