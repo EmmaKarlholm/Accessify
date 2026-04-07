@@ -1,6 +1,6 @@
 namespace accessify_ai.Server.Domain.DTOs.UserDtos
 {
-    public record CreateUserResponse
+    public record UserDTO
     (
         string id,
         string username,

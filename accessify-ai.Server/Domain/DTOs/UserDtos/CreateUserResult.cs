@@ -4,7 +4,7 @@ namespace accessify_ai.Server.Domain.DTOs.UserDtos
 {
     public record CreateUserResult
     (
-        CreateUserResponse? UserResponse,
+        UserDTO? UserResponse,
         SignInResult? SignInResult,
         List<IdentityError> IdentityErrors
     );
