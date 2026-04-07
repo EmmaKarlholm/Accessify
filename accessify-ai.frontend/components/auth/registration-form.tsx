@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -50,6 +51,9 @@ export function RegistrationForm({
   open: boolean
   onOpenChangeAction: (open: boolean) => void
 }) {
+  const router = useRouter()
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -62,9 +66,11 @@ export function RegistrationForm({
     },
   })
 
-  const router = useRouter()
-
   async function onSubmit(data: z.infer<typeof formSchema>) {
+    // Clears earlier errors
+    form.clearErrors()
+    setSubmitError(null)
+
     const newUser: CreateUserRequest = {
       username: data.username,
       name: data.fullname,
@@ -79,12 +85,21 @@ export function RegistrationForm({
       `${process.env.NEXT_PUBLIC_PROXY_URL}/api/users`,
       {
         method: "POST",
-        headers,
+        headers: headers,
         body: JSON.stringify(newUser),
       }
     )
 
     if (!response.ok) {
+      const errorText = await response.text()
+
+      try {
+        const parsedErrorText = JSON.parse(errorText)
+        setSubmitError(parsedErrorText?.[0]?.description ?? errorText)
+      } catch {
+        setSubmitError(errorText)
+      }
+
       return
     }
 
@@ -251,6 +266,10 @@ export function RegistrationForm({
               <a className="text-decoration-line: underline" href="">
                 Sign In
               </a>
+            </Field>
+
+            <Field className="text-center">
+              {submitError && <FieldError>{submitError}</FieldError>}
             </Field>
           </DialogFooter>
         </DialogContent>
