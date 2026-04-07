@@ -1,5 +1,6 @@
 "use client"
 
+import { useRouter } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import * as z from "zod"
@@ -42,7 +43,6 @@ const formSchema = z
     error: "Passwords do not match.",
     path: ["confirmPassword"],
   })
-
 export function RegistrationForm({
   open,
   onOpenChangeAction,
@@ -62,6 +62,8 @@ export function RegistrationForm({
     },
   })
 
+  const router = useRouter()
+
   async function onSubmit(data: z.infer<typeof formSchema>) {
     const newUser: CreateUserRequest = {
       username: data.username,
@@ -73,13 +75,21 @@ export function RegistrationForm({
     const headers: Headers = new Headers()
     headers.set("Content-Type", "application/json")
 
-    await fetch(`${process.env.NEXT_PUBLIC_PROXY_URL}/api/users`, {
-      method: "POST",
-      headers: headers,
-      body: JSON.stringify(newUser),
-    }).then((res) => {
-      console.log(res)
-    })
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_PROXY_URL}/api/users`,
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify(newUser),
+      }
+    )
+
+    if (!response.ok) {
+      return
+    }
+
+    onOpenChangeAction(false)
+    router.push("/userDashboard")
   }
 
   return (
