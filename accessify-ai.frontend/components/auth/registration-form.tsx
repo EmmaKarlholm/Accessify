@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import * as z from "zod"
@@ -22,6 +24,8 @@ import {
 } from "../ui/dialog"
 import { CreateUserRequest } from "@/lib/api/generated/models"
 
+type AuthForm = "login" | "register"
+
 const formSchema = z
   .object({
     username: z.string().min(1, "You need to fill in a username."),
@@ -42,14 +46,18 @@ const formSchema = z
     error: "Passwords do not match.",
     path: ["confirmPassword"],
   })
-
 export function RegistrationForm({
   open,
   onOpenChangeAction,
+  onSwitchAuthFormAction,
 }: {
   open: boolean
   onOpenChangeAction: (open: boolean) => void
+  onSwitchAuthFormAction: (target: AuthForm) => void
 }) {
+  const router = useRouter()
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -63,6 +71,10 @@ export function RegistrationForm({
   })
 
   async function onSubmit(data: z.infer<typeof formSchema>) {
+    // Clears earlier errors
+    form.clearErrors()
+    setSubmitError(null)
+
     const newUser: CreateUserRequest = {
       username: data.username,
       name: data.fullname,
@@ -73,13 +85,30 @@ export function RegistrationForm({
     const headers: Headers = new Headers()
     headers.set("Content-Type", "application/json")
 
-    await fetch(`${process.env.NEXT_PUBLIC_PROXY_URL}/api/users`, {
-      method: "POST",
-      headers: headers,
-      body: JSON.stringify(newUser),
-    }).then((res) => {
-      console.log(res)
-    })
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_PROXY_URL}/api/users`,
+      {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify(newUser),
+      }
+    )
+
+    if (!response.ok) {
+      const errorText = await response.text()
+
+      try {
+        const parsedErrorText = JSON.parse(errorText)
+        setSubmitError(parsedErrorText?.[0]?.description ?? errorText)
+      } catch {
+        setSubmitError(errorText)
+      }
+
+      return
+    }
+
+    onOpenChangeAction(false)
+    router.push("/userDashboard")
   }
 
   return (
@@ -237,10 +266,20 @@ export function RegistrationForm({
               <p>Already a user?</p>
             </Field>
             <Field orientation="horizontal" className="flex justify-center">
-              {/*TODO: Make this switch to login form and close registration form*/}
-              <a className="text-decoration-line: underline" href="">
+              <a
+                href="#"
+                className="cursor-pointer underline"
+                onClick={(e) => {
+                  e.preventDefault()
+                  onSwitchAuthFormAction("login")
+                }}
+              >
                 Sign In
               </a>
+            </Field>
+
+            <Field className="text-center">
+              {submitError && <FieldError>{submitError}</FieldError>}
             </Field>
           </DialogFooter>
         </DialogContent>
