@@ -1,11 +1,10 @@
 "use client"
-
 import * as React from "react"
+import * as z from "zod"
+import { signIn } from "next-auth/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
-import * as z from "zod"
-
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -23,11 +22,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../ui/dialog"
+import { useRouter } from "next/navigation"
 
 const formSchema = z.object({
   username: z.string().min(1, "You need to fill in your username."),
   password: z.string().min(1, "You need to fill in your password."),
-  checkbox: z.boolean(),
+  keepSignedIn: z.boolean(),
 })
 
 export function LoginForm({
@@ -37,18 +37,32 @@ export function LoginForm({
   open: boolean
   onOpenChangeAction: (open: boolean) => void
 }) {
+  const router = useRouter()
+  const [isLoading, setIsLoading] = React.useState(false)
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       username: "",
       password: "",
-      checkbox: false,
+      keepSignedIn: false,
     },
   })
 
-  function onSubmit(data: z.infer<typeof formSchema>) {
-    console.log(data)
-    
+  async function onSubmit(formData: z.infer<typeof formSchema>) {
+    setIsLoading(true)
+    const result = await signIn("credentials", {
+      ...formData,
+      redirect: false,
+    })
+
+    if (result?.error) {
+      // TODO: Implement errors via identityError
+      toast.error("Login failed, please try again!")
+      setIsLoading(false)
+    } else {
+      router.push("/home")
+      router.refresh()
+    }
   }
 
   return (
@@ -103,7 +117,7 @@ export function LoginForm({
             />
             <div className="flex flex-row justify-between">
               <Controller
-                name="checkbox"
+                name="keepSignedIn"
                 control={form.control}
                 render={({ field }) => (
                   <div className="flex items-center space-x-2">
@@ -124,7 +138,7 @@ export function LoginForm({
           </FieldGroup>
           <DialogFooter>
             <Field orientation="horizontal" className="flex justify-center">
-              <Button type="submit" form="form-login">
+              <Button disabled={isLoading} type="submit" form="form-login">
                 Sign In
               </Button>
             </Field>
