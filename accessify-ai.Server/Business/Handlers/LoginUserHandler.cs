@@ -24,7 +24,12 @@ namespace accessify_ai.Server.Business.Handlers
                 userName: cmd.username,
                 password: cmd.password,
                 isPersistent: true,
-                lockoutOnFailure: false);
+                lockoutOnFailure: true);
+
+            if (userResult.IsLockedOut)
+            {
+                return new(null, SignInResult.LockedOut);
+            }
 
             if (!userResult.Succeeded)
             {
