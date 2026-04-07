@@ -1,6 +1,5 @@
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
-using accessify_ai.Server.Presentation.Validators;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
@@ -14,48 +13,81 @@ namespace accessify_ai.Server.Presentation.Users
         {
             var group = app.MapGroup("/api/users").WithTags("Users");
 
-            group.MapPost("/", async Task<Results<ValidationProblem, Conflict<List<IdentityError>>, BadRequest<string>, Created<CreateUserResponse>>>
-            (CreateUserRequest req, IValidator<CreateUserRequest> validator, IMessageBus bus, CancellationToken ct) =>
-            {
-                var validationResult = await validator.ValidateAsync(req, ct);
-
-                if (!validationResult.IsValid)
-                {
-                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
-                }
-
-                var cmd = new CreateUserCommand
+            group.MapPost(
+                "/",
+                async Task<Results<ValidationProblem, Conflict<List<IdentityError>>, BadRequest<string>, Created<UserDTO>>>
                 (
-                    req.username,
-                    req.name,
-                    req.email,
-                    req.password
-                );
+                    CreateUserRequest req,
+                    IValidator<CreateUserRequest> validator,
+                    IMessageBus bus,
+                    CancellationToken ct
+                ) =>
+                {
+                    var validationResult = await validator.ValidateAsync(req, ct);
 
-                var result = await bus.InvokeAsync<CreateUserResult>(cmd, ct);
+                    if (!validationResult.IsValid)
+                    {
+                        return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                    }
 
-                if (result.IdentityErrors != null && result.IdentityErrors.Count > 0)
-                    return TypedResults.Conflict(result.IdentityErrors);
+                    var cmd = new CreateUserCommand(
+                        req.username,
+                        req.name,
+                        req.email,
+                        req.password
+                    );
 
-                if (result.SignInResult == null || !result.SignInResult.Succeeded)
-                    return TypedResults.BadRequest("User sign-in failed");
+                    var result = await bus.InvokeAsync<CreateUserResult>(cmd, ct);
 
-                if (result.UserResponse == null)
-                    return TypedResults.BadRequest("User response is null");
+                    if (result.IdentityErrors != null && result.IdentityErrors.Count > 0)
+                        return TypedResults.Conflict(result.IdentityErrors);
 
+                    if (result.SignInResult == null || !result.SignInResult.Succeeded)
+                        return TypedResults.BadRequest("User sign-in failed");
 
-                return TypedResults.Created($"/api/users/{result.UserResponse.id}", result.UserResponse);
-            });
+                    if (result.UserResponse == null)
+                        return TypedResults.BadRequest("User response is null");
 
-            group.MapPost("/login", async (/*LoginRequest request, IAuthService authService*/) =>
-            {
-                //var result = await authService.LoginAsync(request);
+                    return TypedResults.Created(
+                        $"/api/users/{result.UserResponse.id}",
+                        result.UserResponse
+                    );
+                }
+            );
 
-                //if (!result.Success)
-                //    return Results.BadRequest(result.Message);
+            group.MapPost(
+                "/login",
+                async Task<
+                    Results<ValidationProblem, UnauthorizedHttpResult, StatusCodeHttpResult, BadRequest<string>, Ok<LoginUserResult>>>
+                    (
+                        LoginUserRequest request,
+                        IValidator<LoginUserRequest> validator,
+                        IMessageBus bus,
+                        CancellationToken ct
+                    ) =>
+                {
+                    var validationResult = await validator.ValidateAsync(request, ct);
 
-                //return Results.Ok(result);
-            });
+                    if (!validationResult.IsValid)
+                    {
+                        return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                    }
+
+                    var cmd = new LoginUserCommand(
+                        request.username,
+                        request.password
+                    );
+
+                    var result = await bus.InvokeAsync<LoginUserResult>(cmd, ct);
+
+                    if (result.SignInResult?.Succeeded != true)
+                    {
+                        return TypedResults.Unauthorized();
+                    }
+
+                    return TypedResults.Ok(result);
+                }
+            );
         }
     }
 }
