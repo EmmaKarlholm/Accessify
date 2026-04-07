@@ -5,7 +5,9 @@ import { LoginUserResult } from "@/lib/api/generated/models"
 import setCookieParser from "set-cookie-parser"
 
 export async function loginAction(formData: any) {
-  const result = await fetch("/api/users/login", {
+  const baseUrl = process.env.PROXY_HTTPS
+
+  const result = await fetch(`${baseUrl}/api/users/login`, {
     method: "POST",
     body: JSON.stringify(formData),
     headers: { "Content-Type": "application/json" },
