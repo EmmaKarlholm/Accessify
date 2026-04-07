@@ -30,12 +30,16 @@ const formSchema = z.object({
   keepSignedIn: z.boolean(),
 })
 
+type AuthForm = "login" | "register"
+
 export function LoginForm({
   open,
   onOpenChangeAction,
+  onSwitchAuthFormAction,
 }: {
   open: boolean
   onOpenChangeAction: (open: boolean) => void
+  onSwitchAuthFormAction: (target: AuthForm) => void
 }) {
   const router = useRouter()
   const [isLoading, setIsLoading] = React.useState(false)
@@ -134,9 +138,19 @@ export function LoginForm({
             </div>
           </FieldGroup>
           <DialogFooter>
-            <Field orientation="horizontal" className="flex justify-center">
+            <Field
+              orientation="horizontal"
+              className="flex flex-col justify-center gap-0"
+            >
               <Button disabled={isLoading} type="submit" form="form-login">
                 Sign In
+              </Button>
+              <p className="mt-5">New user?</p>
+              <Button
+                onClick={() => onSwitchAuthFormAction("register")}
+                variant="link"
+              >
+                Register an Account
               </Button>
             </Field>
           </DialogFooter>
