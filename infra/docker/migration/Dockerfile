@@ -24,11 +24,11 @@ COPY accessify-ai.AccessibilityEngineMigrationService/       accessify-ai.Access
 
 # Publish to SEPARATE directories to avoid appsettings conflicts
 RUN dotnet publish accessify-ai.ServerMigrationService/accessify-ai.ServerMigrationService.csproj \
-    -c Release -o /app/server-migration --no-restore
+    -c Release -o /app/server-migration --no-restore -p:ErrorOnDuplicatePublishOutputFiles=false
 RUN dotnet publish accessify-ai.CrawlerMigrationService/accessify-ai.CrawlerMigrationService.csproj \
-    -c Release -o /app/crawler-migration --no-restore
+    -c Release -o /app/crawler-migration --no-restore -p:ErrorOnDuplicatePublishOutputFiles=false
 RUN dotnet publish accessify-ai.AccessibilityEngineMigrationService/accessify-ai.AccessibilityEngineMigrationService.csproj \
-    -c Release -o /app/engine-migration --no-restore
+    -c Release -o /app/engine-migration --no-restore -p:ErrorOnDuplicatePublishOutputFiles=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
