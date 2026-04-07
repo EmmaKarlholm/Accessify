@@ -13,13 +13,7 @@ namespace accessify_ai.Server.Presentation.Validators
 
             RuleFor(x => x.username)
                 .NotEmpty()
-                .When(x => string.IsNullOrWhiteSpace(x.email))
                 .WithMessage("Either username or email is required");
-
-            RuleFor(x => x.email)
-                .EmailAddress()
-                .When(x => !string.IsNullOrWhiteSpace(x.email))
-                .WithMessage("Enter a valid e-mail");
         }
     }
 }
