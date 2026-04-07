@@ -155,4 +155,3 @@ stop review:
   rules:
     - if: $CI_MERGE_REQUEST_IID
       when: manual
-
