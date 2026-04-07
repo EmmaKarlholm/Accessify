@@ -266,16 +266,15 @@ export function RegistrationForm({
               <p>Already a user?</p>
             </Field>
             <Field orientation="horizontal" className="flex justify-center">
-              <a
-                href="#"
+              <Button
+                variant="link"
                 className="cursor-pointer underline"
-                onClick={(e) => {
-                  e.preventDefault()
+                onClick={() => {
                   onSwitchAuthFormAction("login")
                 }}
               >
                 Sign In
-              </a>
+              </Button>
             </Field>
 
             <Field className="text-center">
