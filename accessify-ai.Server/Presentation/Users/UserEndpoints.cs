@@ -80,11 +80,6 @@ namespace accessify_ai.Server.Presentation.Users
 
                     var result = await bus.InvokeAsync<LoginUserResult>(cmd, ct);
 
-                    if (result.SignInResult?.RequiresTwoFactor == true)
-                    {
-                        return TypedResults.StatusCode(412);
-                    }
-
                     if (result.SignInResult?.Succeeded != true)
                     {
                         return TypedResults.Unauthorized();
