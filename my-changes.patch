@@ -1,0 +1,14 @@
+diff --git a/infra/docker/docker/docker-compose.full.yml b/infra/docker/docker/docker-compose.full.yml
+index cbe13f2..f8ae446 100644
+--- a/infra/docker/docker/docker-compose.full.yml
++++ b/infra/docker/docker/docker-compose.full.yml
+@@ -1,3 +1,4 @@
++
+ # Full-stack compose – Accessify AI (all services containerized)
+ #
+ # Used by CI/CD (end-to-end testing + staging deploy).
+@@ -206,4 +207,3 @@ volumes:
+   postgres_full_data:
+   rabbitmq_full_data:
+   redis_full_data:
+-

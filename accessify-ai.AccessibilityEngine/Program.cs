@@ -1,11 +1,12 @@
+using AccessibilityEngine.Infrastructure.Data;
+using AccessibilityEngine;
+using Microsoft.EntityFrameworkCore;
 using accessify_ai.AccessibilityEngine;
-using accessify_ai.Infrastructure;
-using accessify_ai.Infrastructure.Data;
 
 var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddHostedService<Worker>();
 
-builder.AddNpgsqlDbContext<AccessifyDbContext>("accessify-db");
+builder.AddNpgsqlDbContext<AccessibilityEngineDbContext>("accessibility-engine-db");
 
 var host = builder.Build();
 host.Run();

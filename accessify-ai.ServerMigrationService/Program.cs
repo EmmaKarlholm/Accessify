@@ -1,0 +1,12 @@
+using accessify_ai.ServerMigrationService;
+using accessify_ai.Infrastructure.Data;
+
+var builder = Host.CreateApplicationBuilder(args);
+
+// Register the actual dbcontext when we have it, for now using the one from infrastructure as a placeholder
+builder.AddNpgsqlDbContext<ServerDbContext>("server-db");
+
+builder.Services.AddHostedService<Worker>();
+
+var host = builder.Build();
+host.Run();

@@ -2,22 +2,22 @@ using Aspire.Hosting;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-var pgUser = builder
-    .AddParameter("pg-user", "postgres");
+var pgUser = builder.AddParameter("pg-user", "postgres");
+var pgPassword = builder.AddParameter("pg-password", "postgres");
 
-var pgPassword = builder
-    .AddParameter("pg-password", "postgres");
-
-var postgres = builder
-    .AddPostgres("database")
+var postgresServer = builder
+    .AddPostgres("postgres-server")
     .WithContainerName("postgresAccessifyContainer")
     .WithLifetime(ContainerLifetime.Persistent)
     .WithHostPort(5432)
     .WithUserName(pgUser)
     .WithPassword(pgPassword)
     .WithDataVolume()
-    .WithPgAdmin()
-    .AddDatabase("accessify-db");
+    .WithPgAdmin();
+
+var serverDb = postgresServer.AddDatabase("server-db");
+var crawlerDb = postgresServer.AddDatabase("crawler-db");
+var accessibilityEngineDb = postgresServer.AddDatabase("accessibility-engine-db");
 
 var rabbitmq = builder
     .AddRabbitMQ("messageBroker")
@@ -27,36 +27,40 @@ var rabbitmq = builder
 
 var cache = builder.AddRedis("cache");
 
+var accessibilityMigrator = builder.AddProject<Projects.accessify_ai_AccessibilityEngineMigrationService>("accessibility-migrator")
+    .WithReference(accessibilityEngineDb);
+
+var crawlerMigrator = builder.AddProject<Projects.accessify_ai_CrawlerMigrationService>("crawler-migrator")
+    .WithReference(crawlerDb);
+
+var serverMigrator = builder.AddProject<Projects.accessify_ai_ServerMigrationService>("server-migrator")
+    .WithReference(serverDb);
+
 var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WithReference(cache)
     .WithHttpHealthCheck("/health")
     .WithExternalHttpEndpoints()
-    .WithReference(postgres)
+    .WithReference(serverDb)
     .WithReference(rabbitmq)
     .WaitFor(cache)
-    .WaitFor(postgres)
+    .WaitFor(serverMigrator)
     .WaitFor(rabbitmq);
 
 var realTime = builder.AddProject<Projects.accessify_ai_RealTime>("real-time")
     .WithReference(rabbitmq)
     .WaitFor(rabbitmq);
 
-
 var crawler = builder.AddProject<Projects.accessify_ai_Crawler>("crawler")
-    .WithReference(postgres)
+    .WithReference(crawlerDb)
     .WithReference(rabbitmq)
-    .WaitFor(postgres)
+    .WaitFor(crawlerMigrator)
     .WaitFor(rabbitmq);
 
 var accessibilityEngine = builder.AddProject<Projects.accessify_ai_AccessibilityEngine>("accessibility-engine")
-    .WithReference(postgres)
+    .WithReference(accessibilityEngineDb)
     .WithReference(rabbitmq)
-    .WaitFor(postgres)
+    .WaitFor(accessibilityMigrator)
     .WaitFor(rabbitmq);
-
-var migrationService = builder.AddProject<Projects.accessify_ai_MigrationService>("migration-service")
-    .WithReference(postgres)
-    .WaitFor(postgres);
 
 var webfrontend = builder.AddJavaScriptApp("frontend", "../accessify-ai.frontend")
     .WithHttpEndpoint(env: "PORT");
@@ -66,7 +70,10 @@ var proxy = builder.AddProject<Projects.accessify_ai_Proxy>("proxy")
     .WithReference(webfrontend)
     .WithReference(server)
     .WithReference(realTime)
+    .WithEnvironment("AllowedOrigins__0", webfrontend.GetEndpoint("http"))
     .WaitFor(webfrontend)
     .WaitFor(server);
+
+webfrontend.WithReference(proxy);
 
 builder.Build().Run();
