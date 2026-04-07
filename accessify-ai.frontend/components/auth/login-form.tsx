@@ -50,19 +50,6 @@ export function LoginForm({
 
   async function onSubmit(formData: z.infer<typeof formSchema>) {
     setIsLoading(true)
-    const result = await signIn("credentials", {
-      ...formData,
-      redirect: false,
-    })
-
-    if (result?.error) {
-      // TODO: Implement errors via identityError
-      toast.error("Login failed, please try again!")
-      setIsLoading(false)
-    } else {
-      router.push("/home")
-      router.refresh()
-    }
   }
 
   return (
