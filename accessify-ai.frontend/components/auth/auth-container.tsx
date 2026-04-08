@@ -26,7 +26,7 @@ export default function AuthContainer() {
       <LoginForm
         open={isLoginDialogOpen}
         onOpenChangeAction={setIsLoginDialogOpen}
-        /*onSwitchAuthFormAction={switchAuthForm}*/
+        onSwitchAuthFormAction={switchAuthForm}
       />
 
       <RegistrationForm
