@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
 using FluentValidation;
@@ -88,6 +89,13 @@ namespace accessify_ai.Server.Presentation.Users
                     return TypedResults.Ok(result);
                 }
             );
+            group.MapGet("/me", (ClaimsPrincipal user) =>
+            {
+                var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+                var userName = user.Identity?.Name;
+
+                return TypedResults.Ok(new { userId, userName });
+            }).RequireAuthorization();
         }
     }
 }
