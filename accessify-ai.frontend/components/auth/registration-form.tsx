@@ -115,8 +115,10 @@ export function RegistrationForm({
     <Dialog open={open} onOpenChange={onOpenChangeAction}>
       <form id="form-register" onSubmit={form.handleSubmit(onSubmit)}>
         <DialogContent>
-          <DialogHeader className="text-center text-3xl">
-            <DialogTitle>Create an Accessify account</DialogTitle>
+          <DialogHeader>
+            <DialogTitle className="text-center text-3xl">
+              Create an Accessify account
+            </DialogTitle>
           </DialogHeader>
 
           <FieldGroup>
@@ -268,7 +270,7 @@ export function RegistrationForm({
             <Field orientation="horizontal" className="flex justify-center">
               <Button
                 variant="link"
-                className="cursor-pointer underline"
+                className="cursor-pointer text-primary-foreground underline"
                 onClick={() => {
                   onSwitchAuthFormAction("login")
                 }}
