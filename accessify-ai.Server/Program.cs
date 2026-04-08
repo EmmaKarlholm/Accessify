@@ -146,6 +146,8 @@ if (app.Environment.IsDevelopment())
         // Use the official CDN bundle so the UI assets load even without local wwwroot files.
         options.WithBundleUrl("https://cdn.jsdelivr.net/npm/@scalar/api-reference");
     });
+    
+    app.MapEmailEndpoints();
 }
 
 app.UseOutputCache();
@@ -153,8 +155,6 @@ app.UseOutputCache();
 app.MapDefaultEndpoints();
 
 app.MapUserEndpoints();
-
-app.MapEmailEndpoints();
 
 app.UseFileServer();
 
