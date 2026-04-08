@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers"
 import { LoginUserResult } from "@/lib/api/generated/models"
-import setCookieParser from "set-cookie-parser"
+import setCookieParser, { Cookie } from "set-cookie-parser"
 
 export async function loginAction(formData: {
   username: string
@@ -29,7 +29,7 @@ export async function loginAction(formData: {
 
   // Set cookies returned by backend
   const cookieStore = await cookies()
-  parsedCookies.forEach((c) => {
+  parsedCookies.forEach((c : Cookie) => {
     cookieStore.set({
       name: c.name,
       value: c.value,
