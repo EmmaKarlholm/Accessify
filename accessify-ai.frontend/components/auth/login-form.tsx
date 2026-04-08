@@ -156,6 +156,7 @@ export function LoginForm({
               <Button
                 onClick={() => onSwitchAuthFormAction("register")}
                 variant="link"
+                className="cursor-pointer text-primary-foreground underline"
               >
                 Register an Account
               </Button>
