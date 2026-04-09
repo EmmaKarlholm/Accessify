@@ -8,6 +8,4 @@
 export * from './createUserRequest';
 export * from './identityError';
 export * from './loginUserRequest';
-export * from './loginUserResult';
-export * from './signInResult';
-export * from './userDTO';
+export * from './userResponse';
