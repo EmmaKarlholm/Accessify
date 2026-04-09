@@ -8,12 +8,11 @@ import type {
   CreateUserRequest,
   IdentityError,
   LoginUserRequest,
-  LoginUserResult,
-  UserDTO
+  UserResponse
 } from './models';
 
 export type postApiUsersResponse201 = {
-  data: UserDTO
+  data: UserResponse
   status: 201
 }
 
@@ -65,7 +64,7 @@ export const postApiUsers = async (createUserRequest: CreateUserRequest, options
 
 
 export type postApiUsersLoginResponse200 = {
-  data: LoginUserResult
+  data: UserResponse
   status: 200
 }
 
@@ -107,4 +106,43 @@ export const postApiUsersLogin = async (loginUserRequest: LoginUserRequest, opti
 
   const data: postApiUsersLoginResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as postApiUsersLoginResponse
+}
+
+
+
+export type getApiUsersMeResponse200 = {
+  data: void
+  status: 200
+}
+
+export type getApiUsersMeResponseSuccess = (getApiUsersMeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getApiUsersMeResponse = (getApiUsersMeResponseSuccess)
+
+export const getGetApiUsersMeUrl = () => {
+
+
+
+
+  return `/api/api/users/me`
+}
+
+export const getApiUsersMe = async ( options?: RequestInit): Promise<getApiUsersMeResponse> => {
+
+  const res = await fetch(getGetApiUsersMeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getApiUsersMeResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getApiUsersMeResponse
 }

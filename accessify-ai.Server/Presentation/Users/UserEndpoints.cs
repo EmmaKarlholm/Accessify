@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
 using FluentValidation;
@@ -15,7 +16,7 @@ namespace accessify_ai.Server.Presentation.Users
 
             group.MapPost(
                 "/",
-                async Task<Results<ValidationProblem, Conflict<List<IdentityError>>, BadRequest<string>, Created<UserDTO>>>
+                async Task<Results<ValidationProblem, Conflict<List<IdentityError>>, BadRequest<string>, Created<UserResponse>>>
                 (
                     CreateUserRequest req,
                     IValidator<CreateUserRequest> validator,
@@ -49,7 +50,7 @@ namespace accessify_ai.Server.Presentation.Users
                         return TypedResults.BadRequest("User response is null");
 
                     return TypedResults.Created(
-                        $"/api/users/{result.UserResponse.id}",
+                        $"/api/users/{result.UserResponse.Id}",
                         result.UserResponse
                     );
                 }
@@ -58,7 +59,7 @@ namespace accessify_ai.Server.Presentation.Users
             group.MapPost(
                 "/login",
                 async Task<
-                    Results<ValidationProblem, UnauthorizedHttpResult, StatusCodeHttpResult, BadRequest<string>, Ok<LoginUserResult>>>
+                    Results<ValidationProblem, UnauthorizedHttpResult, StatusCodeHttpResult, BadRequest<string>, Ok<UserResponse>>>
                     (
                         LoginUserRequest request,
                         IValidator<LoginUserRequest> validator,
@@ -85,9 +86,13 @@ namespace accessify_ai.Server.Presentation.Users
                         return TypedResults.Unauthorized();
                     }
 
-                    return TypedResults.Ok(result);
+                    return TypedResults.Ok(result.UserResponse);
                 }
             );
+            group.MapGet("/me", (ClaimsPrincipal user) =>
+            {
+                return Results.Ok();
+            }).RequireAuthorization();
         }
     }
 }

@@ -4,7 +4,7 @@ namespace accessify_ai.Server.Domain.DTOs.UserDtos
 {
     public record LoginUserResult
     (
-        UserDTO? UserResponse,
+        UserResponse? UserResponse,
         SignInResult? SignInResult
     );
 }

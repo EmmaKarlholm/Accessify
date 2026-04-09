@@ -23,6 +23,8 @@ import {
   DialogTitle,
 } from "../ui/dialog"
 import { CreateUserRequest } from "@/lib/api/generated/models"
+import { registrationAction } from "@/app/actions/auth"
+import { toast } from "sonner"
 
 type AuthForm = "login" | "register"
 
@@ -56,7 +58,7 @@ export function RegistrationForm({
   onSwitchAuthFormAction: (target: AuthForm) => void
 }) {
   const router = useRouter()
-  const [submitError, setSubmitError] = useState<string | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -73,7 +75,7 @@ export function RegistrationForm({
   async function onSubmit(data: z.infer<typeof formSchema>) {
     // Clears earlier errors
     form.clearErrors()
-    setSubmitError(null)
+    setIsLoading(true)
 
     const newUser: CreateUserRequest = {
       username: data.username,
@@ -82,33 +84,21 @@ export function RegistrationForm({
       password: data.password,
     }
 
-    const headers: Headers = new Headers()
-    headers.set("Content-Type", "application/json")
+    const result = await registrationAction(newUser)
 
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_PROXY_URL}/api/users`,
-      {
-        method: "POST",
-        headers: headers,
-        body: JSON.stringify(newUser),
-      }
-    )
-
-    if (!response.ok) {
-      const errorText = await response.text()
-
-      try {
-        const parsedErrorText = JSON.parse(errorText)
-        setSubmitError(parsedErrorText?.[0]?.description ?? errorText)
-      } catch {
-        setSubmitError(errorText)
-      }
-
+    if (!result.success) {
+      result.identityErrors?.map((error) => {
+        toast.error(`Error: ${error.code}`, { description: error.description })
+      })
+      setIsLoading(false)
       return
     }
 
+    toast.success("Account Created. Logging in...")
+    router.push("/")
+    router.refresh()
     onOpenChangeAction(false)
-    router.push("/userDashboard")
+    setIsLoading(false)
   }
 
   return (
@@ -260,7 +250,7 @@ export function RegistrationForm({
 
           <DialogFooter className="flex-col-items-start sm:flex-col sm:items-start">
             <Field orientation="horizontal" className="flex justify-center">
-              <Button type="submit" form="form-register">
+              <Button disabled={isLoading} type="submit" form="form-register">
                 Create Account
               </Button>
             </Field>
@@ -277,10 +267,6 @@ export function RegistrationForm({
               >
                 Sign In
               </Button>
-            </Field>
-
-            <Field className="text-center">
-              {submitError && <FieldError>{submitError}</FieldError>}
             </Field>
           </DialogFooter>
         </DialogContent>
