@@ -5,8 +5,11 @@ using MimeKit;
 
 namespace accessify_ai.Server.Infrastructure.Services;
 
-public class EmailService(IConfiguration config) : IEmailService
+public class EmailService(IConfiguration config, ILogger<EmailService> logger) : IEmailService
 {
+    private ILogger<EmailService> _logger = logger;
+    private IConfiguration _config = config;
+
     public async Task SendEmailAsync(string to, string subject, string body)
     {
         var connectionString = config.GetConnectionString("mailpit");
