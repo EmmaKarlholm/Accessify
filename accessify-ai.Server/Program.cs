@@ -39,8 +39,6 @@ builder.Services.AddOpenApi();
 
 var serverDbConnectionString = builder.Configuration.GetConnectionString("server-db");
 
-
-
 var postgresDbString = new NpgsqlConnectionStringBuilder(serverDbConnectionString)
 {
     MaxPoolSize = 30,
