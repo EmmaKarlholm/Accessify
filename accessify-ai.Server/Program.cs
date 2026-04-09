@@ -5,7 +5,6 @@ using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Infrastructure.Services;
-using accessify_ai.Server.Presentation.Email;
 using accessify_ai.Server.Presentation.Users;
 using accessify_ai.Server.Presentation.Validators;
 using FluentValidation;
@@ -146,8 +145,6 @@ if (app.Environment.IsDevelopment())
         // Use the official CDN bundle so the UI assets load even without local wwwroot files.
         options.WithBundleUrl("https://cdn.jsdelivr.net/npm/@scalar/api-reference");
     });
-    
-    app.MapEmailEndpoints();
 }
 
 app.UseOutputCache();
