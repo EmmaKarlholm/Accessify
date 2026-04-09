@@ -120,7 +120,10 @@ builder.Host.UseWolverine(opts =>
 // Scoped services
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
-builder.Services.AddScoped<IEmailService, EmailService>();
+
+// Singleton services
+
+builder.Services.AddSingleton<IEmailService, EmailService>();
 
 var app = builder.Build();
 
