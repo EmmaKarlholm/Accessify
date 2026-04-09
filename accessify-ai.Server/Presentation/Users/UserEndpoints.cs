@@ -91,10 +91,7 @@ namespace accessify_ai.Server.Presentation.Users
             );
             group.MapGet("/me", (ClaimsPrincipal user) =>
             {
-                var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-                var userName = user.Identity?.Name;
-
-                return TypedResults.Ok(new { userId, userName });
+                return Results.Ok();
             }).RequireAuthorization();
         }
     }
