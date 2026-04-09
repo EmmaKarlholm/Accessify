@@ -21,8 +21,7 @@ public class EmailService(IConfiguration config) : IEmailService
         message.From
             .Add
             (
-                new MailboxAddress("MailboxAddressFirstString", "originEmail@example.com")
-                // TODO: Figure out how this presents and works during testing
+                new MailboxAddress("Accessify AI", "accessify-ai@example.com")
             );
 
         message.To
