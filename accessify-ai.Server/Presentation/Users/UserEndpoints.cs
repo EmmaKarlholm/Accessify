@@ -63,13 +63,17 @@ namespace accessify_ai.Server.Presentation.Users
                         LoginUserRequest request,
                         IValidator<LoginUserRequest> validator,
                         IMessageBus bus,
+                        ILoggerFactory loggerFactory,
                         CancellationToken ct
                     ) =>
                 {
+                    var logger = loggerFactory.CreateLogger("LoginLogger");
+
                     var validationResult = await validator.ValidateAsync(request, ct);
 
                     if (!validationResult.IsValid)
                     {
+                        logger.LogWarning("Login validation failed for {Username}", request.username ?? "missing username");
                         return TypedResults.ValidationProblem(validationResult.ToDictionary());
                     }
 
@@ -82,9 +86,11 @@ namespace accessify_ai.Server.Presentation.Users
 
                     if (result.SignInResult?.Succeeded != true)
                     {
+                        logger.LogWarning("Unauthorized login attempt for {Username}", cmd.username);
                         return TypedResults.Unauthorized();
                     }
 
+                    logger.LogInformation("User {Username} logged in successfully", cmd.username);
                     return TypedResults.Ok(result);
                 }
             );
