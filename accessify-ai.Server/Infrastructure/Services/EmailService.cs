@@ -12,19 +12,15 @@ public class EmailService(IConfiguration config, ILogger<EmailService> logger) :
 
     public async Task SendEmailAsync(string to, string subject, string body)
     {
-        var connectionString = config.GetConnectionString("mailpit");
-        if (string.IsNullOrEmpty(connectionString))
+        string? uriString = _config["MAILPIT_URI"];
+
+        if (uriString == null)
         {
-            throw new Exception("Failed to get connectionString in SendEmailAsync");
-            // TODO: Perhaps not throw over this, but log it harshly
+            _logger.LogError("MAILPIT_URI was null in SendEmailAsync");
+            return;
         }
 
-        if (connectionString.StartsWith("Endpoint="))
-        {
-            connectionString = connectionString.Substring("Endpoint=".Length);
-        }
-
-        var uri = new Uri(connectionString);
+        var uri = new Uri(uriString);
 
         var message = new MimeMessage();
         message.From
@@ -51,6 +47,7 @@ public class EmailService(IConfiguration config, ILogger<EmailService> logger) :
         using var client = new SmtpClient();
         await client.ConnectAsync(uri.Host, uri.Port, MailKit.Security.SecureSocketOptions.None);
         await client.SendAsync(message);
+        _logger.LogInformation("Mail was sent to {mail receiver}", to);
         await client.DisconnectAsync(true);
     }
 }
