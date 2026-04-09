@@ -13,6 +13,7 @@ public class EmailService(IConfiguration config) : IEmailService
         if (string.IsNullOrEmpty(connectionString))
         {
             throw new Exception("Failed to get connectionString in SendEmailAsync");
+            // TODO: Perhaps not throw over this, but log it harshly
         }
 
         var uri = new Uri(connectionString);
