@@ -16,6 +16,11 @@ public class EmailService(IConfiguration config) : IEmailService
             // TODO: Perhaps not throw over this, but log it harshly
         }
 
+        if (connectionString.StartsWith("Endpoint="))
+        {
+            connectionString = connectionString.Substring("Endpoint=".Length);
+        }
+
         var uri = new Uri(connectionString);
 
         var message = new MimeMessage();
