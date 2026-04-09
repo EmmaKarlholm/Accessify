@@ -4,6 +4,7 @@ import { cookies } from "next/headers"
 import { IdentityError, UserResponse } from "@/lib/api/generated/models"
 import setCookieParser, { Cookie } from "set-cookie-parser"
 
+// Function to set user data and backend cookies based on a response
 async function setCookiesFromResponse(result: Response) {
   const rawCookies = result.headers.getSetCookie()
   const loginUserResult: UserResponse = await result.json()

@@ -6,6 +6,7 @@ export default async function ProtectedLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // Check user session is valid before navigating to a page
   const cookieName = "accessify_auth"
   const cookieStore = await cookies()
   const token = cookieStore.get(cookieName)?.value
