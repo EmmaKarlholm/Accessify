@@ -36,8 +36,11 @@ var crawlerMigrator = builder.AddProject<Projects.accessify_ai_CrawlerMigrationS
 var serverMigrator = builder.AddProject<Projects.accessify_ai_ServerMigrationService>("server-migrator")
     .WithReference(serverDb);
 
+var mailpit = builder.AddMailPit("mailpit");
+
 var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WithReference(cache)
+    .WithReference(mailpit)
     .WithHttpHealthCheck("/health")
     .WithExternalHttpEndpoints()
     .WithReference(serverDb)
