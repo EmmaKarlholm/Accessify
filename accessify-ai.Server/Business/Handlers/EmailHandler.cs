@@ -1,6 +1,5 @@
 ﻿using accessify_ai.Server.Domain.Commands.EmailCommands;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
-using Org.BouncyCastle.Asn1.X509.SigI;
 
 namespace accessify_ai.Server.Domain.Handlers;
 
