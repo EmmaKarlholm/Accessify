@@ -1,8 +1,14 @@
+using accessify_ai.Server.Domain.Commands.EmailCommands;
 using accessify_ai.Server.Domain.Commands.UserCommands;
+using accessify_ai.Server.Domain.DTOs.EmailDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Domain.Entities;
+using accessify_ai.Server.Domain.ValueObjects;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
+using System.Text;
 using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Users
@@ -48,6 +54,19 @@ namespace accessify_ai.Server.Presentation.Users
                     if (result.UserResponse == null)
                         return TypedResults.BadRequest("User response is null");
 
+                    if (!string.IsNullOrEmpty(result.Token))
+                    {
+                        var welcomeMail = new SendEmailCommand
+                        (                            
+                            new Email(result.UserResponse.email, "", ""),
+                            result.UserResponse.id,
+                            result.Token,
+                            isWelcomeEmail: true
+                        );
+
+                        await bus.PublishAsync(welcomeMail);
+                    }
+                    
                     return TypedResults.Created(
                         $"/api/users/{result.UserResponse.id}",
                         result.UserResponse
