@@ -60,8 +60,8 @@ namespace accessify_ai.Server.Presentation.Users
                     {
                         var welcomeMail = new SendEmailCommand
                         (
-                            new Email(result.UserResponse.email, "", ""),
-                            result.UserResponse.id,
+                            new Email(result.UserResponse.Email, "", ""),
+                            result.UserResponse.Id,
                             result.Token,
                             isWelcomeEmail: true
                         );
