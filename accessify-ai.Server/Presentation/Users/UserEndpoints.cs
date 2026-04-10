@@ -115,6 +115,41 @@ namespace accessify_ai.Server.Presentation.Users
             );
 
             group.MapPost(
+                "/verify-email",
+                async Task
+                    <Results<Ok<string>, BadRequest<string>>>
+                    (
+                        ConfirmEmailRequest request,
+                        UserManager<User> userManager
+                    ) =>
+                {
+                    var user = await userManager.FindByIdAsync(request.userId);
+                    if (user == null)
+                    {
+                        return TypedResults.BadRequest("User not found");
+                    }
+
+                    try
+                    {
+                        byte[] decodedToken = WebEncoders.Base64UrlDecode(request.token);
+                        string utf8Token = Encoding.UTF8.GetString(decodedToken);
+
+                        var verification = await userManager.ConfirmEmailAsync(user, utf8Token);
+                        if (verification.Succeeded)
+                        {
+                            return TypedResults.Ok("Email verified successfully");
+                        }
+                    }
+                    catch (FormatException)
+                    {
+                        return TypedResults.BadRequest("The supplied token was invalid");
+                    }
+
+                    return TypedResults.BadRequest("The supplied token was invalid");
+                }
+            );
+
+            group.MapPost(
                 "/websites",
                 async Task<Results<ValidationProblem, Conflict<string>, Created<CreateWebsiteResponse>>>
                     (
