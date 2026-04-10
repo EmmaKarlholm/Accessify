@@ -15,7 +15,7 @@ public static class UpdateUserFullnameHandler
 
         user.FullName = cmd.Fullname;
 
-        var result = await userRepository.UpdateUserFullname(user);
+        var result = await userRepository.UpdateUserFullname(user, ct);
 
         return new UserResponse
         (

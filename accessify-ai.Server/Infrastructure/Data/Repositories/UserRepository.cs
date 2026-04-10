@@ -70,10 +70,10 @@ namespace accessify_ai.Infrastructure.Data.Repositories
             return await _userManager.SetEmailAsync(user, email);
         }
 
-        public async Task<User> UpdateUserFullname(User user)
+        public async Task<User> UpdateUserFullname(User user, CancellationToken ct)
         {
             _dbContext.Users.Update(user);
-            await _dbContext.SaveChangesAsync();
+            await _dbContext.SaveChangesAsync(ct);
             return user;
         }
     }

@@ -17,7 +17,7 @@ namespace accessify_ai.Infrastructure.Data.Interfaces
         public Task<User?> GetUserByUsername(string username);
 
         // UPDATE
-        public Task<User> UpdateUserFullname(User user);
+        public Task<User> UpdateUserFullname(User user, CancellationToken ct);
         public Task<IdentityResult> UpdateUserPassword(User user, string currentPassword, string newPassword);
         public Task<IdentityResult> UpdateUserUsername(User user, string username);
         public Task<IdentityResult> UpdateUserEmail(User user, string email);

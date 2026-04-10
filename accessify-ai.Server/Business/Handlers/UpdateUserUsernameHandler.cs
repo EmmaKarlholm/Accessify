@@ -6,7 +6,7 @@ namespace accessify_ai.Server.Domain.Handlers;
 
 public static class UpdateUserUsernameHandler
 {
-    public static async Task<UpdateUserResponse> HandleAsync(UpdateUserUsernameCommand cmd, IUserRepository userRepository, CancellationToken ct)
+    public static async Task<UpdateUserResponse> HandleAsync(UpdateUserUsernameCommand cmd, IUserRepository userRepository)
     {
         var user = await userRepository.GetUserById(cmd.UserId);
 
