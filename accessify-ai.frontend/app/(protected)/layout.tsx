@@ -20,7 +20,7 @@ export default async function ProtectedLayout({
   })
 
   if (!result.ok || result.status === 401) {
-    redirect("/auth/force-logout")
+    redirect("/auth/force-logout?reason=session-invalid")
   }
 
   return <main>{children}</main>
