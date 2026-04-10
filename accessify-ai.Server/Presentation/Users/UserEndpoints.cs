@@ -91,7 +91,7 @@ namespace accessify_ai.Server.Presentation.Users
                     }
 
                     logger.LogInformation("User {Username} logged in successfully", cmd.username);
-                    return TypedResults.Ok(result);
+                    return TypedResults.Ok(result.UserResponse);
                 }
             );
             group.MapGet("/me", (ClaimsPrincipal user) =>
