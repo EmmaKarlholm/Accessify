@@ -1,8 +1,35 @@
 "use server"
 
 import { cookies } from "next/headers"
-import { LoginUserResult } from "@/lib/api/generated/models"
+import { IdentityError, UserResponse } from "@/lib/api/generated/models"
 import setCookieParser, { Cookie } from "set-cookie-parser"
+
+// Function to set user data and backend cookies based on a response
+async function setCookiesFromResponse(result: Response) {
+  const rawCookies = result.headers.getSetCookie()
+  const loginUserResult: UserResponse = await result.json()
+  const parsedCookies = setCookieParser.parse(rawCookies)
+
+  // Set cookies returned by backend
+  const cookieStore = await cookies()
+  parsedCookies.forEach((c: Cookie) => {
+    cookieStore.set({
+      name: c.name,
+      value: c.value,
+      httpOnly: c.httpOnly,
+      secure: c.secure,
+      maxAge: c.maxAge,
+      path: c.path,
+      expires: c.expires,
+      sameSite: c.sameSite as CookieSameSite,
+    })
+  })
+
+  // add user data as a cookie so frontend has easier time reading it
+  cookieStore.set("userData", JSON.stringify(loginUserResult), {
+    path: "/",
+  })
+}
 
 export async function loginAction(formData: {
   username: string
@@ -21,31 +48,40 @@ export async function loginAction(formData: {
     return { success: false }
   }
 
-  const loginUserResult: LoginUserResult = await result.json()
+  await setCookiesFromResponse(result)
 
-  const rawCookies = result.headers.getSetCookie()
+  return { success: true }
+}
 
-  const parsedCookies = setCookieParser.parse(rawCookies)
+export async function registrationAction(formData: {
+  username: string
+  name: string
+  email: string
+  password: string
+}) {
+  // Attempt to register
+  const baseUrl = process.env.PROXY_HTTPS
 
-  // Set cookies returned by backend
-  const cookieStore = await cookies()
-  parsedCookies.forEach((c : Cookie) => {
-    cookieStore.set({
-      name: c.name,
-      value: c.value,
-      httpOnly: c.httpOnly,
-      secure: c.secure,
-      maxAge: c.maxAge,
-      path: c.path,
-      expires: c.expires,
-      sameSite: c.sameSite as CookieSameSite,
-    })
+  const headers: Headers = new Headers()
+  headers.set("Content-Type", "application/json")
+
+  const result = await fetch(`${baseUrl}/api/users`, {
+    method: "POST",
+    headers: headers,
+    body: JSON.stringify(formData),
   })
 
-  // add user data as a cookie so frontend has easier time reading it
-  cookieStore.set("userData", JSON.stringify(loginUserResult.userResponse), {
-    path: "/",
-  })
+  if (result.status === 409) {
+    const identityErrors: IdentityError[] = await result.json()
+
+    return { success: false, identityErrors }
+  }
+
+  if (!result.ok) {
+    return { success: false }
+  }
+
+  await setCookiesFromResponse(result)
 
   return { success: true }
 }

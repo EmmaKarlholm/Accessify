@@ -1,22 +1,24 @@
-using Scalar.AspNetCore;
 using accessify_ai.Infrastructure.Data;
+using accessify_ai.Infrastructure.Data.Interfaces;
+using accessify_ai.Infrastructure.Data.Repositories;
+using accessify_ai.Server.Domain.Commands.UserCommands;
+using accessify_ai.Server.Domain.Entities;
+using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using accessify_ai.Server.Infrastructure.Services;
+using accessify_ai.Server.Presentation.Users;
+using accessify_ai.Server.Presentation.Validators;
+using FluentValidation;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
+using Scalar.AspNetCore;
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
 using Wolverine.ErrorHandling;
 using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
-using accessify_ai.Server.Presentation.Users;
-using accessify_ai.Server.Domain.Entities;
-using accessify_ai.Server.Presentation.Validators;
-using Microsoft.AspNetCore.Identity;
-using FluentValidation;
-using accessify_ai.Infrastructure.Data.Interfaces;
-using accessify_ai.Infrastructure.Data.Repositories;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using accessify_ai.Server.Domain.Commands.UserCommands;
-using Microsoft.CodeAnalysis.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -118,6 +120,10 @@ builder.Host.UseWolverine(opts =>
 // Scoped services
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+// Singleton services
+
+builder.Services.AddSingleton<IEmailService, EmailService>();
 
 var app = builder.Build();
 

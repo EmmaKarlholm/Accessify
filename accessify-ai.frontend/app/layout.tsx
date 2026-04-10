@@ -37,7 +37,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           {children}
-          <Toaster />
+          <Toaster expand />
         </ThemeProvider>
       </body>
     </html>
