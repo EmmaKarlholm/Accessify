@@ -9,12 +9,12 @@ namespace accessify_ai.Server.Business.Handlers
 {
     public class LoginUserHandler
     {
-        private readonly IUserRepository _userRepository;
+        private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
 
-        public LoginUserHandler(IUserRepository userRepository, SignInManager<User> signInManager)
+        public LoginUserHandler(UserManager<User> userManager, SignInManager<User> signInManager)
         {
-            _userRepository = userRepository;
+            _userManager = userManager;
             _signInManager = signInManager;
         }
 
@@ -35,7 +35,7 @@ namespace accessify_ai.Server.Business.Handlers
             {
                 return new(null, SignInResult.Failed);
             }
-            var user = await _userRepository.GetUserByUsername(cmd.username);
+            var user = await _userManager.FindByNameAsync(cmd.username);
 
             if (user == null)
             {
