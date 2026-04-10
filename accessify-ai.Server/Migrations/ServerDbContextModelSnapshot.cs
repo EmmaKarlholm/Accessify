@@ -380,6 +380,8 @@ namespace accessifyai.Server.Migrations
                     b.HasIndex("UserId", "BaseUrl")
                         .IsUnique();
 
+                    b.HasIndex("UserId");
+
                     b.ToTable("Websites");
                 });
 

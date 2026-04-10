@@ -3,9 +3,7 @@ import { Geist, Geist_Mono, Inter, Playfair_Display } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import { SessionProvider } from "next-auth/react"
 import { Toaster } from "sonner"
-import { AuthProvider } from "@/components/auth/providers"
 
 const playfairDisplayHeading = Playfair_Display({
   subsets: ["latin"],
@@ -38,8 +36,8 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <AuthProvider>{children}</AuthProvider>
-          <Toaster />
+          {children}
+          <Toaster expand />
         </ThemeProvider>
       </body>
     </html>

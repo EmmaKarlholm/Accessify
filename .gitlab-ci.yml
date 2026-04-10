@@ -54,6 +54,7 @@ build utils:
     - changes:
         - infra/docker/Dockerfile.utils
     - when: manual
+      allow_failure: true
 
 # Build Service Images 
 build server:
@@ -132,6 +133,7 @@ build migration:
 # Deploy to Swarm via Portainer
 deploy app:
   stage: deploy
+  allow_failure: true
   image: ${CI_REGISTRY_IMAGE}/utils:latest
   environment:
     name: review/$CI_COMMIT_REF_SLUG
@@ -155,3 +157,4 @@ stop review:
   rules:
     - if: $CI_MERGE_REQUEST_IID
       when: manual
+      allow_failure: true

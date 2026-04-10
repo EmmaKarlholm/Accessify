@@ -1,7 +1,6 @@
 "use client"
 import * as React from "react"
 import * as z from "zod"
-import { signIn } from "next-auth/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -23,6 +22,7 @@ import {
   DialogTitle,
 } from "../ui/dialog"
 import { useRouter } from "next/navigation"
+import { loginAction } from "@/app/actions/auth"
 
 const formSchema = z.object({
   username: z.string().min(1, "You need to fill in your username."),
@@ -54,19 +54,23 @@ export function LoginForm({
 
   async function onSubmit(formData: z.infer<typeof formSchema>) {
     setIsLoading(true)
-    const result = await signIn("credentials", {
-      ...formData,
-      redirect: false,
-    })
 
-    if (result?.error) {
-      // TODO: Implement errors via identityError
-      toast.error("Login failed, please try again!")
+    const result = await loginAction(formData)
+
+    if (!result.success) {
+      form.setError("password", {
+        type: "server",
+        message:
+          "The email or password you entered doesn't match our records. Please check and try again",
+      })
       setIsLoading(false)
-    } else {
-      router.push("/home")
-      router.refresh()
+      return
     }
+
+    toast.success("Logged in!")
+    router.push("/")
+    router.refresh()
+    setIsLoading(false)
   }
 
   return (
@@ -152,6 +156,7 @@ export function LoginForm({
               <Button
                 onClick={() => onSwitchAuthFormAction("register")}
                 variant="link"
+                className="cursor-pointer text-primary-foreground underline"
               >
                 Register an Account
               </Button>
