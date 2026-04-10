@@ -28,13 +28,16 @@ var rabbitmq = builder
 var cache = builder.AddRedis("cache");
 
 var accessibilityMigrator = builder.AddProject<Projects.accessify_ai_AccessibilityEngineMigrationService>("accessibility-migrator")
-    .WithReference(accessibilityEngineDb);
+    .WithReference(accessibilityEngineDb)
+    .WaitFor(accessibilityEngineDb);
 
 var crawlerMigrator = builder.AddProject<Projects.accessify_ai_CrawlerMigrationService>("crawler-migrator")
-    .WithReference(crawlerDb);
+    .WithReference(crawlerDb)
+    .WaitFor(crawlerDb);
 
 var serverMigrator = builder.AddProject<Projects.accessify_ai_ServerMigrationService>("server-migrator")
-    .WithReference(serverDb);
+    .WithReference(serverDb)
+    .WaitFor(serverDb);
 
 var mailpit = builder.AddMailPit("mailpit");
 
