@@ -59,7 +59,7 @@ namespace accessify_ai.Server.Presentation.Users
                     if (!string.IsNullOrEmpty(result.Token))
                     {
                         var welcomeMail = new SendEmailCommand
-                        (                            
+                        (
                             new Email(result.UserResponse.email, "", ""),
                             result.UserResponse.id,
                             result.Token,
@@ -68,7 +68,7 @@ namespace accessify_ai.Server.Presentation.Users
 
                         await bus.PublishAsync(welcomeMail);
                     }
-                    
+
                     return TypedResults.Created(
                         $"/api/users/{result.UserResponse.Id}",
                         result.UserResponse
