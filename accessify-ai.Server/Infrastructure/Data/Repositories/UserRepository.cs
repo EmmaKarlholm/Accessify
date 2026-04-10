@@ -20,16 +20,6 @@ namespace accessify_ai.Infrastructure.Data.Repositories
             return result;
         }
 
-        public async Task<User?> GetUserByUsername(string username)
-        {
-            return await _dbContext.Users.FirstOrDefaultAsync(u => u.UserName == username);
-        }
-
-        public async Task<ICollection<User>> GetUsersByEmailOrUsername(string username, string email)
-        {
-            return await _dbContext.Users.Where(u => u.UserName == username || u.Email == email).ToListAsync();
-        }
-
         public async Task<User> DeleteUserById(string userId)
         {
             throw new NotImplementedException();
@@ -38,16 +28,6 @@ namespace accessify_ai.Infrastructure.Data.Repositories
         public async Task<ICollection<User>> GetAllUsers()
         {
             return await _dbContext.Users.ToListAsync();
-        }
-
-        public async Task<User?> GetUserByEmail(string email)
-        {
-            return await _dbContext.Users.FirstOrDefaultAsync(u => u.Email == email);
-        }
-
-        public async Task<User?> GetUserById(string userId)
-        {
-            return await _dbContext.Users.FindAsync(userId).AsTask();
         }
 
         public async Task<ICollection<User>> GetUsersByName(string name)
