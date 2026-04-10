@@ -14,7 +14,7 @@ namespace accessify_ai.Server.Presentation.Websites
             var group = app.MapGroup("/api/websites").WithTags("Websites");
 
             group.MapPost(
-                "/websites",
+                "/",
                 async Task<Results<ValidationProblem, Conflict<string>, Created<CreateWebsiteResponse>>>
                     (
                         CreateWebsiteRequest req,
