@@ -1,0 +1,60 @@
+﻿using accessify_ai.Infrastructure.Data.Interfaces;
+using accessify_ai.Server.Domain.Commands.EmailCommands;
+using accessify_ai.Server.Domain.Entities;
+using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using ImTools;
+using Infrastructure.Data.Helpers;
+using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Build.Framework;
+using RabbitMQ.Client;
+using System.Net;
+using System.Text;
+
+namespace accessify_ai.Server.Domain.Handlers;
+
+public class VerifyEmailHandler
+{
+    public static async Task HandleAsync
+        (
+            SendEmailCommand cmd,
+            IEmailService emailService,
+            IUserRepository userRepository,
+            IConfiguration config,
+            ILogger<VerifyEmailHandler> logger
+        )
+    {
+        string? frontendBaseURL = config["PROXY_HTTPS"];
+
+        User? user = await userRepository.GetUserById(cmd.UserId);
+
+        if (user == null)
+        {
+            logger.LogError("User does not exist with the ID: {UserId}", cmd.UserId);
+            return;
+        }
+
+        if (frontendBaseURL == null)
+        {
+            logger.LogError("frontendURL / PROXY_HTTPS was null in EmailHandler.HandleAsync");
+            return;
+        }
+
+        string subject = "Please verify your Accessify-AI account";
+        string title = $"Welcome to Accessify-AI!";
+        string paragraph = $"Hello {user.FullName}, Please click the link below to finalise account creation:";
+        string linkText = "Confirm Email";
+        string token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(cmd.Token));
+        string verifyEndpoint = $"{frontendBaseURL}/verify-email";
+        string linkDestination = QueryHelpers.AddQueryString(verifyEndpoint,
+        [
+            new KeyValuePair<string, string?>("token", token),
+            new KeyValuePair<string, string?>("userId", cmd.UserId)
+        ]);
+
+        LinkEmailTemplate verifyEmailTemplate = new(title, paragraph, linkText, new Uri(linkDestination));
+
+        Email email = new(user, subject, verifyEmailTemplate);
+
+        await emailService.SendEmailAsync(email);
+    }
+}
