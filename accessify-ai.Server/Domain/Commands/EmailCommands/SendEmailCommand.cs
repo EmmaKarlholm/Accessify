@@ -1,9 +1,12 @@
-﻿namespace accessify_ai.Server.Domain.Commands.EmailCommands
+﻿using accessify_ai.Server.Domain.ValueObjects;
+
+namespace accessify_ai.Server.Domain.Commands.EmailCommands
 {
     public record SendEmailCommand
     (
-        string to,
-        string subject,
-        string body
+        Email email,
+        string userId,
+        string token,
+        bool? isWelcomeEmail
     );
 }
