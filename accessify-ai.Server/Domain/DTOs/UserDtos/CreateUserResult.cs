@@ -6,6 +6,7 @@ namespace accessify_ai.Server.Domain.DTOs.UserDtos
     (
         UserResponse? UserResponse,
         SignInResult? SignInResult,
-        List<IdentityError> IdentityErrors
+        List<IdentityError> IdentityErrors,
+        string? Token = null
     );
 }
