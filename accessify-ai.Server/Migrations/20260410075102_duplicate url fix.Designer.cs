@@ -13,7 +13,7 @@ namespace accessifyai.Server.Migrations
 {
     [DbContext(typeof(ServerDbContext))]
     [Migration("20260410075102_duplicate url fix")]
-    partial class duplicateurlfix
+    partial class DuplicateUrlFix
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

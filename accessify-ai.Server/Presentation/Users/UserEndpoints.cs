@@ -57,13 +57,12 @@ namespace accessify_ai.Server.Presentation.Users
 
                     if (!string.IsNullOrEmpty(result.Token))
                     {
-                        var welcomeMail = new VerifyEmailCommand
+                        var verifyEmailCommand = new VerifyEmailCommand
                         (
-                            result.UserResponse.Id,
-                            result.Token
+                            result.UserResponse.Id
                         );
 
-                        await bus.PublishAsync(welcomeMail);
+                        await bus.PublishAsync(verifyEmailCommand);
                     }
 
                     return TypedResults.Created(

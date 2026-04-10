@@ -25,7 +25,6 @@ public class VerifyEmailHandler
         )
     {
         string? frontendBaseURL = config["PROXY_HTTPS"];
-
         User? user = await userManager.FindByIdAsync(cmd.UserId);
 
         if (user == null)
@@ -34,26 +33,30 @@ public class VerifyEmailHandler
             return;
         }
 
+        // Generate email verification token
+        var token = await userManager.GenerateEmailConfirmationTokenAsync(user);
+
         if (frontendBaseURL == null)
         {
             logger.LogError("frontendURL / PROXY_HTTPS was null in EmailHandler.HandleAsync");
             return;
         }
 
+        // Prepare email content
         string subject = "Please verify your Accessify-AI account";
         string title = $"Welcome to Accessify-AI!";
         string paragraph = $"Hello {user.FullName}, Please click the link below to finalise account creation:";
         string linkText = "Confirm Email";
-        string token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(cmd.Token));
+        string base64Token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
         string verifyEndpoint = $"{frontendBaseURL}/verify-email";
         string linkDestination = QueryHelpers.AddQueryString(verifyEndpoint,
         [
-            new KeyValuePair<string, string?>("token", token),
+            new KeyValuePair<string, string?>("token", base64Token),
             new KeyValuePair<string, string?>("userId", cmd.UserId)
         ]);
 
+        // Create email template and send email
         LinkEmailTemplate verifyEmailTemplate = new(title, paragraph, linkText, new Uri(linkDestination));
-
         Email email = new(user, subject, verifyEmailTemplate);
 
         await emailService.SendEmailAsync(email);
