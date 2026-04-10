@@ -4,6 +4,7 @@ using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 using ImTools;
 using Infrastructure.Data.Helpers;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Build.Framework;
 using RabbitMQ.Client;
@@ -18,14 +19,14 @@ public class VerifyEmailHandler
         (
             VerifyEmailCommand cmd,
             IEmailService emailService,
-            IUserRepository userRepository,
+            UserManager<User> userManager,
             IConfiguration config,
             ILogger<VerifyEmailHandler> logger
         )
     {
         string? frontendBaseURL = config["PROXY_HTTPS"];
 
-        User? user = await userRepository.GetUserById(cmd.UserId);
+        User? user = await userManager.FindByIdAsync(cmd.UserId);
 
         if (user == null)
         {
