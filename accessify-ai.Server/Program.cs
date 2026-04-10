@@ -8,6 +8,7 @@ using accessify_ai.Server.Infrastructure.Data.Repositories;
 using accessify_ai.Server.Infrastructure.Services;
 using accessify_ai.Server.Presentation.Users;
 using accessify_ai.Server.Presentation.Validators;
+using accessify_ai.Server.Presentation.Websites;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -157,6 +158,7 @@ app.UseOutputCache();
 app.MapDefaultEndpoints();
 
 app.MapUserEndpoints();
+app.MapWebsiteEndpoints();
 
 app.UseFileServer();
 
