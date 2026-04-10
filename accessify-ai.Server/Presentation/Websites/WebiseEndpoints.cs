@@ -49,11 +49,6 @@ namespace accessify_ai.Server.Presentation.Websites
 
                     return TypedResults.Created($"/api/users/websites/{result.siteId}", result);
                 }).RequireAuthorization();
-
-            group.MapGet("/me", (ClaimsPrincipal user) =>
-            {
-                return Results.Ok();
-            }).RequireAuthorization();
         }
     }
 }
