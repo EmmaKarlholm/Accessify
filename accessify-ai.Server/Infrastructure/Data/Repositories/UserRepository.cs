@@ -35,19 +35,11 @@ namespace accessify_ai.Infrastructure.Data.Repositories
             return await _dbContext.Users.Where(u => u.FullName.Contains(name)).ToListAsync();
         }
 
-        public async Task<User> UpdateUserEmailById(string userId, string email)
+        public async Task<User> UpdateUserFullname(User user, CancellationToken ct)
         {
-            throw new NotImplementedException();
-        }
-
-        public async Task<User> UpdateUsernameById(string userId, string name)
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task<User> UpdateUserPasswordById(string userId, string password)
-        {
-            throw new NotImplementedException();
+            _dbContext.Users.Update(user);
+            await _dbContext.SaveChangesAsync(ct);
+            return user;
         }
     }
 }

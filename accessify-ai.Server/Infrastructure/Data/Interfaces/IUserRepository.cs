@@ -13,9 +13,7 @@ namespace accessify_ai.Infrastructure.Data.Interfaces
         public Task<ICollection<User>> GetAllUsers();
 
         // UPDATE
-        public Task<User> UpdateUsernameById(string userId, string name);
-        public Task<User> UpdateUserEmailById(string userId, string email);
-        public Task<User> UpdateUserPasswordById(string userId, string password);
+        public Task<User> UpdateUserFullname(User user, CancellationToken ct);
 
         // DELETE
         public Task<User> DeleteUserById(string userId);
