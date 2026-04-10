@@ -78,5 +78,6 @@ var proxy = builder.AddProject<Projects.accessify_ai_Proxy>("proxy")
     .WaitFor(server);
 
 webfrontend.WithReference(proxy);
+server.WithReference(proxy);
 
 builder.Build().Run();
