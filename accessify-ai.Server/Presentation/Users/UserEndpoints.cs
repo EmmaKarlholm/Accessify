@@ -57,7 +57,7 @@ namespace accessify_ai.Server.Presentation.Users
 
                     if (!string.IsNullOrEmpty(result.Token))
                     {
-                        var welcomeMail = new SendEmailCommand
+                        var welcomeMail = new VerifyEmailCommand
                         (
                             result.UserResponse.Id,
                             result.Token
@@ -117,32 +117,22 @@ namespace accessify_ai.Server.Presentation.Users
                     <Results<Ok<string>, BadRequest<string>>>
                     (
                         ConfirmEmailRequest request,
-                        UserManager<User> userManager
+                        IMessageBus bus
                     ) =>
                 {
-                    var user = await userManager.FindByIdAsync(request.userId);
-                    if (user == null)
-                    {
-                        return TypedResults.BadRequest("User not found");
-                    }
+                    var cmd = new ReceiveEmailVerificationCommand(
+                        request.UserId,
+                        request.Token
+                    );
 
-                    try
-                    {
-                        byte[] decodedToken = WebEncoders.Base64UrlDecode(request.token);
-                        string utf8Token = Encoding.UTF8.GetString(decodedToken);
+                    var verificationResult = await bus.InvokeAsync<bool>(cmd);
 
-                        var verification = await userManager.ConfirmEmailAsync(user, utf8Token);
-                        if (verification.Succeeded)
-                        {
-                            return TypedResults.Ok("Email verified successfully");
-                        }
-                    }
-                    catch (FormatException)
+                    if (!verificationResult)
                     {
                         return TypedResults.BadRequest("The supplied token was invalid");
                     }
 
-                    return TypedResults.BadRequest("The supplied token was invalid");
+                    return TypedResults.Ok("Email verified successfully");
                 }
             );
 

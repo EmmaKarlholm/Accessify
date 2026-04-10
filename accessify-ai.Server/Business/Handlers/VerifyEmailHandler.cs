@@ -16,7 +16,7 @@ public class VerifyEmailHandler
 {
     public static async Task HandleAsync
         (
-            SendEmailCommand cmd,
+            VerifyEmailCommand cmd,
             IEmailService emailService,
             IUserRepository userRepository,
             IConfiguration config,

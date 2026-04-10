@@ -2,7 +2,7 @@
 
 namespace accessify_ai.Server.Domain.Commands.EmailCommands
 {
-    public record SendEmailCommand
+    public record VerifyEmailCommand
     (
         string UserId,
         string Token

@@ -2,7 +2,7 @@
 {
     public record ConfirmEmailRequest
     (
-        string userId,
-        string token
+        string UserId,
+        string Token
     );
 }
