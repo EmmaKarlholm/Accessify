@@ -55,7 +55,22 @@ namespace accessify_ai.Infrastructure.Data.Repositories
             return await _dbContext.Users.Where(u => u.FullName.Contains(name)).ToListAsync();
         }
 
-        public async Task<User> UpdateUser(User user)
+        public async Task<IdentityResult> UpdateUserPassword(User user, string currentPassword, string newPassword)
+        {
+            return await _userManager.ChangePasswordAsync(user, currentPassword, newPassword);
+        }
+
+        public async Task<IdentityResult> UpdateUserUsername(User user, string username)
+        {
+            return await _userManager.SetUserNameAsync(user, username);
+        }
+
+        public async Task<IdentityResult> UpdateUserEmail(User user, string email)
+        {
+            return await _userManager.SetEmailAsync(user, email);
+        }
+
+        public async Task<User> UpdateUserFullname(User user)
         {
             _dbContext.Users.Update(user);
             await _dbContext.SaveChangesAsync();
