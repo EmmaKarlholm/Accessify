@@ -1,9 +1,14 @@
+using accessify_ai.Server.Domain.Commands.EmailCommands;
 using System.Security.Claims;
 using accessify_ai.Server.Domain.Commands.UserCommands;
+using accessify_ai.Server.Domain.DTOs.EmailDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Domain.Entities;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
+using System.Text;
 using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Users
@@ -50,6 +55,17 @@ namespace accessify_ai.Server.Presentation.Users
                     if (result.UserResponse == null)
                         return TypedResults.BadRequest("User response is null");
 
+                    if (!string.IsNullOrEmpty(result.Token))
+                    {
+                        var welcomeMail = new VerifyEmailCommand
+                        (
+                            result.UserResponse.Id,
+                            result.Token
+                        );
+
+                        await bus.PublishAsync(welcomeMail);
+                    }
+
                     return TypedResults.Created(
                         $"/api/users/{result.UserResponse.Id}",
                         result.UserResponse
@@ -59,8 +75,7 @@ namespace accessify_ai.Server.Presentation.Users
 
             group.MapPost(
                 "/login",
-                async Task<
-                    Results<ValidationProblem, UnauthorizedHttpResult, StatusCodeHttpResult, BadRequest<string>, Ok<UserResponse>>>
+                async Task<Results<ValidationProblem, UnauthorizedHttpResult, StatusCodeHttpResult, BadRequest<string>, Ok<UserResponse>>>
                     (
                         LoginUserRequest request,
                         IValidator<LoginUserRequest> validator,
@@ -94,6 +109,35 @@ namespace accessify_ai.Server.Presentation.Users
                     return TypedResults.Ok(result.UserResponse);
                 }
             );
+
+            group.MapPost(
+                "/verify-email",
+                async Task<Results<Ok<string>, BadRequest<string>>>
+                    (
+                        ConfirmEmailRequest request,
+                        IMessageBus bus
+                    ) =>
+                {
+                    var cmd = new ReceiveEmailVerificationCommand(
+                        request.UserId,
+                        request.Token
+                    );
+
+                    var verificationResult = await bus.InvokeAsync<bool>(cmd);
+
+                    if (!verificationResult)
+                    {
+                        return TypedResults.BadRequest("The supplied token was invalid");
+                    }
+
+                    return TypedResults.Ok("Email verified successfully");
+                }
+            );
+
+            group.MapGet("/me", (ClaimsPrincipal user) =>
+            {
+                return Results.Ok();
+            }).RequireAuthorization();
         }
     }
 }

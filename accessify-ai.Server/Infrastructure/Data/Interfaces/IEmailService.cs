@@ -1,7 +1,9 @@
-﻿namespace accessify_ai.Server.Infrastructure.Data.Interfaces
+﻿using Infrastructure.Data.Helpers;
+
+namespace accessify_ai.Server.Infrastructure.Data.Interfaces
 {
     public interface IEmailService
     {
-        Task SendEmailAsync(string to, string subject, string body);
+        Task SendEmailAsync(Email email);
     }
 }

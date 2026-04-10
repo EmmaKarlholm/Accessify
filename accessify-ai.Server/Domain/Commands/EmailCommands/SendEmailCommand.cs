@@ -1,9 +1,10 @@
-﻿namespace accessify_ai.Server.Domain.Commands.EmailCommands
+﻿using Infrastructure.Data.Helpers;
+
+namespace accessify_ai.Server.Domain.Commands.EmailCommands
 {
-    public record SendEmailCommand
+    public record VerifyEmailCommand
     (
-        string to,
-        string subject,
-        string body
+        string UserId,
+        string Token
     );
 }
