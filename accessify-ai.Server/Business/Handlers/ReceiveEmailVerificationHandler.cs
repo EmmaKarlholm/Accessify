@@ -30,19 +30,45 @@ public class ReceiveEmailVerificationHandler
             return false;
         }
 
-        byte[] decodedToken = WebEncoders.Base64UrlDecode(cmd.Token);
-        string utf8Token = Encoding.UTF8.GetString(decodedToken);
+        if (!TryBase64UrlDecode(cmd.Token, out string cleanedToken))
+        {
+            logger.LogError("Failed to decode the token for user with ID: {UserId}", cmd.UserId);
+            return false;
+        }
 
-        var verification = await userManager.ConfirmEmailAsync(user, utf8Token);
+        var verification = await userManager.ConfirmEmailAsync(user, cleanedToken);
 
         if (!verification.Succeeded)
         {
-            logger.LogError("Email verification failed for user with ID: {UserId}. Errors: {Errors}", cmd.UserId, verification.Errors);
+            var errors = string.Join("; ", verification.Errors.Select(e => e.Description));
+            logger.LogError("Email verification failed for user with ID: {UserId}. Errors: {@Errors}", cmd.UserId, errors);
             return false;
         }
 
         logger.LogInformation("Email successfully verified for user with ID: {UserId}", cmd.UserId);
 
         return true;
+    }
+
+    private static bool TryBase64UrlDecode(string token, out string result)
+    {
+        result = null!;
+
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            return false;
+        }
+
+        try
+        {
+            byte[] decodedBytes = WebEncoders.Base64UrlDecode(token);
+            result = Encoding.UTF8.GetString(decodedBytes);
+            return true;
+        }
+        catch (FormatException)
+        {
+            result = string.Empty;
+            return false;
+        }
     }
 }
