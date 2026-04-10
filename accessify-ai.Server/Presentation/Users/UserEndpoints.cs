@@ -150,7 +150,7 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Accepted("If an account with that email exists, a password reset link has been sent.");
             });
 
-            group.MapPost("/reset-password", async Task<Results<BadRequest<string>, Ok<string>>> (ResetPasswordRequest req, IMessageBus bus, ClaimsPrincipal user, CancellationToken ct) =>
+            group.MapPost("/reset-password", async Task<Results<BadRequest<string>, Ok<string>>> (ResetPasswordRequest req, IMessageBus bus, CancellationToken ct) =>
             {
                 var resetPassword = new ResetPasswordCommand
                 (
@@ -173,7 +173,7 @@ namespace accessify_ai.Server.Presentation.Users
                 }
 
                 return TypedResults.Ok("Password reset successfully.");
-            }).RequireAuthorization();
+            });
         }
     }
 }
