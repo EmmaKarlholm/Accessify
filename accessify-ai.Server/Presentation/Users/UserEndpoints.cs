@@ -138,8 +138,15 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Ok();
             }).RequireAuthorization();
 
-            group.MapPost("/forgot-password", async Task<Accepted> (ForgotPasswordRequest req, IMessageBus bus, CancellationToken ct) =>
+            group.MapPost("/forgot-password", async Task<Results<ValidationProblem, Accepted>> (ForgotPasswordRequest req, IMessageBus bus, IValidator<ForgotPasswordRequest> validator, CancellationToken ct) =>
             {
+                var validationResult = await validator.ValidateAsync(req, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
+
                 var resetPassword = new ForgotPasswordCommand
                    (
                         req.Email
@@ -150,8 +157,15 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Accepted("If an account with that email exists, a password reset link has been sent.");
             });
 
-            group.MapPost("/reset-password", async Task<Results<BadRequest<string>, Ok<string>>> (ResetPasswordRequest req, IMessageBus bus, CancellationToken ct) =>
+            group.MapPost("/reset-password", async Task<Results<ValidationProblem, BadRequest<string>, Ok<string>>> (ResetPasswordRequest req, IMessageBus bus, IValidator<ResetPasswordRequest> validator, CancellationToken ct) =>
             {
+                var validationResult = await validator.ValidateAsync(req, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
+
                 var resetPassword = new ResetPasswordCommand
                 (
                     req.UserId,
