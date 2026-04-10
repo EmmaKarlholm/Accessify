@@ -10,6 +10,7 @@ namespace accessify_ai.Server.Presentation.Users
 {
     public static class UserEndpoints
     {
+        private sealed class LoginEndpoint;
         public static void MapUserEndpoints(this IEndpointRouteBuilder app)
         {
             var group = app.MapGroup("/api/users").WithTags("Users");
@@ -64,6 +65,7 @@ namespace accessify_ai.Server.Presentation.Users
                         LoginUserRequest request,
                         IValidator<LoginUserRequest> validator,
                         IMessageBus bus,
+                        ILogger<LoginEndpoint> logger,
                         CancellationToken ct
                     ) =>
                 {
@@ -71,6 +73,7 @@ namespace accessify_ai.Server.Presentation.Users
 
                     if (!validationResult.IsValid)
                     {
+                        logger.LogWarning("Login validation failed for {Username}", request.username ?? "missing username");
                         return TypedResults.ValidationProblem(validationResult.ToDictionary());
                     }
 
@@ -83,9 +86,11 @@ namespace accessify_ai.Server.Presentation.Users
 
                     if (result.SignInResult?.Succeeded != true)
                     {
+                        logger.LogWarning("Unauthorized login attempt for {Username}", cmd.username);
                         return TypedResults.Unauthorized();
                     }
 
+                    logger.LogInformation("User {Username} logged in successfully", cmd.username);
                     return TypedResults.Ok(result.UserResponse);
                 }
             );
