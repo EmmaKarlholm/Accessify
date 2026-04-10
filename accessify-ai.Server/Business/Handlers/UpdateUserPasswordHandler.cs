@@ -13,13 +13,13 @@ public static class UpdateUserPasswordHandler
         var user = await userManager.FindByIdAsync(cmd.UserId);
 
         if (user is null)
-            return new UpdateUserResponse(null, null);
+            return new UpdateUserResponse(false, null);
 
         var result = await userManager.ChangePasswordAsync(user, cmd.CurrentPassword, cmd.NewPassword);
 
         if (!result.Succeeded)
         {
-            return new UpdateUserResponse(null, result.Errors.ToList());
+            return new UpdateUserResponse(result.Succeeded, result.Errors.ToList());
         }
 
         var userResponse = new UserResponse
@@ -30,6 +30,6 @@ public static class UpdateUserPasswordHandler
             user.Email!
         );
 
-        return new UpdateUserResponse(userResponse, null);
+        return new UpdateUserResponse(result.Succeeded, result.Errors.ToList());
     }
 }

@@ -13,13 +13,13 @@ public static class UpdateUserUsernameHandler
         var user = await userManager.FindByIdAsync(cmd.UserId);
 
         if (user is null)
-            return new UpdateUserResponse(null, null);
+            return new UpdateUserResponse(false, null);
 
         var result = await userManager.SetUserNameAsync(user, cmd.Username);
 
         if (!result.Succeeded)
         {
-            return new UpdateUserResponse(null, result.Errors.ToList());
+            return new UpdateUserResponse(result.Succeeded, result.Errors.ToList());
         }
 
         var userResponse = new UserResponse
@@ -30,6 +30,6 @@ public static class UpdateUserUsernameHandler
             user.Email!
         );
 
-        return new UpdateUserResponse(userResponse, null);
+        return new UpdateUserResponse(result.Succeeded, result.Errors.ToList());
     }
 }
