@@ -4,7 +4,6 @@ using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.EmailDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
 using accessify_ai.Server.Domain.Entities;
-using accessify_ai.Server.Domain.ValueObjects;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
@@ -60,10 +59,8 @@ namespace accessify_ai.Server.Presentation.Users
                     {
                         var welcomeMail = new SendEmailCommand
                         (
-                            new Email(result.UserResponse.Email, "", ""),
                             result.UserResponse.Id,
-                            result.Token,
-                            isWelcomeEmail: true
+                            result.Token
                         );
 
                         await bus.PublishAsync(welcomeMail);
