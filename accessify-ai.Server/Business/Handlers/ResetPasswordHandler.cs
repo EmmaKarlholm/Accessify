@@ -1,15 +1,13 @@
-﻿using accessify_ai.Infrastructure.Data.Interfaces;
-using accessify_ai.Server.Domain.Commands.UserCommands;
+﻿using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Domain.Utilities;
-using accessify_ai.Server.Infrastructure.Data.Interfaces;
 using Microsoft.AspNetCore.Identity;
 
 namespace accessify_ai.Server.Business.Handlers
 {
     public class ResetPasswordHandler
     {
-        public async Task<bool> HandleAsync(ResetPasswordCommand cmd, IUserRepository _userRepository, ILogger<ResetPasswordHandler> logger, UserManager<User> _userManager, IEmailService _emailService, CancellationToken ct)
+        public async Task<bool> HandleAsync(ResetPasswordCommand cmd, ILogger<ResetPasswordHandler> logger, UserManager<User> _userManager, CancellationToken ct)
         {
             User? user = await _userManager.FindByIdAsync(cmd.UserId);
 
