@@ -1,5 +1,5 @@
-using accessify_ai.Server.Domain.Commands.UserCommands;
-using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Domain.Commands.WebsiteCommands;
+using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Domain.Utilities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;

@@ -1,4 +1,4 @@
-using accessify_ai.Server.Domain.Commands.UserCommands;
+using accessify_ai.Server.Domain.Commands.WebsiteCommands;
 using accessify_ai.Server.Domain.Utilities;
 using FluentValidation;
 
