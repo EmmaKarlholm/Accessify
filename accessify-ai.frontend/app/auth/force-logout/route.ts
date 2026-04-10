@@ -3,7 +3,7 @@ import { redirect } from "next/navigation"
 import { NextRequest } from "next/server"
 
 export async function GET(request: NextRequest) {
-  // Make sure this request is made from our client side, that it has a referer.
+  // Make sure this request is made from same origin and has correct reason, to avoid CSRF and unwanted logouts
   const headersList = await headers()
   const fetchSite = headersList.get("sec-fetch-site")
   const reason = request.nextUrl.searchParams.get("reason")
