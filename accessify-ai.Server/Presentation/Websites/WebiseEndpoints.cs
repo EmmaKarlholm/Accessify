@@ -1,6 +1,6 @@
 using System.Security.Claims;
-using accessify_ai.Server.Domain.Commands.UserCommands;
-using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Domain.Commands.WebsiteCommands;
+using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Wolverine;
@@ -49,6 +49,21 @@ namespace accessify_ai.Server.Presentation.Websites
 
                     return TypedResults.Created($"/api/users/websites/{result.siteId}", result);
                 }).RequireAuthorization();
+
+            group.MapGet("/", async (
+                IMessageBus bus,
+                ClaimsPrincipal loggedInUser,
+                CancellationToken ct
+            ) =>
+            {
+                var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                var cmd = new GetWebsitesCommand(currentUserId!);
+
+                var result = await bus.InvokeAsync<List<GetWebsitesResponse>>(cmd, ct);
+
+                return Results.Ok(result);
+            });
         }
     }
 }
