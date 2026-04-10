@@ -15,6 +15,8 @@ public static class UpdateUserEmailHandler
         if (user is null)
             return new UpdateUserResponse(false, null);
 
+        // TODO: Update this to ChangeEmailAsync() and implement GenerateChangeEmailTokenAsync() that is sent to new email
+        // with our email service. See Microsoft documentation for more information.
         var result = await userManager.SetEmailAsync(user, cmd.Email);
 
         if (!result.Succeeded)
