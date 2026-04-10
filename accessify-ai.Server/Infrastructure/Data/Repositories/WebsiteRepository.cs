@@ -23,6 +23,11 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
 
         }
 
+        public async Task<List<Website>> GetUserWebsites(string userId)
+        {
+            return await _dbContext.Websites.Where(w => w.UserId == userId).ToListAsync();
+        }
+
         public Task<bool> ExistsForUserByBaseUrl(string userId, string baseUrl, CancellationToken ct = default)
         {
             return _dbContext.Websites.AnyAsync(
