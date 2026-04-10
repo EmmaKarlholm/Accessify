@@ -57,7 +57,7 @@ namespace accessify_ai.Server.Presentation.Users
 
                     if (!string.IsNullOrEmpty(result.Token))
                     {
-                        var welcomeMail = new EmailCommand
+                        var welcomeMail = new VerifyEmailCommand
                         (
                             result.UserResponse.Id,
                             result.Token
@@ -118,7 +118,7 @@ namespace accessify_ai.Server.Presentation.Users
                         IMessageBus bus
                     ) =>
                 {
-                    var cmd = new EmailCommand(
+                    var cmd = new ReceiveEmailVerificationCommand(
                         request.UserId,
                         request.Token
                     );

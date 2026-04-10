@@ -17,7 +17,7 @@ public class ReceiveEmailVerificationHandler
 {
     public static async Task<bool> HandleAsync
         (
-            EmailCommand cmd,
+            ReceiveEmailVerificationCommand cmd,
             UserManager<User> userManager,
             ILogger<ReceiveEmailVerificationHandler> logger
         )
