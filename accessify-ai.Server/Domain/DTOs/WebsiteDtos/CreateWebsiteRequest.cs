@@ -1,4 +1,4 @@
-namespace accessify_ai.Server.Domain.DTOs.UserDtos
+namespace accessify_ai.Server.Domain.DTOs.WebsiteDtos
 {
     public record CreateWebsiteRequest
     (
