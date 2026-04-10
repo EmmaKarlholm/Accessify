@@ -365,9 +365,20 @@ namespace accessifyai.Server.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("SequenceId"));
 
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
                     b.HasIndex("SequenceId");
+
+                    b.HasIndex("UserId", "BaseUrl")
+                        .IsUnique();
 
                     b.ToTable("Websites");
                 });
@@ -442,9 +453,22 @@ namespace accessifyai.Server.Migrations
                     b.Navigation("Website");
                 });
 
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Website", b =>
+                {
+                    b.HasOne("accessify_ai.Server.Domain.Entities.User", "User")
+                        .WithMany("Websites")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.User", b =>
                 {
                     b.Navigation("Scans");
+
+                    b.Navigation("Websites");
                 });
 
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Website", b =>

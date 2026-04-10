@@ -5,6 +5,7 @@ namespace accessify_ai.Server.Presentation.Validators
 {
     public class CreateUserRequestValidator : AbstractValidator<CreateUserRequest>
     {
+        // TODO: Validators should NOT be in presentation layer. It belongs to business layer.
         public CreateUserRequestValidator()
         {
             RuleFor(u => u.username)

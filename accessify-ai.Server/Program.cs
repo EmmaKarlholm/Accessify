@@ -17,6 +17,8 @@ using accessify_ai.Infrastructure.Data.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using Microsoft.CodeAnalysis.Options;
+using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using accessify_ai.Server.Infrastructure.Data.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -118,6 +120,7 @@ builder.Host.UseWolverine(opts =>
 // Scoped services
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IWebsiteRepository, WebsiteRepository>();
 
 var app = builder.Build();
 
