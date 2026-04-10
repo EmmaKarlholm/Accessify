@@ -6,11 +6,19 @@ using MimeKit;
 
 namespace accessify_ai.Server.Infrastructure.Services;
 
+/// <summary>
+/// Used for sending emails to users
+/// </summary>
 public class EmailService(IConfiguration config, ILogger<EmailService> logger) : IEmailService
 {
     private ILogger<EmailService> _logger = logger;
     private IConfiguration _config = config;
 
+    /// <summary>
+    /// Sends an email to the user with the specified subject and template
+    /// </summary>
+    /// <param name="email">Email object used to structure your email</param>
+    /// <returns></returns>
     public async Task SendEmailAsync(Email email)
     {
         string? uriString = _config["MAILPIT_URI"];
