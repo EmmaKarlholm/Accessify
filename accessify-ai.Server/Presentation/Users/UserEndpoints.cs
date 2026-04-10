@@ -75,8 +75,7 @@ namespace accessify_ai.Server.Presentation.Users
 
             group.MapPost(
                 "/login",
-                async Task<
-                    Results<ValidationProblem, UnauthorizedHttpResult, StatusCodeHttpResult, BadRequest<string>, Ok<UserResponse>>>
+                async Task<Results<ValidationProblem, UnauthorizedHttpResult, StatusCodeHttpResult, BadRequest<string>, Ok<UserResponse>>>
                     (
                         LoginUserRequest request,
                         IValidator<LoginUserRequest> validator,
@@ -113,8 +112,7 @@ namespace accessify_ai.Server.Presentation.Users
 
             group.MapPost(
                 "/verify-email",
-                async Task
-                    <Results<Ok<string>, BadRequest<string>>>
+                async Task<Results<Ok<string>, BadRequest<string>>>
                     (
                         ConfirmEmailRequest request,
                         IMessageBus bus
