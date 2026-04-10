@@ -1,6 +1,5 @@
 using accessify_ai.Server.Domain.Commands.EmailCommands;
 using System.Security.Claims;
-using accessify_ai.Server.Domain.Commands.EmailCommands;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.EmailDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
@@ -61,8 +60,8 @@ namespace accessify_ai.Server.Presentation.Users
                     {
                         var welcomeMail = new SendEmailCommand
                         (
-                            new Email(result.UserResponse.email, "", ""),
-                            result.UserResponse.id,
+                            new Email(result.UserResponse.Email, "", ""),
+                            result.UserResponse.Id,
                             result.Token,
                             isWelcomeEmail: true
                         );
