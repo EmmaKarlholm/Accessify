@@ -11,11 +11,13 @@ namespace accessify_ai.Server.Presentation.Websites
     {
         public static void MapWebsiteEndpoints(this IEndpointRouteBuilder app)
         {
-            var group = app.MapGroup("/api/websites").WithTags("Websites");
+            var group = app.MapGroup("/api/websites")
+                .WithTags("Websites")
+                .RequireAuthorization();
 
             group.MapPost(
                 "/",
-                async Task<Results<ValidationProblem, Conflict<string>, Created<CreateWebsiteResponse>>>
+                async Task<Results<UnauthorizedHttpResult, ValidationProblem, Conflict<string>, Created<CreateWebsiteResponse>>>
                     (
                         CreateWebsiteRequest req,
                         IMessageBus bus,
@@ -26,11 +28,14 @@ namespace accessify_ai.Server.Presentation.Websites
                 {
                     var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
 
+                    if (currentUserId is null)
+                        return TypedResults.Unauthorized();
+
                     var newWebsite = new CreateWebsiteCommand
                     (
                         req.Title,
                         req.BaseURL,
-                        currentUserId!
+                        currentUserId
                     );
 
                     var validationResult = await validator.ValidateAsync(newWebsite, ct);
@@ -48,9 +53,9 @@ namespace accessify_ai.Server.Presentation.Websites
                     }
 
                     return TypedResults.Created($"/api/users/websites/{result.siteId}", result);
-                }).RequireAuthorization();
+                });
 
-            group.MapGet("/", async (
+            group.MapGet("/", async Task<Results<UnauthorizedHttpResult, Ok<List<GetWebsitesResponse>>>> (
                 IMessageBus bus,
                 ClaimsPrincipal loggedInUser,
                 CancellationToken ct
@@ -58,11 +63,14 @@ namespace accessify_ai.Server.Presentation.Websites
             {
                 var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
 
-                var cmd = new GetWebsitesCommand(currentUserId!);
+                if (currentUserId is null)
+                    return TypedResults.Unauthorized();
+
+                var cmd = new GetWebsitesCommand(currentUserId);
 
                 var result = await bus.InvokeAsync<List<GetWebsitesResponse>>(cmd, ct);
 
-                return Results.Ok(result);
+                return TypedResults.Ok(result);
             });
         }
     }
