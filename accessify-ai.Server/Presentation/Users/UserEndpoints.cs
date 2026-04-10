@@ -133,12 +133,12 @@ namespace accessify_ai.Server.Presentation.Users
                 }
             );
 
-            group.MapGet("/me", (ClaimsPrincipal user) =>
+            group.MapGet("/me", async Task<Ok> (ClaimsPrincipal user) =>
             {
-                return Results.Ok();
+                return TypedResults.Ok();
             }).RequireAuthorization();
 
-            group.MapPost("/forgot-password", async (ForgotPasswordRequest req, IMessageBus bus, CancellationToken ct) =>
+            group.MapPost("/forgot-password", async Task<Accepted> (ForgotPasswordRequest req, IMessageBus bus, CancellationToken ct) =>
             {
                 var resetPassword = new ForgotPasswordCommand
                    (
@@ -147,16 +147,32 @@ namespace accessify_ai.Server.Presentation.Users
 
                 await bus.SendAsync(resetPassword);
 
-                return Results.Accepted();
+                return TypedResults.Accepted("If an account with that email exists, a password reset link has been sent.");
             });
-            group.MapPost("/reset-password", (ResetPasswordRequest req, IMessageBus bus, ClaimsPrincipal user) =>
+
+            group.MapPost("/reset-password", async Task<Results<BadRequest<string>, Ok<string>>> (ResetPasswordRequest req, IMessageBus bus, ClaimsPrincipal user, CancellationToken ct) =>
             {
                 var resetPassword = new ResetPasswordCommand
                 (
-                    user.FindFirstValue(ClaimTypes.NameIdentifier)!,
-                    req.NewPassword
+                    req.UserId,
+                    req.OldPassword,
+                    req.NewPassword,
+                    req.PasswordResetToken
                 );
-                return Results.Ok();
+
+                var result = await bus.InvokeAsync<ResetPasswordResult>(resetPassword, ct);
+
+                if (!result.CorrectPassword)
+                {
+                    return TypedResults.BadRequest("The old password is incorrect.");
+                }
+
+                if (!result.PasswordResetSuccessful)
+                {
+                    return TypedResults.BadRequest("Password reset failed. Please ensure the token is correct and try again.");
+                }
+
+                return TypedResults.Ok("Password reset successfully.");
             }).RequireAuthorization();
         }
     }
