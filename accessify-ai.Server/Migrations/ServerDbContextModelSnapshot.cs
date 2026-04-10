@@ -377,6 +377,9 @@ namespace accessifyai.Server.Migrations
 
                     b.HasIndex("SequenceId");
 
+                    b.HasIndex("UserId", "BaseUrl")
+                        .IsUnique();
+
                     b.HasIndex("UserId");
 
                     b.ToTable("Websites");

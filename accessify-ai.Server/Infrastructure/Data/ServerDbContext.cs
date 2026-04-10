@@ -34,6 +34,10 @@ namespace accessify_ai.Infrastructure.Data
                     .HasIndex(e => e.SequenceId);
 
                 builder
+                    .HasIndex(e => new { e.UserId, e.BaseUrl })
+                    .IsUnique();
+
+                builder
                     .HasOne(w => w.User)
                     .WithMany(u => u.Websites)
                     .HasForeignKey(w => w.UserId)

@@ -4,6 +4,7 @@ using accessify_ai.Infrastructure.Data.Repositories;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using accessify_ai.Server.Infrastructure.Data.Repositories;
 using accessify_ai.Server.Infrastructure.Services;
 using accessify_ai.Server.Presentation.Users;
 using accessify_ai.Server.Presentation.Validators;
@@ -120,6 +121,7 @@ builder.Host.UseWolverine(opts =>
 // Scoped services
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IWebsiteRepository, WebsiteRepository>();
 
 // Singleton services
 
