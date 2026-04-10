@@ -9,7 +9,12 @@ namespace accessify_ai.Server.Business.Handlers
     public static class CreateUserHandler
     {
 
-        public static async Task<CreateUserResult> HandleAsync(CreateUserCommand cmd, IUserRepository _userRepository, SignInManager<User> _signInManager, CancellationToken ct)
+        public static async Task<CreateUserResult> HandleAsync(
+            CreateUserCommand cmd,
+            IUserRepository _userRepository,
+            SignInManager<User> _signInManager,
+            CancellationToken ct,
+            UserManager<User> _userManager)
         {
             var newUser = new User
             {
@@ -25,6 +30,8 @@ namespace accessify_ai.Server.Business.Handlers
                 return new CreateUserResult(null, null, result.Errors.ToList());
             }
 
+            var token = await _userManager.GenerateEmailConfirmationTokenAsync(newUser);
+
             var signInResult = await _signInManager.PasswordSignInAsync(newUser.UserName, cmd.password, true, false);
 
             var userResponse = new UserResponse
@@ -35,7 +42,7 @@ namespace accessify_ai.Server.Business.Handlers
                 newUser.Email
             );
 
-            return new CreateUserResult(userResponse, signInResult, result.Errors.ToList());
+            return new CreateUserResult(userResponse, signInResult, result.Errors.ToList(), token);
         }
     }
 }
