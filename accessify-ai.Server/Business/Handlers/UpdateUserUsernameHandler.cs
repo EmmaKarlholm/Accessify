@@ -1,19 +1,21 @@
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 
 namespace accessify_ai.Server.Domain.Handlers;
 
 public static class UpdateUserUsernameHandler
 {
-    public static async Task<UpdateUserResponse> HandleAsync(UpdateUserUsernameCommand cmd, IUserRepository userRepository)
+    public static async Task<UpdateUserResponse> HandleAsync(UpdateUserUsernameCommand cmd, UserManager<User> userManager)
     {
-        var user = await userRepository.GetUserById(cmd.UserId);
+        var user = await userManager.FindByIdAsync(cmd.UserId);
 
         if (user is null)
             return new UpdateUserResponse(null, null);
 
-        var result = await userRepository.UpdateUserUsername(user, cmd.Username);
+        var result = await userManager.SetUserNameAsync(user, cmd.Username);
 
         if (!result.Succeeded)
         {
