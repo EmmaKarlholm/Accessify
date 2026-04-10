@@ -10,18 +10,13 @@ namespace accessifyai.Server.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropIndex(
-                name: "IX_Websites_UserId",
-                table: "Websites");
+            migrationBuilder.Sql("DROP INDEX IF EXISTS \"IX_Websites_UserId\";");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.CreateIndex(
-                name: "IX_Websites_UserId",
-                table: "Websites",
-                column: "UserId");
+            migrationBuilder.Sql("CREATE INDEX IF NOT EXISTS \"IX_Websites_UserId\" ON \"Websites\" (\"UserId\");");
         }
     }
 }
