@@ -136,6 +136,27 @@ namespace accessify_ai.Server.Presentation.Users
             {
                 return Results.Ok();
             }).RequireAuthorization();
+
+            group.MapGet("/forgot-password", async (ForgotPasswordRequest req, IMessageBus bus, CancellationToken ct) =>
+            {
+                var resetPassword = new ForgotPasswordCommand
+                   (
+                        req.Email
+                   );
+
+                await bus.SendAsync(resetPassword);
+
+                return Results.Accepted();
+            });
+            group.MapGet("/reset-password", (ResetPasswordRequest req, IMessageBus bus, ClaimsPrincipal user) =>
+            {
+                var resetPassword = new ResetPasswordCommand
+                (
+                    user.FindFirstValue(ClaimTypes.NameIdentifier)!,
+                    req.NewPassword
+                );
+                return Results.Ok();
+            }).RequireAuthorization();
         }
     }
 }
