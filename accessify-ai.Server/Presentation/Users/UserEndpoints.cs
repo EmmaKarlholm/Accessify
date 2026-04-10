@@ -139,7 +139,7 @@ namespace accessify_ai.Server.Presentation.Users
                 return Results.Ok();
             }).RequireAuthorization();
 
-            group.MapGet("/forgot-password", async (ForgotPasswordRequest req, IMessageBus bus, CancellationToken ct) =>
+            group.MapPost("/forgot-password", async (ForgotPasswordRequest req, IMessageBus bus, CancellationToken ct) =>
             {
                 var resetPassword = new ForgotPasswordCommand
                    (
@@ -150,7 +150,7 @@ namespace accessify_ai.Server.Presentation.Users
 
                 return Results.Accepted();
             });
-            group.MapGet("/reset-password", (ResetPasswordRequest req, IMessageBus bus, ClaimsPrincipal user) =>
+            group.MapPost("/reset-password", (ResetPasswordRequest req, IMessageBus bus, ClaimsPrincipal user) =>
             {
                 var resetPassword = new ResetPasswordCommand
                 (
