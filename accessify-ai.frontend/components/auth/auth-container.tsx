@@ -33,9 +33,14 @@ export default function AuthContainer() {
   }
 
   return (
-    <div className="flex min-h-svh p-6">
+    <div>
       <Dialog open>
-        <DialogContent showCloseButton={false}>{renderForm()}</DialogContent>
+        <DialogContent
+          className="md:top-1/2 md:right-10 md:left-auto md:w-full md:max-w-xl md:translate-x-0 md:-translate-y-1/2 md:px-20 md:py-10"
+          showCloseButton={false}
+        >
+          {renderForm()}
+        </DialogContent>
       </Dialog>
     </div>
   )

@@ -12,12 +12,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import {
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "../ui/dialog"
+import { DialogHeader, DialogTitle } from "../ui/dialog"
 import { forgotPasswordAction } from "@/app/actions/forgot-password"
 import { ArrowLeft } from "lucide-react"
 

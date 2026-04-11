@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "../ui/checkbox"
-import { DialogFooter, DialogHeader, DialogTitle } from "../ui/dialog"
+import { DialogHeader, DialogTitle } from "../ui/dialog"
 import { CreateUserRequest } from "@/lib/api/generated/models"
 import { registrationAction } from "@/app/actions/auth"
 import { toast } from "sonner"
