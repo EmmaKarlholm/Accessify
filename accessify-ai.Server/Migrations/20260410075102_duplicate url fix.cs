@@ -5,7 +5,7 @@
 namespace accessifyai.Server.Migrations
 {
     /// <inheritdoc />
-    public partial class duplicateurlfix : Migration
+    public partial class DuplicateUrlFix : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

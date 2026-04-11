@@ -57,13 +57,12 @@ namespace accessify_ai.Server.Presentation.Users
 
                     if (!string.IsNullOrEmpty(result.Token))
                     {
-                        var welcomeMail = new VerifyEmailCommand
+                        var verifyEmailCommand = new VerifyEmailCommand
                         (
-                            result.UserResponse.Id,
-                            result.Token
+                            result.UserResponse.Id
                         );
 
-                        await bus.PublishAsync(welcomeMail);
+                        await bus.PublishAsync(verifyEmailCommand);
                     }
 
                     return TypedResults.Created(
@@ -134,10 +133,55 @@ namespace accessify_ai.Server.Presentation.Users
                 }
             );
 
-            group.MapGet("/me", (ClaimsPrincipal user) =>
+            group.MapGet("/me", async Task<Ok> (ClaimsPrincipal user) =>
             {
-                return Results.Ok();
+                return TypedResults.Ok();
             }).RequireAuthorization();
+
+            group.MapPost("/forgot-password", async Task<Results<ValidationProblem, Accepted>> (ForgotPasswordRequest req, IMessageBus bus, IValidator<ForgotPasswordRequest> validator, CancellationToken ct) =>
+            {
+                var validationResult = await validator.ValidateAsync(req, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
+
+                var resetPassword = new ForgotPasswordCommand
+                   (
+                        req.Email
+                   );
+
+                await bus.SendAsync(resetPassword);
+
+                return TypedResults.Accepted("If an account with that email exists, a password reset link has been sent.");
+            });
+
+            group.MapPost("/reset-password", async Task<Results<ValidationProblem, BadRequest<string>, Ok<string>>> (ResetPasswordRequest req, IMessageBus bus, IValidator<ResetPasswordRequest> validator, CancellationToken ct) =>
+            {
+                var validationResult = await validator.ValidateAsync(req, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
+
+                var resetPassword = new ResetPasswordCommand
+                (
+                    req.UserId,
+                    req.NewPassword,
+                    req.PasswordResetToken
+                );
+
+                var result = await bus.InvokeAsync<bool>(resetPassword, ct);
+
+                if (!result)
+                {
+                    return TypedResults.BadRequest("Password reset failed. Please ensure the token is correct and try again.");
+                }
+
+                return TypedResults.Ok("Password reset successfully.");
+            });
         }
     }
 }
