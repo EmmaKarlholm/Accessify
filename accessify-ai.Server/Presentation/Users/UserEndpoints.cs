@@ -169,19 +169,13 @@ namespace accessify_ai.Server.Presentation.Users
                 var resetPassword = new ResetPasswordCommand
                 (
                     req.UserId,
-                    req.OldPassword,
                     req.NewPassword,
                     req.PasswordResetToken
                 );
 
-                var result = await bus.InvokeAsync<ResetPasswordResult>(resetPassword, ct);
+                var result = await bus.InvokeAsync<bool>(resetPassword, ct);
 
-                if (!result.CorrectPassword)
-                {
-                    return TypedResults.BadRequest("The old password is incorrect.");
-                }
-
-                if (!result.PasswordResetSuccessful)
+                if (!result)
                 {
                     return TypedResults.BadRequest("Password reset failed. Please ensure the token is correct and try again.");
                 }

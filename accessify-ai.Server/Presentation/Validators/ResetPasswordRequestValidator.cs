@@ -10,9 +10,6 @@ namespace accessify_ai.Server.Presentation.Validators
             RuleFor(u => u.UserId)
                 .NotEmpty().WithMessage("User ID is required");
 
-            RuleFor(u => u.OldPassword)
-                .NotEmpty().WithMessage("Old password is required");
-
             RuleFor(u => u.NewPassword)
                 .NotEmpty().WithMessage("New password is required")
                 .MinimumLength(12).WithMessage("New password must be at least 12 characters")
