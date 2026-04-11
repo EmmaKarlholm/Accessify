@@ -22,14 +22,6 @@ public static class UpdateUserPasswordHandler
             return new UpdateUserResponse(result.Succeeded, result.Errors.ToList());
         }
 
-        var userResponse = new UserResponse
-        (
-            user.Id,
-            user.UserName!,
-            user.FullName,
-            user.Email!
-        );
-
         return new UpdateUserResponse(result.Succeeded, result.Errors.ToList());
     }
 }

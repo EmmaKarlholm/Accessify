@@ -1,14 +1,16 @@
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 
 namespace accessify_ai.Server.Domain.Handlers;
 
 public static class UpdateUserFullnameHandler
 {
-    public static async Task<(bool succeeced, string message)> HandleAsync(UpdateUserFullnameCommand cmd, IUserRepository userRepository, CancellationToken ct)
+    public static async Task<(bool succeeced, string message)> HandleAsync(UpdateUserFullnameCommand cmd, IUserRepository userRepository, UserManager<User> userManager, CancellationToken ct)
     {
-        var user = await userRepository.GetUserById(cmd.UserId);
+        var user = await userManager.FindByIdAsync(cmd.UserId);
 
         if (user is null)
             return (false, "User was not found.");
