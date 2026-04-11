@@ -197,7 +197,7 @@ namespace accessify_ai.Server.Presentation.Users
 
                 // Validate that the new email is not empty and correct format
                 var validator = new InlineValidator<UpdateUserEmailRequest>();
-                validator.RuleFor(x => x.email)
+                validator.RuleFor(x => x.Email)
                     .NotEmpty().WithMessage("Email is required")
                     .EmailAddress().WithMessage("Enter a valid e-mail");
                 var validationResult = await validator.ValidateAsync(req);
