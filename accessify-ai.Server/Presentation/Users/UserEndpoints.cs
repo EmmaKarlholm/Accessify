@@ -157,7 +157,7 @@ namespace accessify_ai.Server.Presentation.Users
                 validator.RuleFor(x => x.Email)
                     .NotEmpty().WithMessage("Email is required")
                     .EmailAddress().WithMessage("Enter a valid e-mail");
-                var validationResult = await validator.ValidateAsync(req);
+                var validationResult = await validator.ValidateAsync(req, ct);
 
                 if (!validationResult.IsValid)
                     return TypedResults.ValidationProblem(validationResult.ToDictionary());
@@ -191,12 +191,49 @@ namespace accessify_ai.Server.Presentation.Users
                 validator.RuleFor(x => x.Username)
                     .NotEmpty().WithMessage("Username is required")
                     .Length(3, 50).WithMessage("Username must be between 3 and 50 characters");
-                var validationResult = await validator.ValidateAsync(req);
+                var validationResult = await validator.ValidateAsync(req, ct);
 
                 if (!validationResult.IsValid)
                     return TypedResults.ValidationProblem(validationResult.ToDictionary());
 
                 var cmd = new UpdateUserUsernameCommand(currentUserId, req.Username);
+                var result = await bus.InvokeAsync<UpdateUserResponse>(cmd, ct);
+
+                if (!result.Succeeded && result.IdentityErrors is null)
+                    return TypedResults.Unauthorized();
+
+                if (!result.Succeeded)
+                    return TypedResults.BadRequest(result);
+
+                return TypedResults.Ok(result);
+            });
+
+            group.MapPut("/password", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
+            (
+                UpdateUserPasswordRequest req,
+                ClaimsPrincipal loggedInUser,
+                IMessageBus bus,
+                CancellationToken ct) =>
+            {
+                var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                if (currentUserId is null)
+                    return TypedResults.Unauthorized();
+
+                // Validate that the new & current password is not empty and correct format
+                var validator = new InlineValidator<UpdateUserPasswordRequest>();
+                validator.RuleFor(u => u.CurrentPassword)
+                    .NotEmpty().WithMessage("Current password is required");
+                validator.RuleFor(u => u.NewPassword)
+                    .NotEmpty().WithMessage("Password is required")
+                    .MinimumLength(12).WithMessage("Password must be at least 12 characters")
+                    .MaximumLength(100).WithMessage("Password cannot be above 100 characters");
+                var validationResult = await validator.ValidateAsync(req, ct);
+
+                if (!validationResult.IsValid)
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+
+                var cmd = new UpdateUserPasswordCommand(currentUserId, req.CurrentPassword, req.NewPassword);
                 var result = await bus.InvokeAsync<UpdateUserResponse>(cmd, ct);
 
                 if (!result.Succeeded && result.IdentityErrors is null)
