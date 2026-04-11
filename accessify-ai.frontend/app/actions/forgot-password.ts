@@ -11,8 +11,8 @@ export async function forgotPasswordAction(formData: { email: string }) {
   })
 
   if (!result.ok) {
-    return { success: false, message: result.statusText }
+    return { success: false, message: await result.text() }
   }
 
-  return { success: true, message: result.statusText }
+  return { success: true, message: await result.text() }
 }

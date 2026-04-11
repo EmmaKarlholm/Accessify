@@ -1,11 +1,11 @@
-import AuthContainer from "@/components/auth/auth-container"
+import { ResetPasswordForm } from "@/components/auth/reset-password-form"
 import React from "react"
 
-export default function Page() {
-  return (
-    <div className="flex min-h-svh p-6">
-      <h1>HELLO YOU ARE ON LOGIN PAGE</h1>
-      <AuthContainer />
-    </div>
-  )
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: { token: string; userId: string }
+}) {
+  const params = await searchParams
+  return <ResetPasswordForm token={params.token} userId={params.userId} />
 }

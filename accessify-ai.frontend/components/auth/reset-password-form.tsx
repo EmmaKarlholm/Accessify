@@ -1,0 +1,149 @@
+"use client"
+import * as React from "react"
+import * as z from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Controller, useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { Button } from "@/components/ui/button"
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog"
+import { resetPasswordAction } from "@/app/actions/reset-password"
+import { ResetPasswordRequest } from "@/lib/api/generated/models"
+import { useRouter } from "next/navigation"
+
+const formSchema = z
+  .object({
+    token: z.string(),
+    userId: z.string(),
+    password: z.string().min(12, "Password must be at least 12 characters."),
+    confirmPassword: z
+      .string()
+      .min(12, "Password must be at least 12 characters."),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    error: "Passwords do not match.",
+    path: ["confirmPassword"],
+  })
+
+type UrlParams = {
+  token: string
+  userId: string
+}
+
+export function ResetPasswordForm({ token, userId }: UrlParams) {
+  const [isLoading, setIsLoading] = React.useState(false)
+  const router = useRouter()
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      token,
+      userId,
+      password: "",
+      confirmPassword: "",
+    },
+  })
+
+  async function onSubmit(formData: z.infer<typeof formSchema>) {
+    setIsLoading(true)
+
+    const resetPasswordData: ResetPasswordRequest = {
+      userId: formData.userId,
+      newPassword: formData.password,
+      passwordResetToken: formData.token,
+    }
+
+    const result = await resetPasswordAction(resetPasswordData)
+
+    if (!result.success) {
+      form.setError("password", {
+        type: "server",
+        message: result.message,
+      })
+      setIsLoading(false)
+      return
+    }
+
+    toast.success("Password reset successful!")
+    router.push("/login")
+    router.refresh()
+    setIsLoading(false)
+  }
+
+  return (
+    <Dialog open>
+      <DialogContent
+        className="md:top-1/2 md:right-10 md:left-auto md:w-full md:max-w-xl md:translate-x-0 md:-translate-y-1/2 md:px-20 md:py-10"
+        showCloseButton={false}
+      >
+        <form id="form-reset-password" onSubmit={form.handleSubmit(onSubmit)}>
+          <DialogHeader>
+            <DialogTitle className="text-center text-3xl">
+              Reset Password
+            </DialogTitle>
+          </DialogHeader>
+          <FieldGroup className="mt-10">
+            <Controller
+              name="password"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="form-reset-pw">New Password</FieldLabel>
+                  <Input
+                    {...field}
+                    id="form-reset-pw"
+                    type="password"
+                    aria-invalid={fieldState.invalid}
+                    placeholder="Type in a secure password..."
+                    autoComplete="off"
+                    className="py-6 text-lg"
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="confirmPassword"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="form-reset-confirmpw">
+                    Repeat New Password
+                  </FieldLabel>
+                  <Input
+                    {...field}
+                    id="form-reset-confirmpw"
+                    type="password"
+                    aria-invalid={fieldState.invalid}
+                    placeholder="Repeat the new password..."
+                    autoComplete="off"
+                    className="py-6 text-lg"
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+            <Button
+              disabled={isLoading}
+              type="submit"
+              size="lg"
+              className="mx-auto mt-5 rounded-3xl px-4 py-5 text-xl"
+            >
+              Confirm New Password
+            </Button>
+          </FieldGroup>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
