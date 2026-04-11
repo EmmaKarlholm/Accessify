@@ -8,12 +8,12 @@ namespace accessify_ai.Server.Domain.Handlers;
 
 public static class UpdateUserFullnameHandler
 {
-    public static async Task<(bool succeeced, string message)> HandleAsync(UpdateUserFullnameCommand cmd, IUserRepository userRepository, UserManager<User> userManager, CancellationToken ct)
+    public static async Task<UpdateUserFullnameResponse> HandleAsync(UpdateUserFullnameCommand cmd, IUserRepository userRepository, UserManager<User> userManager, CancellationToken ct)
     {
         var user = await userManager.FindByIdAsync(cmd.UserId);
 
         if (user is null)
-            return (false, "User was not found.");
+            return new UpdateUserFullnameResponse(false, "User was not found.");
 
         user.FullName = cmd.Fullname;
 
@@ -21,9 +21,9 @@ public static class UpdateUserFullnameHandler
 
         if (result is null)
         {
-            return (false, "Updating full name failed.");
+            return new UpdateUserFullnameResponse(false, "Updating full name failed.");
         }
 
-        return (true, "Updating full name suceeded");
+        return new UpdateUserFullnameResponse(true, "Updating full name suceeded");
     }
 }

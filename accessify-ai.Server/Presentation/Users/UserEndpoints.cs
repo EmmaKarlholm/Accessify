@@ -287,6 +287,38 @@ namespace accessify_ai.Server.Presentation.Users
 
                 return TypedResults.Ok(result);
             });
+
+            group.MapPut("/fullname", async Task<Results<Ok<UpdateUserFullnameResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserFullnameResponse>>>
+            (
+                UpdateUserFullnameRequest req,
+                ClaimsPrincipal loggedInUser,
+                IMessageBus bus,
+                CancellationToken ct) =>
+            {
+                var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                if (currentUserId is null)
+                    return TypedResults.Unauthorized();
+
+                // Validate that the fullname is not empty and correct format
+                var validator = new InlineValidator<UpdateUserFullnameRequest>();
+                validator.RuleFor(u => u.Fullname)
+                    .NotEmpty().WithMessage("Full name is required")
+                    .Length(1, 100).WithMessage("Name must be between 1 and 100 characters");
+
+                var validationResult = await validator.ValidateAsync(req, ct);
+
+                if (!validationResult.IsValid)
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+
+                var cmd = new UpdateUserFullnameCommand(currentUserId, req.Fullname);
+                var result = await bus.InvokeAsync<UpdateUserFullnameResponse>(cmd, ct);
+
+                if (!result.Succeeded)
+                    return TypedResults.BadRequest(result);
+
+                return TypedResults.Ok(result);
+            });
         }
     }
 }
