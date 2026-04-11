@@ -14,7 +14,7 @@ namespace accessify_ai.Server.Business.Handlers
 
             if (user == null)
             {
-                logger.LogError("User does not exist with the ID: {UserId}", cmd.UserId);
+                logger.LogWarning("User does not exist with the ID: {UserId}", cmd.UserId);
                 return false;
             }
 
