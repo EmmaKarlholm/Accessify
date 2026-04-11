@@ -58,12 +58,14 @@ export function ForgotPasswordForm({ switchToRegisterAction }: LoginFormProps) {
         <Button
           onClick={switchToRegisterAction}
           variant="link"
-          size="icon"
-          className="absolute top-1 left-0 cursor-pointer rounded-2xl hover:bg-info-shade-500"
+          size="sm"
+          className="absolute top-5 left-5 cursor-pointer hover:bg-info-shade-500"
         >
-          <ArrowLeft />
+          <div className="flex flex-row items-center">
+            <ArrowLeft /> Sign In
+          </div>
         </Button>
-        <DialogTitle className="text-center text-3xl">
+        <DialogTitle className="mt-15 text-center text-3xl">
           Reset Password
         </DialogTitle>
       </DialogHeader>
