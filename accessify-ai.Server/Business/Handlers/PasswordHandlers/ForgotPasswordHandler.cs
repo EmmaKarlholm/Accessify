@@ -11,9 +11,9 @@ using Microsoft.AspNetCore.WebUtilities;
 
 namespace accessify_ai.Server.Business.Handlers
 {
-    public static class ForgotPasswordHandler
+    public class ForgotPasswordHandler
     {
-        public static async Task HandleAsync(ForgotPasswordCommand cmd, UserManager<User> _userManager, IEmailService _emailService, ILogger _logger, IConfiguration _config)
+        public static async Task HandleAsync(ForgotPasswordCommand cmd, UserManager<User> _userManager, IEmailService _emailService, ILogger<ForgotPasswordHandler> _logger, IConfiguration _config)
         {
             // Check so that the email is associated to a real user
             var user = await _userManager.FindByEmailAsync(cmd.Email);
