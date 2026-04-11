@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Text;
 using Wolverine;
+using System.ComponentModel.DataAnnotations;
 
 namespace accessify_ai.Server.Presentation.Users
 {
@@ -181,6 +182,37 @@ namespace accessify_ai.Server.Presentation.Users
                 }
 
                 return TypedResults.Ok("Password reset successfully.");
+            });
+            group.MapPut("/email", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
+            (
+                UpdateUserEmailRequest req,
+                ClaimsPrincipal loggedInUser,
+                IMessageBus bus,
+                CancellationToken ct) =>
+            {
+                var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                if (currentUserId is null)
+                    return TypedResults.Unauthorized();
+
+                // Validate that the new email is not empty and correct format
+                var validator = new InlineValidator<UpdateUserEmailRequest>();
+                validator.RuleFor(x => x.email).NotEmpty().EmailAddress();
+                var validationResult = await validator.ValidateAsync(req);
+
+                if (!validationResult.IsValid)
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+
+                var cmd = new UpdateUserEmailCommand(currentUserId, req.email);
+                var result = await bus.InvokeAsync<UpdateUserResponse>(cmd, ct);
+
+                if (!result.Succeeded && result.IdentityErrors is null)
+                    return TypedResults.Unauthorized();
+
+                if (!result.Succeeded)
+                    return TypedResults.BadRequest(result);
+
+                return TypedResults.Ok(result);
             });
         }
     }
