@@ -48,10 +48,14 @@ export function CreateWebsiteForm({
     const result = await CreateWebsiteAction(formData)
 
     if (result && !result.success) {
-      form.setError("BaseURL", {
-        type: "server",
-        message: result.message,
-      })
+      if (result.type === "RATE_LIMIT") {
+        toast.error(result.message)
+      } else {
+        form.setError("BaseURL", {
+          type: "server",
+          message: result.message,
+        })
+      }
 
       setIsLoading(false)
 
