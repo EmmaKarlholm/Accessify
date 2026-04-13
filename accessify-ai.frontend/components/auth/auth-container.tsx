@@ -1,39 +1,47 @@
 "use client"
 import { LoginForm } from "@/components/auth/login-form"
 import { RegistrationForm } from "./registration-form"
-import { Button } from "@/components/ui/button"
 import React from "react"
+import { Dialog, DialogContent } from "../ui/dialog"
+import { ForgotPasswordForm } from "./forgot-password-form"
 
-type AuthForm = "login" | "register"
+type AuthForm = "login" | "register" | "forgot-password"
 
 export default function AuthContainer() {
-  const [isLoginDialogOpen, setIsLoginDialogOpen] = React.useState(false)
-  const [isRegistrationDialogOpen, setIsRegistrationDialogOpen] =
-    React.useState(false)
+  const [mode, setMode] = React.useState<AuthForm>("login")
 
-  const switchAuthForm = (target: AuthForm) => {
-    setIsLoginDialogOpen(target === "login")
-    setIsRegistrationDialogOpen(target === "register")
+  const renderForm = () => {
+    switch (mode) {
+      case "login":
+        return (
+          <LoginForm
+            switchToRegisterAction={() => setMode("register")}
+            switchToForgotPasswordAction={() => setMode("forgot-password")}
+          />
+        )
+
+      case "register":
+        return <RegistrationForm switchToLoginAction={() => setMode("login")} />
+      case "forgot-password":
+        return (
+          <ForgotPasswordForm
+            switchToRegisterAction={() => setMode("register")}
+            switchToLoginAction={() => setMode("login")}
+          />
+        )
+    }
   }
 
   return (
-    <div className="flex min-h-svh p-6">
-      <Button onClick={() => setIsLoginDialogOpen(true)}>Login</Button>
-      <Button onClick={() => setIsRegistrationDialogOpen(true)}>
-        Register
-      </Button>
-
-      <LoginForm
-        open={isLoginDialogOpen}
-        onOpenChangeAction={setIsLoginDialogOpen}
-        onSwitchAuthFormAction={switchAuthForm}
-      />
-
-      <RegistrationForm
-        open={isRegistrationDialogOpen}
-        onOpenChangeAction={setIsRegistrationDialogOpen}
-        onSwitchAuthFormAction={switchAuthForm}
-      />
+    <div>
+      <Dialog open>
+        <DialogContent
+          className="md:top-1/2 md:right-10 md:left-auto md:w-full md:max-w-xl md:translate-x-0 md:-translate-y-1/2 md:px-20 md:py-10"
+          showCloseButton={false}
+        >
+          {renderForm()}
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
