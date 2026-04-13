@@ -27,10 +27,10 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                 return;
             }
 
-            bool passwordMatch = await userManager.CheckPasswordAsync(user!, cmd.password);
+            bool passwordMatch = await userManager.CheckPasswordAsync(user, cmd.password);
             if (!passwordMatch)
             {
-                logger.LogWarning("User {Id} failed password verification for deletion", user!.Id);
+                logger.LogWarning("User {Id} failed password verification for deletion", user.Id);
                 return;
             }
 
@@ -49,7 +49,7 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
             string linkDestination = QueryHelpers.AddQueryString(deleteEndpoint,
             [
                 new KeyValuePair<string, string?>("token", base64Token),
-                new KeyValuePair<string, string?>("userId", user!.Id)
+                new KeyValuePair<string, string?>("userId", user.Id)
             ]);
             logger.LogDebug("Delete user request token: {DeletionToken}", userToken);
 
