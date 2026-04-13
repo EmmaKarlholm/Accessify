@@ -115,9 +115,7 @@ builder.Host.UseWolverine(opts =>
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
 
     opts.UseRabbitMqUsingNamedConnection("messageBroker")
-    .AutoProvision()
-    .BindExchange("accessify.events.exchange")
-    .ToQueue("accessify_server_queue");
+        .AutoProvision();
 
     opts.ListenToRabbitQueue("accessify_server_queue");
 
