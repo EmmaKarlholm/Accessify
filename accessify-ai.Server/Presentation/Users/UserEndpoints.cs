@@ -56,15 +56,12 @@ namespace accessify_ai.Server.Presentation.Users
                     if (result.UserResponse == null)
                         return TypedResults.BadRequest("User response is null");
 
-                    if (!string.IsNullOrEmpty(result.Token))
-                    {
-                        var verifyEmailCommand = new VerifyEmailCommand
-                        (
-                            result.UserResponse.Id
-                        );
+                    var verifyEmailCommand = new VerifyEmailCommand
+                    (
+                        result.UserResponse.Id
+                    );
 
-                        await bus.PublishAsync(verifyEmailCommand);
-                    }
+                    await bus.PublishAsync(verifyEmailCommand);
 
                     return TypedResults.Created(
                         $"/api/users/{result.UserResponse.Id}",
