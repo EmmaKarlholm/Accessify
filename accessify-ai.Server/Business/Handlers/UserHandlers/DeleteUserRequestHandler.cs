@@ -27,32 +27,7 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                 return;
             }
 
-            bool foundErrorPastFrontend = false;
-
-            if (string.IsNullOrEmpty(cmd.PasswordFirstString))
-            {
-                logger.LogError("User {id} sent null or empty PasswordFirstString past frontend in DeleteUserRequestHandler.HandleAsync", user?.Id);
-                foundErrorPastFrontend = true;
-            }
-
-            if (string.IsNullOrEmpty(cmd.PasswordSecondString))
-            {
-                logger.LogError("User {id} sent null or empty PasswordSecondString past frontend in DeleteUserRequestHandler.HandleAsync", user?.Id);
-                foundErrorPastFrontend = true;
-            }
-
-            if (cmd.PasswordFirstString != cmd.PasswordSecondString)
-            {
-                logger.LogError("User {id} sent unmatching passwords past frontend in DeleteUserRequestHandler.HandleAsync", user?.Id);
-                foundErrorPastFrontend = true;
-            }
-
-            if (foundErrorPastFrontend)
-            {
-                return;
-            }
-
-            bool passwordMatch = await userManager.CheckPasswordAsync(user!, cmd.PasswordFirstString!);
+            bool passwordMatch = await userManager.CheckPasswordAsync(user!, cmd.password);
             if (!passwordMatch)
             {
                 logger.LogWarning("User {Id} failed password verification for deletion", user!.Id);
@@ -67,7 +42,7 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                 return;
             }
 
-            var userToken = await userManager.GenerateUserTokenAsync(user!, TokenOptions.DefaultProvider, "DeleteAccount");
+            var userToken = await userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultProvider, "DeleteAccount");
             string base64Token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(userToken));
             string deleteEndpoint = $"{frontendBaseURL}/delete";
             string passwordResetURL = $"{frontendBaseURL}/reset-password";
