@@ -1,0 +1,28 @@
+using accessify_ai.Server.Domain.Commands.DeleteAccountConfirmationCommands;
+using accessify_ai.Server.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
+
+namespace accessify_ai.Server.Domain.Handlers;
+
+public static class DeleteAccountConfirmHandler
+{
+    public static async Task<bool> HandleAsync(DeleteAccountConfirmCommand cmd, UserManager<User> userManager)
+    {
+        var user = await userManager.FindByIdAsync(cmd.UserId);
+        if (user is null) return false;
+
+        var isTokenValid = await userManager.VerifyUserTokenAsync
+        (
+            user,
+            TokenOptions.DefaultProvider,
+            "DeleteAccount",
+            cmd.Token
+        );
+
+        if (!isTokenValid) return false;
+
+        var result = await userManager.DeleteAsync(user);
+
+        return result.Succeeded;
+    }
+}
