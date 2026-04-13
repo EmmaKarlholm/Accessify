@@ -27,7 +27,8 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
   let response
 
   try {
-    response = await fetch(`${proxyUrl}/api/users/websites`, {
+    //todo: we decided to extract the websites from users right?
+    response = await fetch(`${proxyUrl}/api/websites`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
