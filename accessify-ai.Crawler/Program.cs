@@ -1,11 +1,61 @@
 using accessify_ai.Infrastructure.Data;
-using accessify_ai.Crawler;
 using Microsoft.EntityFrameworkCore;
+using Wolverine;
+using Wolverine.Postgresql;
+using Wolverine.EntityFrameworkCore;
+using Wolverine.RabbitMQ;
+using Wolverine.ErrorHandling;
+using Npgsql;
+using accessify_ai.Crawler;
 
 var builder = Host.CreateApplicationBuilder(args);
-builder.Services.AddHostedService<Worker>();
 
 builder.AddNpgsqlDbContext<CrawlerDbContext>("crawler-db");
 
+var crawlerDbConnectionString = builder.Configuration.GetConnectionString("crawler-db");
+
+var postgresDbString = new NpgsqlConnectionStringBuilder(crawlerDbConnectionString)
+{
+    MaxPoolSize = 30,
+    ApplicationName = "accessify-ai-crawler"
+}.ConnectionString;
+
+builder.Services.AddDbContextWithWolverineIntegration<CrawlerDbContext>(options =>
+{
+    options.UseNpgsql(postgresDbString);
+});
+
+builder.UseWolverine(opts =>
+{
+    opts.PersistMessagesWithPostgresql(postgresDbString);
+    opts.UseEntityFrameworkCoreTransactions();
+
+    opts.Policies.UseDurableInboxOnAllListeners();
+    opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
+
+    opts.UseRabbitMqUsingNamedConnection("messageBroker")
+    .AutoProvision()
+    .BindExchange("accessify.events.exchange")
+    .ToQueue("accessify_crawler_queue");
+
+    opts.ListenToRabbitQueue("accessify_crawler_queue");
+
+    opts.Policies.OnException<Npgsql.NpgsqlException>()
+        .RetryTimes(3).Then.MoveToErrorQueue();
+});
+
+// Default config for crawler. We have an identifier and make sure to not wait forever for a request.
+builder.Services.AddHttpClient<CrawlerEngine>(client =>
+{
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("AccessifyCrawler/1.0");
+    client.Timeout = TimeSpan.FromSeconds(10);
+}).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+{
+    AutomaticDecompression = System.Net.DecompressionMethods.All,
+    AllowAutoRedirect = true,
+    MaxConnectionsPerServer = 100
+});
+
 var host = builder.Build();
+
 host.Run();
