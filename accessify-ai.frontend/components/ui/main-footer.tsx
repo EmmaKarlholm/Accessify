@@ -2,18 +2,26 @@ import Link from "next/link";
 
 export default function MainFooter() {
     return (
-        <footer className="h-18 w-full flex items-center justify-between px-18 [background:#96BA85]">
-            <div className="flex gap-12">
-                <Link className="text-lg md:text-xl text-[#333333] font-medium"
-                    href={""}>
-                    About Accessify
-                </Link>
-                <Link className="text-lg md:text-xl text-[#333333] font-medium"
-                    href={""}>
-                    What is WCAG?
-                </Link>
-            </div>
-            <p className="text-lg md:text-xl text-[#333333] font-medium">Accessify &copy; 2026</p>
-        </footer>
-    );   
+      <footer className="flex h-18 w-full items-center justify-between px-18 [background:#96BA85]">
+        <div className="flex gap-12">
+          <Link
+            className="text-lg font-medium text-[#333333] md:text-xl"
+            href={""}
+          >
+            About Accessify
+          </Link>{" "}
+          {/*TODO: Add relevant links in footer*/}
+          <Link
+            className="text-lg font-medium text-[#333333] md:text-xl"
+            href={""}
+          >
+            What is WCAG?
+          </Link>{" "}
+          {/*TODO: Add relevant links in footer*/}
+        </div>
+        <p className="text-lg font-medium text-[#333333] md:text-xl">
+          Accessify &copy; 2026
+        </p>
+      </footer>
+    )   
 }
