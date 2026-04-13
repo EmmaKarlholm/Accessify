@@ -76,17 +76,23 @@ builder.Services.AddDbContextWithWolverineIntegration<CrawlerDbContext>(options 
 builder.UseWolverine(opts =>
 {
     opts.PersistMessagesWithPostgresql(postgresDbString);
-    opts.UseEntityFrameworkCoreTransactions();
+    opts.UseEntityFrameworkCoreTransactions(TransactionMiddlewareMode.Lightweight);
 
     opts.Policies.UseDurableInboxOnAllListeners();
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
 
     opts.UseRabbitMqUsingNamedConnection("messageBroker")
-    .AutoProvision()
-    .BindExchange("accessify.events.exchange")
-    .ToQueue("accessify_crawler_queue");
+        .AutoProvision();
 
-    opts.ListenToRabbitQueue("accessify_crawler_queue");
+    opts.ListenToRabbitQueue("accessify_crawler_queue")
+        .DefaultIncomingMessage<CrawlPageCommand>()
+        .MaximumParallelMessages(5);
+
+    opts.ListenToRabbitQueue("accessify_seed_queue")
+        .DefaultIncomingMessage<StartCrawlCommand>();
+
+    opts.PublishMessage<CrawlPageCommand>()
+        .ToRabbitQueue("accessify_crawler_queue");
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
@@ -95,7 +101,7 @@ builder.UseWolverine(opts =>
 // Default config for crawler. We have an identifier and make sure to not wait forever for a request.
 builder.Services.AddHttpClient<CrawlerEngine>(client =>
 {
-    client.DefaultRequestHeaders.UserAgent.ParseAdd("AccessifyCrawler/1.0");
+    client.DefaultRequestHeaders.Add("User-Agent", "AccessifyCrawler/1.0");
     client.Timeout = TimeSpan.FromSeconds(10);
 }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
 {
