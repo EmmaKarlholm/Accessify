@@ -11,8 +11,6 @@ using Microsoft.AspNetCore.WebUtilities;
 using System.Text;
 using Wolverine;
 using System.ComponentModel.DataAnnotations;
-using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountConfirmationDtos;
-using accessify_ai.Server.Domain.Commands.DeleteAccountConfirmationCommands;
 
 namespace accessify_ai.Server.Presentation.Users
 {
@@ -320,32 +318,6 @@ namespace accessify_ai.Server.Presentation.Users
                     return TypedResults.BadRequest(result);
 
                 return TypedResults.Ok(result);
-            });
-
-            group.MapDelete("/confirm", async Task<Results<Ok<string>, ValidationProblem, BadRequest<string>>>
-            (
-                [AsParameters] DeleteAccountConfirmRequest req, // Necessary let ASP.NET know to look for userId and Token in the query string, since DELETE does not have a body.
-                IValidator<DeleteAccountConfirmRequest> validator,
-                IMessageBus bus,
-                CancellationToken ct
-            ) =>
-            {
-                var validationResult = await validator.ValidateAsync(req, ct);
-
-                if (!validationResult.IsValid)
-                {
-                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
-                }
-
-                var cmd = new DeleteAccountConfirmCommand(req.UserId, req.Token);
-                var result = await bus.InvokeAsync<bool>(cmd, ct);
-
-                if (!result)
-                {
-                    return TypedResults.BadRequest("Account deletion failed. The link may be invalid or expired.");
-                }
-
-                return TypedResults.Ok("Account successfully deleted.");
             });
         }
     }
