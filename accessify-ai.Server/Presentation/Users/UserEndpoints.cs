@@ -3,14 +3,10 @@ using System.Security.Claims;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.EmailDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
-using accessify_ai.Server.Domain.Entities;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.WebUtilities;
-using System.Text;
 using Wolverine;
-using System.ComponentModel.DataAnnotations;
 using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountConfirmationDtos;
 using accessify_ai.Server.Domain.Commands.DeleteAccountConfirmationCommands;
 
