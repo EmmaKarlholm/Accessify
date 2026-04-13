@@ -23,20 +23,32 @@ export default function WebsiteCard({
     //dashboardHref,
 }: WebsiteCardProps) {
     return (
-        <Card>
-            <CardHeader>
-                <CardTitle>{title}</CardTitle>
-                <p>{baseUrl}</p>
-            </CardHeader>
+      <Card className="flex min-h-88 w-full max-w-68 flex-col rounded-xl bg-[#F1F4F9]">
+        <CardHeader className="space-y-1 pb-2">
+          <CardTitle className="line-clamp-1 text-lg text-slate-950">
+            {title}
+          </CardTitle>
+          <p className="truncate text-sm text-muted-foreground">{baseUrl}</p>
+        </CardHeader>
 
-            <CardContent>
-                <Image src={imageUrl ?? "/images/websitecard_placeholder.png"} alt="placeholder" width={150} height={60}/>
-            </CardContent>
+        <CardContent>
+          <div className="relative aspect-video w-full overflow-hidden">
+            <Image
+              fill
+              className="object-cover"
+              sizes="(max-width: 640px) 100vw, 24rem"
+              src={imageUrl ?? "/images/websitecard_placeholder.png"}
+              alt="placeholder"
+            />
+          </div>
+        </CardContent>
 
-            <CardFooter>
-                {/* TODO: Make this navigate to website dashboard*/}
-                <Button >View Dashboard</Button>
-            </CardFooter>
-        </Card>
-    );
+        <CardFooter className="mt-auto justify-end rounded-b-[inherit] bg-transparent">
+          {/* TODO: Make this navigate to website dashboard*/}
+          <Button className="w-40 rounded-2xl bg-[#424A3C] text-slate-50">
+            View Dashboard
+          </Button>
+        </CardFooter>
+      </Card>
+    )
 }
