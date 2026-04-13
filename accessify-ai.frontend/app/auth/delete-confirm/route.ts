@@ -1,4 +1,4 @@
-import { cookies } from "next/headers"
+import { cookies, headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { NextRequest, NextResponse } from "next/server"
 
@@ -6,6 +6,13 @@ export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
   const userId = searchParams.get("UserId")
   const token = searchParams.get("Token")
+
+  const headersList = await headers()
+  const fetchSite = headersList.get("sec-fetch-site")
+
+  if (fetchSite === "cross-origin") {
+    return new Response("Invalid request", { status: 400 })
+  }
 
   if (!userId || !token) {
     return new NextResponse("Invalid link: Missing user ID or token.", {
