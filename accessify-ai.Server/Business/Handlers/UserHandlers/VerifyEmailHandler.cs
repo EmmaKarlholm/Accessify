@@ -38,7 +38,7 @@ public class VerifyEmailHandler
 
         if (frontendBaseURL == null)
         {
-            logger.LogError("frontendURL / PROXY_HTTPS was null in EmailHandler.HandleAsync");
+            logger.LogError("frontendURL / PROXY_HTTPS was null in VerifyEmailHandler.HandleAsync");
             return;
         }
 
