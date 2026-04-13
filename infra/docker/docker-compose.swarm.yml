@@ -34,6 +34,7 @@ services:
       resources:
         limits:
           memory: 192M
+
   redis:
     image: redis:7-alpine
     command: redis-server --save 60 1 --loglevel warning
@@ -51,9 +52,9 @@ services:
   migration:
     image: ${CI_REGISTRY_IMAGE}/migration:${IMAGE_TAG}
     environment:
-      ConnectionStrings__accessify-db: >-
-        Host=postgres;Port=5432;Database=accessify-db;
-        Username=postgres;Password=postgres
+      ConnectionStrings__server-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=postgres
+      ConnectionStrings__crawler-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=postgres
+      ConnectionStrings__accessibility-engine-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=postgres
     networks:
       - internal
     deploy:
@@ -71,9 +72,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:5000
-      ConnectionStrings__accessify-db: >-
-        Host=postgres;Port=5432;Database=accessify-db;
-        Username=postgres;Password=postgres
+      ConnectionStrings__server-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=postgres
       ConnectionStrings__messageBroker: amqp://guest:guest@rabbitmq:5672
       ConnectionStrings__cache: redis:6379
     networks:
@@ -103,9 +102,7 @@ services:
   crawler:
     image: ${CI_REGISTRY_IMAGE}/crawler:${IMAGE_TAG}
     environment:
-      ConnectionStrings__accessify-db: >-
-        Host=postgres;Port=5432;Database=accessify-db;
-        Username=postgres;Password=postgres
+      ConnectionStrings__crawler-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=postgres
       ConnectionStrings__messageBroker: amqp://guest:guest@rabbitmq:5672
     networks:
       - internal
@@ -119,9 +116,7 @@ services:
   accessibility-engine:
     image: ${CI_REGISTRY_IMAGE}/accessibility-engine:${IMAGE_TAG}
     environment:
-      ConnectionStrings__accessify-db: >-
-        Host=postgres;Port=5432;Database=accessify-db;
-        Username=postgres;Password=postgres
+      ConnectionStrings__accessibility-engine-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=postgres
       ConnectionStrings__messageBroker: amqp://guest:guest@rabbitmq:5672
     networks:
       - internal
@@ -154,6 +149,7 @@ services:
       services__frontend__http__0: http://frontend:3000
       services__server__http__0: http://server:5000
       services__real-time__http__0: http://realtime:5001
+      AllowedOrigins__0: https://${STACK_NAME}.doe25.swarm.chas-lab.dev
     networks:
       - internal
       - traefik-public
@@ -189,4 +185,3 @@ volumes:
   postgres_data:
   rabbitmq_data:
   redis_data:
-
