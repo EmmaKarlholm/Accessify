@@ -27,7 +27,7 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
   let response
 
   try {
-    response = await fetch(`${proxyUrl}/api/users/websites`, {
+    response = await fetch(`${proxyUrl}/api/websites`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -40,14 +40,26 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
   }
 
   if (!response.ok) {
+    if (response.status === 429) {
+      return {
+        success: false,
+        type: "RATE_LIMIT",
+        message:
+          "Rate limit exceeded. Please wait a moment before adding more pages.",
+      }
+    }
+
     if (response.status === 409) {
       return {
         success: false,
+        type: "CONFLICT",
         message: "This website has already been added to your dashboard.",
       }
     }
+
     return {
       success: false,
+      type: "GENERAL",
       message: "Failed to add website. Please try again.",
     }
   }
