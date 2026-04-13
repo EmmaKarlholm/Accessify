@@ -4,8 +4,8 @@ import { NextRequest, NextResponse } from "next/server"
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
-  const userId = searchParams.get("userId")
-  const token = searchParams.get("token")
+  const userId = searchParams.get("UserId")
+  const token = searchParams.get("Token")
 
   if (!userId || !token) {
     return new NextResponse("Invalid link: Missing user ID or token.", {
@@ -27,18 +27,19 @@ export async function GET(request: NextRequest) {
     .join("; ")
 
   try {
-    const response = await fetch(`${proxyUrl}/api/account`, {
+    const backendUrl = `${proxyUrl}/api/users/confirm?UserId=${userId}&Token=${token}`
+
+    const response = await fetch(backendUrl, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
         Cookie: userCookies,
       },
-      body: JSON.stringify({ userId, token }),
     })
 
     if (!response.ok) {
       return new NextResponse(
-        "Failed to delete account. This link may have expired or is invalid.",
+        "Account deletion failed. The link may be invalid or expired.",
         { status: response.status }
       )
     }
