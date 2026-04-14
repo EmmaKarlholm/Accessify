@@ -12,15 +12,14 @@ public class CrawlPageHandler
     public static async Task Handle(
         CrawlPageCommand cmd,
         CrawlerEngine engine,
-        CrawlerDbContext dbContext,
+        IWebsiteRepository websiteRepository,
         IMessageBus bus,
         ILogger<CrawlPageHandler> logger
     )
     {
-        // TODO: Move to repository
         // Check if it already has been crawled for this crawl job
-        var alreadyCrawled = await dbContext.Set<SubPage>()
-        .AnyAsync(s => s.CrawlTargetId == cmd.CrawlTargetId && s.Url == cmd.CrawlTargetUrl.AbsolutePath);
+        var alreadyCrawled = await websiteRepository
+        .HasSubPageBeenCrawledAsync(cmd.CrawlTargetId, cmd.CrawlTargetUrl.AbsolutePath, CancellationToken.None);
 
         if (alreadyCrawled)
         {
@@ -37,7 +36,7 @@ public class CrawlPageHandler
             DiscoveredAtDepth = cmd.DepthRemaining
         };
 
-        dbContext.Add(newSubPage);
+        websiteRepository.CreateSubPageAsync(newSubPage, CancellationToken.None);
 
         // Check depth limit
         if (cmd.DepthRemaining <= 0)
