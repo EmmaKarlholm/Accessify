@@ -6,13 +6,14 @@ import type { GetWebsitesResponse } from "@/lib/api/generated/models"
 export async function fetchWebsites(): Promise<GetWebsitesResponse[]> {
   const proxyUrl = process.env.PROXY_HTTPS
   if (!proxyUrl) {
-    throw new Error("PROXY_HTTPS is not set")
+    console.log("PROXY_HTTPS environment variable is not set.")
+    throw new Error("Internal Server Error")
   }
 
   const cookieStore = await cookies()
   const userCookies = cookieStore
     .getAll()
-    .map((c) => `${c.name}=${c.value}`)
+    .map(c => `${c.name}=${c.value}`)
     .join("; ")
 
   let response: Response
@@ -24,11 +25,13 @@ export async function fetchWebsites(): Promise<GetWebsitesResponse[]> {
       },
     })
   } catch {
-    throw new Error("Could not connect to the server")
+    console.log("Failed to connect to the server.")
+    throw new Error("Internal Server Error")
   }
 
   if (!response.ok) {
-    throw new Error(await response.text())
+    console.log("Failed to fetch websites:", response.status, response.statusText)
+    throw new Error("Failed to fetch websites")
   }
 
   return (await response.json()) as GetWebsitesResponse[]
