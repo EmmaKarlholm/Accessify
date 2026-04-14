@@ -28,6 +28,8 @@ builder.Services.AddDbContextWithWolverineIntegration<CrawlerDbContext>(options 
     options.UseNpgsql(postgresDbString);
 });
 
+builder.Services.AddScoped<IWebsiteRepository, WebsiteRepository>();
+
 builder.UseWolverine(opts =>
 {
     opts.PersistMessagesWithPostgresql(postgresDbString);
