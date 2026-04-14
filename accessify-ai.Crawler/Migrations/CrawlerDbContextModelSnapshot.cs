@@ -59,6 +59,7 @@ namespace accessifyai.Crawler.Migrations
                         .HasColumnType("uuid");
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     b.Property<int>("DiscoveredAtDepth")
                         .HasColumnType("integer");
@@ -67,6 +68,8 @@ namespace accessifyai.Crawler.Migrations
                         .HasColumnType("boolean");
 
 >>>>>>> 42fc92a (I think I made progress, just needs to clean up and N-tier it up)
+=======
+>>>>>>> b054f21 (fixed db entities)
                     b.Property<int>("SequenceId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
