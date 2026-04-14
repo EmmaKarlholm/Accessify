@@ -9,7 +9,7 @@ export default async function MainHeader() {
   const isLoggedIn = Boolean(token)
 
   return (
-    <header className="flex h-24 w-full items-center justify-between px-4 [background:radial-gradient(circle,#FBFFF6_14%,#B8C2AF_100%)] sm:px-18">
+    <header className="flex h-24 w-full items-center justify-between px-4 [background:radial-gradient(circle,var(--color-primary-tint-800)_14%,var(--color-primary-shade-200)_100%)] sm:px-18">
       <Image
         src="/images/brand/logo.png"
         alt="Accessify Logotype"
@@ -20,7 +20,7 @@ export default async function MainHeader() {
       {isLoggedIn ? (
         // TODO: Implement user profile dropdown when image is clicked
         <User
-          className="rounded-4xl border-3 border-[#56A559] text-[#56A559]"
+          className="rounded-4xl border-4 border-accent-base text-accent-base"
           width={50}
           height={50}
         />
