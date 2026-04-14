@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { cookies } from "next/headers"
 import { Button } from "@/components/ui/button"
-import { CircleUserRoundIcon } from "../icons/lucide-circle-user-round"
+import { User } from "lucide-react"
 
 export default async function MainHeader() {
   const token = (await cookies()).get("accessify_auth")?.value
@@ -19,8 +19,8 @@ export default async function MainHeader() {
 
       {isLoggedIn ? (
         // TODO: Implement user profile dropdown when image is clicked
-        <CircleUserRoundIcon
-          className="text-[#56A559]"
+        <User
+          className="rounded-4xl border-3 border-[#56A559] text-[#56A559]"
           width={50}
           height={50}
         />
