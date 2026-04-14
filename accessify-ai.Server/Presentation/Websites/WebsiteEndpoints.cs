@@ -53,7 +53,8 @@ namespace accessify_ai.Server.Presentation.Websites
                     }
 
                     return TypedResults.Created($"/api/users/websites/{result.siteId}", result);
-                });
+                })
+                .RequireRateLimiting("WebsiteAddRateLimit");
 
             group.MapGet("/", async Task<Results<UnauthorizedHttpResult, Ok<List<GetWebsitesResponse>>>> (
                 IMessageBus bus,
