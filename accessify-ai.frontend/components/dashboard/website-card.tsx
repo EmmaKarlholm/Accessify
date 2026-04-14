@@ -23,11 +23,9 @@ export default function WebsiteCard({
     //dashboardHref,
 }: WebsiteCardProps) {
     return (
-      <Card className="flex min-h-88 w-full max-w-68 flex-col rounded-xl bg-[#F1F4F9]">
+      <Card className="flex min-h-88 w-full max-w-68 flex-col rounded-xl">
         <CardHeader className="space-y-1 pb-2">
-          <CardTitle className="line-clamp-1 text-lg text-slate-950">
-            {title}
-          </CardTitle>
+          <CardTitle className="text-lg0 line-clamp-1"></CardTitle>
           <p className="truncate text-sm text-muted-foreground">{baseUrl}</p>
         </CardHeader>
 
@@ -45,9 +43,7 @@ export default function WebsiteCard({
 
         <CardFooter className="mt-auto justify-end rounded-b-[inherit] bg-transparent">
           {/* TODO: Make this navigate to website dashboard*/}
-          <Button className="w-40 rounded-2xl bg-[#424A3C] text-slate-50">
-            View Dashboard
-          </Button>
+          <Button className="w-40 rounded-2xl">View Dashboard</Button>
         </CardFooter>
       </Card>
     )
