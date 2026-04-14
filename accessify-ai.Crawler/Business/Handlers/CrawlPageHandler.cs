@@ -32,8 +32,6 @@ public class CrawlPageHandler
             Id = Guid.NewGuid(),
             CrawlTargetId = cmd.CrawlTargetId,
             Url = cmd.CrawlTargetUrl.AbsolutePath,
-            IsCrawled = true,
-            DiscoveredAtDepth = cmd.DepthRemaining
         };
 
         websiteRepository.CreateSubPageAsync(newSubPage, CancellationToken.None);

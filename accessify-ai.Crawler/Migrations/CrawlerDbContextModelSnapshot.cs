@@ -58,12 +58,6 @@ namespace accessifyai.Crawler.Migrations
                     b.Property<Guid>("CrawlTargetId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("DiscoveredAtDepth")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsCrawled")
-                        .HasColumnType("boolean");
-
                     b.Property<int>("SequenceId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
