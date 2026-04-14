@@ -11,20 +11,20 @@ public class StartCrawlHandler
     [Transactional]
     public static async Task Handle(
         StartCrawlCommand cmd,
-        CrawlerDbContext dbContext,
+        IWebsiteRepository websiteRepository,
         IMessageBus bus,
         ILogger<StartCrawlHandler> logger
     )
     {
-        // TODO: Move to repository
-
         // Create parent page
         var targetId = Guid.NewGuid();
-        dbContext.Add(new CrawlTarget
+        var crawlTarget = new CrawlTarget
         {
             Id = targetId,
             BaseUrl = cmd.BaseUrl.AbsoluteUri,
-        });
+        };
+
+        websiteRepository.CreateCrawlAsync(crawlTarget, CancellationToken.None);
 
         await bus.PublishAsync(new CrawlPageCommand(
             targetId,
