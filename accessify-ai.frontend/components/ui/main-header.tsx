@@ -9,7 +9,7 @@ export default async function MainHeader() {
   const isLoggedIn = Boolean(token)
 
   return (
-    <header className="flex h-24 w-full items-center justify-between px-18 [background:radial-gradient(circle,#FBFFF6_14%,#B8C2AF_100%)]">
+    <header className="flex h-24 w-full items-center justify-between px-4 [background:radial-gradient(circle,#FBFFF6_14%,#B8C2AF_100%)] sm:px-18">
       <Image
         src="/images/brand/logo.png"
         alt="Accessify Logotype"
