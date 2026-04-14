@@ -7,7 +7,7 @@ import MainFooter from "@/components/ui/main-footer"
 
 export default async function Page() {
   return (
-    <div>
+    <>
       <MainHeader />
       <div className="flex min-h-svh flex-col gap-8 p-10 [background:linear-gradient(90deg,#8BAE6B_2%,#CBFBB5_100%)]">
         <div className="flex items-center justify-between border-b pb-6">
@@ -28,6 +28,6 @@ export default async function Page() {
         </div>
       </div>
       <MainFooter />
-    </div>
+    </>
   )
 }
