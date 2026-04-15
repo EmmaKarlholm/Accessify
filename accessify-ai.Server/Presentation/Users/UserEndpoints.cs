@@ -1,14 +1,16 @@
+using accessify_ai.Server.Domain.Commands.DeleteAccountConfirmationCommands;
 using accessify_ai.Server.Domain.Commands.EmailCommands;
-using System.Security.Claims;
 using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.DTOs.EmailDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountConfirmationDtos;
+using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountRequestDtos;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 using Wolverine;
-using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountConfirmationDtos;
-using accessify_ai.Server.Domain.Commands.DeleteAccountConfirmationCommands;
 
 namespace accessify_ai.Server.Presentation.Users
 {
@@ -315,7 +317,39 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Ok(result);
             });
 
-            group.MapDelete("/confirm", async Task<Results<Ok<string>, ValidationProblem, BadRequest<string>>>
+
+            group.MapPost("/request-user-deletion", async Task<Results<ValidationProblem, UnauthorizedHttpResult, Ok<string>>>
+            (
+                ClaimsPrincipal currentUser,
+                DeleteUserRequest request,
+                IMessageBus bus,
+                IValidator<DeleteUserRequest> validator,
+                CancellationToken ct
+            ) =>
+            {
+                var currentUserId = currentUser.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                if (currentUserId is null)
+                {
+                    return TypedResults.Unauthorized();
+                }
+
+                var validationResult = await validator.ValidateAsync(request, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
+
+                var cmd = new DeleteUserCommand(currentUserId, request.password);
+
+                await bus.SendAsync(cmd);
+
+                return TypedResults.Ok("If your password was correct, a deletion confirmation email has been sent.");
+            }).RequireAuthorization();
+
+
+                group.MapDelete("/confirm", async Task<Results<Ok<string>, ValidationProblem, BadRequest<string>>>
             (
                 [AsParameters] DeleteAccountConfirmRequest req, // Necessary let ASP.NET know to look for userId and Token in the query string, since DELETE does not have a body.
                 IValidator<DeleteAccountConfirmRequest> validator,

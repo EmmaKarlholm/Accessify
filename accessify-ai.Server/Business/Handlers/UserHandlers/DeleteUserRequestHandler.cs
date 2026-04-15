@@ -19,11 +19,11 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
             ILogger<DeleteUserRequestHandler> logger
         )
         {
-            var user = await userManager.GetUserAsync(cmd.User);
+            var user = await userManager.FindByIdAsync(cmd.userId);
 
             if (user is null)
             {
-                logger.LogWarning("Getting user {User} failed in DeleteUserRequestHandler.HandleAsync", cmd.User?.ToString());
+                logger.LogWarning("Getting user {UserId} failed in DeleteUserRequestHandler.HandleAsync", cmd.userId);
                 return;
             }
 
@@ -51,12 +51,12 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                 new KeyValuePair<string, string?>("token", base64Token),
                 new KeyValuePair<string, string?>("userId", user.Id)
             ]);
-            logger.LogDebug("Delete user request token: {DeletionToken}", userToken);
+            logger.LogDebug("Delete user request generated for user {UserId}", user.Id);
 
             // Prepare email
             string subject = "Deletion of your Accessify-AI account";
             string title = $"Deletion of {user.FullName}'s account";
-            string paragraph = $"Hello {user.FullName}, we received a request to delete your account and all of your data from out database. Please click the link below to destroy all of your data:";
+            string paragraph = $"Hello {user.FullName}, we received a request to delete your account and all of your data from our database. Please click the link below to destroy all of your data:";
             string linkText = "Confirm Deletion";
             string paragraph2 = "Did you not request this account deletion? Please change your password to protect your account.";
             string linkText2 = "Change Password";
