@@ -109,19 +109,28 @@ export async function requestDeletionAction(formData: { password: string }) {
       body: JSON.stringify(formData),
     })
 
+    const responseMessage = await result.text()
+
     if (result.status === 401) {
       return { success: false, message: "Unauthorized. Please log in again." }
     }
 
     if (result.status === 400) {
-      return { success: false, message: "Invalid request." }
+      return {
+        success: false,
+        message:
+          responseMessage || "Account deletion request could not be processed.",
+      }
     }
 
     if (!result.ok) {
-      return { success: false, message: "An unexpected error occurred." }
+      return {
+        success: false,
+        message: responseMessage || "An unexpected error occurred.",
+      }
     }
 
-    return { success: true }
+    return { success: true, message: responseMessage }
   } catch (error) {
     console.error("Account deletion request failed:", error)
     return { success: false, message: "Server connection failed." }
