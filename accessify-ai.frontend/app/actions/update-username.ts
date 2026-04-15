@@ -20,12 +20,12 @@ export async function updateUsername(
     
     
     const result = await fetch(`${proxyUrl}/api/users/username`, {
-        method: "PUT",
-        body: JSON.stringify({ username }),
-        headers: {
-            "Content-Type": "application/json",
-            Cookie: userCookies
-        }
+      method: "PATCH",
+      body: JSON.stringify({ username }),
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: userCookies,
+      },
     }) 
 
     if (!result.ok) {

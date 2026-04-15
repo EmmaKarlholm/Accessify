@@ -20,12 +20,12 @@ export async function updateEmail(
     
     
     const result = await fetch(`${proxyUrl}/api/users/email`, {
-        method: "PUT",
-        body: JSON.stringify({ email }),
-        headers: {
-            "Content-Type": "application/json",
-            Cookie: userCookies
-        }
+      method: "PATCH",
+      body: JSON.stringify({ email }),
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: userCookies,
+      },
     }) 
 
     if (!result.ok) {
