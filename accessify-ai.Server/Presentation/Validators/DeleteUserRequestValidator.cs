@@ -1,4 +1,5 @@
 ﻿using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountRequestDtos;
+using accessify_ai.Server.Presentation.Validators.Rules;
 using FluentValidation;
 
 namespace accessify_ai.Server.Presentation.Validators
