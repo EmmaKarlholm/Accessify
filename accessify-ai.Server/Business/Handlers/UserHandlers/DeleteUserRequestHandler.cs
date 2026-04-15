@@ -45,7 +45,6 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
             var userToken = await userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultProvider, "DeleteAccount");
             string base64Token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(userToken));
             string deleteEndpoint = $"{frontendBaseURL}/auth/delete-confirm";
-            string passwordResetURL = $"{frontendBaseURL}/reset-password";
             string linkDestination = QueryHelpers.AddQueryString(deleteEndpoint,
             [
                 new KeyValuePair<string, string?>("Token", base64Token),
@@ -58,8 +57,8 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
             string title = $"Deletion of {user.FullName}'s account";
             string paragraph = $"Hello {user.FullName}, we received a request to delete your account and all of your data from our database. Please click the link below to destroy all of your data:";
             string linkText = "Confirm Deletion";
-            string paragraph2 = "Did you not request this account deletion? Please change your password to protect your account.";
-            string linkText2 = "Change Password";
+            string paragraph2 = "Did you not request this account deletion? Please update your password to secure your account.";
+            string linkText2 = "Update Password";
 
             // Send email to user with deletion token
             await emailService.SendEmailAsync(new Email(
@@ -72,7 +71,7 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                     new Uri(linkDestination),
                     paragraph2,
                     linkText2,
-                    new Uri(passwordResetURL)
+                    new Uri($"{frontendBaseURL}/settings?prompt=password-update")
                 )
             ));
 
