@@ -56,7 +56,7 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
             // Prepare email
             string subject = "Deletion of your Accessify-AI account";
             string title = $"Deletion of {user.FullName}'s account";
-            string paragraph = $"Hello {user.FullName}, we received a request to delete your account and all of your data from out database. Please click the link below to destroy all of your data:";
+            string paragraph = $"Hello {user.FullName}, we received a request to delete your account and all of your data from our database. Please click the link below to destroy all of your data:";
             string linkText = "Confirm Deletion";
             string paragraph2 = "Did you not request this account deletion? Please change your password to protect your account.";
             string linkText2 = "Change Password";
