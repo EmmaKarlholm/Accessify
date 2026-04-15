@@ -4,8 +4,8 @@ import { NextRequest, NextResponse } from "next/server"
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
-  const userId = searchParams.get("UserId")
-  const token = searchParams.get("Token")
+  const userId = searchParams.get("UserId") ?? searchParams.get("userId")
+  const token = searchParams.get("Token") ?? searchParams.get("token")
 
   const headersList = await headers()
   const fetchSite = headersList.get("sec-fetch-site")
@@ -28,19 +28,18 @@ export async function GET(request: NextRequest) {
   }
 
   const cookieStore = await cookies()
-  const userCookies = cookieStore
-    .getAll()
-    .map((c) => `${c.name}=${c.value}`)
-    .join("; ")
 
   try {
-    const backendUrl = `${proxyUrl}/api/users/confirm?UserId=${userId}&Token=${token}`
+    const backendParams = new URLSearchParams({
+      UserId: userId,
+      Token: token,
+    })
+    const backendUrl = `${proxyUrl}/api/users/confirm?${backendParams.toString()}`
 
     const response = await fetch(backendUrl, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
-        Cookie: userCookies,
       },
     })
 
