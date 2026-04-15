@@ -4,8 +4,18 @@ import React from "react"
 import { WebsiteActionsContainer } from "@/components/dashboard/website-form-container"
 import MainHeader from "@/components/ui/main-header"
 import MainFooter from "@/components/ui/main-footer"
+import WebsiteCard from "@/components/dashboard/website-card"
+import { GetWebsitesResponse } from "@/lib/api/generated/models"
+import { fetchWebsites } from "@/app/actions/get-websites"
 
 export default async function Page() {
+  let websites: GetWebsitesResponse[]
+  try {
+    websites = await fetchWebsites()
+  } catch {
+    websites = []
+  }
+
   return (
     <>
       <MainHeader />
@@ -21,10 +31,19 @@ export default async function Page() {
           </div>
           <WebsiteActionsContainer />
         </div>
-        <div className="flex flex-1 flex-col items-center justify-center rounded-xl border-2 border-dashed bg-slate-50/50">
-          <p className="font-medium text-slate-500">
-            Ruh roh no sites added yet
-          </p>
+        <div className="flex flex-1 flex-row items-center justify-center gap-4 rounded-xl border-2 border-dashed bg-slate-50/50">
+          {websites.length === 0 ? (
+            <p>Ruh Roh, No Websites!</p>
+          ) : (
+            websites.map(website => (
+              <WebsiteCard
+                key={website.baseUrl}
+                title={website.title}
+                baseUrl={website.baseUrl}
+                imageUrl={null}
+              />
+            ))
+          )}
         </div>
       </div>
       <MainFooter />
