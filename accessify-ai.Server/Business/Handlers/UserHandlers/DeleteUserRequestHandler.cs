@@ -10,7 +10,7 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
 {
     public class DeleteUserRequestHandler
     {
-        public static async Task HandleAsync
+        public static async Task<bool> HandleAsync
         (
             DeleteUserCommand cmd,
             UserManager<User> userManager,
@@ -24,32 +24,32 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
             if (user is null)
             {
                 logger.LogWarning("Getting user {UserId} failed in DeleteUserRequestHandler.HandleAsync", cmd.userId);
-                return;
+                return false;
             }
 
             bool passwordMatch = await userManager.CheckPasswordAsync(user, cmd.password);
             if (!passwordMatch)
             {
                 logger.LogWarning("User {Id} failed password verification for deletion", user.Id);
-                return;
+                return false;
             }
 
-            string? frontendBaseURL = config["PROXY_HTTPS"];
+            string? frontendBaseURL = config["FRONTEND_URL"] ?? config["PROXY_HTTPS"];
 
             if (frontendBaseURL == null)
             {
-                logger.LogError("frontendURL / PROXY_HTTPS was null in DeleteUserRequestHandler.HandleAsync");
-                return;
+                logger.LogError("FRONTEND_URL / PROXY_HTTPS was null in DeleteUserRequestHandler.HandleAsync");
+                return false;
             }
 
             var userToken = await userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultProvider, "DeleteAccount");
             string base64Token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(userToken));
-            string deleteEndpoint = $"{frontendBaseURL}/delete";
+            string deleteEndpoint = $"{frontendBaseURL}/auth/delete-confirm";
             string passwordResetURL = $"{frontendBaseURL}/reset-password";
             string linkDestination = QueryHelpers.AddQueryString(deleteEndpoint,
             [
-                new KeyValuePair<string, string?>("token", base64Token),
-                new KeyValuePair<string, string?>("userId", user.Id)
+                new KeyValuePair<string, string?>("Token", base64Token),
+                new KeyValuePair<string, string?>("UserId", user.Id)
             ]);
             logger.LogDebug("Delete user request generated for user {UserId}", user.Id);
 
@@ -75,6 +75,8 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                     new Uri(passwordResetURL)
                 )
             ));
+
+            return true;
         }
     }
 }
