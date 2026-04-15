@@ -19,11 +19,11 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
             ILogger<DeleteUserRequestHandler> logger
         )
         {
-            var user = await userManager.GetUserAsync(cmd.User);
+            var user = await userManager.FindByIdAsync(cmd.userId);
 
             if (user is null)
             {
-                logger.LogWarning("Getting user {User} failed in DeleteUserRequestHandler.HandleAsync", cmd.User?.ToString());
+                logger.LogWarning("Getting user {UserId} failed in DeleteUserRequestHandler.HandleAsync", cmd.userId);
                 return;
             }
 
