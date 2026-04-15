@@ -1,4 +1,5 @@
 ﻿using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountRequestDtos;
+using accessify_ai.Server.Presentation.Validators.Rules;
 using FluentValidation;
 
 namespace accessify_ai.Server.Presentation.Validators
@@ -8,8 +9,8 @@ namespace accessify_ai.Server.Presentation.Validators
         public DeleteUserRequestValidator()
         {
             RuleFor(x => x.password)
-                .NotEmpty().WithMessage("Password is required")
-                .MaximumLength(100).WithMessage("Password cannot be above 100 characters");
+                .NotEmpty().WithMessage(PasswordDefinition.PasswordRequired)
+                .MaximumLength(PasswordDefinition.MaxLength).WithMessage(PasswordDefinition.MaxLengthLabel);
         }
     }
 }

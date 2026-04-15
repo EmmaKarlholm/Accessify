@@ -1,4 +1,5 @@
 using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Presentation.Validators.Rules;
 using FluentValidation;
 
 namespace accessify_ai.Server.Presentation.Validators
@@ -12,8 +13,8 @@ namespace accessify_ai.Server.Presentation.Validators
 
             RuleFor(u => u.NewPassword)
                 .NotEmpty().WithMessage("New password is required")
-                .MinimumLength(12).WithMessage("New password must be at least 12 characters")
-                .MaximumLength(100).WithMessage("New password cannot be above 100 characters");
+                .MinimumLength(PasswordDefinition.MinLength).WithMessage(PasswordDefinition.NewMinLengthLabel)
+                .MaximumLength(PasswordDefinition.MaxLength).WithMessage(PasswordDefinition.NewMaxLengthLabel);
 
             RuleFor(u => u.PasswordResetToken)
                 .NotEmpty().WithMessage("Password reset token is required");

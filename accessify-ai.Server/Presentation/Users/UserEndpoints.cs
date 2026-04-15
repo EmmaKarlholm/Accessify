@@ -5,6 +5,7 @@ using accessify_ai.Server.Domain.DTOs.EmailDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountConfirmationDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountRequestDtos;
+using accessify_ai.Server.Presentation.Validators.Rules;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
@@ -265,9 +266,9 @@ namespace accessify_ai.Server.Presentation.Users
                 validator.RuleFor(u => u.CurrentPassword)
                     .NotEmpty().WithMessage("Current password is required");
                 validator.RuleFor(u => u.NewPassword)
-                    .NotEmpty().WithMessage("Password is required")
-                    .MinimumLength(12).WithMessage("Password must be at least 12 characters")
-                    .MaximumLength(100).WithMessage("Password cannot be above 100 characters");
+                    .NotEmpty().WithMessage(PasswordDefinition.PasswordRequired)
+                    .MinimumLength(PasswordDefinition.MinLength).WithMessage(PasswordDefinition.MinLengthLabel)
+                    .MaximumLength(PasswordDefinition.MaxLength).WithMessage(PasswordDefinition.MaxLengthLabel);
                 var validationResult = await validator.ValidateAsync(req, ct);
 
                 if (!validationResult.IsValid)
