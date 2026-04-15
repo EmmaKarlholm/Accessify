@@ -59,7 +59,7 @@ export function LoginForm({
     }
 
     toast.success("Logged in!")
-    router.push("/")
+    router.push("/dashboard")
     router.refresh()
     setIsLoading(false)
   }

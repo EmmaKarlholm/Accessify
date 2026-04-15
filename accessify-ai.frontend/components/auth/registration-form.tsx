@@ -86,7 +86,7 @@ export function RegistrationForm({
     }
 
     toast.success("Account Created. Logging in...")
-    router.push("/")
+    router.push("/dashboard")
     router.refresh()
     setIsLoading(false)
   }
