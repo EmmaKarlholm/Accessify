@@ -7,154 +7,48 @@ stages:
 variables:
   DOTNET_VERSION: "10.0"
   SOLUTION_FILE: "accessify-ai.sln"
+  NUGET_PACKAGES: .nuget/packages
+  DOTNET_NOLOG: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
 
-# Blocks merge if build fails for .net
+# Runs on EVERY push. Nuget packages cashed
 dotnet build:
-  stage: build
+  stage: quality
   image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}
+  cashe:
+    key: nuget-${CI_COMMIT_REF_SLUG}
+    paths:
+      - .nuget/packages
+    policy: pull-push
+    fallback_keys:
+      - nuget-dev
+      - nuget-main
   script:
-    - dotnet restore $SOLUTION_FILE
+    - dotnet restore $SOLUTION_FILE --packages $NUGET_PACKAGES
     - dotnet build $SOLUTION_FILE --configuration Release --no-restore
   rules:
-    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "dev"
-    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
-    - if: $CI_COMMIT_BRANCH == "dev"
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
 
-# Docker Build Template 
-.docker-build:
+# Docker Build Template Only on MRs or dev/main. Skipped on plain feature branch pushes.
+docker-builds:
   stage: build
-  image: docker:29
-  before_script:
-    - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-  script:
-    - |
-      if [ "$CI_COMMIT_REF_NAME" = "$CI_DEFAULT_BRANCH" ]; then
-        TAG=latest
-      else
-        TAG=$CI_COMMIT_REF_SLUG
-      fi
-    - >
-      docker buildx build
-      --push
-      --tag ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:${TAG}
-      --cache-from ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:latest
-      -f ${DOCKERFILE_PATH}
-      ${BUILD_CONTEXT}
-
-# Build Utils Image 
-build utils:
-  stage: build
-  image: docker:29
-  before_script:
-    - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-  script:
-    - docker buildx build --push --tag ${CI_REGISTRY_IMAGE}/utils:latest -f infra/docker/Dockerfile.utils .
-  rules:
-    - changes:
-        - infra/docker/Dockerfile.utils
-    - when: manual
-      allow_failure: true
-
-# Build Service Images 
-build server:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: server
-    DOCKERFILE_PATH: infra/docker/api/Dockerfile
-    BUILD_CONTEXT: ./
+  trigger:
+    include: infra/ci/docker-builds.yml
+    strategy: depand
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
 
-build frontend:
-  extends: .docker-build
-#-------------- Remove later-------------#
-  allow_failure: true
-#---------------------------------------- 
-  variables:
-    SERVICE_NAME: frontend
-    DOCKERFILE_PATH: infra/docker/frontend/Dockerfile
-    BUILD_CONTEXT: ./accessify-ai.frontend
-  rules:
-    - if: $CI_MERGE_REQUEST_IID
-    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
-
-build proxy:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: proxy
-    DOCKERFILE_PATH: infra/docker/proxy/Dockerfile
-    BUILD_CONTEXT: ./
-  rules:
-    - if: $CI_MERGE_REQUEST_IID
-    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
-
-build crawler:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: crawler
-    DOCKERFILE_PATH: infra/docker/crawler/Dockerfile
-    BUILD_CONTEXT: ./
-  rules:
-    - if: $CI_MERGE_REQUEST_IID
-    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
-
-build realtime:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: realtime
-    DOCKERFILE_PATH: infra/docker/realtime/Dockerfile
-    BUILD_CONTEXT: ./
-  rules:
-    - if: $CI_MERGE_REQUEST_IID
-    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
-
-build accessibility-engine:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: accessibility-engine
-    DOCKERFILE_PATH: infra/docker/accessibility-engine/Dockerfile
-    BUILD_CONTEXT: ./
-  rules:
-    - if: $CI_MERGE_REQUEST_IID
-    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
-
-build migration:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: migration
-    DOCKERFILE_PATH: infra/docker/migration/Dockerfile
-    BUILD_CONTEXT: ./
-  rules:
-    - if: $CI_MERGE_REQUEST_IID
-    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
-
-# Deploy to Swarm via Portainer
-deploy app:
+# Deploy
+deploy:
   stage: deploy
-  allow_failure: true
-  image: ${CI_REGISTRY_IMAGE}/utils:latest
-  environment:
-    name: review/$CI_COMMIT_REF_SLUG
-    url: https://$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG.doe25.swarm.chas-lab.dev
-    on_stop: stop review
-  script:
-    - sh infra/scripts/deploy.sh
+  trigger:
+    include: infra/ci/deploy.yml
+    strategy: depend
+  needs:
+    - docker builds
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
-# Cleanup: Remove review environment
-stop review:
-  stage: cleanup
-  image: ${CI_REGISTRY_IMAGE}/utils:latest
-  environment:
-    name: review/$CI_COMMIT_REF_SLUG
-    action: stop
-  script:
-    - sh infra/scripts/delete-stack.sh
-  rules:
-    - if: $CI_MERGE_REQUEST_IID
-      when: manual
-      allow_failure: true
