@@ -33,7 +33,10 @@ export default async function Page() {
         </div>
         <div className="flex flex-1 flex-row items-center justify-center gap-4 rounded-xl border-2 border-dashed bg-slate-50/50">
           {websites.length === 0 ? (
-            <p>Ruh Roh, No Websites!</p>
+            <div className="flex flex-col gap-4">
+              <p>Ruh Roh, No Websites!</p>
+              <WebsiteActionsContainer />
+            </div>
           ) : (
             websites.map(website => (
               <WebsiteCard
