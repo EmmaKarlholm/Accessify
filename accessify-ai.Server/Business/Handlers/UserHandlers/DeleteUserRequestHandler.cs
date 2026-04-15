@@ -51,7 +51,7 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                 new KeyValuePair<string, string?>("token", base64Token),
                 new KeyValuePair<string, string?>("userId", user.Id)
             ]);
-            logger.LogDebug("Delete user request token: {DeletionToken}", userToken);
+            logger.LogDebug("Delete user request generated for user {UserId}", user.Id);
 
             // Prepare email
             string subject = "Deletion of your Accessify-AI account";
