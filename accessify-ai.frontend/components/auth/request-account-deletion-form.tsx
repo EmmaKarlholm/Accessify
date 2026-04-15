@@ -10,6 +10,8 @@ import {
   RequestAccountDeletionFormValues,
 } from "@/lib/schemas"
 
+import { requestDeletionAction } from "@/app/actions/auth"
+
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -42,9 +44,12 @@ export function RequestAccountDeletionForm({
     setIsLoading(true)
 
     try {
-      // TODO: Implement action here
+      const result = await requestDeletionAction({ password: data.password })
 
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+      if (!result.success) {
+        toast.error(result.message || "Failed to verify password.")
+        return
+      }
 
       toast.success("Deletion link sent. Please check your email.")
       closeModalAction()
@@ -128,7 +133,7 @@ export function RequestAccountDeletionForm({
           <Button
             variant="link"
             className="cursor-pointer text-gray-500 underline"
-            onClick={(e) => {
+            onClick={e => {
               e.preventDefault()
               closeModalAction()
             }}
