@@ -1,5 +1,5 @@
 using accessify_ai.Server.Domain.DTOs.UserDtos;
-using accessify_ai.Server.Presentation.Validators.Rules;
+using accessify_ai.Server.Presentation.Validators.Extensions;
 using FluentValidation;
 
 namespace accessify_ai.Server.Presentation.Validators
@@ -9,8 +9,7 @@ namespace accessify_ai.Server.Presentation.Validators
         public LoginUserRequestValidator()
         {
             RuleFor(x => x.password)
-                .NotEmpty()
-                .WithMessage(PasswordDefinition.PasswordRequired);
+                .ApplyPasswordRules();
 
             RuleFor(x => x.username)
                 .NotEmpty()
