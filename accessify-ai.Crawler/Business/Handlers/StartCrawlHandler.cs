@@ -26,6 +26,8 @@ public class StartCrawlHandler
 
         websiteRepository.CreateCrawlAsync(crawlTarget, CancellationToken.None);
 
+        logger.LogInformation("Created crawl target with ID {TargetId} for URL {BaseUrl}", targetId, cmd.BaseUrl);
+
         await bus.PublishAsync(new CrawlPageCommand(
             targetId,
             cmd.BaseUrl,
