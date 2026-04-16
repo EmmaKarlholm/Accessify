@@ -1,0 +1,188 @@
+"use client"
+
+import * as React from "react"
+import * as z from "zod"
+import { Button } from "@/components/ui/button"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Controller, useForm } from "react-hook-form"
+import { toast } from "sonner"
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
+import { useRouter } from "next/navigation"
+import { Input } from "@/components/ui/input"
+import { updateEmail } from "@/app/actions/update-email"
+import { updateFullname } from "@/app/actions/update-fullname"
+import { updateUsername } from "@/app/actions/update-username"
+
+const formSchema = z.object({
+  username: z
+    .string()
+    .min(3, "Username must be at least 3 characters")
+    .max(50, "Username must be at most 50 characters"),
+  fullname: z
+    .string()
+    .min(1, "Name must be at least 1 character")
+    .max(100, "Name must be at most 100 characters"),
+  email: z.email("Please input a valid email").min(1, "Email can't be blank"),
+})
+
+type FormValues = z.infer<typeof formSchema>
+
+interface UpdateUserInfoFormProps {
+  prefilledData: { username: string; fullname: string; email: string }
+}
+
+export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
+  const [isLoading, setIsLoading] = React.useState(false)
+  const router = useRouter()
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: prefilledData,
+  })
+
+  const bringFluentValidationErrors = (
+    errors: Record<string, string[]>,
+    defaultMsg: string
+  ) => {
+    let handled = false
+
+    Object.entries(errors).forEach(([key, messages]) => {
+      const fieldName = key.toLowerCase() as keyof FormValues
+      if (
+        fieldName === "username" ||
+        fieldName === "fullname" ||
+        fieldName === "email"
+      ) {
+        form.setError(fieldName, {
+          type: "server",
+          message: messages[0],
+        })
+        handled = true
+      }
+    })
+
+    if (!handled) {
+      toast.error(defaultMsg)
+    }
+  }
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsLoading(true)
+
+    // Check if the data has been updated since it was initially prefilled,
+    // and run server actions one by one to update data which has been updated.
+    // If a single one fails, return early.
+    try {
+      if (values.username !== prefilledData.username) {
+        const result = await updateUsername(values.username)
+        if (!result.success) {
+          if (result.validationErrors) {
+            bringFluentValidationErrors(
+              result.validationErrors,
+              "Username error"
+            )
+          } else {
+            toast.error(result.message || "Failed to update username")
+          }
+          setIsLoading(false)
+          return
+        }
+      }
+
+      if (values.fullname !== prefilledData.fullname) {
+        const result = await updateFullname(values.fullname)
+        if (!result.success) {
+          if (result.validationErrors) {
+            bringFluentValidationErrors(result.validationErrors, "Invalid name")
+          } else {
+            toast.error(result.message || "Failed to update name")
+          }
+          setIsLoading(false)
+          return
+        }
+      }
+
+      if (values.email !== prefilledData.email) {
+        const result = await updateEmail(values.email)
+        if (!result.success) {
+          if (result.validationErrors) {
+            bringFluentValidationErrors(result.validationErrors, "Email error")
+          } else {
+            toast.error(result.message || "Failed to update email")
+          }
+          setIsLoading(false)
+          return
+        }
+      }
+
+      toast.success("Your profile has been updated.")
+      router.refresh()
+    } catch {
+      toast.error("Connection error")
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  return (
+    <>
+      <div className="tailwind can't be too complex but not today">
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <h2 className="some tailwind magic here">Account Settings</h2>
+          <FieldGroup className="imagine tailwind, simba, everything css touches is its kingdom">
+            <Controller
+              name="username"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel>Username</FieldLabel>
+                  <Input {...field} placeholder="New username" />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="fullname"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel>Full Name</FieldLabel>
+                  <Input {...field} placeholder="What is your name?" />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="email"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel>Email</FieldLabel>
+                  <Input {...field} placeholder="New email address" />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Button disabled={isLoading} type="submit" className="tailwind plz">
+              {isLoading ? "Sending data..." : "Update Information"}
+            </Button>
+          </FieldGroup>
+        </form>
+      </div>
+    </>
+  )
+}
