@@ -180,7 +180,7 @@ namespace accessify_ai.Server.Presentation.Users
 
                 return TypedResults.Ok("Password reset successfully.");
             });
-            group.MapPut("/email", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
+            group.MapPatch("/email", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
             (
                 UpdateUserEmailRequest req,
                 ClaimsPrincipal loggedInUser,
@@ -214,7 +214,7 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Ok(result);
             });
 
-            group.MapPut("/username", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
+            group.MapPatch("/username", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
             (
                 UpdateUserUsernameRequest req,
                 ClaimsPrincipal loggedInUser,
@@ -248,7 +248,7 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Ok(result);
             });
 
-            group.MapPut("/password", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
+            group.MapPatch("/password", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
             (
                 UpdateUserPasswordRequest req,
                 ClaimsPrincipal loggedInUser,
@@ -285,7 +285,7 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Ok(result);
             });
 
-            group.MapPut("/fullname", async Task<Results<Ok<UpdateUserFullnameResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserFullnameResponse>>>
+            group.MapPatch("/fullname", async Task<Results<Ok<UpdateUserFullnameResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserFullnameResponse>>>
             (
                 UpdateUserFullnameRequest req,
                 ClaimsPrincipal loggedInUser,
