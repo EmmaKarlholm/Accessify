@@ -1,11 +1,11 @@
 using accessify_ai.Server.Domain.DTOs.UserDtos;
+using accessify_ai.Server.Presentation.Validators.Extensions;
 using FluentValidation;
 
 namespace accessify_ai.Server.Presentation.Validators
 {
     public class CreateUserRequestValidator : AbstractValidator<CreateUserRequest>
     {
-        // TODO: Validators should NOT be in presentation layer. It belongs to business layer.
         public CreateUserRequestValidator()
         {
             RuleFor(u => u.username)
@@ -21,9 +21,7 @@ namespace accessify_ai.Server.Presentation.Validators
                 .EmailAddress().WithMessage("Enter a valid e-mail");
 
             RuleFor(u => u.password)
-                .NotEmpty().WithMessage("Password is required")
-                .MinimumLength(12).WithMessage("Password must be at least 12 characters")
-                .MaximumLength(100).WithMessage("Password cannot be above 100 characters");
+                .ApplyPasswordRules();
         }
     }
 }

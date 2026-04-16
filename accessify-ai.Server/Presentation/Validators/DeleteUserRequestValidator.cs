@@ -9,7 +9,7 @@ namespace accessify_ai.Server.Presentation.Validators
         {
             RuleFor(x => x.password)
                 .NotEmpty().WithMessage("Password is required")
-                .MaximumLength(100).WithMessage("Password cannot be above 100 characters");
+                .MaximumLength(255); // This is for server health
         }
     }
 }
