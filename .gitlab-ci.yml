@@ -12,8 +12,6 @@ variables:
 dotnet build:
   stage: quality
   image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}
-  variables:
-    NUGET_PACKAGES: "$CI_PROJECT_DIR/.nuget/packages"
   cache:
     key: nuget-${CI_COMMIT_REF_SLUG}
     paths:
@@ -23,7 +21,7 @@ dotnet build:
       - nuget-dev
       - nuget-main
   script:
-    - dotnet restore $SOLUTION_FILE --packages $NUGET_PACKAGES
+    - dotnet restore $SOLUTION_FILE --packages "$CI_PROJECT_DIR/.nuget/packages"
     - dotnet build $SOLUTION_FILE --configuration Release --no-restore
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
