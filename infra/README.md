@@ -1,5 +1,7 @@
 # Infra — Accessify AI
 
+This folder contains everything needed to **build, deploy, and run** Accessify AI outside your local machine. If you're a developer working on the app, you mostly don't need to touch this — but here's what it does and how it affects you.
+
 ## Structure
 
 ```
@@ -31,36 +33,71 @@ infra/
     └── 01_schema.sql
 ```
 
-## Pipeline flow
+
+## What happens when you push code?
+
+Every time you push to your branch, GitLab automatically runs a **pipeline** (a series of checks). Here's what it does:
 
 ```
-1. Push to any branch → dotnet build (~30s with cache)
-2. MR to dev/main → dotnet build → Docker builds (parallel) → Deploy to Swarm
-3. Merge/Close MR → Cleanup (stack is removed)
+Push to your branch
+    ↓
+Build the .NET code (~30 seconds)   ← Is the code valid?
+    ↓ (only if you open a Merge Request)
+Build Docker images for all services
+    ↓
+Deploy your branch to a test environment
 ```
 
-## Review Environments
+### You get a free test environment per Merge Request
 
-Every MR gets its own test environment: `https://accessify-ai-<branch>.doe25.swarm.chas-lab.dev`
+When you open an MR, the pipeline deploys your branch to:
 
-**If your review environment crashes:** run `git merge dev` in your branch and push.
+```
+https://accessify-ai-<your-branch-name>.doe25.swarm.chas-lab.dev
+```
 
-## CI/CD variables (GitLab)
+You can click the link in GitLab (in your MR under "View app") to test your changes live — server, database, RabbitMQ, everything running together. When the MR is merged or closed, the test environment is automatically removed.
 
-| Variable | Purpose |
-|----------|-------|
-| `PORTAINER_USERNAME` | Portainer API login |
-| `PORTAINER_PASSWORD` | Portainer API password (masked + hidden) |
+### Why can't I merge?
 
-## Connection Strings (från AppHost.cs)
+GitLab blocks merging if the .NET build fails. Check the **Pipelines** tab in your MR — if the `dotnet build` job is red, your code doesn't compile. Fix it, push, and the pipeline runs again.
 
-| Service | Key |
-|---------|--------|
-| server | `server-db`, `messageBroker`, `cache` |
-| crawler | `crawler-db`, `messageBroker` |
-| accessibility-engine | `accessibility-engine-db`, `messageBroker` |
-| realtime | `messageBroker` |
-| migration | alla tre db-nycklar |
-| proxy | `AllowedOrigins__0` |
+### My test environment is broken / crashing
 
+This usually means your branch doesn't have the latest infra config. Fix it with:
 
+```bash
+git checkout your-branch
+git merge dev
+git push
+```
+
+This merges the latest `dev` into your branch, triggers a new pipeline, and deploys a fresh test environment.
+
+```
+
+## Running the app locally
+
+You don't need any of the above to run the app locally — just use .NET Aspire as usual. The files in `docker/` are alternatives if you prefer Docker Compose:
+
+```bash
+# Start just the infra (postgres, rabbitmq, redis) for backend devs using Aspire
+sh infra/scripts/dev-up.sh
+
+# Stop it
+sh infra/scripts/dev-down.sh
+```
+
+## Where things run
+
+| Tool      | What it's for                          | URL                                        |
+|-----------|----------------------------------------|--------------------------------------------|
+| GitLab    | Code, pipelines, merge requests        | https://git.chas-lab.dev                   |
+| Portainer | Manages deployed containers (Swarm)    | https://portainer.doe25.swarm.chas-lab.dev |
+| Traefik   | Routes traffic + handles HTTPS certs   | https://traefik.doe25.swarm.chas-lab.dev   |
+
+If something breaks that isn't your code, it's probably in one of these. Ping the DevOps channel.
+
+## Contact
+
+Ping Sam on Discord for anything infra-related.
