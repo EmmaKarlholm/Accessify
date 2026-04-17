@@ -1,8 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { Suspense, useState } from "react"
 import { Button } from "@/components/ui/button"
 import RequestDeletionContainer from "@/components/auth/request-account-deletion-container"
+import { PasswordUpdatePrompt } from "./password-update-prompt"
 
 export default function SettingsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -12,6 +13,10 @@ export default function SettingsPage() {
       <h1 className="mb-8 text-3xl font-bold text-slate-900">User Settings</h1>
 
       <div className="space-y-8">
+        <Suspense>
+          <PasswordUpdatePrompt />
+        </Suspense>
+
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="mb-4 text-xl font-semibold">Profile Information</h2>
           <p className="mb-4 text-slate-500">

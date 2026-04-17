@@ -67,6 +67,12 @@ builder.Services.AddHttpClient<CrawlerEngine>(client =>
     MaxConnectionsPerServer = 100
 });
 
+
+builder.Services.AddDbContextWithWolverineIntegration<CrawlerDbContext>(options =>
+{
+    options.UseNpgsql(postgresDbString);
+});
+
 var host = builder.Build();
 
 host.Run();

@@ -1,4 +1,4 @@
-"use server";
+"use server"
 
 import { cookies } from "next/headers"
 import type { GetWebsitesResponse } from "@/lib/api/generated/models"
@@ -6,8 +6,7 @@ import type { GetWebsitesResponse } from "@/lib/api/generated/models"
 export async function fetchWebsites(): Promise<GetWebsitesResponse[]> {
   const proxyUrl = process.env.PROXY_HTTPS
   if (!proxyUrl) {
-    console.log("PROXY_HTTPS environment variable is not set.")
-    throw new Error("Internal Server Error")
+    throw new Error("PROXY_HTTPS is not set")
   }
 
   const cookieStore = await cookies()
@@ -25,13 +24,11 @@ export async function fetchWebsites(): Promise<GetWebsitesResponse[]> {
       },
     })
   } catch {
-    console.log("Failed to connect to the server.")
-    throw new Error("Internal Server Error")
+    throw new Error("Could not connect to the server")
   }
 
   if (!response.ok) {
-    console.log("Failed to fetch websites:", response.status, response.statusText)
-    throw new Error("Failed to fetch websites")
+    throw new Error(await response.text())
   }
 
   return (await response.json()) as GetWebsitesResponse[]

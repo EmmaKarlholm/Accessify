@@ -10,7 +10,7 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
 {
     public class DeleteUserRequestHandler
     {
-        public static async Task HandleAsync
+        public static async Task<bool> HandleAsync
         (
             DeleteUserCommand cmd,
             UserManager<User> userManager,
@@ -24,32 +24,31 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
             if (user is null)
             {
                 logger.LogWarning("Getting user {UserId} failed in DeleteUserRequestHandler.HandleAsync", cmd.userId);
-                return;
+                return false;
             }
 
             bool passwordMatch = await userManager.CheckPasswordAsync(user, cmd.password);
             if (!passwordMatch)
             {
                 logger.LogWarning("User {Id} failed password verification for deletion", user.Id);
-                return;
+                return false;
             }
 
-            string? frontendBaseURL = config["PROXY_HTTPS"];
+            string? baseUrl = config["PROXY_HTTPS"];
 
-            if (frontendBaseURL == null)
+            if (baseUrl == null)
             {
-                logger.LogError("frontendURL / PROXY_HTTPS was null in DeleteUserRequestHandler.HandleAsync");
-                return;
+                logger.LogError("PROXY_HTTPS was null in DeleteUserRequestHandler.HandleAsync");
+                return false;
             }
 
             var userToken = await userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultProvider, "DeleteAccount");
             string base64Token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(userToken));
-            string deleteEndpoint = $"{frontendBaseURL}/delete";
-            string passwordResetURL = $"{frontendBaseURL}/reset-password";
+            string deleteEndpoint = $"{baseUrl}/auth/delete-confirm";
             string linkDestination = QueryHelpers.AddQueryString(deleteEndpoint,
             [
-                new KeyValuePair<string, string?>("token", base64Token),
-                new KeyValuePair<string, string?>("userId", user.Id)
+                new KeyValuePair<string, string?>("Token", base64Token),
+                new KeyValuePair<string, string?>("UserId", user.Id)
             ]);
             logger.LogDebug("Delete user request generated for user {UserId}", user.Id);
 
@@ -58,8 +57,8 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
             string title = $"Deletion of {user.FullName}'s account";
             string paragraph = $"Hello {user.FullName}, we received a request to delete your account and all of your data from our database. Please click the link below to destroy all of your data:";
             string linkText = "Confirm Deletion";
-            string paragraph2 = "Did you not request this account deletion? Please change your password to protect your account.";
-            string linkText2 = "Change Password";
+            string paragraph2 = "Did you not request this account deletion? Please update your password to secure your account.";
+            string linkText2 = "Update Password";
 
             // Send email to user with deletion token
             await emailService.SendEmailAsync(new Email(
@@ -72,9 +71,11 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                     new Uri(linkDestination),
                     paragraph2,
                     linkText2,
-                    new Uri(passwordResetURL)
+                    new Uri($"{baseUrl}/settings?prompt=password-update")
                 )
             ));
+
+            return true;
         }
     }
 }

@@ -317,7 +317,7 @@ namespace accessify_ai.Server.Presentation.Users
             });
 
 
-            group.MapPost("/request-user-deletion", async Task<Results<ValidationProblem, UnauthorizedHttpResult, Ok<string>>>
+            group.MapPost("/request-user-deletion", async Task<Results<ValidationProblem, UnauthorizedHttpResult, BadRequest<string>, Ok<string>>>
             (
                 ClaimsPrincipal currentUser,
                 DeleteUserRequest request,
@@ -342,37 +342,42 @@ namespace accessify_ai.Server.Presentation.Users
 
                 var cmd = new DeleteUserCommand(currentUserId, request.password);
 
-                await bus.SendAsync(cmd);
-
-                return TypedResults.Ok("If your password was correct, a deletion confirmation email has been sent.");
-            }).RequireAuthorization();
-
-
-                group.MapDelete("/confirm", async Task<Results<Ok<string>, ValidationProblem, BadRequest<string>>>
-            (
-                [AsParameters] DeleteAccountConfirmRequest req, // Necessary let ASP.NET know to look for userId and Token in the query string, since DELETE does not have a body.
-                IValidator<DeleteAccountConfirmRequest> validator,
-                IMessageBus bus,
-                CancellationToken ct
-            ) =>
-            {
-                var validationResult = await validator.ValidateAsync(req, ct);
-
-                if (!validationResult.IsValid)
-                {
-                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
-                }
-
-                var cmd = new DeleteAccountConfirmCommand(req.UserId, req.Token);
                 var result = await bus.InvokeAsync<bool>(cmd, ct);
 
                 if (!result)
                 {
-                    return TypedResults.BadRequest("Account deletion failed. The link may be invalid or expired.");
+                    return TypedResults.BadRequest("Account deletion request could not be processed.");
                 }
 
-                return TypedResults.Ok("Account successfully deleted.");
-            });
+                return TypedResults.Ok("A deletion confirmation email has been sent.");
+            }).RequireAuthorization();
+
+
+            group.MapDelete("/confirm", async Task<Results<Ok<string>, ValidationProblem, BadRequest<string>>>
+        (
+            [AsParameters] DeleteAccountConfirmRequest req, // Necessary let ASP.NET know to look for userId and Token in the query string, since DELETE does not have a body.
+            IValidator<DeleteAccountConfirmRequest> validator,
+            IMessageBus bus,
+            CancellationToken ct
+        ) =>
+        {
+            var validationResult = await validator.ValidateAsync(req, ct);
+
+            if (!validationResult.IsValid)
+            {
+                return TypedResults.ValidationProblem(validationResult.ToDictionary());
+            }
+
+            var cmd = new DeleteAccountConfirmCommand(req.UserId, req.Token);
+            var result = await bus.InvokeAsync<bool>(cmd, ct);
+
+            if (!result)
+            {
+                return TypedResults.BadRequest("Account deletion failed. The link may be invalid or expired.");
+            }
+
+            return TypedResults.Ok("Account successfully deleted.");
+        });
         }
     }
 }

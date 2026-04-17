@@ -85,3 +85,54 @@ export async function registrationAction(formData: {
 
   return { success: true }
 }
+
+export async function requestDeletionAction(formData: { password: string }) {
+  const baseUrl = process.env.PROXY_HTTPS
+
+  const cookieStore = await cookies()
+  const cookieHeader = cookieStore
+    .getAll()
+    .map(c => `${c.name}=${c.value}`)
+    .join("; ")
+
+  const headers: Headers = new Headers()
+  headers.set("Content-Type", "application/json")
+
+  if (cookieHeader) {
+    headers.set("Cookie", cookieHeader)
+  }
+
+  try {
+    const result = await fetch(`${baseUrl}/api/users/request-user-deletion`, {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify(formData),
+    })
+
+    const responseMessage = await result.text()
+
+    if (result.status === 401) {
+      return { success: false, message: "Unauthorized. Please log in again." }
+    }
+
+    if (result.status === 400) {
+      return {
+        success: false,
+        message:
+          responseMessage || "Account deletion request could not be processed.",
+      }
+    }
+
+    if (!result.ok) {
+      return {
+        success: false,
+        message: responseMessage || "An unexpected error occurred.",
+      }
+    }
+
+    return { success: true, message: responseMessage }
+  } catch (error) {
+    console.error("Account deletion request failed:", error)
+    return { success: false, message: "Server connection failed." }
+  }
+}
