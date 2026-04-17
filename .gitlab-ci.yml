@@ -15,7 +15,7 @@ variables:
 dotnet build:
   stage: quality
   image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}
-  cashe:
+  cache:
     key: nuget-${CI_COMMIT_REF_SLUG}
     paths:
       - .nuget/packages
