@@ -1,32 +1,21 @@
 "use client"
 
-import { useState } from "react"
-import { useSearchParams } from "next/navigation"
+import { Suspense, useState } from "react"
 import { Button } from "@/components/ui/button"
 import RequestDeletionContainer from "@/components/auth/request-account-deletion-container"
+import { PasswordUpdatePrompt } from "./password-update-prompt"
 
 export default function SettingsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const searchParams = useSearchParams()
-  const shouldPromptPasswordUpdate =
-    searchParams.get("prompt") === "password-update"
 
   return (
     <div className="mx-auto max-w-4xl p-8">
       <h1 className="mb-8 text-3xl font-bold text-slate-900">User Settings</h1>
 
       <div className="space-y-8">
-        {shouldPromptPasswordUpdate && (
-          <section className="rounded-xl border border-amber-200 bg-amber-50 p-6 shadow-sm">
-            <h2 className="mb-2 text-xl font-semibold text-amber-900">
-              Update your password
-            </h2>
-            <p className="text-amber-950/80">
-              You indicated this deletion request was not yours. Update your
-              password now to protect your account.
-            </p>
-          </section>
-        )}
+        <Suspense>
+          <PasswordUpdatePrompt />
+        </Suspense>
 
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="mb-4 text-xl font-semibold">Profile Information</h2>
