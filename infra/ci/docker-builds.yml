@@ -1,2 +1,96 @@
 # Docker Image Builds
-#
+# All services build in parallel.
+
+stages:
+  - build
+
+.docker-build:
+  stage: build
+  image: docker:29
+  before_script:
+    - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+  script:
+    - |
+      if [ "$CI_COMMIT_REF_NAME" = "$CI_DEFAULT_BRANCH" ]; then
+        TAG=latest
+      else
+        TAG=$CI_COMMIT_REF_SLUG
+      fi
+    - >
+      docker buildx build
+      --push
+      --tag ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:${TAG}
+      --cache-from ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:latest
+      --cache-from ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:${TAG}
+      --build-arg BUILDKIT_INLINE_CACHE=1
+      -f ${DOCKERFILE_PATH}
+      ${BUILD_CONTEXT}
+
+build utils:
+  stage: build
+  image: docker:29
+  before_script:
+    - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+  script:
+    - >
+      docker buildx build
+      --push
+      --tag ${CI_REGISTRY_IMAGE}/utils:latest
+      --cache-from ${CI_REGISTRY_IMAGE}/utils:latest
+      --build-arg BUILDKIT_INLINE_CACHE=1
+      -f infra/docker/Dockerfile.utils .
+  rules:
+    - changes:
+        - infra/docker/Dockerfile.utils
+    - when: manual
+      allow_failure: true
+
+build server:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: server
+    DOCKERFILE_PATH: infra/docker/api/Dockerfile
+    BUILD_CONTEXT: ./
+
+build frontend:
+  extends: .docker-build
+  allow_failure: true
+  variables:
+    SERVICE_NAME: frontend
+    DOCKERFILE_PATH: infra/docker/frontend/Dockerfile
+    BUILD_CONTEXT: ./accessify-ai.frontend
+
+build proxy:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: proxy
+    DOCKERFILE_PATH: infra/docker/proxy/Dockerfile
+    BUILD_CONTEXT: ./
+
+build crawler:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: crawler
+    DOCKERFILE_PATH: infra/docker/crawler/Dockerfile
+    BUILD_CONTEXT: ./
+
+build realtime:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: realtime
+    DOCKERFILE_PATH: infra/docker/realtime/Dockerfile
+    BUILD_CONTEXT: ./
+
+build accessibility-engine:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: accessibility-engine
+    DOCKERFILE_PATH: infra/docker/accessibility-engine/Dockerfile
+    BUILD_CONTEXT: ./
+
+build migration:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: migration
+    DOCKERFILE_PATH: infra/docker/migration/Dockerfile
+    BUILD_CONTEXT: ./
