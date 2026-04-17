@@ -34,17 +34,17 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                 return false;
             }
 
-            string? frontendBaseURL = config["FRONTEND_URL"] ?? config["PROXY_HTTPS"];
+            string? baseUrl = config["PROXY_HTTPS"];
 
-            if (frontendBaseURL == null)
+            if (baseUrl == null)
             {
-                logger.LogError("FRONTEND_URL / PROXY_HTTPS was null in DeleteUserRequestHandler.HandleAsync");
+                logger.LogError("PROXY_HTTPS was null in DeleteUserRequestHandler.HandleAsync");
                 return false;
             }
 
             var userToken = await userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultProvider, "DeleteAccount");
             string base64Token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(userToken));
-            string deleteEndpoint = $"{frontendBaseURL}/auth/delete-confirm";
+            string deleteEndpoint = $"{baseUrl}/auth/delete-confirm";
             string linkDestination = QueryHelpers.AddQueryString(deleteEndpoint,
             [
                 new KeyValuePair<string, string?>("Token", base64Token),
@@ -71,7 +71,7 @@ namespace accessify_ai.Server.Business.Handlers.UserHandlers
                     new Uri(linkDestination),
                     paragraph2,
                     linkText2,
-                    new Uri($"{frontendBaseURL}/settings?prompt=password-update")
+                    new Uri($"{baseUrl}/settings?prompt=password-update")
                 )
             ));
 
