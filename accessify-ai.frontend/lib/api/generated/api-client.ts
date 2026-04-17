@@ -5,13 +5,21 @@
  * OpenAPI spec version: 1.0.0
  */
 import type {
+  ConfirmEmailRequest,
   CreateUserRequest,
-  CreateUserResponse,
-  IdentityError
+  CreateWebsiteRequest,
+  CreateWebsiteResponse,
+  ForgotPasswordRequest,
+  GetWebsitesResponse,
+  HttpValidationProblemDetails,
+  IdentityError,
+  LoginUserRequest,
+  ResetPasswordRequest,
+  UserResponse
 } from './models';
 
 export type postApiUsersResponse201 = {
-  data: CreateUserResponse
+  data: UserResponse
   status: 201
 }
 
@@ -63,16 +71,23 @@ export const postApiUsers = async (createUserRequest: CreateUserRequest, options
 
 
 export type postApiUsersLoginResponse200 = {
-  data: void
+  data: UserResponse
   status: 200
+}
+
+export type postApiUsersLoginResponse400 = {
+  data: string
+  status: 400
 }
 
 export type postApiUsersLoginResponseSuccess = (postApiUsersLoginResponse200) & {
   headers: Headers;
 };
-;
+export type postApiUsersLoginResponseError = (postApiUsersLoginResponse400) & {
+  headers: Headers;
+};
 
-export type postApiUsersLoginResponse = (postApiUsersLoginResponseSuccess)
+export type postApiUsersLoginResponse = (postApiUsersLoginResponseSuccess | postApiUsersLoginResponseError)
 
 export const getPostApiUsersLoginUrl = () => {
 
@@ -82,14 +97,15 @@ export const getPostApiUsersLoginUrl = () => {
   return `/api/api/users/login`
 }
 
-export const postApiUsersLogin = async ( options?: RequestInit): Promise<postApiUsersLoginResponse> => {
+export const postApiUsersLogin = async (loginUserRequest: LoginUserRequest, options?: RequestInit): Promise<postApiUsersLoginResponse> => {
 
   const res = await fetch(getPostApiUsersLoginUrl(),
   {
     ...options,
-    method: 'POST'
-
-
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      loginUserRequest,)
   }
 )
 
@@ -97,4 +113,275 @@ export const postApiUsersLogin = async ( options?: RequestInit): Promise<postApi
 
   const data: postApiUsersLoginResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as postApiUsersLoginResponse
+}
+
+
+
+export type postApiUsersVerifyEmailResponse200 = {
+  data: string
+  status: 200
+}
+
+export type postApiUsersVerifyEmailResponse400 = {
+  data: string
+  status: 400
+}
+
+export type postApiUsersVerifyEmailResponseSuccess = (postApiUsersVerifyEmailResponse200) & {
+  headers: Headers;
+};
+export type postApiUsersVerifyEmailResponseError = (postApiUsersVerifyEmailResponse400) & {
+  headers: Headers;
+};
+
+export type postApiUsersVerifyEmailResponse = (postApiUsersVerifyEmailResponseSuccess | postApiUsersVerifyEmailResponseError)
+
+export const getPostApiUsersVerifyEmailUrl = () => {
+
+
+
+
+  return `/api/api/users/verify-email`
+}
+
+export const postApiUsersVerifyEmail = async (confirmEmailRequest: ConfirmEmailRequest, options?: RequestInit): Promise<postApiUsersVerifyEmailResponse> => {
+
+  const res = await fetch(getPostApiUsersVerifyEmailUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      confirmEmailRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: postApiUsersVerifyEmailResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as postApiUsersVerifyEmailResponse
+}
+
+
+
+export type getApiUsersMeResponse200 = {
+  data: void
+  status: 200
+}
+
+export type getApiUsersMeResponseSuccess = (getApiUsersMeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getApiUsersMeResponse = (getApiUsersMeResponseSuccess)
+
+export const getGetApiUsersMeUrl = () => {
+
+
+
+
+  return `/api/api/users/me`
+}
+
+export const getApiUsersMe = async ( options?: RequestInit): Promise<getApiUsersMeResponse> => {
+
+  const res = await fetch(getGetApiUsersMeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getApiUsersMeResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getApiUsersMeResponse
+}
+
+
+
+export type postApiUsersForgotPasswordResponse202 = {
+  data: void
+  status: 202
+}
+
+export type postApiUsersForgotPasswordResponse400 = {
+  data: HttpValidationProblemDetails
+  status: 400
+}
+
+export type postApiUsersForgotPasswordResponseSuccess = (postApiUsersForgotPasswordResponse202) & {
+  headers: Headers;
+};
+export type postApiUsersForgotPasswordResponseError = (postApiUsersForgotPasswordResponse400) & {
+  headers: Headers;
+};
+
+export type postApiUsersForgotPasswordResponse = (postApiUsersForgotPasswordResponseSuccess | postApiUsersForgotPasswordResponseError)
+
+export const getPostApiUsersForgotPasswordUrl = () => {
+
+
+
+
+  return `/api/api/users/forgot-password`
+}
+
+export const postApiUsersForgotPassword = async (forgotPasswordRequest: ForgotPasswordRequest, options?: RequestInit): Promise<postApiUsersForgotPasswordResponse> => {
+
+  const res = await fetch(getPostApiUsersForgotPasswordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      forgotPasswordRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: postApiUsersForgotPasswordResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as postApiUsersForgotPasswordResponse
+}
+
+
+
+export type postApiUsersResetPasswordResponse200 = {
+  data: string
+  status: 200
+}
+
+export type postApiUsersResetPasswordResponse400 = {
+  data: string
+  status: 400
+}
+
+export type postApiUsersResetPasswordResponseSuccess = (postApiUsersResetPasswordResponse200) & {
+  headers: Headers;
+};
+export type postApiUsersResetPasswordResponseError = (postApiUsersResetPasswordResponse400) & {
+  headers: Headers;
+};
+
+export type postApiUsersResetPasswordResponse = (postApiUsersResetPasswordResponseSuccess | postApiUsersResetPasswordResponseError)
+
+export const getPostApiUsersResetPasswordUrl = () => {
+
+
+
+
+  return `/api/api/users/reset-password`
+}
+
+export const postApiUsersResetPassword = async (resetPasswordRequest: ResetPasswordRequest, options?: RequestInit): Promise<postApiUsersResetPasswordResponse> => {
+
+  const res = await fetch(getPostApiUsersResetPasswordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      resetPasswordRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: postApiUsersResetPasswordResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as postApiUsersResetPasswordResponse
+}
+
+
+
+export type postApiWebsitesResponse201 = {
+  data: CreateWebsiteResponse
+  status: 201
+}
+
+export type postApiWebsitesResponse400 = {
+  data: HttpValidationProblemDetails
+  status: 400
+}
+
+export type postApiWebsitesResponse409 = {
+  data: string
+  status: 409
+}
+
+export type postApiWebsitesResponseSuccess = (postApiWebsitesResponse201) & {
+  headers: Headers;
+};
+export type postApiWebsitesResponseError = (postApiWebsitesResponse400 | postApiWebsitesResponse409) & {
+  headers: Headers;
+};
+
+export type postApiWebsitesResponse = (postApiWebsitesResponseSuccess | postApiWebsitesResponseError)
+
+export const getPostApiWebsitesUrl = () => {
+
+
+
+
+  return `/api/api/websites`
+}
+
+export const postApiWebsites = async (createWebsiteRequest: CreateWebsiteRequest, options?: RequestInit): Promise<postApiWebsitesResponse> => {
+
+  const res = await fetch(getPostApiWebsitesUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      createWebsiteRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: postApiWebsitesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as postApiWebsitesResponse
+}
+
+
+
+export type getApiWebsitesResponse200 = {
+  data: GetWebsitesResponse[]
+  status: 200
+}
+
+export type getApiWebsitesResponseSuccess = (getApiWebsitesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getApiWebsitesResponse = (getApiWebsitesResponseSuccess)
+
+export const getGetApiWebsitesUrl = () => {
+
+
+
+
+  return `/api/api/websites`
+}
+
+export const getApiWebsites = async ( options?: RequestInit): Promise<getApiWebsitesResponse> => {
+
+  const res = await fetch(getGetApiWebsitesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getApiWebsitesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getApiWebsitesResponse
 }

@@ -33,7 +33,7 @@ namespace accessify_ai.Infrastructure.Data
 
                 builder
                     .HasOne(sp => sp.CrawlTarget)
-                    .WithMany(ct => ct.SubPages)
+                    .WithMany(ct => ct.DisoveredPages)
                     .HasForeignKey(sp => sp.CrawlTargetId)
                     .OnDelete(DeleteBehavior.Cascade);
 

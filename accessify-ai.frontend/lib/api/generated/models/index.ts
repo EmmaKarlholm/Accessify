@@ -5,6 +5,15 @@
  * OpenAPI spec version: 1.0.0
  */
 
+export * from './confirmEmailRequest';
 export * from './createUserRequest';
-export * from './createUserResponse';
+export * from './createWebsiteRequest';
+export * from './createWebsiteResponse';
+export * from './forgotPasswordRequest';
+export * from './getWebsitesResponse';
+export * from './httpValidationProblemDetails';
+export * from './httpValidationProblemDetailsErrors';
 export * from './identityError';
+export * from './loginUserRequest';
+export * from './resetPasswordRequest';
+export * from './userResponse';

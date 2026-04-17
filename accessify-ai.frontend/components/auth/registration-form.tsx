@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import * as z from "zod"
@@ -13,14 +15,10 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "../ui/checkbox"
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "../ui/dialog"
+import { DialogHeader, DialogTitle } from "../ui/dialog"
 import { CreateUserRequest } from "@/lib/api/generated/models"
+import { registrationAction } from "@/app/actions/auth"
+import { toast } from "sonner"
 
 const formSchema = z
   .object({
@@ -43,13 +41,16 @@ const formSchema = z
     path: ["confirmPassword"],
   })
 
+type RegistrationFormProps = {
+  switchToLoginAction: () => void
+}
+
 export function RegistrationForm({
-  open,
-  onOpenChangeAction,
-}: {
-  open: boolean
-  onOpenChangeAction: (open: boolean) => void
-}) {
+  switchToLoginAction,
+}: RegistrationFormProps) {
+  const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false)
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -63,6 +64,10 @@ export function RegistrationForm({
   })
 
   async function onSubmit(data: z.infer<typeof formSchema>) {
+    // Clears earlier errors
+    form.clearErrors()
+    setIsLoading(true)
+
     const newUser: CreateUserRequest = {
       username: data.username,
       name: data.fullname,
@@ -70,181 +75,175 @@ export function RegistrationForm({
       password: data.password,
     }
 
-    const headers: Headers = new Headers()
-    headers.set("Content-Type", "application/json")
+    const result = await registrationAction(newUser)
 
-    await fetch(`${process.env.NEXT_PUBLIC_PROXY_URL}/api/users`, {
-      method: "POST",
-      headers: headers,
-      body: JSON.stringify(newUser),
-    }).then((res) => {
-      console.log(res)
-    })
+    if (!result.success) {
+      result.identityErrors?.map((error) => {
+        toast.error(`Error: ${error.code}`, { description: error.description })
+      })
+      setIsLoading(false)
+      return
+    }
+
+    toast.success("Account Created. Logging in...")
+    router.push("/dashboard")
+    router.refresh()
+    setIsLoading(false)
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChangeAction}>
-      <form id="form-register" onSubmit={form.handleSubmit(onSubmit)}>
-        <DialogContent>
-          <DialogHeader className="text-center text-3xl">
-            <DialogTitle>Create an Accessify account</DialogTitle>
-          </DialogHeader>
+    <form id="form-register" onSubmit={form.handleSubmit(onSubmit)}>
+      <DialogHeader>
+        <DialogTitle className="text-center text-2xl">
+          Create an Accessify account
+        </DialogTitle>
+      </DialogHeader>
 
-          <FieldGroup>
-            <Controller
-              name="username"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-register-username">
-                    Username
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    id="form-register-username"
-                    aria-invalid={fieldState.invalid}
-                    placeholder="Type in a username..."
-                    autoComplete="off"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-
-            <Controller
-              name="fullname"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-register-fullname">
-                    Full name
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    id="form-register-fullname"
-                    aria-invalid={fieldState.invalid}
-                    placeholder="Type in your full name..."
-                    autoComplete="off"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-
-            <Controller
-              name="email"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-register-email">Email</FieldLabel>
-                  <Input
-                    {...field}
-                    id="form-register-email"
-                    aria-invalid={fieldState.invalid}
-                    placeholder="Type in an email..."
-                    autoComplete="off"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-
-            <Controller
-              name="password"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-register-password">
-                    Password
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    id="form-register-password"
-                    type="password"
-                    aria-invalid={fieldState.invalid}
-                    placeholder="Type in a secure password..."
-                    autoComplete="off"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-
-            <Controller
-              name="confirmPassword"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-register-confirmpw">
-                    Repeat Password
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    id="form-register-confirmpw"
-                    type="password"
-                    aria-invalid={fieldState.invalid}
-                    placeholder="Repeat the password..."
-                    autoComplete="off"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-
-            <div className="flex flex-row justify-between">
-              <Controller
-                name="checkbox"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id="form-register-tos"
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
-                    <label htmlFor="form-register-tos">
-                      {/*TODO: LINK THIS TO TOS PAGE*/}I accept{" "}
-                      <span className="text-decoration-line: underline">
-                        Terms of Service*
-                      </span>
-                    </label>
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </div>
-                )}
+      <FieldGroup className="mt-10">
+        <Controller
+          name="username"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="form-register-username">Username</FieldLabel>
+              <Input
+                {...field}
+                id="form-register-username"
+                aria-invalid={fieldState.invalid}
+                placeholder="Type in a username..."
+                autoComplete="off"
+                className="py-6 text-lg"
               />
-            </div>
-          </FieldGroup>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
 
-          <DialogFooter className="flex-col-items-start sm:flex-col sm:items-start">
-            <Field orientation="horizontal" className="flex justify-center">
-              <Button type="submit" form="form-register">
-                Create Account
-              </Button>
+        <Controller
+          name="fullname"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="form-register-fullname">
+                Full name
+              </FieldLabel>
+              <Input
+                {...field}
+                id="form-register-fullname"
+                aria-invalid={fieldState.invalid}
+                placeholder="Type in your full name..."
+                autoComplete="off"
+                className="py-6 text-lg"
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
-            <Field orientation="horizontal" className="flex justify-center">
-              <p>Already a user?</p>
+          )}
+        />
+
+        <Controller
+          name="email"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="form-register-email">Email</FieldLabel>
+              <Input
+                {...field}
+                id="form-register-email"
+                aria-invalid={fieldState.invalid}
+                placeholder="Type in an email..."
+                autoComplete="off"
+                className="py-6 text-lg"
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
-            <Field orientation="horizontal" className="flex justify-center">
-              {/*TODO: Make this switch to login form and close registration form*/}
-              <a className="text-decoration-line: underline" href="">
-                Sign In
-              </a>
+          )}
+        />
+
+        <Controller
+          name="password"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="form-register-password">Password</FieldLabel>
+              <Input
+                {...field}
+                id="form-register-password"
+                type="password"
+                aria-invalid={fieldState.invalid}
+                placeholder="Type in a secure password..."
+                autoComplete="off"
+                className="py-6 text-lg"
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
-          </DialogFooter>
-        </DialogContent>
-      </form>
-    </Dialog>
+          )}
+        />
+
+        <Controller
+          name="confirmPassword"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="form-register-confirmpw">
+                Repeat Password
+              </FieldLabel>
+              <Input
+                {...field}
+                id="form-register-confirmpw"
+                type="password"
+                aria-invalid={fieldState.invalid}
+                placeholder="Repeat the password..."
+                autoComplete="off"
+                className="py-6 text-lg"
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+        <Controller
+          name="checkbox"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <div className="flex items-center space-x-2">
+              <Checkbox
+                id="form-register-tos"
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
+              <label htmlFor="form-register-tos">
+                {/*TODO: LINK THIS TO TOS PAGE*/}I accept Accessify{" "}
+                <span className="text-decoration-line: underline">
+                  Terms of Service*
+                </span>
+              </label>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </div>
+          )}
+        />
+      </FieldGroup>
+      <div className="mt-12 flex flex-col justify-center">
+        <Button
+          disabled={isLoading}
+          className="mx-auto mt-5 rounded-3xl px-4 py-5 text-xl"
+          type="submit"
+          size="lg"
+          form="form-register"
+        >
+          Create Account
+        </Button>
+        <div className="mt-5 text-center">
+          <p>Already a user?</p>
+          <Button
+            variant="link"
+            className="cursor-pointer underline"
+            onClick={() => {
+              switchToLoginAction()
+            }}
+          >
+            Sign In
+          </Button>
+        </div>
+      </div>
+    </form>
   )
 }

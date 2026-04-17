@@ -32,6 +32,16 @@ namespace accessify_ai.Infrastructure.Data
 
                 builder
                     .HasIndex(e => e.SequenceId);
+
+                builder
+                    .HasIndex(e => new { e.UserId, e.BaseUrl })
+                    .IsUnique();
+
+                builder
+                    .HasOne(w => w.User)
+                    .WithMany(u => u.Websites)
+                    .HasForeignKey(w => w.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Scan>(builder =>

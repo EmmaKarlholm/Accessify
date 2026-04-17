@@ -1,0 +1,53 @@
+stages:
+  - quality
+  - build
+  - deploy
+
+variables:
+  DOTNET_VERSION: "10.0"
+  SOLUTION_FILE: "accessify-ai.sln"
+  NUGET_PACKAGES: "$CI_PROJECT_DIR/.nuget/packages"
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+
+# Runs on EVERY push. Nuget packages cashed
+dotnet build:
+  stage: quality
+  image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}
+  cache:
+    key: nuget-${CI_COMMIT_REF_SLUG}
+    paths:
+      - .nuget/packages
+    policy: pull-push
+    fallback_keys:
+      - nuget-dev
+      - nuget-main
+  script:
+    - dotnet restore $SOLUTION_FILE --packages $NUGET_PACKAGES
+    - dotnet build $SOLUTION_FILE --configuration Release --no-restore
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+# Docker Build Template Only on MRs or dev/main. Skipped on plain feature branch pushes.
+docker builds:
+  stage: build
+  trigger:
+    include: infra/ci/docker-builds.yml
+    strategy: depend
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
+
+# Deploy
+deploy:
+  stage: deploy
+  trigger:
+    include: infra/ci/deploy.yml
+    strategy: depend
+  needs:
+    - docker builds
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
