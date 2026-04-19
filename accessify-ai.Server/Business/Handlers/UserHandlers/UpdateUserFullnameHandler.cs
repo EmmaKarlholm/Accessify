@@ -13,7 +13,7 @@ public static class UpdateUserFullnameHandler
         var user = await userManager.FindByIdAsync(cmd.UserId);
 
         if (user is null)
-            return new UpdateUserFullnameResponse(false, "User was not found.");
+            return new UpdateUserFullnameResponse(false, "User was not found.", null);
 
         user.FullName = cmd.Fullname;
 
@@ -21,9 +21,17 @@ public static class UpdateUserFullnameHandler
 
         if (result is null)
         {
-            return new UpdateUserFullnameResponse(false, "Updating full name failed.");
+            return new UpdateUserFullnameResponse(false, "Updating full name failed.", null);
         }
 
-        return new UpdateUserFullnameResponse(true, "Updating full name suceeded");
+        var response = new UserResponse
+        (
+            user.Id,
+            user.UserName!,
+            user.FullName,
+            user.Email!
+        );
+
+        return new UpdateUserFullnameResponse(true, "Updating full name suceeded", response);
     }
 }
