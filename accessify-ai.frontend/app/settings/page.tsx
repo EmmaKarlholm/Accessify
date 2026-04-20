@@ -1,49 +1,60 @@
-"use client"
+import SettingsClient from "./settings-client"
+import { cookies } from "next/headers"
 
-import { Suspense, useState } from "react"
-import { Button } from "@/components/ui/button"
-import RequestDeletionContainer from "@/components/auth/request-account-deletion-container"
-import { PasswordUpdatePrompt } from "./password-update-prompt"
+export default async function SettingsPage() {
 
-export default function SettingsPage() {
-  const [isModalOpen, setIsModalOpen] = useState(false)
+const cookieStore = await cookies()
+const userDataCookie = cookieStore.get("userData")
 
-  return (
-    <div className="mx-auto max-w-4xl p-8">
-      <h1 className="mb-8 text-3xl font-bold text-slate-900">User Settings</h1>
+const prefilledData = { username: "", fullname: "", email: "" }
 
-      <div className="space-y-8">
-        <Suspense>
-          <PasswordUpdatePrompt />
-        </Suspense>
+if (userDataCookie) {
+  try {
+    const decodedValue = decodeURIComponent(userDataCookie.value)
+    const parsedData = JSON.parse(decodedValue)
 
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="mb-4 text-xl font-semibold">Profile Information</h2>
-          <p className="mb-4 text-slate-500">
-            Update your account details here.
-          </p>
-          <Button variant="outline">Edit Profile</Button>
-        </section>
+    prefilledData.username = parsedData.username ?? ""
+    prefilledData.fullname = parsedData.fullname ?? ""
+    prefilledData.email = parsedData.email ?? ""
+  } catch (e) {
+    console.error("userData cookie invalid", e)
+  }
+}
 
-        <section className="rounded-xl border border-red-100 bg-red-50 p-6 shadow-sm">
-          <h2 className="mb-2 text-xl font-semibold text-red-600">
-            Danger Zone
-          </h2>
-          <p className="mb-6 text-slate-600">
-            Permanently delete your account and all associated data. This action
-            cannot be undone.
-          </p>
+return <SettingsClient prefilledData={prefilledData}
+/>
+  // return (
+  //   <div className="mx-auto max-w-4xl p-8">
+  //     <h1 className="mb-8 text-3xl font-bold text-slate-900">User Settings</h1>
 
-          <Button variant="destructive" onClick={() => setIsModalOpen(true)}>
-            Request Account Deletion
-          </Button>
-        </section>
-      </div>
+  //     <div className="space-y-8">
+  //       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+  //         <h2 className="mb-4 text-xl font-semibold">Profile Information</h2>
+  //         <p className="mb-4 text-slate-500">
+  //           Update your account details here.
+  //         </p>
+  //         <Button variant="outline">Edit Profile</Button>
+  //       </section>
 
-      <RequestDeletionContainer
-        isOpen={isModalOpen}
-        setIsOpen={setIsModalOpen}
-      />
-    </div>
-  )
+  //       <section className="rounded-xl border border-red-100 bg-red-50 p-6 shadow-sm">
+  //         <h2 className="mb-2 text-xl font-semibold text-red-600">
+  //           Danger Zone
+  //         </h2>
+  //         <p className="mb-6 text-slate-600">
+  //           Permanently delete your account and all associated data. This action
+  //           cannot be undone.
+  //         </p>
+
+  //         <Button variant="destructive" onClick={() => setIsModalOpen(true)}>
+  //           Request Account Deletion
+  //         </Button>
+  //       </section>
+  //     </div>
+
+  //     <RequestDeletionContainer
+  //       isOpen={isModalOpen}
+  //       setIsOpen={setIsModalOpen}
+  //     />
+  //   </div>
+  // )
 }
