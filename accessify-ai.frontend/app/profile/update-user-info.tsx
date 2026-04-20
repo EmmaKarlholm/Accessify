@@ -131,17 +131,34 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
 
   return (
     <>
-      <div className="tailwind can't be too complex but not today">
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <h2 className="some tailwind magic here">Account Settings</h2>
-          <FieldGroup className="imagine tailwind, simba, everything css touches is its kingdom">
+      <div className="mx-auto flex w-full max-w-xl rounded-xl border bg-white/80 p-8 shadow-sm backdrop-blur">
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex w-full flex-col gap-6"
+        >
+          <div className="space-y-1 border-b pb-4">
+            <h2 className="text-2xl font-semibold tracking-tight">
+              Account Settings
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Update your personal information.
+            </p>
+          </div>
+
+          <FieldGroup className="flex flex-col gap-5">
             <Controller
               name="username"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>Username</FieldLabel>
-                  <Input {...field} placeholder="New username" />
+                <Field data-invalid={fieldState.invalid} className="space-y-2">
+                  <FieldLabel className="text-sm font-medium">
+                    Username
+                  </FieldLabel>
+                  <Input
+                    {...field}
+                    placeholder="New username"
+                    className="h-10"
+                  />
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
@@ -153,9 +170,15 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
               name="fullname"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>Full Name</FieldLabel>
-                  <Input {...field} placeholder="What is your name?" />
+                <Field data-invalid={fieldState.invalid} className="space-y-2">
+                  <FieldLabel className="text-sm font-medium">
+                    Full Name
+                  </FieldLabel>
+                  <Input
+                    {...field}
+                    placeholder="What is your name?"
+                    className="h-10"
+                  />
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
@@ -167,20 +190,31 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
               name="email"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>Email</FieldLabel>
-                  <Input {...field} placeholder="New email address" />
+                <Field data-invalid={fieldState.invalid} className="space-y-2">
+                  <FieldLabel className="text-sm font-medium">Email</FieldLabel>
+                  <Input
+                    {...field}
+                    placeholder="New email address"
+                    className="h-10"
+                  />
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
                 </Field>
               )}
             />
-
-            <Button disabled={isLoading} type="submit" className="tailwind plz">
-              {isLoading ? "Sending data..." : "Update Information"}
-            </Button>
           </FieldGroup>
+
+          {/* Button */}
+          <div className="flex justify-end pt-2">
+            <Button
+              disabled={isLoading}
+              type="submit"
+              className="min-w-[160px]"
+            >
+              {isLoading ? "Saving..." : "Update Information"}
+            </Button>
+          </div>
         </form>
       </div>
     </>
