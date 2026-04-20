@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import * as z from "zod"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -14,6 +15,7 @@ import {
 } from "@/components/ui/field"
 import { useRouter } from "next/navigation"
 import { Input } from "@/components/ui/input"
+import { Pencil, PencilOff } from "lucide-react"
 import { updateEmail } from "@/app/actions/update-email"
 import { updateFullname } from "@/app/actions/update-fullname"
 import { updateUsername } from "@/app/actions/update-username"
@@ -37,7 +39,16 @@ interface UpdateUserInfoFormProps {
 }
 
 export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
-  const [isLoading, setIsLoading] = React.useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+
+  const [editable, setEditable] = useState({
+    username: false,
+
+    fullname: false,
+
+    email: false,
+  })
+
   const router = useRouter()
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -47,7 +58,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
 
   const bringFluentValidationErrors = (
     errors: Record<string, string[]>,
-    defaultMsg: string
+    defaultMessage: string
   ) => {
     let handled = false
 
@@ -67,7 +78,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
     })
 
     if (!handled) {
-      toast.error(defaultMsg)
+      toast.error(defaultMessage)
     }
   }
 
@@ -154,11 +165,38 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
                   <FieldLabel className="text-sm font-medium">
                     Username
                   </FieldLabel>
-                  <Input
-                    {...field}
-                    placeholder="New username"
-                    className="h-10"
-                  />
+
+                  <div className="flex items-center gap-2">
+                    <Input
+                      {...field}
+                      disabled={!editable.username}
+                      placeholder="New username"
+                      className={`h-10 ${
+                        !editable.username
+                          ? "cursor-not-allowed bg-slate-100 opacity-70"
+                          : ""
+                      }`}
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditable(toggle => ({
+                          ...toggle,
+
+                          username: !toggle.username,
+                        }))
+                      }
+                      className="flex items-center gap-1 text-xs text-blue-600 hover:underline"
+                    >
+                      {editable.username ? (
+                        <PencilOff className="h-3 w-3" />
+                      ) : (
+                        <Pencil className="h-3 w-3" />
+                      )}
+                    </button>
+                  </div>
+
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
@@ -174,11 +212,37 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
                   <FieldLabel className="text-sm font-medium">
                     Full Name
                   </FieldLabel>
-                  <Input
-                    {...field}
-                    placeholder="What is your name?"
-                    className="h-10"
-                  />
+
+                  <div className="flex items-center gap-2">
+                    <Input
+                      {...field}
+                      placeholder="What is your name?"
+                      className={`h-10 ${
+                        !editable.fullname
+                          ? "cursor-not-allowed bg-slate-100 opacity-70"
+                          : ""
+                      }`}
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditable(toggle => ({
+                          ...toggle,
+
+                          fullname: !toggle.fullname,
+                        }))
+                      }
+                      className="flex items-center gap-1 text-xs text-blue-600 hover:underline"
+                    >
+                      {editable.fullname ? (
+                        <PencilOff className="h-3 w-3" />
+                      ) : (
+                        <Pencil className="h-3 w-3" />
+                      )}
+                    </button>
+                  </div>
+
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
@@ -192,11 +256,37 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid} className="space-y-2">
                   <FieldLabel className="text-sm font-medium">Email</FieldLabel>
-                  <Input
-                    {...field}
-                    placeholder="New email address"
-                    className="h-10"
-                  />
+
+                  <div className="flex items-center gap-2">
+                    <Input
+                      {...field}
+                      placeholder="New email address"
+                      className={`h-10 ${
+                        !editable.email
+                          ? "cursor-not-allowed bg-slate-100 opacity-70"
+                          : ""
+                      }`}
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditable(toggle => ({
+                          ...toggle,
+
+                          email: !toggle.email,
+                        }))
+                      }
+                      className="flex items-center gap-1 text-xs text-blue-600 hover:underline"
+                    >
+                      {editable.email ? (
+                        <PencilOff className="h-3 w-3" />
+                      ) : (
+                        <Pencil className="h-3 w-3" />
+                      )}
+                    </button>
+                  </div>
+
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
@@ -207,11 +297,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
 
           {/* Button */}
           <div className="flex justify-end pt-2">
-            <Button
-              disabled={isLoading}
-              type="submit"
-              className="min-w-[160px]"
-            >
+            <Button disabled={isLoading} type="submit" className="min-w-40">
               {isLoading ? "Saving..." : "Update Information"}
             </Button>
           </div>
