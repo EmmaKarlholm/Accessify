@@ -30,7 +30,8 @@ export default function SettingsClient({ prefilledData }: SettingsClientProps) {
             Danger Zone
           </h2>
           <p className="mb-6 text-slate-600">
-            Permanently delete your account and all associated data.
+            Permanently delete your account and all associated data. This action
+            cannot be undone.
           </p>
 
           <Button
