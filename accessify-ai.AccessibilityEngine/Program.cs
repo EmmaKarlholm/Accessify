@@ -1,12 +1,48 @@
 using AccessibilityEngine.Infrastructure.Data;
-using AccessibilityEngine;
-using Microsoft.EntityFrameworkCore;
 using accessify_ai.AccessibilityEngine;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using Wolverine;
+using Wolverine.EntityFrameworkCore;
+using Wolverine.ErrorHandling;
+using Wolverine.Persistence;
+using Wolverine.Postgresql;
+using Wolverine.RabbitMQ;
 
 var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddHostedService<Worker>();
 
 builder.AddNpgsqlDbContext<AccessibilityEngineDbContext>("accessibility-engine-db");
+
+var engineDbConnectionString = builder.Configuration.GetConnectionString("accessibility-engine-db");
+
+var postgresDbString = new NpgsqlConnectionStringBuilder(engineDbConnectionString)
+{
+    MaxPoolSize = 30,
+    ApplicationName = "accessify-ai-engine"
+}.ConnectionString;
+
+builder.Services.AddDbContextWithWolverineIntegration<AccessibilityEngineDbContext>(options =>
+{
+    options.UseNpgsql(postgresDbString);
+});
+
+builder.UseWolverine(opts =>
+{
+    opts.PersistMessagesWithPostgresql(postgresDbString);
+    opts.UseEntityFrameworkCoreTransactions(TransactionMiddlewareMode.Lightweight);
+
+    opts.Policies.UseDurableInboxOnAllListeners();
+
+    opts.UseRabbitMqUsingNamedConnection("messageBroker")
+        .AutoProvision();
+
+    opts.ListenToRabbitQueue("accessify_engine_queue")
+        .MaximumParallelMessages(5);
+
+    opts.Policies.OnException<NpgsqlException>()
+        .RetryTimes(3).Then.MoveToErrorQueue();
+});
 
 var host = builder.Build();
 host.Run();
