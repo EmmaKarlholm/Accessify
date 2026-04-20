@@ -43,9 +43,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
 
   const [editable, setEditable] = useState({
     username: false,
-
     fullname: false,
-
     email: false,
   })
 
@@ -171,9 +169,10 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
                       {...field}
                       disabled={!editable.username}
                       placeholder="New username"
+                      autoComplete="off"
                       className={`h-10 ${
                         !editable.username
-                          ? "cursor-not-allowed bg-slate-100 opacity-70"
+                          ? "h-10 disabled:bg-slate-100 disabled:opacity-70 disabled:text-slate-900"
                           : ""
                       }`}
                     />
@@ -217,6 +216,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
                     <Input
                       {...field}
                       placeholder="What is your name?"
+                      autoComplete="off"
                       className={`h-10 ${
                         !editable.fullname
                           ? "cursor-not-allowed bg-slate-100 opacity-70"
@@ -261,6 +261,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
                     <Input
                       {...field}
                       placeholder="New email address"
+                      autoComplete="off"
                       className={`h-10 ${
                         !editable.email
                           ? "cursor-not-allowed bg-slate-100 opacity-70"
@@ -295,7 +296,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
             />
           </FieldGroup>
 
-          {/* Button */}
+          {/* Save Changes Button */}
           <div className="flex justify-end pt-2">
             <Button disabled={isLoading} type="submit" className="min-w-40">
               {isLoading ? "Saving..." : "Update Information"}
