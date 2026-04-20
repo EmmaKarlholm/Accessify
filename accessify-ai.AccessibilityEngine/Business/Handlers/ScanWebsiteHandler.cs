@@ -5,7 +5,7 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
 {
     public class ScanWebsiteHandler
     {
-        public async Task HandleAsync(ScanWebsiteCommand cmd, CancellationToken ct, IAccessibilityScanner scanner)
+        public async Task HandleAsync(ScanWebsiteCommand cmd, IAccessibilityScanner scanner, IScanRespository respository, CancellationToken ct)
         {
             
         }
