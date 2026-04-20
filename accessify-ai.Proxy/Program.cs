@@ -43,6 +43,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors("CorsPolicy");
 
+// Required for proxying SignalR/WebSocket connections.
+app.UseWebSockets();
+
 app.MapReverseProxy();
 
 app.Run();
