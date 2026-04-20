@@ -1,6 +1,7 @@
 using AccessibilityEngine.Infrastructure.Data;
 using accessify_ai.AccessibilityEngine;
 using accessify_ai.AccessibilityEngine.Domain.Commands;
+using accessify_ai.AccessibilityEngine.Infrastructure.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Wolverine;
@@ -11,7 +12,6 @@ using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
 
 var builder = Host.CreateApplicationBuilder(args);
-builder.Services.AddHostedService<Worker>();
 
 builder.AddNpgsqlDbContext<AccessibilityEngineDbContext>("accessibility-engine-db");
 
@@ -45,6 +45,8 @@ builder.UseWolverine(opts =>
     opts.Policies.OnException<NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
 });
+
+builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();
 
 var host = builder.Build();
 host.Run();
