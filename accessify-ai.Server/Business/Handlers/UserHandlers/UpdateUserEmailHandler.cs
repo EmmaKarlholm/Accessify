@@ -13,7 +13,7 @@ public static class UpdateUserEmailHandler
         var user = await userManager.FindByIdAsync(cmd.UserId);
 
         if (user is null)
-            return new UpdateUserResponse(false, null);
+            return new UpdateUserResponse(false, null, null);
 
         // TODO: Update this to ChangeEmailAsync() and implement GenerateChangeEmailTokenAsync() that is sent to new email
         // with our email service. See Microsoft documentation for more information.
@@ -21,9 +21,17 @@ public static class UpdateUserEmailHandler
 
         if (!result.Succeeded)
         {
-            return new UpdateUserResponse(result.Succeeded, result.Errors.ToList());
+            return new UpdateUserResponse(result.Succeeded, result.Errors.ToList(), null);
         }
 
-        return new UpdateUserResponse(result.Succeeded, result.Errors.ToList());
+        var response = new UserResponse
+        (
+            user.Id,
+            user.UserName!,
+            user.FullName,
+            user.Email!
+        );
+
+        return new UpdateUserResponse(result.Succeeded, result.Errors.ToList(), response);
     }
 }
