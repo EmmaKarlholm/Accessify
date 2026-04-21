@@ -16,10 +16,10 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
 
         public async Task<Website> CreateWebsite(Website website, CancellationToken ct = default)
         {
-                await _dbContext.AddAsync(website, ct);
-                await _dbContext.SaveChangesAsync(ct);
+            await _dbContext.AddAsync(website, ct);
+            await _dbContext.SaveChangesAsync(ct);
 
-                return website;
+            return website;
 
         }
 
