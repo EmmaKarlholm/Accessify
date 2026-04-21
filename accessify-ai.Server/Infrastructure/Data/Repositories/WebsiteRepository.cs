@@ -16,29 +16,11 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
 
         public async Task<Website> CreateWebsite(Website website, CancellationToken ct = default)
         {
-            await using var transaction = await _dbContext.Database.BeginTransactionAsync(
-                System.Data.IsolationLevel.Serializable,
-                ct
-            );
-
-            try
-            {
-                int currentSites = await AmountOfWebsitesByUserId(website.UserId, ct);
-                if (currentSites >= 50)
-                {
-                    throw new InvalidOperationException("Attempted to create more than 50 websites.");
-                }
-
                 await _dbContext.AddAsync(website, ct);
                 await _dbContext.SaveChangesAsync(ct);
-                await transaction.CommitAsync(ct);
+
                 return website;
-            }
-            catch
-            {
-                await transaction.RollbackAsync(ct);
-                throw;
-            }
+
         }
 
         public async Task<List<Website>> GetUserWebsites(string userId)
