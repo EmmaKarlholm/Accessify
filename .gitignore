@@ -2,6 +2,8 @@
 .env
 *.env.local
 
+Directory.Build.props
+
 # OS
 .DS_Store
 Thumbs.db
