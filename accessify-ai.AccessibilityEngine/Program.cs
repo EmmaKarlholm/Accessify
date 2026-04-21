@@ -33,7 +33,7 @@ builder.Services.AddDbContextWithWolverineIntegration<AccessibilityEngineDbConte
 builder.UseWolverine(opts =>
 {
     opts.PersistMessagesWithPostgresql(postgresDbString);
-    opts.UseEntityFrameworkCoreTransactions(TransactionMiddlewareMode.Lightweight);
+    opts.UseEntityFrameworkCoreTransactions();
 
     opts.Policies.UseDurableInboxOnAllListeners();
 
