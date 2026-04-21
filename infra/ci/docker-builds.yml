@@ -7,6 +7,8 @@ stages:
 .docker-build:
   stage: build
   image: docker:29
+  rules:
+    - when: on_success
   before_script:
     - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
   script:
