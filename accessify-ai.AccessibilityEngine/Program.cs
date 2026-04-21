@@ -1,5 +1,6 @@
 using AccessibilityEngine.Infrastructure.Data;
 using accessify_ai.AccessibilityEngine;
+using accessify_ai.AccessibilityEngine.Business.Handlers;
 using accessify_ai.AccessibilityEngine.Domain.Commands;
 using accessify_ai.AccessibilityEngine.Infrastructure.Interfaces;
 using accessify_ai.AccessibilityEngine.Infrastructure.Repositories;
@@ -51,4 +52,5 @@ builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();
 builder.Services.AddScoped<IScanRespository, ScanRepository>();
 
 var host = builder.Build();
+
 host.Run();
