@@ -53,4 +53,14 @@ builder.Services.AddScoped<IScanRespository, ScanRepository>();
 
 var host = builder.Build();
 
+/* Uncomment for local testing of playwright/axe-core
+await host.StartAsync();
+
+using (var scope = host.Services.CreateScope())
+{
+    var bus = scope.ServiceProvider.GetRequiredService<IMessageBus>();
+    await bus.InvokeAsync(new ScanWebsiteCommand());
+}
+*/
+
 host.Run();

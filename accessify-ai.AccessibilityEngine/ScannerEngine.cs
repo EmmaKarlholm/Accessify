@@ -6,9 +6,9 @@ namespace accessify_ai.AccessibilityEngine
 {
     public class ScannerEngine : IAccessibilityScanner
     {
-        public async Task<Dictionary<string, AxeResult>> ScanAsync(List<string> urls)
+        public async Task<List<AxeResult>> ScanAsync(List<string> urls)
         {
-            Dictionary<string, AxeResult> results = new();
+            List<AxeResult> axeResults = new();
 
             using var playwright = await Playwright.CreateAsync();
             await using var browser = await playwright.Chromium.LaunchAsync();
@@ -18,10 +18,10 @@ namespace accessify_ai.AccessibilityEngine
                 var page = await browser.NewPageAsync();
                 await page.GotoAsync(url);
                 AxeResult pageResult = await page.RunAxe();
-                results.Add(url, pageResult);
+                axeResults.Add(pageResult);
             }
 
-            return results;
+            return axeResults;
         }
     }
 }
