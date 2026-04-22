@@ -1,4 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
+using accessify_ai.Server.Domain.Commands.ScannerCommands;
+using accessify_ai.Server.Domain.DTOs.ScannerDtos;
+using Wolverine;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace accessify_ai.Server.Presentation.Scanners
 {
@@ -8,20 +11,18 @@ namespace accessify_ai.Server.Presentation.Scanners
         {
             var group = app.MapGroup("/api/scans").WithTags("Scans");
 
-            // group.MapPost(
-            //     "/",
-            //     async Task<Results<Created<ScanResultDto>, BadRequest<string>>>
-            //     (
-            //         ScanResultDto scanResult,
-            //         // Add any dependencies you need, e.g., IMessageBus, ILogger, etc.
-            //         CancellationToken ct
-            //     ) =>
-            //     {
-            //         // Handle the incoming scan result, e.g., save to DB, trigger notifications, etc.
-            //         // Return appropriate response
-            //         return TypedResults.Created($"/api/scans/{scanResult.Id}", scanResult);
-            //     }
-            // ).RequireAuthorization(); // Add auth if neededTtC0DMjy5CjZkgCEytRrEa
+            group.MapPost(
+                "/results",
+                async Task<Results<ValidationProblem, Ok, BadRequest>>
+                (
+                    ReceiveScanResultRequest req,
+                    IMessageBus bus,
+                    CancellationToken ct
+                ) =>
+                {
+                    return TypedResults.Ok();
+                }
+            ).RequireAuthorization();
         }
     }
 }
