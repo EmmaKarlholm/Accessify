@@ -7,7 +7,7 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
 {
     public static class ScanWebsiteHandler
     {
-        public static async Task HandleAsync(ScanWebsiteCommand cmd, IAccessibilityScanner scanner, IScanRespository _respository, CancellationToken ct)
+        public static async Task HandleAsync(ScanWebsiteCommand cmd, IAccessibilityScanner scanner, IScanRepository _respository, CancellationToken ct)
         {
             var result = await scanner.ScanAsync(cmd.Urls);
 

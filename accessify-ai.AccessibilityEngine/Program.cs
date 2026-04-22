@@ -1,6 +1,5 @@
 using AccessibilityEngine.Infrastructure.Data;
 using accessify_ai.AccessibilityEngine;
-using accessify_ai.AccessibilityEngine.Business.Handlers;
 using accessify_ai.AccessibilityEngine.Domain.Commands;
 using accessify_ai.AccessibilityEngine.Infrastructure.Interfaces;
 using accessify_ai.AccessibilityEngine.Infrastructure.Repositories;
@@ -9,7 +8,6 @@ using Npgsql;
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
 using Wolverine.ErrorHandling;
-using Wolverine.Persistence;
 using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
 
@@ -49,7 +47,7 @@ builder.UseWolverine(opts =>
 });
 
 builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();
-builder.Services.AddScoped<IScanRespository, ScanRepository>();
+builder.Services.AddScoped<IScanRepository, ScanRepository>();
 
 var host = builder.Build();
 
