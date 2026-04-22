@@ -1,3 +1,4 @@
+using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using AccessibilityEngine.Domain.Entities;
@@ -60,12 +61,10 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
             var httpClient = httpClientFactory.CreateClient();
             var endpointUrl = ""; // TODO: Add the internal endpoint URL from .server
 
-            var jsonContent = JsonSerializer.Serialize(finalScanResult);
-            var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
             try
             {
-                var response = await httpClient.PostAsync(endpointUrl, content, ct);
+                var response = await httpClient.PostAsJsonAsync(endpointUrl, finalScanResult, ct);
 
                 if (!response.IsSuccessStatusCode)
                 {
