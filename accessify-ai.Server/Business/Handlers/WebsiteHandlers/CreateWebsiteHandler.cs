@@ -46,7 +46,6 @@ namespace accessify_ai.Server.Business.Handlers
 
             int existingWebsites = await websiteRepository.AmountOfWebsitesByUserId(cmd.UserId, ct);
 
-
             if (existingWebsites >= 50)
             {
                 errorList.Add("You can't have more than 50 websites saved.");
