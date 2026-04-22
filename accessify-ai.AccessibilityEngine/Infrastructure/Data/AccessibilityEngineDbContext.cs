@@ -7,31 +7,11 @@ namespace AccessibilityEngine.Infrastructure.Data
     {
         public AccessibilityEngineDbContext(DbContextOptions<AccessibilityEngineDbContext> options) : base(options) { }
 
-        public DbSet<Violation> Violations => Set<Violation>();
         public DbSet<ScanResult> ScanResults => Set<ScanResult>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-            modelBuilder.Entity<Violation>(builder =>
-            {
-                builder
-                    .HasOne(v => v.ScanResult)
-                    .WithMany(sr => sr.Violations)
-                    .HasForeignKey(v => v.ScanResultId)
-                    .OnDelete(DeleteBehavior.Cascade);
-
-                builder
-                    .HasKey(v => v.Id);
-
-                builder
-                    .Property(e => e.SequenceId)
-                    .ValueGeneratedOnAdd();
-
-                builder
-                    .HasIndex(e => e.SequenceId);
-            });
 
             modelBuilder.Entity<ScanResult>(builder =>
             {
@@ -44,13 +24,11 @@ namespace AccessibilityEngine.Infrastructure.Data
 
                 builder
                     .HasIndex(sr => sr.SequenceId);
-            });
 
-            modelBuilder.Entity<Violation>(builder =>
-            {
                 builder
-                    .Property(v => v.Nodes)
-                    .HasColumnType("jsonb");
+                    .Property(sr => sr.AxeResultJson)
+                    .HasColumnType("jsonb")
+                    .IsRequired();
             });
         }
     }

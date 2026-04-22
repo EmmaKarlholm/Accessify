@@ -1,5 +1,6 @@
 using AccessibilityEngine.Infrastructure.Data;
 using accessify_ai.AccessibilityEngine;
+using accessify_ai.AccessibilityEngine.Business.Handlers;
 using accessify_ai.AccessibilityEngine.Domain.Commands;
 using accessify_ai.AccessibilityEngine.Infrastructure.Interfaces;
 using accessify_ai.AccessibilityEngine.Infrastructure.Repositories;
@@ -32,7 +33,7 @@ builder.Services.AddDbContextWithWolverineIntegration<AccessibilityEngineDbConte
 builder.UseWolverine(opts =>
 {
     opts.PersistMessagesWithPostgresql(postgresDbString);
-    opts.UseEntityFrameworkCoreTransactions(TransactionMiddlewareMode.Lightweight);
+    opts.UseEntityFrameworkCoreTransactions();
 
     opts.Policies.UseDurableInboxOnAllListeners();
 
@@ -51,4 +52,15 @@ builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();
 builder.Services.AddScoped<IScanRespository, ScanRepository>();
 
 var host = builder.Build();
+
+/* Uncomment for local testing of playwright/axe-core
+await host.StartAsync();
+
+using (var scope = host.Services.CreateScope())
+{
+    var bus = scope.ServiceProvider.GetRequiredService<IMessageBus>();
+    await bus.InvokeAsync(new ScanWebsiteCommand());
+}
+*/
+
 host.Run();
