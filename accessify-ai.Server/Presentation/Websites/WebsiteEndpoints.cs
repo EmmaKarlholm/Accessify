@@ -59,7 +59,7 @@ namespace accessify_ai.Server.Presentation.Websites
 
                     if (result.Website is null)
                     {
-                        return TypedResults.Conflict("");
+                        return TypedResults.Conflict("Website response was unknown.");
                     }
 
                     return TypedResults.Created(
