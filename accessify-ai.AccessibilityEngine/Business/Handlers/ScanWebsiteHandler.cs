@@ -26,13 +26,6 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
 
             foreach (var url in result)
             {
-                var nodes = url.Violations
-                    .SelectMany(v => v.Nodes)
-                        .Select(node => new AxeNodeDto
-                        {
-                            Html = node.Html
-                        });
-
                 var violations = url.Violations
                     .Select(violation => new AxeViolationDto
                     {
@@ -42,15 +35,16 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
                         HelpUrl = violation.HelpUrl,
                         Impact = violation.Impact,
                         Tags = violation.Tags.ToList(),
-                        Nodes = nodes.ToList()
-                    });
+                        Nodes = violation.Nodes
+                            .Select(node => new AxeNodeDto { Html = node.Html }).ToList()
+                    }).ToList();
 
                 var passes = url.Passes.Count();
 
                 var axeResult = new AxeResultDto
                 {
                     Url = url.Url,
-                    Violations = violations.ToList(),
+                    Violations = violations,
                     Passes = passes
                 };
 
