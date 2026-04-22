@@ -59,7 +59,7 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
             };
 
             var httpClient = httpClientFactory.CreateClient();
-            var endpointUrl = ""; // TODO: Add the internal endpoint URL from .server
+            var endpointUrl = "/api/scans/results"; // TODO: I think that's enough... maybe need baseUrl environment variable?
 
 
             try
