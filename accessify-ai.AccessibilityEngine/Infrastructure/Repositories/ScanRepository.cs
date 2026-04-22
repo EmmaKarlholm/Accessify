@@ -6,7 +6,7 @@ using Deque.AxeCore.Commons;
 
 namespace accessify_ai.AccessibilityEngine.Infrastructure.Repositories
 {
-    public class ScanRepository : IScanRespository
+    public class ScanRepository : IScanRepository
     {
         private readonly AccessibilityEngineDbContext _dbContext;
         public ScanRepository(AccessibilityEngineDbContext dbContext)
