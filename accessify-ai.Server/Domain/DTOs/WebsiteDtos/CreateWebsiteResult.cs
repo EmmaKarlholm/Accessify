@@ -11,8 +11,5 @@ namespace accessify_ai.Server.Domain.DTOs.WebsiteDtos
     (
         CreateWebsiteResponse? Website,
         List<string> ErrorList
-    )
-    {
-        public bool WasSuccessful => ErrorList.Count == 0;
-    };
+    );
 }

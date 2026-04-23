@@ -52,7 +52,7 @@ namespace accessify_ai.Server.Presentation.Websites
                         return TypedResults.Conflict("Failure when adding website.");
                     }
 
-                    if (!result.WasSuccessful)
+                    if (result.ErrorList.Count > 0)
                     {
                         return TypedResults.Conflict(string.Join(" ", result.ErrorList));
                     }
