@@ -38,5 +38,13 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
                 ct
             );
         }
+
+        public async Task<int> AmountOfWebsitesByUserId(string userId, CancellationToken ct = default)
+        {
+            return await _dbContext.Websites.CountAsync(
+                w => w.UserId == userId,
+                ct
+            );
+        }
     }
 }

@@ -45,14 +45,27 @@ namespace accessify_ai.Server.Presentation.Websites
                         return TypedResults.ValidationProblem(validationResult.ToDictionary());
                     }
 
-                    var result = await bus.InvokeAsync<CreateWebsiteResponse?>(newWebsite, ct);
+                    var result = await bus.InvokeAsync<CreateWebsiteResult?>(newWebsite, ct);
 
-                    if (result == null)
+                    if (result is null)
                     {
-                        return TypedResults.Conflict("This website has already been added to your dashboard.");
+                        return TypedResults.Conflict("Failure when adding website.");
                     }
 
-                    return TypedResults.Created($"/api/users/websites/{result.siteId}", result);
+                    if (result.ErrorList.Count > 0)
+                    {
+                        return TypedResults.Conflict(string.Join(" ", result.ErrorList));
+                    }
+
+                    if (result.Website is null)
+                    {
+                        return TypedResults.Conflict("Website response was unknown.");
+                    }
+
+                    return TypedResults.Created(
+                        $"/api/users/websites/{result.Website.siteId}",
+                        result.Website
+                    );
                 })
                 .RequireRateLimiting("WebsiteAddRateLimit");
 
