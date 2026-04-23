@@ -13,14 +13,20 @@ namespace accessify_ai.Server.Presentation.Scanners
 
             group.MapPost(
                 "/results",
-                async Task<Results<ValidationProblem, Ok, BadRequest>>
+                async Task<Results<Ok, BadRequest>>
                 (
                     ReceiveScanResultRequest req,
                     IMessageBus bus,
                     CancellationToken ct
                 ) =>
                 {
-                    return TypedResults.Ok();
+                    var cmd = new ReceiveScanResultCommand
+                    (
+                        req.BaseUrl,
+                        req.AxeResults
+                    );
+
+                    await bus.InvokeAsync(cmd, ct);
                 }
             ).RequireAuthorization();
         }
