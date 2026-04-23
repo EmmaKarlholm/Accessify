@@ -215,6 +215,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
                   <div className="flex items-center gap-2">
                     <Input
                       {...field}
+                      disabled={!editable.fullname}
                       placeholder="What is your name?"
                       autoComplete="off"
                       className={`h-10 ${
@@ -260,6 +261,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
                   <div className="flex items-center gap-2">
                     <Input
                       {...field}
+                      disabled={!editable.email}
                       placeholder="New email address"
                       autoComplete="off"
                       className={`h-10 ${
