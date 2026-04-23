@@ -1,6 +1,7 @@
 using accessify_ai.Server.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.Net.Http.Headers;
 
 namespace accessify_ai.Infrastructure.Data
 {
@@ -53,6 +54,23 @@ namespace accessify_ai.Infrastructure.Data
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
+            modelBuilder.Entity<PolishedScanResult>(builder =>
+            {
+                builder.HasKey(psr => psr.Id);
+
+                builder
+                    .Property(psr => psr.BaseUrl)
+                    .IsRequired();
+
+                builder
+                    .Property(psr => psr.AxeResults)
+                    .IsRequired();
+
+                builder
+                    .HasOne(psr => psr.Scan)
+                    .WithOne(s => s.PolishedScanResult);
+            });
+
             modelBuilder.Entity<Scan>(builder =>
             {
                 builder.HasKey(s => s.Id);
@@ -87,6 +105,11 @@ namespace accessify_ai.Infrastructure.Data
 
                 builder
                     .HasIndex(e => e.SequenceId);
+
+                builder
+                    .HasOne(s => s.PolishedScanResult)
+                    .WithOne(psr => psr.Scan)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }
