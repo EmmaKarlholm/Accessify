@@ -72,5 +72,40 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
         {
             await _dbContext.SubPages.AddAsync(subPage, ct);
         }
+        public async Task<Website?> GetByIdForUser(Guid websiteId, string userId, CancellationToken ct = default)
+        {
+            return await _dbContext.Websites
+                .FirstOrDefaultAsync(w => w.Id == websiteId && w.UserId == userId, ct);
+        }
+
+        public async Task<Website?> UpdateTitle(Guid websiteId, string userId, string title, CancellationToken ct = default)
+        {
+            var website = await GetByIdForUser(websiteId, userId, ct);
+
+            if (website is null)
+            {
+                return null;
+            }
+
+            website.Title = title;
+            await _dbContext.SaveChangesAsync(ct);
+
+            return website;
+        }
+
+        public async Task<bool> DeleteWebsite(Guid websiteId, string userId, CancellationToken ct = default)
+        {
+            var website = await GetByIdForUser(websiteId, userId, ct);
+
+            if (website is null)
+            {
+                return false;
+            }
+
+            _dbContext.Websites.Remove(website);
+            await _dbContext.SaveChangesAsync(ct);
+
+            return true;
+        }
     }
 }
