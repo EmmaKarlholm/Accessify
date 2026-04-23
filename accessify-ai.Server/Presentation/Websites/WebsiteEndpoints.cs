@@ -86,6 +86,87 @@ namespace accessify_ai.Server.Presentation.Websites
 
                 return TypedResults.Ok(result);
             });
+
+            group.MapPatch("/title/{id:guid}", async Task
+                <Results<Ok<UpdateWebsiteResponse>,
+                UnauthorizedHttpResult,
+                ValidationProblem,
+                NotFound,
+                Conflict<string>,
+                BadRequest<UpdateWebsiteResponse>>>
+            (
+                Guid id,
+                UpdateWebsiteTitleRequest req,
+                ClaimsPrincipal loggedInUser,
+                IMessageBus bus,
+                IValidator<UpdateWebsiteTitleCommand> validator,
+                CancellationToken ct
+            ) =>
+            {
+                var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                if (currentUserId is null)
+                {
+                    return TypedResults.Unauthorized();
+                }
+
+                var cmd = new UpdateWebsiteTitleCommand(id, currentUserId, req.Title);
+
+                var validationResult = await validator.ValidateAsync(cmd, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
+
+                var result = await bus.InvokeAsync<UpdateWebsiteResponse>(cmd, ct);
+
+                if (result.IsDuplicate)
+                {
+                    return TypedResults.Conflict("You already have a website with this URL in your dashboard.");
+                }
+
+                if (!result.Succeeded)
+                {
+                    return TypedResults.BadRequest(result);
+                }
+
+
+                return TypedResults.Ok(result);
+            });
+
+            group.MapDelete("/{id:guid}", async Task
+                <Results<Ok<string>,
+                UnauthorizedHttpResult,
+                NotFound,
+                BadRequest<string>>>
+            (
+                Guid id,
+                ClaimsPrincipal loggedInUser,
+                IMessageBus bus,
+                CancellationToken ct
+            ) =>
+            {
+                var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                if (currentUserId is null)
+                {
+                    return TypedResults.Unauthorized();
+                }
+
+                var cmd = new DeleteWebsiteCommand(id, currentUserId);
+
+                var result = await bus.InvokeAsync<bool>(cmd, ct);
+
+                if (!result)
+                {
+                    return TypedResults.NotFound();
+                }
+
+
+                return TypedResults.Ok("Website successfully deleted.");
+            });
+
         }
     }
 }
