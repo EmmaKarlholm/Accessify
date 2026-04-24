@@ -19,16 +19,16 @@ namespace accessify_ai.Server.Business.Handlers
             ServerDbContext dbContext
         )
         {
-            await using var transaction = await dbContext.Database.BeginTransactionAsync
-            (
-                IsolationLevel.Serializable,
-                ct
-            );
+            // Define max crawl depth and rules for when a new crawl/scan should be made
+            const int maxCrawlDepth = 5;
+            const int crawlRuleMinutes = 1;
+
+
 
             // Command is validated before this handler, so a false result here is defensive.
             if (!WebsiteUrl.TryNormalize(cmd.BaseURL, out var normalizedBaseUrl))
             {
-                return null;
+                return null!;
             }
 
             var errorList = new List<string>();
@@ -56,24 +56,40 @@ namespace accessify_ai.Server.Business.Handlers
                 return new CreateWebsiteResult(null, errorList);
             }
 
-            var newSite = new Website
+            // Check if there needs to be a new scan or if website already exist
+
+            var website = await websiteRepository.GetWebsiteAsync(cmd.BaseURL, ct);
+
+            website ??= new Website
             {
-                Title = cmd.Title,
-                BaseUrl = normalizedBaseUrl,
-                UserId = cmd.UserId
+                CurrentCrawlDepth = maxCrawlDepth,
+                BaseUrl = cmd.BaseURL,
             };
 
-            await websiteRepository.CreateWebsite(newSite, ct);
-            await transaction.CommitAsync(ct);
+            // TODO: implement check for scans and last scan here
+            // Check if scan is also needed
+            if (website.CurrentCrawlDepth < maxCrawlDepth)
+            {
 
-            return new CreateWebsiteResult
-            (
-                new CreateWebsiteResponse
-                (
-                    newSite.Title, newSite.BaseUrl, newSite.Id
+            }
+
+            // Either way we add the new website for the user and return the info
+            var userWebsite = new UserWebsite
+            {
+                Title = cmd.Title,
+                Website = website,
+                UserId = cmd.UserId
+            };
+            await websiteRepository.AddUserWebsite(userWebsite);
+            return new CreateWebsiteResult(
+                new CreateWebsiteResponse(
+                    userWebsite.Title,
+                    userWebsite.Website.BaseUrl,
+                    userWebsite.Id
                 ),
                 errorList
             );
+
         }
     }
 }

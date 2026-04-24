@@ -9,6 +9,8 @@ namespace accessify_ai.Infrastructure.Data
         public ServerDbContext(DbContextOptions<ServerDbContext> options) : base(options) { }
         public DbSet<Scan> Scans => Set<Scan>();
         public DbSet<Website> Websites => Set<Website>();
+        public DbSet<UserWebsite> UserWebsites => Set<UserWebsite>();
+        public DbSet<SubPage> SubPages => Set<SubPage>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -32,15 +34,22 @@ namespace accessify_ai.Infrastructure.Data
 
                 builder
                     .HasIndex(e => e.SequenceId);
+            });
+
+            modelBuilder.Entity<UserWebsite>(builder =>
+            {
+                builder.HasKey(uw => uw.Id);
 
                 builder
-                    .HasIndex(e => new { e.UserId, e.BaseUrl })
-                    .IsUnique();
+                    .HasOne(uw => uw.User)
+                    .WithMany(u => u.UserWebsites)
+                    .HasForeignKey(uw => uw.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
 
                 builder
-                    .HasOne(w => w.User)
-                    .WithMany(u => u.Websites)
-                    .HasForeignKey(w => w.UserId)
+                    .HasOne(uw => uw.Website)
+                    .WithMany(w => w.UserWebsites)
+                    .HasForeignKey(uw => uw.WebsiteId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
@@ -49,16 +58,28 @@ namespace accessify_ai.Infrastructure.Data
                 builder.HasKey(s => s.Id);
 
                 builder
-                    .HasOne(s => s.Website)
-                    .WithMany(w => w.Scans)
-                    .HasForeignKey(s => s.WebsiteId)
+                    .HasOne(s => s.UserWebsite)
+                    .WithMany(uw => uw.Scans)
+                    .HasForeignKey(s => s.UserWebsiteId)
                     .OnDelete(DeleteBehavior.Cascade);
 
                 builder
-                    .HasOne(s => s.User)
-                    .WithMany(u => u.Scans)
-                    .HasForeignKey(s => s.UserId)
-                    .OnDelete(DeleteBehavior.Restrict);
+                    .Property(e => e.SequenceId)
+                    .ValueGeneratedOnAdd();
+
+                builder
+                    .HasIndex(e => e.SequenceId);
+            });
+
+            modelBuilder.Entity<SubPage>(builder =>
+            {
+                builder.HasKey(sp => sp.Id);
+
+                builder
+                    .HasOne(sp => sp.Website)
+                    .WithMany(w => w.SubPages)
+                    .HasForeignKey(sp => sp.WebsiteId)
+                    .OnDelete(DeleteBehavior.Cascade);
 
                 builder
                     .Property(e => e.SequenceId)
