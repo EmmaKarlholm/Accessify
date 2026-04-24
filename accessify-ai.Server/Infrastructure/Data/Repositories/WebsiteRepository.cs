@@ -23,28 +23,44 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
 
         }
 
-        public async Task<List<Website>> GetUserWebsites(string userId)
+        public async Task<List<UserWebsite>> GetUserWebsites(string userId)
         {
-            return await _dbContext.Websites
-                .AsNoTracking()
-                .Where(w => w.UserId == userId)
+            return await _dbContext.UserWebsites
+                .Where(wu => wu.UserId == userId)
+                .Include(wu => wu.Website)
                 .ToListAsync();
         }
 
         public Task<bool> ExistsForUserByBaseUrl(string userId, string baseUrl, CancellationToken ct = default)
         {
-            return _dbContext.Websites.AnyAsync(
-                w => w.UserId == userId && w.BaseUrl == baseUrl,
-                ct
-            );
+            return _dbContext.UserWebsites
+                .Where(w => w.UserId == userId && w.Website.BaseUrl == baseUrl)
+                .AnyAsync(ct);
+        }
+
+        public Task<Website?> GetByUrl(string baseUrl, CancellationToken ct = default)
+        {
+            return _dbContext.Websites
+                .Where(w => w.BaseUrl == baseUrl)
+                .FirstOrDefaultAsync(ct);
         }
 
         public async Task<int> AmountOfWebsitesByUserId(string userId, CancellationToken ct = default)
         {
-            return await _dbContext.Websites.CountAsync(
+            return await _dbContext.UserWebsites.CountAsync(
                 w => w.UserId == userId,
                 ct
             );
+        }
+
+        public Task<Website?> GetWebsiteAsync(string url, CancellationToken ct)
+        {
+            return _dbContext.Websites.FirstOrDefaultAsync(w => w.BaseUrl == url, ct);
+        }
+
+        public async Task AddUserWebsite(UserWebsite userWebsite, CancellationToken ct = default)
+        {
+            await _dbContext.AddAsync(userWebsite);
         }
     }
 }

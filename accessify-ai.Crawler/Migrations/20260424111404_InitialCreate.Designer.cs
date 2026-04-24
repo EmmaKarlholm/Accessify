@@ -12,8 +12,8 @@ using accessify_ai.Infrastructure.Data;
 namespace accessifyai.Crawler.Migrations
 {
     [DbContext(typeof(CrawlerDbContext))]
-    [Migration("20260413153508_SubPageChanges")]
-    partial class SubPageChanges
+    [Migration("20260424111404_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -60,12 +60,6 @@ namespace accessifyai.Crawler.Migrations
 
                     b.Property<Guid>("CrawlTargetId")
                         .HasColumnType("uuid");
-
-                    b.Property<int>("DiscoveredAtDepth")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsCrawled")
-                        .HasColumnType("boolean");
 
                     b.Property<int>("SequenceId")
                         .ValueGeneratedOnAdd()
