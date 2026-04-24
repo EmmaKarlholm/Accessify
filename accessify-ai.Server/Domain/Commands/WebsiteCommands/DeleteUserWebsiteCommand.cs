@@ -1,8 +1,8 @@
 namespace accessify_ai.Server.Domain.Commands.WebsiteCommands
 {
-    public record DeleteWebsiteCommand
+    public record DeleteUserWebsiteCommand
     (
-        Guid WebsiteId,
+        Guid UserWebsiteId,
         string UserId
     );
 }

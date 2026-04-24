@@ -3,15 +3,15 @@ using accessify_ai.Server.Infrastructure.Data.Interfaces;
 
 namespace accessify_ai.Server.Domain.Handlers;
 
-public static class DeleteWebsiteHandler
+public static class DeleteUserWebsiteHandler
 {
     public static async Task<bool> HandleAsync
     (
-        DeleteWebsiteCommand cmd,
+        DeleteUserWebsiteCommand cmd,
         IWebsiteRepository websiteRepository,
         CancellationToken ct
     )
     {
-        return await websiteRepository.DeleteWebsite(cmd.WebsiteId, cmd.UserId, ct);
+        return await websiteRepository.DeleteUserWebsite(cmd.UserWebsiteId, cmd.UserId, ct);
     }
 }

@@ -1,9 +1,9 @@
 namespace accessify_ai.Server.Domain.DTOs.WebsiteDtos
 {
-    public record UpdateWebsiteResponse
+    public record UpdateUserWebsiteResponse
     (
         bool Succeeded,
-        WebsiteResponse? WebsiteResponse,
+        UserWebsiteResponse? UserWebsiteResponse,
         bool IsDuplicate = false
     );
 }

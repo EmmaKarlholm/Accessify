@@ -1,6 +1,6 @@
 namespace accessify_ai.Server.Domain.DTOs.WebsiteDtos
 {
-    public record WebsiteResponse
+    public record UserWebsiteResponse
     (
         Guid Id,
         int SequenceId,

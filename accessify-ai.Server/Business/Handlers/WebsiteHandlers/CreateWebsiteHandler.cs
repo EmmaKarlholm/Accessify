@@ -46,7 +46,7 @@ namespace accessify_ai.Server.Business.Handlers
                 errorList.Add("Website already exists in your list.");
             }
 
-            int existingWebsites = await websiteRepository.AmountOfWebsitesByUserId(cmd.UserId, ct);
+            int existingWebsites = await websiteRepository.AmountOfUserWebsitesByUserId(cmd.UserId, ct);
 
             if (existingWebsites >= 50)
             {

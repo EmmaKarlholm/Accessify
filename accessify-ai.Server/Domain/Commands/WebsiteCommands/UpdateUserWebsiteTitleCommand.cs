@@ -1,8 +1,8 @@
 namespace accessify_ai.Server.Domain.Commands.WebsiteCommands
 {
-    public record UpdateWebsiteTitleCommand
+    public record UpdateUserWebsiteTitleCommand
     (
-        Guid WebsiteId,
+        Guid UserWebsiteId,
         string UserId,
         string Title
     );

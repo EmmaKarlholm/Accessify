@@ -88,18 +88,18 @@ namespace accessify_ai.Server.Presentation.Websites
             });
 
             group.MapPatch("/title/{id:guid}", async Task
-                <Results<Ok<UpdateWebsiteResponse>,
+                <Results<Ok<UpdateUserWebsiteResponse>,
                 UnauthorizedHttpResult,
                 ValidationProblem,
                 NotFound,
                 Conflict<string>,
-                BadRequest<UpdateWebsiteResponse>>>
+                BadRequest<UpdateUserWebsiteResponse>>>
             (
                 Guid id,
-                UpdateWebsiteTitleRequest req,
+                UpdateUserWebsiteTitleRequest req,
                 ClaimsPrincipal loggedInUser,
                 IMessageBus bus,
-                IValidator<UpdateWebsiteTitleCommand> validator,
+                IValidator<UpdateUserWebsiteTitleCommand> validator,
                 CancellationToken ct
             ) =>
             {
@@ -110,7 +110,7 @@ namespace accessify_ai.Server.Presentation.Websites
                     return TypedResults.Unauthorized();
                 }
 
-                var cmd = new UpdateWebsiteTitleCommand(id, currentUserId, req.Title);
+                var cmd = new UpdateUserWebsiteTitleCommand(id, currentUserId, req.Title);
 
                 var validationResult = await validator.ValidateAsync(cmd, ct);
 
@@ -119,7 +119,7 @@ namespace accessify_ai.Server.Presentation.Websites
                     return TypedResults.ValidationProblem(validationResult.ToDictionary());
                 }
 
-                var result = await bus.InvokeAsync<UpdateWebsiteResponse>(cmd, ct);
+                var result = await bus.InvokeAsync<UpdateUserWebsiteResponse>(cmd, ct);
 
                 if (result.IsDuplicate)
                 {
@@ -154,7 +154,7 @@ namespace accessify_ai.Server.Presentation.Websites
                     return TypedResults.Unauthorized();
                 }
 
-                var cmd = new DeleteWebsiteCommand(id, currentUserId);
+                var cmd = new DeleteUserWebsiteCommand(id, currentUserId);
 
                 var result = await bus.InvokeAsync<bool>(cmd, ct);
 
