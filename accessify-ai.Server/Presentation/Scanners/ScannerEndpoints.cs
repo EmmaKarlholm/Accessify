@@ -13,7 +13,7 @@ namespace accessify_ai.Server.Presentation.Scanners
 
             group.MapPost(
                 "/results",
-                async Task<Results<Ok, BadRequest>>
+                async Task
                 (
                     ReceiveScanResultRequest req,
                     IMessageBus bus,
