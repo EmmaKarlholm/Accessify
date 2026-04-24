@@ -5,28 +5,31 @@ using System.Threading.Tasks;
 using accessify_ai.Infrastructure.Data;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace accessify_ai.Server.Infrastructure.Data.Repositories
 {
     public class ScanRepository : IScanRepository
     {
 
-        private readonly ServerDbContext _db;
+        private readonly ServerDbContext _dbContext;
 
-        public ScanRepository(ServerDbContext db)
+        public ScanRepository(ServerDbContext dbContext)
         {
-            _db = db;
+            _dbContext = dbContext;
         }
         public async Task CreatePolishedScanResult(PolishedScanResult polishedScanResult, Scan scan)
         {
-            _db.Add(polishedScanResult);
+            _dbContext.Add(polishedScanResult);
 
             scan.PolishedScanResult = polishedScanResult;
         }
 
-        public async Task GetScan(Scan scan)
+        public async Task<Scan?> GetScanById(Guid scanId)
         {
-
+            return _dbContext.Scans
+                .Include(s => s.PolishedScanResult)
+                .FirstOrDefault(s => s.Id == scanId);
         }
     }
 }
