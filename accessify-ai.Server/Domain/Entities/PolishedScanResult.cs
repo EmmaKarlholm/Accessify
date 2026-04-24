@@ -9,6 +9,7 @@ namespace accessify_ai.Server.Domain.Entities
         public string BaseUrl { get; set; } = string.Empty;
         public ICollection<AxeResultDto> AxeResults { get; set; } = new List<AxeResultDto>();
 
-        public Scan Scan { get; set; } = null!;
+        public Guid WebsiteId { get; set; }
+        public Website Website { get; set; } = null!;
     }
 }
