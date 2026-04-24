@@ -8,5 +8,7 @@
         public int CurrentCrawlDepth { get; set; }
         public ICollection<SubPage> SubPages { get; set; } = new List<SubPage>();
         public ICollection<UserWebsite> UserWebsites { get; set; } = new List<UserWebsite>();
+        public string PolishedScanResultId { get; set; } = string.Empty;
+        public ICollection<PolishedScanResult> PolishedScanResults { get; set; } = new List<PolishedScanResult>();
     }
 }

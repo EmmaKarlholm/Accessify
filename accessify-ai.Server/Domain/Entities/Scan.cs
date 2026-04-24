@@ -8,5 +8,7 @@
 
 		public Guid UserWebsiteId { get; set; }
 		public UserWebsite UserWebsite { get; set; } = null!;
+
+		public PolishedScanResult PolishedScanResult { get; set; } = null!;
 	}
 }
