@@ -5,7 +5,7 @@
 namespace accessifyai.Server.Migrations
 {
     /// <inheritdoc />
-    public partial class ChangedWebsiteEntities : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
