@@ -47,6 +47,8 @@ public class CrawlPageHandler
 
         logger.LogInformation("Crawled page: {Url}, found {LinkCount} links", cmd.CrawlTargetUrl.AbsoluteUri, extractedLinks.Count);
 
+        // TODO: Send links to server
+
         // Add new pages to queue
         foreach (var link in extractedLinks.Distinct())
         {
