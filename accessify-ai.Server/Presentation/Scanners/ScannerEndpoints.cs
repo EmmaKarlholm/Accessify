@@ -1,0 +1,34 @@
+using accessify_ai.Server.Domain.Commands.ScannerCommands;
+using accessify_ai.Server.Domain.DTOs.ScannerDtos;
+using Wolverine;
+using Microsoft.AspNetCore.Http.HttpResults;
+
+namespace accessify_ai.Server.Presentation.Scanners
+{
+    public static class ScannerEndpoints
+    {
+        public static void MapScannerEndpoints(this IEndpointRouteBuilder app)
+        {
+            var group = app.MapGroup("/api/scans").WithTags("Scans");
+
+            group.MapPost(
+                "/results",
+                async Task
+                (
+                    ReceiveScanResultRequest req,
+                    IMessageBus bus,
+                    CancellationToken ct
+                ) =>
+                {
+                    var cmd = new ReceiveScanResultCommand
+                    (
+                        req.BaseUrl,
+                        req.AxeResults
+                    );
+
+                    await bus.InvokeAsync(cmd, ct);
+                }
+            ).RequireAuthorization();
+        }
+    }
+}

@@ -1,7 +1,7 @@
 using AccessibilityEngine.Infrastructure.Data;
 using accessify_ai.AccessibilityEngine;
-using accessify_ai.AccessibilityEngine.Business.Handlers;
 using accessify_ai.AccessibilityEngine.Domain.Commands;
+using accessify_ai.AccessibilityEngine.Domain.DTOs;
 using accessify_ai.AccessibilityEngine.Infrastructure.Interfaces;
 using accessify_ai.AccessibilityEngine.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -9,11 +9,14 @@ using Npgsql;
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
 using Wolverine.ErrorHandling;
-using Wolverine.Persistence;
 using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
 
 var builder = Host.CreateApplicationBuilder(args);
+
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();
+builder.Services.AddScoped<IScanRepository, ScanRepository>();
 
 builder.AddNpgsqlDbContext<AccessibilityEngineDbContext>("accessibility-engine-db");
 
@@ -46,21 +49,11 @@ builder.UseWolverine(opts =>
 
     opts.Policies.OnException<NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
+
+    opts.PublishMessage<ScanResultDto>()
+        .ToRabbitQueue(""); // TODO: need to add the name of the queue. Can be found in rabbitMQ. Gonna fix this ASAP. / Vira
 });
 
-builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();
-builder.Services.AddScoped<IScanRespository, ScanRepository>();
-
 var host = builder.Build();
-
-/* Uncomment for local testing of playwright/axe-core
-await host.StartAsync();
-
-using (var scope = host.Services.CreateScope())
-{
-    var bus = scope.ServiceProvider.GetRequiredService<IMessageBus>();
-    await bus.InvokeAsync(new ScanWebsiteCommand());
-}
-*/
 
 host.Run();

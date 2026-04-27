@@ -128,6 +128,7 @@ builder.Host.UseWolverine(opts =>
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IWebsiteRepository, WebsiteRepository>();
+builder.Services.AddScoped<IScanRepository, ScanRepository>();
 
 builder.Services.AddSingleton<IEmailService, EmailService>();
 

@@ -1,13 +1,13 @@
 using accessify_ai.Server.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-
 namespace accessify_ai.Infrastructure.Data
 {
     public class ServerDbContext : IdentityDbContext<User>
     {
         public ServerDbContext(DbContextOptions<ServerDbContext> options) : base(options) { }
         public DbSet<Scan> Scans => Set<Scan>();
+        public DbSet<PolishedScanResult> PolishedScanResults => Set<PolishedScanResult>();
         public DbSet<Website> Websites => Set<Website>();
         public DbSet<UserWebsite> UserWebsites => Set<UserWebsite>();
         public DbSet<SubPage> SubPages => Set<SubPage>();
@@ -51,6 +51,19 @@ namespace accessify_ai.Infrastructure.Data
                     .WithMany(w => w.UserWebsites)
                     .HasForeignKey(uw => uw.WebsiteId)
                     .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<PolishedScanResult>(builder =>
+            {
+                builder.HasKey(psr => psr.Id);
+
+                builder
+                    .Property(psr => psr.BaseUrl)
+                    .IsRequired();
+
+                builder
+                    .Property(psr => psr.AxeResults)
+                    .IsRequired();
             });
 
             modelBuilder.Entity<Scan>(builder =>

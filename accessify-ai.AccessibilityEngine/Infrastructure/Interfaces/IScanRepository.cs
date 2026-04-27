@@ -3,7 +3,7 @@ using Deque.AxeCore.Commons;
 
 namespace accessify_ai.AccessibilityEngine.Infrastructure.Interfaces
 {
-    public interface IScanRespository
+    public interface IScanRepository
     {
         public void CreateScanResult(ScanResult scanResult);
     }
