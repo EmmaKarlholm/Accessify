@@ -18,9 +18,7 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
         {
             await _dbContext.AddAsync(website, ct);
             await _dbContext.SaveChangesAsync(ct);
-
             return website;
-
         }
 
         public async Task<List<UserWebsite>> GetUserWebsites(string userId)
