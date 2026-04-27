@@ -12,7 +12,11 @@ using accessify_ai.Infrastructure.Data;
 namespace accessifyai.Server.Migrations
 {
     [DbContext(typeof(ServerDbContext))]
+<<<<<<<< HEAD:accessify-ai.Server/Migrations/20260427112527_InitialCreate.Designer.cs
     [Migration("20260427112527_InitialCreate")]
+========
+    [Migration("20260427110759_InitialCreate")]
+>>>>>>>> 9d642d7 (fixed migrations):accessify-ai.Server/Migrations/20260427110759_InitialCreate.Designer.cs
     partial class InitialCreate
     {
         /// <inheritdoc />
