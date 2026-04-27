@@ -127,11 +127,8 @@ builder.Host.UseWolverine(opts =>
     opts.PublishMessage<CreateUserCommand>()
         .Locally();
 
-<<<<<<< HEAD
     opts.PublishMessage<ScanWebsiteCommand>()
         .ToRabbitQueue("accessify_engine_queue");
-=======
->>>>>>> 2429c9ada60565ce4afd75102c14a70eb3cd445f
     opts.PublishMessage<StartCrawlCommand>()
         .ToRabbitQueue("accessify_crawler_queue");
 });
