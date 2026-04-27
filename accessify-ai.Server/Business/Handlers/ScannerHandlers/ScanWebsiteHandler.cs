@@ -7,7 +7,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
 {
     public class ScanWebsiteHandler
     {
-        public ScanWebsiteCommand HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, IMessageBus bus, CancellationToken ct)
+        public ScanWebsiteCommand HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, CancellationToken ct)
         {
             var scan = new Scan { UserWebsite = cmd.UserWebsite };
             _scanRepository.CreateScan(scan);
