@@ -6,6 +6,8 @@ using accessify_ai.Infrastructure.Data;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
+using Wolverine;
+using accessify_ai.Crawler.Domain.Commands;
 
 namespace accessify_ai.Server.Business.Handlers
 {
@@ -16,7 +18,7 @@ namespace accessify_ai.Server.Business.Handlers
             CreateWebsiteCommand cmd,
             IWebsiteRepository websiteRepository,
             CancellationToken ct,
-            ServerDbContext dbContext
+            IMessageBus bus
         )
         {
             // Define max crawl depth and rules for when a new crawl/scan should be made
@@ -56,6 +58,8 @@ namespace accessify_ai.Server.Business.Handlers
                 return new CreateWebsiteResult(null, errorList);
             }
 
+            // TODO: Additional check for if website exists via ping?
+
             // Check if there needs to be a new scan or if website already exist
 
             var website = await websiteRepository.GetWebsiteAsync(cmd.BaseURL, ct);
@@ -67,10 +71,14 @@ namespace accessify_ai.Server.Business.Handlers
             };
 
             // TODO: implement check for scans and last scan here
-            // Check if scan is also needed
+            // Check if scan is also needed, note that this check will run even if the website is new
             if (website.CurrentCrawlDepth < maxCrawlDepth)
             {
-
+                await bus.PublishAsync(new StartCrawlCommand(
+                    website.Id,
+                    new Uri(website.BaseUrl),
+                    maxCrawlDepth
+                ));
             }
 
             // Either way we add the new website for the user and return the info
@@ -80,7 +88,9 @@ namespace accessify_ai.Server.Business.Handlers
                 Website = website,
                 UserId = cmd.UserId
             };
+
             await websiteRepository.AddUserWebsite(userWebsite);
+
             return new CreateWebsiteResult(
                 new CreateWebsiteResponse(
                     userWebsite.Title,

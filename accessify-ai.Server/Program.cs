@@ -21,6 +21,7 @@ using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
+using accessify_ai.Crawler.Domain.Commands;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -124,6 +125,9 @@ builder.Host.UseWolverine(opts =>
 
     opts.PublishMessage<CreateUserCommand>()
         .Locally();
+
+    opts.PublishMessage<StartCrawlCommand>()
+        .ToRabbitQueue("accessify_crawler_queue");
 });
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
