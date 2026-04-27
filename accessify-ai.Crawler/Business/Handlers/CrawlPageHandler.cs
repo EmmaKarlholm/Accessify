@@ -17,7 +17,7 @@ public class CrawlPageHandler
         ILogger<CrawlPageHandler> logger
     )
     {
-        // Check if it already has been crawled for this crawl job
+        // Check if it already has been crawled for this crawl job, this just makes sure that if a page is linked multiple times, it won't be crawled multiple times.
         var alreadyCrawled = await websiteRepository
         .HasSubPageBeenCrawledAsync(cmd.CrawlTargetId, cmd.CrawlTargetUrl.AbsolutePath, CancellationToken.None);
 
