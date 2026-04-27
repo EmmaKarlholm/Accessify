@@ -1,5 +1,6 @@
 using accessify_ai.Server.Domain.Commands.WebsiteCommands;
 using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
+using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 
 namespace accessify_ai.Server.Domain.Handlers;
@@ -10,8 +11,27 @@ public static class UpdateUserWebsiteTitleHandler
     (
         UpdateUserWebsiteTitleCommand cmd,
         IWebsiteRepository websiteRepository,
-        CancellationToken ct)
+        CancellationToken ct
+    )
     {
+        var existingUserWebsites = await websiteRepository.GetUserWebsites(cmd.UserId);
+
+        if (existingUserWebsites is not null)
+        {
+            foreach (var userSite in existingUserWebsites)
+            {
+                if (string.Equals(userSite.Title, cmd.Title, StringComparison.OrdinalIgnoreCase))
+                {
+                    return new UpdateUserWebsiteResponse
+                    (
+                        Succeeded: false,
+                        UserWebsiteResponse: null,
+                        IsDuplicate: true
+                    );
+                }
+            }
+        }
+
         var userWebsite = await websiteRepository.UpdateUserWebsiteTitle(cmd.UserWebsiteId, cmd.UserId, cmd.Title, ct);
 
         if (userWebsite is null)
