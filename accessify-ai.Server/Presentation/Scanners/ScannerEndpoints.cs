@@ -12,6 +12,19 @@ namespace accessify_ai.Server.Presentation.Scanners
             var group = app.MapGroup("/api/scans").WithTags("Scans");
 
             group.MapPost(
+                "/",
+            async Task
+            (
+                StartScanRequest req,
+                IMessageBus bus,
+                CancellationToken ct
+            ) =>
+            {
+                var cmd = new StartScanCommand(req.userWebsiteId);
+                await bus.InvokeAsync(cmd, ct);
+            });
+
+            group.MapPost(
                 "/results",
                 async Task
                 (
@@ -22,6 +35,7 @@ namespace accessify_ai.Server.Presentation.Scanners
                 {
                     var cmd = new ReceiveScanResultCommand
                     (
+                        req.ScanId,
                         req.BaseUrl,
                         req.AxeResults
                     );

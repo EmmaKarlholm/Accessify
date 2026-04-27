@@ -49,9 +49,6 @@ builder.UseWolverine(opts =>
 
     opts.Policies.OnException<NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
-
-    opts.PublishMessage<ScanResultDto>()
-        .ToRabbitQueue(""); // TODO: need to add the name of the queue. Can be found in rabbitMQ. Gonna fix this ASAP. / Vira
 });
 
 var host = builder.Build();

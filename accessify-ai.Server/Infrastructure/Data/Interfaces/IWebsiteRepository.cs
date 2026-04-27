@@ -5,6 +5,8 @@ namespace accessify_ai.Server.Infrastructure.Data.Interfaces
     public interface IWebsiteRepository
     {
         Task<Website> CreateWebsite(Website website, CancellationToken ct = default); // TODO: Semantic change chould be "AddWebsite".
+        Task<Website?> GetByUrl(string baseUrl, CancellationToken ct = default);
+        public Task<UserWebsite?> GetUserWebsiteById(Guid userWebsiteId, CancellationToken ct = default);
         Task<bool> ExistsForUserByBaseUrl(string userId, string baseUrl, CancellationToken ct = default);
         Task<int> AmountOfWebsitesByUserId(string userId, CancellationToken ct);
         Task<Website?> GetWebsiteAsync(string url, CancellationToken ct);

@@ -247,11 +247,37 @@ namespace accessifyai.Server.Migrations
                         });
                 });
 
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.PolishedScanResult", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<string>("BaseUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("ScanResultDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("WebsiteId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WebsiteId");
+
+                    b.ToTable("PolishedScanResults");
+                });
+
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Scan", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<string>("PolishedScanResultId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("ScanDateTime")
                         .HasColumnType("timestamp with time zone");
@@ -266,6 +292,8 @@ namespace accessifyai.Server.Migrations
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("PolishedScanResultId");
 
                     b.HasIndex("SequenceId");
 
@@ -416,6 +444,10 @@ namespace accessifyai.Server.Migrations
                     b.Property<int>("CurrentCrawlDepth")
                         .HasColumnType("integer");
 
+                    b.Property<string>("PolishedScanResultId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("SequenceId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
@@ -480,13 +512,118 @@ namespace accessifyai.Server.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.PolishedScanResult", b =>
+                {
+                    b.HasOne("accessify_ai.Server.Domain.Entities.Website", "Website")
+                        .WithMany("PolishedScanResults")
+                        .HasForeignKey("WebsiteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeResultDto", "AxeResults", b1 =>
+                        {
+                            b1.Property<string>("PolishedScanResultId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<int>("Passes");
+
+                            b1.Property<string>("Url")
+                                .IsRequired();
+
+                            b1.HasKey("PolishedScanResultId", "__synthesizedOrdinal");
+
+                            b1.ToTable("PolishedScanResults");
+
+                            b1
+                                .ToJson("AxeResults")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PolishedScanResultId");
+
+                            b1.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeViolationDto", "Violations", b2 =>
+                                {
+                                    b2.Property<string>("AxeResultDtoPolishedScanResultId");
+
+                                    b2.Property<int>("AxeResultDto__synthesizedOrdinal");
+
+                                    b2.Property<int>("__synthesizedOrdinal")
+                                        .ValueGeneratedOnAdd();
+
+                                    b2.Property<string>("Description")
+                                        .IsRequired();
+
+                                    b2.Property<string>("Help")
+                                        .IsRequired();
+
+                                    b2.Property<string>("HelpUrl")
+                                        .IsRequired();
+
+                                    b2.Property<string>("Id");
+
+                                    b2.Property<string>("Impact")
+                                        .IsRequired();
+
+                                    b2.PrimitiveCollection<string>("Tags")
+                                        .IsRequired();
+
+                                    b2.HasKey("AxeResultDtoPolishedScanResultId", "AxeResultDto__synthesizedOrdinal", "__synthesizedOrdinal");
+
+                                    b2.ToTable("PolishedScanResults");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("AxeResultDtoPolishedScanResultId", "AxeResultDto__synthesizedOrdinal");
+
+                                    b2.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeNodeDto", "Nodes", b3 =>
+                                        {
+                                            b3.Property<string>("AxeViolationDtoAxeResultDtoPolishedScanResultId");
+
+                                            b3.Property<int>("AxeViolationDtoAxeResultDto__synthesizedOrdinal");
+
+                                            b3.Property<int>("AxeViolationDto__synthesizedOrdinal");
+
+                                            b3.Property<int>("__synthesizedOrdinal")
+                                                .ValueGeneratedOnAdd();
+
+                                            b3.Property<string>("Html")
+                                                .IsRequired();
+
+                                            b3.HasKey("AxeViolationDtoAxeResultDtoPolishedScanResultId", "AxeViolationDtoAxeResultDto__synthesizedOrdinal", "AxeViolationDto__synthesizedOrdinal", "__synthesizedOrdinal");
+
+                                            b3.ToTable("PolishedScanResults");
+
+                                            b3.WithOwner()
+                                                .HasForeignKey("AxeViolationDtoAxeResultDtoPolishedScanResultId", "AxeViolationDtoAxeResultDto__synthesizedOrdinal", "AxeViolationDto__synthesizedOrdinal");
+                                        });
+
+                                    b2.Navigation("Nodes");
+                                });
+
+                            b1.Navigation("Violations");
+                        });
+
+                    b.Navigation("AxeResults");
+
+                    b.Navigation("Website");
+                });
+
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Scan", b =>
                 {
+                    b.HasOne("accessify_ai.Server.Domain.Entities.PolishedScanResult", "PolishedScanResult")
+                        .WithMany()
+                        .HasForeignKey("PolishedScanResultId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("accessify_ai.Server.Domain.Entities.UserWebsite", "UserWebsite")
                         .WithMany("Scans")
                         .HasForeignKey("UserWebsiteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("PolishedScanResult");
 
                     b.Navigation("UserWebsite");
                 });
@@ -533,6 +670,8 @@ namespace accessifyai.Server.Migrations
 
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Website", b =>
                 {
+                    b.Navigation("PolishedScanResults");
+
                     b.Navigation("SubPages");
 
                     b.Navigation("UserWebsites");

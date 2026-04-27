@@ -18,9 +18,7 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
         {
             await _dbContext.AddAsync(website, ct);
             await _dbContext.SaveChangesAsync(ct);
-
             return website;
-
         }
 
         public async Task<List<UserWebsite>> GetUserWebsites(string userId)
@@ -43,6 +41,13 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
             return _dbContext.Websites
                 .Where(w => w.BaseUrl == baseUrl)
                 .FirstOrDefaultAsync(ct);
+        }
+
+        public async Task<UserWebsite?> GetUserWebsiteById(Guid userWebsiteId, CancellationToken ct = default)
+        {
+            return await _dbContext.UserWebsites
+                .Include(uw => uw.Website)
+                .FirstOrDefaultAsync(uw => uw.Id == userWebsiteId);
         }
 
         public async Task<int> AmountOfWebsitesByUserId(string userId, CancellationToken ct = default)

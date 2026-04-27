@@ -62,8 +62,14 @@ namespace accessify_ai.Infrastructure.Data
                     .IsRequired();
 
                 builder
-                    .Property(psr => psr.AxeResults)
-                    .IsRequired();
+                    .OwnsMany(psr => psr.AxeResults, axeResult =>
+                    {
+                        axeResult.OwnsMany(ar => ar.Violations, violation =>
+                        {
+                            violation.OwnsMany(v => v.Nodes);
+                        });
+                        axeResult.ToJson();
+                    });
             });
 
             modelBuilder.Entity<Scan>(builder =>
