@@ -8,7 +8,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
     {
         public static async Task HandleAsync(ReceiveScanResultCommand cmd, IScanRepository _scanRepository, IWebsiteRepository _websiteRepository, CancellationToken ct)
         {
-            var scannedWebsite = await _websiteRepository.GetByUrl(cmd.BaseUrl);
+            var scannedWebsite = await _websiteRepository.GetByUrl(cmd.BaseUrl, ct);
             var connectedScan = await _scanRepository.GetScanById(cmd.ScanId);
 
             var polishedScanResult = new PolishedScanResult
