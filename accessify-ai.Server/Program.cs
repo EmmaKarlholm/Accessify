@@ -130,7 +130,7 @@ builder.Host.UseWolverine(opts =>
     opts.PublishMessage<ScanWebsiteCommand>()
         .ToRabbitQueue("accessify_engine_queue");
     opts.PublishMessage<StartCrawlCommand>()
-        .ToRabbitQueue("accessify_crawler_queue");
+        .ToRabbitQueue("accessify_seed_queue");
 });
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
