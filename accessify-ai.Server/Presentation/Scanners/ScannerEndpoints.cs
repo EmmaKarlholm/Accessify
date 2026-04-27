@@ -2,6 +2,7 @@ using accessify_ai.Server.Domain.Commands.ScannerCommands;
 using accessify_ai.Server.Domain.DTOs.ScannerDtos;
 using Wolverine;
 using Microsoft.AspNetCore.Http.HttpResults;
+using accessify_ai.Server.Domain.Entities;
 
 namespace accessify_ai.Server.Presentation.Scanners
 {
@@ -13,7 +14,7 @@ namespace accessify_ai.Server.Presentation.Scanners
 
             group.MapPost(
                 "/",
-            async Task<Ok>
+            async Task<Results<Ok<PolishedScanResult>, Accepted>>
             (
                 StartScanRequest req,
                 IMessageBus bus,
@@ -21,8 +22,12 @@ namespace accessify_ai.Server.Presentation.Scanners
             ) =>
             {
                 var cmd = new StartScanCommand(req.userWebsiteId);
-                await bus.InvokeAsync(cmd, ct);
-                return TypedResults.Ok();
+                var result = await bus.InvokeAsync<PolishedScanResult?>(cmd, ct);
+
+                if (result is not null)
+                    return TypedResults.Ok(result);
+
+                return TypedResults.Accepted("Scanning job started");
             });
 
             group.MapPost(
