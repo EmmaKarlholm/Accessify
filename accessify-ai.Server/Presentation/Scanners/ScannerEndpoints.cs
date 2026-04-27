@@ -13,7 +13,7 @@ namespace accessify_ai.Server.Presentation.Scanners
 
             group.MapPost(
                 "/",
-            async Task
+            async Task<Ok>
             (
                 StartScanRequest req,
                 IMessageBus bus,
@@ -22,6 +22,7 @@ namespace accessify_ai.Server.Presentation.Scanners
             {
                 var cmd = new StartScanCommand(req.userWebsiteId);
                 await bus.InvokeAsync(cmd, ct);
+                return TypedResults.Ok();
             });
 
             group.MapPost(

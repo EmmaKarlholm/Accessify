@@ -10,7 +10,11 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
         public async Task<ScanWebsiteCommand> HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, IWebsiteRepository _websiteRepository, CancellationToken ct)
         {
             var userWebsite = await _websiteRepository.GetUserWebsiteById(cmd.userWebsiteId);
-            var scan = new Scan { UserWebsite = userWebsite! };
+
+            if (userWebsite is null)
+                throw new InvalidOperationException($"User website with ID {cmd.userWebsiteId} not found");
+
+            var scan = new Scan { UserWebsite = userWebsite };
             await _scanRepository.CreateScan(scan);
 
             // TODO: Change the UrlList logic to automatically start a new crawl
@@ -20,12 +24,14 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             var website = userWebsite!.Website;
 
             urlList.Add(website.BaseUrl);
-            
-            foreach(var subpage in website.SubPages)
+
+            foreach (var subpage in website.SubPages)
             {
                 urlList.Add(subpage.BaseUrl);
             }
 
+            // Publishes ScanWebsiteCommand to accessify_engine_queue
+            // RabbitMQ setup can be found in Program.cs
             return new ScanWebsiteCommand
             {
                 ScanId = scan.Id,
