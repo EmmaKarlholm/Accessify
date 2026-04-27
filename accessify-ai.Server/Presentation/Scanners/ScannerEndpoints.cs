@@ -20,7 +20,8 @@ namespace accessify_ai.Server.Presentation.Scanners
                 CancellationToken ct
             ) =>
             {
-
+                var cmd = new StartScanCommand(req.userWebsiteId);
+                await bus.InvokeAsync(cmd, ct);
             });
 
             group.MapPost(
