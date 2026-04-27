@@ -66,7 +66,7 @@ namespace accessify_ai.Server.Business.Handlers
 
             website ??= new Website
             {
-                CurrentCrawlDepth = maxCrawlDepth,
+                CurrentCrawlDepth = 0,
                 BaseUrl = cmd.BaseURL,
             };
 
