@@ -12,7 +12,7 @@ using accessify_ai.Infrastructure.Data;
 namespace accessifyai.Server.Migrations
 {
     [DbContext(typeof(ServerDbContext))]
-    [Migration("20260427110759_InitialCreate")]
+    [Migration("20260427112527_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
