@@ -12,11 +12,21 @@ using accessify_ai.Infrastructure.Data;
 namespace accessifyai.Server.Migrations
 {
     [DbContext(typeof(ServerDbContext))]
+<<<<<<< HEAD
+=======
+<<<<<<<< HEAD:accessify-ai.Server/Migrations/20260427110759_InitialCreate.Designer.cs
+>>>>>>> 8547d6e (cleared old snapshot and made new migration)
 <<<<<<<< HEAD:accessify-ai.Server/Migrations/20260427112527_InitialCreate.Designer.cs
     [Migration("20260427112527_InitialCreate")]
 ========
     [Migration("20260427110759_InitialCreate")]
 >>>>>>>> 9d642d7 (fixed migrations):accessify-ai.Server/Migrations/20260427110759_InitialCreate.Designer.cs
+<<<<<<< HEAD
+=======
+========
+    [Migration("20260427112527_InitialCreate")]
+>>>>>>>> 8547d6e (cleared old snapshot and made new migration):accessify-ai.Server/Migrations/20260427112527_InitialCreate.Designer.cs
+>>>>>>> 8547d6e (cleared old snapshot and made new migration)
     partial class InitialCreate
     {
         /// <inheritdoc />
