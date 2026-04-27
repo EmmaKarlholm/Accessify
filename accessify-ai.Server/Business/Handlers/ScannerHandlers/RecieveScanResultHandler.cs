@@ -4,7 +4,7 @@ using accessify_ai.Server.Infrastructure.Data.Interfaces;
 
 namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
 {
-    public static class ScanWebsiteHandler
+    public static class RecieveScanResultHandler
     {
         public static async Task HandleAsync(ReceiveScanResultCommand cmd, IScanRepository _scanRepository, IWebsiteRepository _websiteRepository, CancellationToken ct)
         {
