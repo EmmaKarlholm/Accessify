@@ -138,12 +138,14 @@ namespace accessify_ai.Server.Presentation.Websites
             group.MapDelete("/{id:guid}", async Task
                 <Results<Ok<string>,
                 UnauthorizedHttpResult,
+                ValidationProblem,
                 NotFound,
                 BadRequest<string>>>
             (
                 Guid id,
                 ClaimsPrincipal loggedInUser,
                 IMessageBus bus,
+                IValidator<DeleteUserWebsiteCommand> validator,
                 CancellationToken ct
             ) =>
             {
@@ -155,6 +157,13 @@ namespace accessify_ai.Server.Presentation.Websites
                 }
 
                 var cmd = new DeleteUserWebsiteCommand(id, currentUserId);
+
+                var validationResult = await validator.ValidateAsync(cmd, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
 
                 var result = await bus.InvokeAsync<bool>(cmd, ct);
 
