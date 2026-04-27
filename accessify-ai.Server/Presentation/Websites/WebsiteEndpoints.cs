@@ -123,7 +123,7 @@ namespace accessify_ai.Server.Presentation.Websites
 
                 if (result.IsDuplicate)
                 {
-                    return TypedResults.Conflict("You already have a website with this URL in your dashboard.");
+                    return TypedResults.Conflict("You already have a website with this title in your dashboard.");
                 }
 
                 if (!result.Succeeded)
