@@ -12,8 +12,8 @@ using accessify_ai.Infrastructure.Data;
 namespace accessifyai.Server.Migrations
 {
     [DbContext(typeof(ServerDbContext))]
-    [Migration("20260427104151_SaveAxeResultAsJsonb")]
-    partial class SaveAxeResultAsJsonb
+    [Migration("20260427112527_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
