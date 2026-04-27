@@ -11,14 +11,20 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             var scannedWebsite = await _websiteRepository.GetByUrl(cmd.BaseUrl, ct);
             var connectedScan = await _scanRepository.GetScanById(cmd.ScanId);
 
+            if (scannedWebsite is null)
+                throw new InvalidOperationException($"Website with URL {cmd.BaseUrl} not found.");
+
+            if (connectedScan is null)
+                throw new InvalidOperationException($"Scan with ID {cmd.ScanId} not found.");
+
             var polishedScanResult = new PolishedScanResult
             {
                 BaseUrl = cmd.BaseUrl,
                 AxeResults = cmd.AxeResults,
-                Website = scannedWebsite!
+                Website = scannedWebsite
             };
 
-            await _scanRepository.CreatePolishedScanResult(polishedScanResult, connectedScan!);
+            await _scanRepository.CreatePolishedScanResult(polishedScanResult, connectedScan);
         }
     }
 }

@@ -26,7 +26,7 @@ namespace accessify_ai.Server.Presentation.Scanners
 
             group.MapPost(
                 "/results",
-                async Task
+                async Task<Created>
                 (
                     ReceiveScanResultRequest req,
                     IMessageBus bus,
@@ -41,6 +41,7 @@ namespace accessify_ai.Server.Presentation.Scanners
                     );
 
                     await bus.InvokeAsync(cmd, ct);
+                    return TypedResults.Created();
                 }
             ).RequireAuthorization();
         }
