@@ -7,16 +7,17 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
 {
     public class ScanWebsiteHandler
     {
-        public ScanWebsiteCommand HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, CancellationToken ct)
+        public async Task<ScanWebsiteCommand> HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, IWebsiteRepository _websiteRepository, CancellationToken ct)
         {
-            var scan = new Scan { UserWebsite = cmd.UserWebsite };
-            _scanRepository.CreateScan(scan);
+            var userWebsite = await _websiteRepository.GetUserWebsiteById(cmd.userWebsiteId);
+            var scan = new Scan { UserWebsite = userWebsite! };
+            await _scanRepository.CreateScan(scan);
 
             // TODO: Change the UrlList logic to automatically start a new crawl
             // if the last website crawl is > 1 minute old. Current version is
             // a mockup so that i can continue. 
             var urlList = new List<string>();
-            var website = cmd.UserWebsite.Website;
+            var website = userWebsite!.Website;
 
             urlList.Add(website.BaseUrl);
             
@@ -28,7 +29,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             return new ScanWebsiteCommand
             {
                 ScanId = scan.Id,
-                BaseUrl = cmd.UserWebsite.Website.BaseUrl,
+                BaseUrl = userWebsite!.Website.BaseUrl,
                 Urls = urlList
             };
         }
