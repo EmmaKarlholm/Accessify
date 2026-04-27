@@ -13,6 +13,7 @@ namespace accessifyai.Server.Migrations
 {
     [DbContext(typeof(ServerDbContext))]
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<<< HEAD:accessify-ai.Server/Migrations/20260427110759_InitialCreate.Designer.cs
 >>>>>>> 8547d6e (cleared old snapshot and made new migration)
@@ -27,6 +28,9 @@ namespace accessifyai.Server.Migrations
     [Migration("20260427112527_InitialCreate")]
 >>>>>>>> 8547d6e (cleared old snapshot and made new migration):accessify-ai.Server/Migrations/20260427112527_InitialCreate.Designer.cs
 >>>>>>> 8547d6e (cleared old snapshot and made new migration)
+=======
+    [Migration("20260427112527_InitialCreate")]
+>>>>>>> b12ed58 (Fixed faulty migrations)
     partial class InitialCreate
     {
         /// <inheritdoc />
