@@ -77,6 +77,7 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
         public async Task<UserWebsite?> GetByIdForUser(Guid websiteId, string userId, CancellationToken ct = default)
         {
             return await _dbContext.UserWebsites
+                .Include(uw => uw.Website)
                 .FirstOrDefaultAsync(w => w.Id == websiteId && w.UserId == userId, ct);
         }
 
