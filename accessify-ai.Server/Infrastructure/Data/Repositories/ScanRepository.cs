@@ -11,17 +11,16 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
 {
     public class ScanRepository : IScanRepository
     {
-
         private readonly ServerDbContext _dbContext;
 
         public ScanRepository(ServerDbContext dbContext)
         {
             _dbContext = dbContext;
         }
+
         public async Task CreatePolishedScanResult(PolishedScanResult polishedScanResult, Scan scan)
         {
             _dbContext.PolishedScanResults.Add(polishedScanResult);
-
             scan.PolishedScanResult = polishedScanResult;
         }
 
@@ -32,9 +31,9 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
 
         public async Task<Scan?> GetScanById(Guid scanId)
         {
-            return _dbContext.Scans
+            return await _dbContext.Scans
                 .Include(s => s.PolishedScanResult)
-                .FirstOrDefault(s => s.Id == scanId);
+                .FirstOrDefaultAsync(s => s.Id == scanId);
         }
     }
 }
