@@ -22,7 +22,10 @@ using Wolverine.RabbitMQ;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
 using accessify_ai.Crawler.Domain.Commands;
+<<<<<<< HEAD
 using accessify_ai.Server.Domain.Commands.ScannerCommands;
+=======
+>>>>>>> 2429c9a (added command)
 
 var builder = WebApplication.CreateBuilder(args);
 
