@@ -43,6 +43,13 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
                 .FirstOrDefaultAsync(ct);
         }
 
+        public async Task<UserWebsite?> GetUserWebsiteById(Guid userWebsiteId, CancellationToken ct = default)
+        {
+            return await _dbContext.UserWebsites
+                .Include(uw => uw.Website)
+                .FirstOrDefaultAsync(uw => uw.Id == userWebsiteId);
+        }
+
         public async Task<int> AmountOfWebsitesByUserId(string userId, CancellationToken ct = default)
         {
             return await _dbContext.UserWebsites.CountAsync(
