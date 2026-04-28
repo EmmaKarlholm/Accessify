@@ -23,6 +23,7 @@ using System.Security.Claims;
 using System.Threading.RateLimiting;
 using accessify_ai.Crawler.Domain.Commands;
 using accessify_ai.Server.Domain.Commands.ScannerCommands;
+using Humanizer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -119,7 +120,6 @@ builder.Host.UseWolverine(opts =>
     opts.UseRabbitMqUsingNamedConnection("messageBroker")
         .AutoProvision();
 
-    opts.ListenToRabbitQueue("accessify_server_queue");
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
@@ -127,8 +127,17 @@ builder.Host.UseWolverine(opts =>
     opts.PublishMessage<CreateUserCommand>()
         .Locally();
 
+    opts.ListenToRabbitQueue("accessify_server_queue");
+
+    opts.BatchMessagesOf<ScanWebsiteCommand>(batching =>
+    {
+        batching.BatchSize = 5;
+        batching.TriggerTime = 500.Milliseconds();
+    });
+
     opts.PublishMessage<ScanWebsiteCommand>()
         .ToRabbitQueue("accessify_engine_queue");
+
     opts.PublishMessage<StartCrawlCommand>()
         .ToRabbitQueue("accessify_seed_queue");
 });
