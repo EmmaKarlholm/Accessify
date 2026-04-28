@@ -42,7 +42,6 @@ namespace accessify_ai.Server.Presentation.Scanners
                     var cmd = new ReceiveScanResultCommand
                     (
                         req.ScanId,
-                        req.BaseUrl,
                         req.AxeResults
                     );
 

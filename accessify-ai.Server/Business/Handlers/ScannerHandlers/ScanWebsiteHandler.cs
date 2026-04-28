@@ -41,12 +41,14 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
 
             // Publishes ScanWebsiteCommand to accessify_engine_queue
             // RabbitMQ setup can be found in Program.cs
-            await bus.PublishAsync(new ScanWebsiteCommand
+            foreach (var url in urlList)
             {
-                ScanId = scan.Id,
-                BaseUrl = userWebsite!.Website.BaseUrl,
-                Urls = urlList
-            });
+                await bus.PublishAsync(new ScanWebsiteCommand
+                {
+                    ScanId = scan.Id,
+                    Url = url
+                });
+            }
 
             // Scan started, no cached result
             return null;

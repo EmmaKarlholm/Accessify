@@ -4,7 +4,7 @@ namespace AccessibilityEngine.Domain.Entities
     {
         public Guid Id { get; set; }
         public int SequenceId { get; set; }
-        public string BaseUrl { get; set; } = string.Empty;
+        public string Url { get; set; } = string.Empty;
         public string AxeResultJson { get; set; } = string.Empty;
     }
 }
