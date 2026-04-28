@@ -4,6 +4,7 @@ using accessify_ai.AccessibilityEngine.Domain.Commands;
 using accessify_ai.AccessibilityEngine.Domain.DTOs;
 using accessify_ai.AccessibilityEngine.Infrastructure.Interfaces;
 using accessify_ai.AccessibilityEngine.Infrastructure.Repositories;
+using Humanizer;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Wolverine;
@@ -46,6 +47,12 @@ builder.UseWolverine(opts =>
     opts.ListenToRabbitQueue("accessify_engine_queue")
         .DefaultIncomingMessage<ScanWebsiteCommand>()
         .MaximumParallelMessages(5);
+
+    opts.BatchMessagesOf<ScanWebsiteCommand>(batching =>
+    {
+        batching.BatchSize = 5;
+        batching.TriggerTime = 500.Milliseconds();
+    });
 
     opts.Policies.OnException<NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();

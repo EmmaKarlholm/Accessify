@@ -129,12 +129,6 @@ builder.Host.UseWolverine(opts =>
 
     opts.ListenToRabbitQueue("accessify_server_queue");
 
-    opts.BatchMessagesOf<ScanWebsiteCommand>(batching =>
-    {
-        batching.BatchSize = 5;
-        batching.TriggerTime = 500.Milliseconds();
-    });
-
     opts.PublishMessage<ScanWebsiteCommand>()
         .ToRabbitQueue("accessify_engine_queue");
 
