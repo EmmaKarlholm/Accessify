@@ -44,10 +44,10 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             foreach (var url in urlList)
             {
                 await bus.PublishAsync(new ScanWebsiteCommand
-                {
-                    ScanId = scan.Id,
-                    Url = url
-                });
+                (
+                    scan.Id,
+                    url
+                ));
             }
 
             // Scan started, no cached result
