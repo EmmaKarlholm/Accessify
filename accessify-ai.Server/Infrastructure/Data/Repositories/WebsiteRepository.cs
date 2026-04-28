@@ -67,5 +67,10 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
         {
             await _dbContext.AddAsync(userWebsite);
         }
+
+        public async Task AddSubPageToWebsite(SubPage subPage, CancellationToken ct = default)
+        {
+            await _dbContext.SubPages.AddAsync(subPage, ct);
+        }
     }
 }

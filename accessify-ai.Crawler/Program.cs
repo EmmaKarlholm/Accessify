@@ -53,6 +53,9 @@ builder.UseWolverine(opts =>
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
+
+    opts.PublishMessage<AddSubPageCommand>()
+    .ToRabbitQueue("accessify_server_queue");
 });
 
 // Default config for crawler. We have an identifier and make sure to not wait forever for a request.

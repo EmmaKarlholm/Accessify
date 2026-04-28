@@ -54,11 +54,19 @@ public class CrawlPageHandler
         {
             if (link.Host == cmd.CrawlTargetUrl.Host)
             {
+                // Send message to trigger crawl of subpage
                 await bus.PublishAsync(new CrawlPageCommand(
                     cmd.CrawlTargetId,
                     link,
                     cmd.DepthRemaining - 1
                 ));
+
+                // Send message to add subpage to server
+                await bus.PublishAsync(new AddSubPageCommand(
+                   cmd.CrawlTargetId,
+                   link,
+                   cmd.DepthRemaining - 1
+               ));
             }
         }
     }

@@ -23,7 +23,7 @@ using System.Security.Claims;
 using System.Threading.RateLimiting;
 using accessify_ai.Crawler.Domain.Commands;
 using accessify_ai.Server.Domain.Commands.ScannerCommands;
-using Humanizer;
+using accessify_ai.Server.Domain.Commands.WebsiteCommands;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -134,6 +134,11 @@ builder.Host.UseWolverine(opts =>
 
     opts.PublishMessage<StartCrawlCommand>()
         .ToRabbitQueue("accessify_seed_queue");
+
+    opts.ListenToRabbitQueue("accessify_server_queue")
+    .DefaultIncomingMessage<AddSubPageCommand>()
+    .MaximumParallelMessages(5);
+
 });
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();

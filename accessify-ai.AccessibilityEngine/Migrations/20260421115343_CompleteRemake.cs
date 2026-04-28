@@ -19,8 +19,7 @@ namespace accessify_ai.AccessibilityEngine.Migrations
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     SequenceId = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    BaseUrl = table.Column<string>(type: "text", nullable: false),
-                    Status = table.Column<int>(type: "integer", nullable: false),
+                    Url = table.Column<string>(type: "text", nullable: false),
                     AxeResultJson = table.Column<string>(type: "jsonb", nullable: false)
                 },
                 constraints: table =>
