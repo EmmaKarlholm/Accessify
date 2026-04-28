@@ -11,23 +11,27 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
 {
     public static class ScanWebsiteHandler
     {
-        public static async Task HandleAsync(IHttpClientFactory httpClientFactory, ScanWebsiteCommand cmd, IAccessibilityScanner scanner, IScanRepository _respository, CancellationToken ct, IMessageBus bus)
+        public static async Task HandleAsync(IHttpClientFactory httpClientFactory, ScanWebsiteCommand[] cmd, IAccessibilityScanner scanner, IScanRepository _respository, CancellationToken ct, IMessageBus bus)
         {
-            var result = await scanner.ScanAsync(cmd.Urls);
+            var scanResult = await scanner.ScanAsync(cmd.Select(x => x.Url).ToList());
 
-            var scanResult = new ScanResult
+            foreach (var result in scanResult)
             {
-                BaseUrl = cmd.BaseUrl,
-                AxeResultJson = JsonSerializer.Serialize(result)
-            };
-
-            _respository.CreateScanResult(scanResult);
+                _respository.CreateScanResult
+                (
+                    new ScanResult
+                    {
+                        Url = result.Url,
+                        AxeResultJson = JsonSerializer.Serialize(result)
+                    }
+                );
+            }
 
             var allAxeResults = new List<AxeResultDto>();
 
-            foreach (var url in result)
+            foreach (var result in scanResult)
             {
-                var violations = url.Violations
+                var violations = result.Violations
                     .Select(violation => new AxeViolationDto
                     {
                         Id = violation.Id,
@@ -40,11 +44,11 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
                             .Select(node => new AxeNodeDto { Html = node.Html }).ToList()
                     }).ToList();
 
-                var passes = url.Passes.Count();
+                var passes = result.Passes.Count();
 
                 var axeResult = new AxeResultDto
                 {
-                    Url = url.Url,
+                    Url = result.Url,
                     Violations = violations,
                     Passes = passes
                 };
@@ -54,8 +58,7 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
 
             var finalScanResult = new ScanResultDto
             {
-                ScanId = cmd.ScanId,
-                BaseUrl = scanResult.BaseUrl,
+                ScanId = cmd[0].ScanId,
                 AxeResults = allAxeResults
             };
 

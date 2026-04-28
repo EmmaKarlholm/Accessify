@@ -46,7 +46,6 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                 await bus.PublishAsync(new ScanWebsiteCommand
                 {
                     ScanId = scan.Id,
-                    BaseUrl = userWebsite.Website.BaseUrl,
                     Url = url
                 });
             }
