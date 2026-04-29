@@ -9,15 +9,12 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
     {
         public async Task<PolishedScanResult?> HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, IWebsiteRepository _websiteRepository, IMessageBus bus, CancellationToken ct)
         {
-            var userWebsite = await _websiteRepository.GetUserWebsiteById(cmd.userWebsiteId);
-
-            if (userWebsite is null)
-                throw new InvalidOperationException($"User website with ID {cmd.userWebsiteId} not found");
+            var userWebsite = await _websiteRepository.GetUserWebsiteById(cmd.userWebsiteId)
+                ?? throw new InvalidOperationException($"User website with ID {cmd.userWebsiteId} not found");
+            var website = userWebsite.Website;
 
             var scan = new Scan { UserWebsite = userWebsite };
             await _scanRepository.CreateScan(scan);
-
-            var website = userWebsite.Website;
 
             // Checks if there exists a scan result that is less than 1 minute old and returns it if it exists
             var latestScanResult = website.PolishedScanResults.MaxBy(psr => psr.ScanResultDateTime);
@@ -30,15 +27,10 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             // TODO: Change the UrlList logic to automatically start a new crawl
             // if the last website crawl is > 1 minute old. Current version is
             // a mockup so that i can continue. 
-            var urlList = new List<string>
-            {
-                website.BaseUrl
-            };
+            var urlList = new List<string> { website.BaseUrl };
 
             foreach (var subpage in website.SubPages)
-            {
                 urlList.Add(subpage.BaseUrl);
-            }
 
             await _scanRepository.CreatePolishedScanResult
             (
@@ -47,7 +39,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                     BaseUrl = website.BaseUrl,
                     Website = website,
                     ExpectedAmount = urlList.Count()
-                    // Initiated with an empty list of results
+                    // Initiated with an empty list of AxeResults that will be filled on the recieving end
                 }, scan);
 
             // Publishes ScanWebsiteCommand to accessify_engine_queue
