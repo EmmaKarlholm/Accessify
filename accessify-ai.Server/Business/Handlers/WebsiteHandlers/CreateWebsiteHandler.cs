@@ -7,12 +7,14 @@ using accessify_ai.Server.Infrastructure.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
 using Wolverine;
+using Wolverine.Attributes;
 using accessify_ai.Crawler.Domain.Commands;
 
 namespace accessify_ai.Server.Business.Handlers
 {
     public class CreateWebsiteHandler
     {
+        [Transactional]
         public async Task<CreateWebsiteResult?> HandleAsync
         (
             CreateWebsiteCommand cmd,
@@ -24,8 +26,6 @@ namespace accessify_ai.Server.Business.Handlers
             // Define max crawl depth and rules for when a new crawl/scan should be made
             const int maxCrawlDepth = 5;
             const int crawlRuleMinutes = 1;
-
-
 
             // Command is validated before this handler, so a false result here is defensive.
             if (!WebsiteUrl.TryNormalize(cmd.BaseURL, out var normalizedBaseUrl))
@@ -46,7 +46,7 @@ namespace accessify_ai.Server.Business.Handlers
                 errorList.Add("Website already exists in your list.");
             }
 
-            int existingWebsites = await websiteRepository.AmountOfWebsitesByUserId(cmd.UserId, ct);
+            int existingWebsites = await websiteRepository.AmountOfUserWebsitesByUserId(cmd.UserId, ct);
 
             if (existingWebsites >= 50)
             {
@@ -99,7 +99,6 @@ namespace accessify_ai.Server.Business.Handlers
                 ),
                 errorList
             );
-
         }
     }
 }

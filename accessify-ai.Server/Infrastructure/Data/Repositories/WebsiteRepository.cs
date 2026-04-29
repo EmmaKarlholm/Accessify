@@ -14,11 +14,12 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task<Website> CreateWebsite(Website website, CancellationToken ct = default)
+        public async Task<Website> CreateWebsite(Website userWebsite, CancellationToken ct = default)
         {
-            await _dbContext.AddAsync(website, ct);
+            await _dbContext.AddAsync(userWebsite, ct);
             await _dbContext.SaveChangesAsync(ct);
-            return website;
+
+            return userWebsite;
         }
 
         public async Task<List<UserWebsite>> GetUserWebsites(string userId)
@@ -50,7 +51,7 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
                 .FirstOrDefaultAsync(uw => uw.Id == userWebsiteId);
         }
 
-        public async Task<int> AmountOfWebsitesByUserId(string userId, CancellationToken ct = default)
+        public async Task<int> AmountOfUserWebsitesByUserId(string userId, CancellationToken ct = default)
         {
             return await _dbContext.UserWebsites.CountAsync(
                 w => w.UserId == userId,
@@ -71,6 +72,43 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
         public async Task AddSubPageToWebsite(SubPage subPage, CancellationToken ct = default)
         {
             await _dbContext.SubPages.AddAsync(subPage, ct);
+        }
+
+        public async Task<UserWebsite?> GetByIdForUser(Guid websiteId, string userId, CancellationToken ct = default)
+        {
+            return await _dbContext.UserWebsites
+                .Include(uw => uw.Website)
+                .FirstOrDefaultAsync(w => w.Id == websiteId && w.UserId == userId, ct);
+        }
+
+        public async Task<UserWebsite?> UpdateUserWebsiteTitle(Guid websiteId, string userId, string title, CancellationToken ct = default)
+        {
+            var userWebsite = await GetByIdForUser(websiteId, userId, ct);
+
+            if (userWebsite is null)
+            {
+                return null;
+            }
+
+            userWebsite.Title = title;
+            await _dbContext.SaveChangesAsync(ct);
+
+            return userWebsite;
+        }
+
+        public async Task<bool> DeleteUserWebsite(Guid userWebsiteId, string userId, CancellationToken ct = default)
+        {
+            var userWebsite = await GetByIdForUser(userWebsiteId, userId, ct);
+
+            if (userWebsite is null)
+            {
+                return false;
+            }
+
+            _dbContext.UserWebsites.Remove(userWebsite);
+            await _dbContext.SaveChangesAsync(ct);
+
+            return true;
         }
     }
 }
