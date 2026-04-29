@@ -54,7 +54,7 @@ namespace accessify_ai.Server.Presentation.Scanners
 
                     return TypedResults.Created();
                 }
-            ).RequireAuthorization();
+            );
         }
     }
 }
