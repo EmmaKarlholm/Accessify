@@ -7,10 +7,9 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
     {
         public static async Task HandleAsync(ReceiveScanResultCommand cmd, IScanRepository _scanRepository, CancellationToken ct)
         {
-            var scan = await _scanRepository.GetScanById(cmd.ScanId)
-                ?? throw new InvalidOperationException($"Scan with ID {cmd.ScanId} not found.");
+            var polishedScanResult = await _scanRepository.GetScanResultById(cmd.PolishedScanResultId)
+                ?? throw new InvalidOperationException($"Polished scan result with ID {cmd.PolishedScanResultId} not found.");
 
-            var polishedScanResult = scan.PolishedScanResult;
             var currentScannedUrlsCount = polishedScanResult.AxeResults.Count();
             var remainingAllowed = polishedScanResult.ExpectedAmount - currentScannedUrlsCount;
 
