@@ -23,14 +23,6 @@ namespace accessify_ai.Server.Business.Handlers
                 BaseUrl = cmd.CrawlTargetUrl.AbsolutePath,
                 Depth = cmd.DepthRemaining
             }, ct);
-
-            // Send message to trigger scan of subpage
-            var message = new ScanWebsiteCommand(
-                cmd.CrawlTargetId,
-                cmd.CrawlTargetUrl.AbsolutePath
-                );
-
-            await bus.SendAsync(message);
         }
     }
 }
