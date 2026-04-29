@@ -8,4 +8,6 @@
 export interface GetWebsitesResponse {
   title: string;
   baseUrl: string;
+  /** @nullable */
+  siteId: string | null;
 }
