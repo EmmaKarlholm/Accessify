@@ -9,10 +9,9 @@ using Wolverine.Attributes;
 public class StartCrawlHandler
 {
     [Transactional]
-    public static async Task Handle(
+    public static async Task<CrawlPageCommand> Handle(
         StartCrawlCommand cmd,
         IWebsiteRepository websiteRepository,
-        IMessageBus bus,
         ILogger<StartCrawlHandler> logger
     )
     {
@@ -28,10 +27,10 @@ public class StartCrawlHandler
 
         logger.LogInformation("Created crawl target with ID {TargetId} for URL {BaseUrl}", targetId, cmd.BaseUrl);
 
-        await bus.PublishAsync(new CrawlPageCommand(
+        return new CrawlPageCommand(
             targetId,
             cmd.BaseUrl,
             cmd.DepthRemaining
-        ));
+        );
     }
 }

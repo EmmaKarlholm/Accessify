@@ -15,7 +15,7 @@ public class WebsiteRepository : IWebsiteRepository
         _dbContext.CrawlTargets.Add(crawlTarget);
     }
 
-    public void CreateSubPageAsync(SubPage subPage, CancellationToken ct)
+    public async Task CreateSubPageAsync(SubPage subPage, CancellationToken ct)
     {
         _dbContext.SubPages.Add(subPage);
     }

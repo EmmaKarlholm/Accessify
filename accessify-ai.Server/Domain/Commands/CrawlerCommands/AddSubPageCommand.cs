@@ -1,8 +1,8 @@
-namespace accessify_ai.Server.Domain.Commands.WebsiteCommands
+namespace accessify_ai.Server.Domain.Commands.CrawlerCommands
 {
     public record AddSubPageCommand(
         Guid CrawlTargetId,
-        Uri CrawlTargetUrl,
+        List<Uri> CrawlTargetUrl,
         int DepthRemaining
     );
 }

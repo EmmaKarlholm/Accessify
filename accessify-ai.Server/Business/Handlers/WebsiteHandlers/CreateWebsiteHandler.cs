@@ -70,16 +70,8 @@ namespace accessify_ai.Server.Business.Handlers
                 BaseUrl = cmd.BaseURL,
             };
 
-            // TODO: implement check for scans and last scan here
-            // Check if scan is also needed, note that this check will run even if the website is new
-            if (website.CurrentCrawlDepth < maxCrawlDepth)
-            {
-                await bus.PublishAsync(new StartCrawlCommand(
-                    website.Id,
-                    new Uri(website.BaseUrl),
-                    maxCrawlDepth
-                ));
-            }
+            // TODO: Start crawl saga
+
 
             // Either way we add the new website for the user and return the info
             var userWebsite = new UserWebsite

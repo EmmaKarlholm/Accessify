@@ -9,14 +9,14 @@ using Wolverine.Attributes;
 public class CrawlPageHandler
 {
     [Transactional]
-    public static async Task Handle(
+    public static async Task<OutgoingMessages> Handle(
         CrawlPageCommand cmd,
         CrawlerEngine engine,
         IWebsiteRepository websiteRepository,
-        IMessageBus bus,
         ILogger<CrawlPageHandler> logger
     )
     {
+        var messages = new OutgoingMessages();
         // Check if it already has been crawled for this crawl job, this just makes sure that if a page is linked multiple times, it won't be crawled multiple times.
         var alreadyCrawled = await websiteRepository
         .HasSubPageBeenCrawledAsync(cmd.CrawlTargetId, cmd.CrawlTargetUrl.AbsolutePath, CancellationToken.None);
@@ -24,7 +24,7 @@ public class CrawlPageHandler
         if (alreadyCrawled)
         {
             logger.LogInformation("Page already crawled: {Url}", cmd.CrawlTargetUrl.AbsolutePath);
-            return;
+            return messages;
         }
 
         var newSubPage = new SubPage
@@ -34,12 +34,12 @@ public class CrawlPageHandler
             Url = cmd.CrawlTargetUrl.AbsolutePath,
         };
 
-        websiteRepository.CreateSubPageAsync(newSubPage, CancellationToken.None);
+        await websiteRepository.CreateSubPageAsync(newSubPage, CancellationToken.None);
 
         // Check depth limit
         if (cmd.DepthRemaining <= 0)
         {
-            return;
+            return messages;
         }
 
         // Fetch pages
@@ -47,27 +47,34 @@ public class CrawlPageHandler
 
         logger.LogInformation("Crawled page: {Url}, found {LinkCount} links", cmd.CrawlTargetUrl.AbsoluteUri, extractedLinks.Count);
 
-        // TODO: Send links to server
+        var validLinks = extractedLinks.
+        Where(link => link.IsAbsoluteUri)
+        .Distinct()
+        .ToList();
+
+        if (!validLinks.Any())
+        {
+            return messages;
+        }
+
+        // Send links to server
+        messages.Add(new AddSubPageCommand(
+            cmd.CrawlTargetId,
+            validLinks,
+            cmd.DepthRemaining - 1
+            ));
 
         // Add new pages to queue
-        foreach (var link in extractedLinks.Distinct())
+        foreach (var link in validLinks)
         {
-            if (link.Host == cmd.CrawlTargetUrl.Host)
-            {
-                // Send message to trigger crawl of subpage
-                await bus.PublishAsync(new CrawlPageCommand(
-                    cmd.CrawlTargetId,
-                    link,
-                    cmd.DepthRemaining - 1
-                ));
-
-                // Send message to add subpage to server
-                await bus.PublishAsync(new AddSubPageCommand(
-                   cmd.CrawlTargetId,
-                   link,
-                   cmd.DepthRemaining - 1
-               ));
-            }
+            // Send message to trigger crawl of subpage
+            messages.Add(new CrawlPageCommand(
+                cmd.CrawlTargetId,
+                link,
+                cmd.DepthRemaining - 1
+            ));
         }
+
+        return messages;
     }
 }

@@ -5,7 +5,7 @@ public interface IWebsiteRepository
 {
     #region Create
     public void CreateCrawlAsync(CrawlTarget crawlTarget, CancellationToken ct);
-    public void CreateSubPageAsync(SubPage subPage, CancellationToken ct);
+    public Task CreateSubPageAsync(SubPage subPage, CancellationToken ct);
     #endregion
 
     #region Read

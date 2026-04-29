@@ -28,10 +28,13 @@ namespace accessify_ai.Crawler
 
             // Parse all links
             var context = BrowsingContext.New(Configuration.Default);
-            var document = await context.OpenAsync(req => req.Content(content).Address(url.AbsolutePath));
+            var document = await context
+            .OpenAsync(req => req.Content(content)
+            .Address(url.AbsolutePath));
 
             // Get all link elements. Note that this doesn't take care of any weird javascript redirects
-            var links = document.QuerySelectorAll("a[href]")
+            var links = document
+            .QuerySelectorAll("a[href]")
             .Select(element => element.GetAttribute("href"))
             .Where(href => !string.IsNullOrWhiteSpace(href))
             .Select(href =>
