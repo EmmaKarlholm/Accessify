@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using accessify_ai.Infrastructure.Data;
+using accessify_ai.Server.Domain.DTOs;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -24,9 +25,14 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
             scan.PolishedScanResult = polishedScanResult;
         }
 
-        public async Task InsertPolishedScanResult(PolishedScanResult polishedScanResult, Scan scan)
+        public void InsertPolishedScanResult(PolishedScanResult polishedScanResult, Scan scan)
         {
             scan.PolishedScanResult = polishedScanResult;
+        }
+
+        public void InsertAxeResultsIntoScanResult(PolishedScanResult polishedScanResult, AxeResultDto axeResult)
+        {
+            polishedScanResult.AxeResults.Add(axeResult);
         }
 
         public async Task CreateScan(Scan scan)

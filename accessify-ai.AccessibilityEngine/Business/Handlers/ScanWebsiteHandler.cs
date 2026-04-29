@@ -59,6 +59,7 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
             var finalScanResult = new ScanResultDto
             {
                 ScanId = cmd[0].ScanId,
+                PolishedScanResultId = cmd[0].PolishedScanResultId,
                 AxeResults = allAxeResults
             };
 
