@@ -8,21 +8,22 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
     {
         public static async Task HandleAsync(ReceiveScanResultCommand cmd, IScanRepository _scanRepository, CancellationToken ct)
         {
-            var connectedScan = await _scanRepository.GetScanById(cmd.ScanId);
+            var connectedScan = await _scanRepository.GetScanById(cmd.ScanId)
+                ?? throw new InvalidOperationException($"Scan with ID {cmd.ScanId} not found.");
 
-            if (connectedScan is null)
-                throw new InvalidOperationException($"Scan with ID {cmd.ScanId} not found.");
+            var connectedScanResult = connectedScan.PolishedScanResult;
+            var currentScannedUrlsCount = connectedScanResult.AxeResults.Count();
+            var remainingAllowed = connectedScanResult.ExpectedAmount - currentScannedUrlsCount;
 
-            var scannedWebsite = connectedScan.UserWebsite.Website;
-
-            var polishedScanResult = new PolishedScanResult
+            if (remainingAllowed > 0)
             {
-                BaseUrl = scannedWebsite.BaseUrl,
-                AxeResults = cmd.AxeResults,
-                Website = scannedWebsite
-            };
+                var resultsToAdd = cmd.AxeResults.Take(remainingAllowed);
 
-            await _scanRepository.CreatePolishedScanResult(polishedScanResult, connectedScan);
+                foreach (var axeResult in resultsToAdd)
+                {
+                    _scanRepository.InsertAxeResultsIntoScanResult(connectedScanResult, axeResult);
+                }
+            }
         }
     }
 }
