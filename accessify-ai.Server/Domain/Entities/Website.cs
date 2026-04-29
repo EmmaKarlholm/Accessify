@@ -10,5 +10,7 @@
         public ICollection<UserWebsite> UserWebsites { get; set; } = new List<UserWebsite>();
         public string PolishedScanResultId { get; set; } = string.Empty;
         public ICollection<PolishedScanResult> PolishedScanResults { get; set; } = new List<PolishedScanResult>();
+        public bool isCrawlRunning { get; set; }
+        public DateTime? LastCrawlStart { get; set; }
     }
 }

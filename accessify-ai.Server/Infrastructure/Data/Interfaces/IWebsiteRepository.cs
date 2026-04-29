@@ -11,9 +11,10 @@ namespace accessify_ai.Server.Infrastructure.Data.Interfaces
         Task<int> AmountOfWebsitesByUserId(string userId, CancellationToken ct);
         Task<Website?> GetWebsiteAsync(string url, CancellationToken ct);
         Task AddUserWebsite(UserWebsite userWebsite, CancellationToken ct = default);
+        Task AddWebsiteAsync(Website website, CancellationToken ct = default);
         Task<List<UserWebsite>> GetUserWebsites(string userId);
-
         Task AddSubPagesToWebsite(List<SubPage> subPages, CancellationToken ct = default);
+        Task UpdateWebsiteAsync(Website website, CancellationToken ct = default);
 
     }
 }
