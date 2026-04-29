@@ -43,8 +43,13 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
         public async Task<Scan?> GetScanById(Guid scanId)
         {
             return await _dbContext.Scans
-                .Include(s => s.PolishedScanResult)
                 .FirstOrDefaultAsync(s => s.Id == scanId);
+        }
+
+        public async Task<PolishedScanResult?> GetScanResultById(string psrId)
+        {
+            return await _dbContext.PolishedScanResults
+                .FirstOrDefaultAsync(psr => psr.Id == psrId);
         }
     }
 }

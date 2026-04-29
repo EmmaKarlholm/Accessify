@@ -18,7 +18,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
 
             // Checks if there exists a scan result that is less than 1 minute old and returns it if it exists
             var latestScanResult = website.PolishedScanResults.MaxBy(psr => psr.ScanResultDateTime);
-            if (latestScanResult != null && DateTime.UtcNow - latestScanResult.ScanResultDateTime > TimeSpan.FromMinutes(1))
+            if (latestScanResult != null && DateTime.UtcNow - latestScanResult.ScanResultDateTime < TimeSpan.FromMinutes(1))
             {
                 _scanRepository.InsertPolishedScanResult(latestScanResult, scan);
                 return latestScanResult;

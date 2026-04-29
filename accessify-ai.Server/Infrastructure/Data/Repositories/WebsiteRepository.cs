@@ -27,6 +27,7 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
             return await _dbContext.UserWebsites
                 .Where(wu => wu.UserId == userId)
                 .Include(wu => wu.Website)
+                .ThenInclude(w => w.PolishedScanResults)
                 .ToListAsync();
         }
 

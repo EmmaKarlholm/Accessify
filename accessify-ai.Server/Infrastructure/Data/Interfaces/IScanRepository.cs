@@ -11,5 +11,6 @@ namespace accessify_ai.Server.Infrastructure.Data.Interfaces
         public void InsertAxeResultsIntoScanResult(PolishedScanResult polishedScanResult, AxeResultDto axeResult);
         public Task CreateScan(Scan scan);
         public Task<Scan?> GetScanById(Guid scanId);
+        public Task<PolishedScanResult?> GetScanResultById(string scanId);
     }
 }
