@@ -23,6 +23,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             var latestScanResult = website.PolishedScanResults.MaxBy(psr => psr.ScanResultDateTime);
             if (latestScanResult != null && DateTime.UtcNow - latestScanResult.ScanResultDateTime > TimeSpan.FromMinutes(1))
             {
+                await _scanRepository.InsertPolishedScanResult(latestScanResult, scan);
                 return latestScanResult;
             }
 
@@ -39,6 +40,14 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                 urlList.Add(subpage.BaseUrl);
             }
 
+            var polishedScanResult = new PolishedScanResult
+            {
+                BaseUrl = website.BaseUrl,
+                Website = website,
+                ExpectedAmount = urlList.Count()
+                // Initiated with an empty list of results
+            };
+
             // Publishes ScanWebsiteCommand to accessify_engine_queue
             // RabbitMQ setup can be found in Program.cs
             foreach (var url in urlList)
@@ -46,6 +55,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                 await bus.PublishAsync(new ScanWebsiteCommand
                 (
                     scan.Id,
+                    polishedScanResult.Id,
                     url
                 ));
             }
