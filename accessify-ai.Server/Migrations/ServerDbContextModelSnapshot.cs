@@ -17,7 +17,7 @@ namespace accessifyai.Server.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.5")
+                .HasAnnotation("ProductVersion", "10.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63)
                 .HasAnnotation("WolverineEnabled", "true");
 
@@ -247,6 +247,33 @@ namespace accessifyai.Server.Migrations
                         });
                 });
 
+            modelBuilder.Entity("accessify_ai.Server.Business.Handlers.CrawlSaga", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("LinksDiscovered")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PagesFinished")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PendingTasks")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RootUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CrawlSagas");
+                });
+
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.PolishedScanResult", b =>
                 {
                     b.Property<string>("Id")
@@ -444,6 +471,9 @@ namespace accessifyai.Server.Migrations
                     b.Property<int>("CurrentCrawlDepth")
                         .HasColumnType("integer");
 
+                    b.Property<DateTime?>("LastCrawlStart")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("PolishedScanResultId")
                         .IsRequired()
                         .HasColumnType("text");
@@ -453,6 +483,9 @@ namespace accessifyai.Server.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("SequenceId"));
+
+                    b.Property<bool>("isCrawlRunning")
+                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 

@@ -28,6 +28,7 @@ public class StartCrawlHandler
         logger.LogInformation("Created crawl target with ID {TargetId} for URL {BaseUrl}", targetId, cmd.BaseUrl);
 
         return new CrawlPageCommand(
+            cmd.JobId,
             targetId,
             cmd.BaseUrl,
             cmd.DepthRemaining

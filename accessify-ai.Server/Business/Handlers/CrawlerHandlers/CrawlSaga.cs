@@ -52,8 +52,8 @@ namespace accessify_ai.Server.Business.Handlers
 
             if (PendingTasks == 0)
             {
-                // TODO: Publish event that crawl got completed
-
+                // TODO: Publish event that crawl got completed to UI
+                // TODO: Mark crawl as completed in database
                 MarkCompleted();
             }
 

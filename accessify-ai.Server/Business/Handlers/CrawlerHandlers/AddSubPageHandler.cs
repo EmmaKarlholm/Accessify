@@ -16,8 +16,7 @@ namespace accessify_ai.Server.Business.Handlers
         (
             AddSubPageCommand cmd,
             IWebsiteRepository websiteRepository,
-            CancellationToken ct,
-            IMessageBus bus
+            CancellationToken ct
         )
         {
             var messages = new OutgoingMessages();
@@ -32,7 +31,7 @@ namespace accessify_ai.Server.Business.Handlers
 
             // Update saga state
             messages.Add(new LinksDiscoveredCommand(
-                cmd.CrawlTargetId,
+                cmd.JobId,
                 1,
                 cmd.CrawlTargetUrl.Count
             ));

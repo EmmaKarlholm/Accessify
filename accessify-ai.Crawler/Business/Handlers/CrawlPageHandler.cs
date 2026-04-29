@@ -59,6 +59,7 @@ public class CrawlPageHandler
 
         // Send links to server
         messages.Add(new AddSubPageCommand(
+            cmd.JobId,
             cmd.CrawlTargetId,
             validLinks,
             cmd.DepthRemaining - 1
@@ -69,6 +70,7 @@ public class CrawlPageHandler
         {
             // Send message to trigger crawl of subpage
             messages.Add(new CrawlPageCommand(
+                cmd.JobId,
                 cmd.CrawlTargetId,
                 link,
                 cmd.DepthRemaining - 1

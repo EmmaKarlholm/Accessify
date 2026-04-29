@@ -24,6 +24,8 @@ using System.Threading.RateLimiting;
 using accessify_ai.Crawler.Domain.Commands;
 using accessify_ai.Server.Domain.Commands.ScannerCommands;
 using accessify_ai.Server.Domain.Commands.WebsiteCommands;
+using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
+using accessify_ai.Server.Domain.Commands.CrawlerCommands;
 
 var builder = WebApplication.CreateBuilder(args);
 
