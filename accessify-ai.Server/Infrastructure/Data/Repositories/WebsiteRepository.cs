@@ -82,5 +82,10 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
         {
             _dbContext.Websites.Update(website);
         }
+
+        public async Task<Website?> GetWebsiteById(Guid websiteId, CancellationToken ct = default)
+        {
+            return await _dbContext.Websites.FirstOrDefaultAsync(w => w.Id == websiteId, ct);
+        }
     }
 }

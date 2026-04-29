@@ -23,7 +23,15 @@ public class CrawlPageHandler
 
         if (alreadyCrawled)
         {
+            // Still return so that job progress gets updated
             logger.LogInformation("Page already crawled: {Url}", cmd.CrawlTargetUrl.AbsolutePath);
+            messages.Add(new AddSubPageCommand(
+                cmd.JobId,
+                cmd.CrawlTargetId,
+                cmd.WebsiteId,
+                new List<Uri>(),
+                cmd.DepthRemaining - 1
+            ));
             return messages;
         }
 
@@ -39,6 +47,13 @@ public class CrawlPageHandler
         // Check depth limit
         if (cmd.DepthRemaining <= 0)
         {
+            messages.Add(new AddSubPageCommand(
+                cmd.JobId,
+                cmd.CrawlTargetId,
+                cmd.WebsiteId,
+                new List<Uri>(),
+                cmd.DepthRemaining - 1
+            ));
             return messages;
         }
 
@@ -47,13 +62,33 @@ public class CrawlPageHandler
 
         logger.LogInformation("Crawled page: {Url}, found {LinkCount} links", cmd.CrawlTargetUrl.AbsoluteUri, extractedLinks.Count);
 
-        var validLinks = extractedLinks.
-        Where(link => link.IsAbsoluteUri)
+        var validLinks = extractedLinks
+        .Where(link => link.IsAbsoluteUri)
+        .Where(link => link.Host == cmd.CrawlTargetUrl.Host)
         .Distinct()
         .ToList();
 
-        if (!validLinks.Any())
+        var newLinks = new List<Uri>();
+        foreach (var link in validLinks)
         {
+            var exists = await websiteRepository
+            .HasSubPageBeenCrawledAsync(cmd.CrawlTargetId, link.AbsolutePath, CancellationToken.None);
+
+            if (!exists)
+            {
+                newLinks.Add(link);
+            }
+        }
+
+        if (!newLinks.Any())
+        {
+            messages.Add(new AddSubPageCommand(
+                cmd.JobId,
+                cmd.CrawlTargetId,
+                cmd.WebsiteId,
+                new List<Uri>(),
+                cmd.DepthRemaining - 1
+            ));
             return messages;
         }
 
@@ -61,17 +96,19 @@ public class CrawlPageHandler
         messages.Add(new AddSubPageCommand(
             cmd.JobId,
             cmd.CrawlTargetId,
-            validLinks,
+            cmd.WebsiteId,
+            newLinks,
             cmd.DepthRemaining - 1
             ));
 
         // Add new pages to queue
-        foreach (var link in validLinks)
+        foreach (var link in newLinks)
         {
             // Send message to trigger crawl of subpage
             messages.Add(new CrawlPageCommand(
                 cmd.JobId,
                 cmd.CrawlTargetId,
+                cmd.WebsiteId,
                 link,
                 cmd.DepthRemaining - 1
             ));

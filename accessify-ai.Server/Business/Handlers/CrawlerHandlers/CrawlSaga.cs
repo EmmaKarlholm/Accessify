@@ -1,7 +1,6 @@
+using System.ComponentModel.DataAnnotations;
 using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
-using accessify_ai.Server.Domain.Commands.ScannerCommands;
-using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 using Wolverine;
 
@@ -10,9 +9,12 @@ namespace accessify_ai.Server.Business.Handlers
     public class CrawlSaga : Saga
     {
         public Guid Id { get; set; }
-        public string RootUrl { get; set; }
+        public required string RootUrl { get; set; }
+        [ConcurrencyCheck]
         public int PendingTasks { get; set; }
+        [ConcurrencyCheck]
         public int PagesFinished { get; set; }
+        [ConcurrencyCheck]
         public int LinksDiscovered { get; set; }
         public static (CrawlSaga, StartCrawlCommand) Start(StartCrawlSagaCommand cmd)
         {
@@ -21,7 +23,7 @@ namespace accessify_ai.Server.Business.Handlers
                 Id = cmd.JobId,
                 RootUrl = cmd.BaseUrl.AbsolutePath,
                 PendingTasks = 1,
-                PagesFinished = 1,
+                PagesFinished = 0,
                 LinksDiscovered = 0
             };
 
@@ -35,9 +37,10 @@ namespace accessify_ai.Server.Business.Handlers
             return (state, crawlCommand);
         }
 
-        public OutgoingMessages Handle
+        public async Task<OutgoingMessages> HandleAsync
         (
-            LinksDiscoveredCommand cmd
+            LinksDiscoveredCommand cmd,
+            ILogger<CrawlSaga> logger
         )
         {
             var messages = new OutgoingMessages();
@@ -48,12 +51,16 @@ namespace accessify_ai.Server.Business.Handlers
             PagesFinished += cmd.PagesFinished;
             LinksDiscovered += cmd.LinksDiscovered;
 
+            logger.LogInformation("Crawl progress for Job ID {JobId}: Pages Finished: {PagesFinished}, Links Discovered: {LinksDiscovered}, Pending Tasks: {PendingTasks}", Id, PagesFinished, LinksDiscovered, PendingTasks);
+
             // TODO: Publish event with crawl progress to update UI
 
             if (PendingTasks == 0)
             {
+                logger.LogInformation("Crawl completed for Job ID {JobId}. Total Pages: {PagesFinished}, Total Links: {LinksDiscovered}", Id, PagesFinished, LinksDiscovered);
                 // TODO: Publish event that crawl got completed to UI
-                // TODO: Mark crawl as completed in database
+
+                messages.Add(new FinalizeWebsiteCrawlCommand(cmd.WebsiteId));
                 MarkCompleted();
             }
 

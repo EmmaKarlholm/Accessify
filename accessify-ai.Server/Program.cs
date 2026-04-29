@@ -125,6 +125,9 @@ builder.Host.UseWolverine(opts =>
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
+    opts.Policies.OnException<Wolverine.SagaConcurrencyException>()
+    .RetryTimes(10);
+
 
     opts.PublishMessage<CreateUserCommand>()
         .Locally();

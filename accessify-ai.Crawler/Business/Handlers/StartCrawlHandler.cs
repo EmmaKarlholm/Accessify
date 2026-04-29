@@ -20,6 +20,7 @@ public class StartCrawlHandler
         var crawlTarget = new CrawlTarget
         {
             Id = targetId,
+            WebsiteId = cmd.WebsiteId,
             BaseUrl = cmd.BaseUrl.AbsoluteUri,
         };
 
@@ -30,6 +31,7 @@ public class StartCrawlHandler
         return new CrawlPageCommand(
             cmd.JobId,
             targetId,
+            cmd.WebsiteId,
             cmd.BaseUrl,
             cmd.DepthRemaining
         );

@@ -2,12 +2,7 @@ using accessify_ai.Server.Domain.Commands.WebsiteCommands;
 using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Domain.Utilities;
-using accessify_ai.Infrastructure.Data;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
-using Microsoft.EntityFrameworkCore;
-using System.Data;
-using Wolverine;
-using accessify_ai.Crawler.Domain.Commands;
 using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using Wolverine.Attributes;
 
@@ -20,10 +15,12 @@ namespace accessify_ai.Server.Business.Handlers
         (
             CreateWebsiteCommand cmd,
             IWebsiteRepository websiteRepository,
+            ILogger<CreateWebsiteHandler> logger,
             CancellationToken ct
         )
         {
             // Define max crawl depth and rules for when a new crawl/scan should be made
+            // TODO: These should be moved to a config file or something
             const int maxCrawlDepth = 5;
             const int crawlRuleMinutes = 1;
 
@@ -60,7 +57,7 @@ namespace accessify_ai.Server.Business.Handlers
                 return (new CreateWebsiteResult(null, errorList), null);
             }
 
-            // TODO: Additional check for if website exists via ping?
+            // TODO: Optional Improvement, additional check for if website exists via ping?
 
             // Check if there needs to be a new scan or if website already exist
 
@@ -86,10 +83,14 @@ namespace accessify_ai.Server.Business.Handlers
             bool isCooldownActive = website.LastCrawlStart.HasValue &&
             (DateTime.UtcNow - website.LastCrawlStart.Value).TotalMinutes < crawlRuleMinutes;
 
-            if (!website.isCrawlRunning && !isCooldownActive)
+            // If crawl is not running and cooldown is not active, or if the crawl depth is below the max, we start a new crawl
+            if ((!website.isCrawlRunning && !isCooldownActive) || website.CurrentCrawlDepth < maxCrawlDepth)
             {
                 website.isCrawlRunning = true;
                 website.LastCrawlStart = DateTime.UtcNow;
+                website.CurrentCrawlDepth = maxCrawlDepth;
+
+                logger.LogInformation("Starting new crawl for website ID {WebsiteId} at URL {BaseUrl}", website.Id, website.BaseUrl);
 
                 crawlSagaCommand = new StartCrawlSagaCommand
                 (
@@ -119,6 +120,7 @@ namespace accessify_ai.Server.Business.Handlers
             };
 
             await websiteRepository.AddUserWebsite(userWebsite);
+            logger.LogInformation("Created new website for user ID {UserId}: {BaseUrl}", cmd.UserId, userWebsite.Website.BaseUrl);
 
             var result = new CreateWebsiteResult(
                 new CreateWebsiteResponse(
