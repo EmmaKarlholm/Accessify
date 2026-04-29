@@ -11,22 +11,14 @@ namespace accessify_ai.AccessibilityEngine
         /// </summary>
         /// <param name="urls">A list of all Urls that should be scanned, root + subpages</param>
         /// <returns>A list of AxeResults</returns>
-        public async Task<List<AxeResult>> ScanAsync(List<string> urls)
+        public async Task<AxeResult> ScanAsync(string url)
         {
-            List<AxeResult> axeResults = new();
-
             using var playwright = await Playwright.CreateAsync();
             await using var browser = await playwright.Chromium.LaunchAsync();
 
-            foreach (var url in urls)
-            {
-                var page = await browser.NewPageAsync();
-                await page.GotoAsync(url);
-                AxeResult pageResult = await page.RunAxe();
-                axeResults.Add(pageResult);
-            }
-
-            return axeResults;
+            var page = await browser.NewPageAsync();
+            await page.GotoAsync(url);
+            return await page.RunAxe();
         }
     }
 }

@@ -3,6 +3,8 @@ using accessify_ai.Server.Domain.DTOs.ScannerDtos;
 using Wolverine;
 using Microsoft.AspNetCore.Http.HttpResults;
 using accessify_ai.Server.Domain.Entities;
+using accessify_ai.AccessibilityEngine.Domain.DTOs;
+using Org.BouncyCastle.Cms;
 
 namespace accessify_ai.Server.Presentation.Scanners
 {
@@ -34,19 +36,22 @@ namespace accessify_ai.Server.Presentation.Scanners
                 "/results",
                 async Task<Created>
                 (
-                    ReceiveScanResultRequest req,
+                    RecieveBatchedScanResultsDto req,
                     IMessageBus bus,
                     CancellationToken ct
                 ) =>
                 {
-                    var cmd = new ReceiveScanResultCommand
-                    (
-                        req.ScanId,
-                        req.PolishedScanResultId,
-                        req.AxeResults
-                    );
+                    foreach (var scanResult in req.ScanResults)
+                    {
+                        var cmd = new ReceiveScanResultCommand
+                        (
+                            scanResult.ScanId,
+                            scanResult.PolishedScanResultId,
+                            scanResult.AxeResult
+                        );
+                        await bus.InvokeAsync(cmd, ct);
+                    }
 
-                    await bus.InvokeAsync(cmd, ct);
                     return TypedResults.Created();
                 }
             ).RequireAuthorization();
