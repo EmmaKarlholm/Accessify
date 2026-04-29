@@ -1,0 +1,38 @@
+# Per-service .dockerignore for .NET projects.
+# Build context is the repo root, so we filter aggressively.
+
+# VCS / IDE / OS
+**/.git
+**/.gitignore
+**/.gitlab-ci.yml
+**/.vs
+**/.vscode
+**/.idea
+**/.DS_Store
+**/Thumbs.db
+**/*.swp
+
+# .NET build artifacts
+**/bin
+**/obj
+**/.nuget
+**/*.user
+
+# Node (frontend has its own context, but be safe)
+**/node_modules
+**/.next
+
+# Secrets
+**/.env
+**/.env.local
+**/*.env.local
+**/*.pem
+
+# Docs that don't belong in images
+**/*.md
+
+# Infra meta-files
+**/docker-compose*.yml
+**/.dockerignore
+infra/scripts/
+my-changes.patch
