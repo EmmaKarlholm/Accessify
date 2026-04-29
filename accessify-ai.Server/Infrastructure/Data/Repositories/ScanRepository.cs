@@ -24,6 +24,11 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
             scan.PolishedScanResult = polishedScanResult;
         }
 
+        public async Task InsertPolishedScanResult(PolishedScanResult polishedScanResult, Scan scan)
+        {
+            scan.PolishedScanResult = polishedScanResult;
+        }
+
         public async Task CreateScan(Scan scan)
         {
             _dbContext.Scans.Add(scan);
