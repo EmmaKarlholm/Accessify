@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1.7
+# accessify-ai.Proxy Dockerfile
 
 ARG DOTNET_VERSION=10.0
 ARG ALPINE_VERSION=3.20
 
 FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}-alpine${ALPINE_VERSION} AS build
 WORKDIR /src
-
 
 COPY accessify-ai.Server/*.csproj  accessify-ai.Server/
 COPY accessify-ai.Proxy/*.csproj   accessify-ai.Proxy/
