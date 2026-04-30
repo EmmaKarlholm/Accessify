@@ -47,7 +47,6 @@ export default function WebsiteCard({
   const router = useRouter()
   const [isEditing, setIsEditing] = useState(false)
   const [currentTitle, setCurrentTitle] = useState(title)
-  const [isDeleting, setIsDeleting] = useState(false)
 
   // Rerun handling
   const handleRerunScan = async () => {
@@ -92,12 +91,10 @@ export default function WebsiteCard({
       return
     }
 
-    setIsDeleting(true)
     const result = await deleteWebsite(guid)
 
     if (!result.success) {
       toast.error(result.message)
-      setIsDeleting(false)
       return
     }
 
