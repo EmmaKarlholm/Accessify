@@ -70,6 +70,9 @@ builder.Services.AddHttpClient<CrawlerEngine>(client =>
     MaxConnectionsPerServer = 100
 });
 
+// Redis multiplexer for caching and distributed locking
+builder.AddRedisClient("cache");
+
 
 builder.Services.AddDbContextWithWolverineIntegration<CrawlerDbContext>(options =>
 {

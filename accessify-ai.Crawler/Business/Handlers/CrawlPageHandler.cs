@@ -3,6 +3,7 @@ using accessify_ai.Crawler.Domain.Commands;
 using accessify_ai.Infrastructure.Data;
 using Crawler.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
 using Wolverine;
 using Wolverine.Attributes;
 
@@ -13,18 +14,21 @@ public class CrawlPageHandler
         CrawlPageCommand cmd,
         CrawlerEngine engine,
         IWebsiteRepository websiteRepository,
+        IConnectionMultiplexer multiplexer,
         ILogger<CrawlPageHandler> logger
     )
     {
         var messages = new OutgoingMessages();
+        var db = multiplexer.GetDatabase();
+
         // Check if it already has been crawled for this crawl job, this just makes sure that if a page is linked multiple times, it won't be crawled multiple times.
         var alreadyCrawled = await websiteRepository
-        .HasSubPageBeenCrawledAsync(cmd.CrawlTargetId, cmd.CrawlTargetUrl.AbsolutePath, CancellationToken.None);
+        .HasSubPageBeenCrawledAsync(cmd.CrawlTargetId, cmd.CrawlTargetUrl.AbsoluteUri, CancellationToken.None);
 
         if (alreadyCrawled)
         {
             // Still return so that job progress gets updated
-            logger.LogInformation("Page already crawled: {Url}", cmd.CrawlTargetUrl.AbsolutePath);
+            logger.LogInformation("Page already crawled: {Url}", cmd.CrawlTargetUrl.AbsoluteUri);
             messages.Add(new AddSubPageCommand(
                 cmd.JobId,
                 cmd.CrawlTargetId,
@@ -39,7 +43,7 @@ public class CrawlPageHandler
         {
             Id = Guid.NewGuid(),
             CrawlTargetId = cmd.CrawlTargetId,
-            Url = cmd.CrawlTargetUrl.AbsolutePath,
+            Url = cmd.CrawlTargetUrl.AbsoluteUri,
         };
 
         await websiteRepository.CreateSubPageAsync(newSubPage, CancellationToken.None);
@@ -72,11 +76,23 @@ public class CrawlPageHandler
         foreach (var link in validLinks)
         {
             var exists = await websiteRepository
-            .HasSubPageBeenCrawledAsync(cmd.CrawlTargetId, link.AbsolutePath, CancellationToken.None);
+            .HasSubPageBeenCrawledAsync(cmd.CrawlTargetId, link.AbsoluteUri, CancellationToken.None);
 
             if (!exists)
             {
-                newLinks.Add(link);
+                // Only enqueue once per crawl target + url.
+                var queuedKey = $"crawl_queued:{cmd.CrawlTargetId}:{link.AbsoluteUri}";
+                var queued = await db.StringSetAsync(
+                    queuedKey,
+                    "1",
+                    TimeSpan.FromDays(1),
+                    When.NotExists
+                );
+
+                if (queued)
+                {
+                    newLinks.Add(link);
+                }
             }
         }
 

@@ -21,7 +21,7 @@ namespace accessify_ai.Server.Business.Handlers
             var state = new CrawlSaga
             {
                 Id = cmd.JobId,
-                RootUrl = cmd.BaseUrl.AbsolutePath,
+                RootUrl = cmd.BaseUrl.AbsoluteUri,
                 PendingTasks = 1,
                 PagesFinished = 0,
                 LinksDiscovered = 0

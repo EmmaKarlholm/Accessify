@@ -27,7 +27,7 @@ namespace accessify_ai.Server.Business.Handlers
                 newPages = [.. cmd.CrawlTargetUrl.Select(url => new SubPage
                 {
                     WebsiteId = cmd.WebsiteId,
-                    BaseUrl = url.AbsolutePath,
+                    BaseUrl = url.AbsoluteUri,
                     Depth = cmd.DepthRemaining
                 })];
                 await websiteRepository.AddSubPagesToWebsite(newPages, ct);

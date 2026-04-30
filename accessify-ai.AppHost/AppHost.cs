@@ -59,8 +59,10 @@ var realTime = builder.AddProject<Projects.accessify_ai_RealTime>("real-time")
 var crawler = builder.AddProject<Projects.accessify_ai_Crawler>("crawler")
     .WithReference(crawlerDb)
     .WithReference(rabbitmq)
+    .WithReference(cache)
     .WaitFor(crawlerMigrator)
-    .WaitFor(rabbitmq);
+    .WaitFor(rabbitmq)
+    .WaitFor(cache);
 
 var accessibilityEngine = builder.AddProject<Projects.accessify_ai_AccessibilityEngine>("accessibility-engine")
     .WithReference(accessibilityEngineDb)
