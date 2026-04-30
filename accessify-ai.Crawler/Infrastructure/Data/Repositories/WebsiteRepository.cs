@@ -12,12 +12,12 @@ public class WebsiteRepository : IWebsiteRepository
     }
     public void CreateCrawlAsync(CrawlTarget crawlTarget, CancellationToken ct)
     {
-        _dbContext.CrawlTargets.Add(crawlTarget);
+        _dbContext.CrawlTargets.AddAsync(crawlTarget);
     }
 
     public async Task CreateSubPageAsync(SubPage subPage, CancellationToken ct)
     {
-        _dbContext.SubPages.Add(subPage);
+        await _dbContext.SubPages.AddAsync(subPage, ct);
     }
 
     public Task<List<CrawlTarget>> GetAllCrawlTargetsAsync(CancellationToken ct)
