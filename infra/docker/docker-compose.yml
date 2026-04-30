@@ -1,5 +1,4 @@
-# Infra-only compose – PostgreSQL, RabbitMQ, Redis
-#
+# Infra-only compose – PostgreSQL, RabbitMQ, Redis.
 #
 # +-----------------------------------------------------------------------------+
 # |   WARNING: BACKEND DEVS RUNNING .NET ASPIRE                                 |
@@ -8,9 +7,9 @@
 # |  (5432, 5672, 6379). Running both will cause port conflicts.                |
 # +-----------------------------------------------------------------------------+
 #
-# Start:        ./scripts/dev-up.sh
-# Start and reset:  ./scripts/dev-up.sh --reset
-# Stop:        ./scripts/dev-down.sh
+# Start:           ./scripts/dev-up.sh
+# Start + reset:   ./scripts/dev-up.sh --reset
+# Stop:            ./scripts/dev-down.sh
 
 services:
 
@@ -26,7 +25,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ../init-db:/docker-entrypoint-initdb.d:ro
+      - ../init_db:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-accessify-db}"]
       interval: 5s
