@@ -24,6 +24,8 @@ using System.Threading.RateLimiting;
 using accessify_ai.Crawler.Domain.Commands;
 using accessify_ai.Server.Domain.Commands.ScannerCommands;
 using accessify_ai.Server.Domain.Commands.WebsiteCommands;
+using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
+using accessify_ai.Server.Domain.Commands.CrawlerCommands;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -123,6 +125,9 @@ builder.Host.UseWolverine(opts =>
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
+    opts.Policies.OnException<Wolverine.SagaConcurrencyException>()
+    .RetryTimes(10);
+
 
     opts.PublishMessage<CreateUserCommand>()
         .Locally();

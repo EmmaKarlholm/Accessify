@@ -1,6 +1,7 @@
 using accessify_ai.Server.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using accessify_ai.Server.Business.Handlers;
 namespace accessify_ai.Infrastructure.Data
 {
     public class ServerDbContext : IdentityDbContext<User>
@@ -11,6 +12,7 @@ namespace accessify_ai.Infrastructure.Data
         public DbSet<Website> Websites => Set<Website>();
         public DbSet<UserWebsite> UserWebsites => Set<UserWebsite>();
         public DbSet<SubPage> SubPages => Set<SubPage>();
+        public DbSet<CrawlSaga> CrawlSagas => Set<CrawlSaga>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -107,6 +109,9 @@ namespace accessify_ai.Infrastructure.Data
                 builder
                     .HasIndex(e => e.SequenceId);
             });
+
+            modelBuilder.Entity<CrawlSaga>()
+            .HasKey(s => s.Id);
         }
     }
 }
