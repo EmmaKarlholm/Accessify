@@ -8,7 +8,7 @@ namespace accessify_ai.Server.Infrastructure.Data.Interfaces
         Task<Website?> GetByUrl(string baseUrl, CancellationToken ct = default);
         public Task<UserWebsite?> GetUserWebsiteById(Guid userWebsiteId, CancellationToken ct = default);
         Task<bool> ExistsForUserByBaseUrl(string userId, string baseUrl, CancellationToken ct = default);
-        Task<int> AmountOfWebsitesByUserId(string userId, CancellationToken ct);
+        Task<int> AmountOfUserWebsitesByUserId(string userId, CancellationToken ct);
         Task<Website?> GetWebsiteAsync(string url, CancellationToken ct);
         Task AddUserWebsite(UserWebsite userWebsite, CancellationToken ct = default);
         Task AddWebsiteAsync(Website website, CancellationToken ct = default);

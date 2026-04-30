@@ -24,8 +24,6 @@ namespace accessify_ai.Server.Business.Handlers
             const int maxCrawlDepth = 5;
             const int crawlRuleMinutes = 1;
 
-
-
             // Command is validated before this handler, so a false result here is defensive.
             if (!WebsiteUrl.TryNormalize(cmd.BaseURL, out var normalizedBaseUrl))
             {
@@ -45,7 +43,7 @@ namespace accessify_ai.Server.Business.Handlers
                 errorList.Add("Website already exists in your list.");
             }
 
-            int existingWebsites = await websiteRepository.AmountOfWebsitesByUserId(cmd.UserId, ct);
+            int existingWebsites = await websiteRepository.AmountOfUserWebsitesByUserId(cmd.UserId, ct);
 
             if (existingWebsites >= 50)
             {
