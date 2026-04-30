@@ -55,6 +55,23 @@ namespace accessify_ai.Server.Presentation.Scanners
                     return TypedResults.Created();
                 }
             );
+
+            group.MapGet(
+                "/{scanId}",
+                async Task<Results<Ok<ScanResponseDto>, NotFound>>
+                (
+                    Guid scanId,
+                    IMessageBus bus,
+                    CancellationToken ct
+                ) =>
+                {
+                    var result = await bus.InvokeAsync<ScanResponseDto>(new GetScanCommand(scanId), ct);
+
+                    return result is null
+                        ? TypedResults.NotFound()
+                        : TypedResults.Ok(result);
+                }
+            );
         }
     }
 }
