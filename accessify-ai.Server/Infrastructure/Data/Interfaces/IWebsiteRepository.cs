@@ -16,6 +16,7 @@ namespace accessify_ai.Server.Infrastructure.Data.Interfaces
         Task AddSubPagesToWebsite(List<SubPage> subPages, CancellationToken ct = default);
         Task UpdateWebsiteAsync(Website website, CancellationToken ct = default);
         Task<Website?> GetWebsiteById(Guid websiteId, CancellationToken ct = default);
-
+        Task<bool> DeleteUserWebsite(Guid userWebsiteId, string userId, CancellationToken ct = default);
+        Task<UserWebsite?> UpdateUserWebsiteTitle(Guid userWebsiteId, string userId, string title, CancellationToken ct = default);
     }
 }
