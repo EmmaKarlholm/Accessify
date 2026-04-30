@@ -1,204 +1,170 @@
-# Full-stack compose – Accessify AI (all services containerized).
+# Swarm deploy template – rendered by infra/scripts/deploy.sh via envsubst.
 #
-# Use cases:
-#   • Local end-to-end testing without .NET Aspire
-#   • CI integration tests (eventually)
-#
-# Build context for .NET services is repo root (../..) because Dockerfiles
-# co-locate with their projects but reference shared csproj's via paths
-# relative to the repo root.
-#
+# Variables substituted at deploy time:
+#   ${CI_REGISTRY_IMAGE}   – Docker registry path
+#   ${IMAGE_TAG}           – immutable commit SHA
+#   ${STACK_NAME}          – per-MR review-env name (max 30 chars)
+#   ${POSTGRES_PASSWORD}   – from CI variable (masked, protected)
+#   ${RABBITMQ_PASS}       – from CI variable (masked, protected)
+
+
 # App accessible via proxy at http://localhost:8080
 
-services:
 
-  # Infra
+services:
   postgres:
     image: postgres:16-alpine
-    container_name: accessify_full_postgres
-    restart: unless-stopped
     environment:
-      POSTGRES_USER:     ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB:       ${POSTGRES_DB:-accessify-db}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: accessify-db
     volumes:
-      - postgres_full_data:/var/lib/postgresql/data
-      - ../init_db:/docker-entrypoint-initdb.d:ro
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-accessify-db}"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
 
   rabbitmq:
     image: rabbitmq:3.13-management-alpine
-    container_name: accessify_full_rabbitmq
-    restart: unless-stopped
     environment:
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
     volumes:
-      - rabbitmq_full_data:/var/lib/rabbitmq
-    healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 20s
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
 
   redis:
     image: redis:7-alpine
-    container_name: accessify_full_redis
-    restart: unless-stopped
     command: redis-server --save 60 1 --loglevel warning
     volumes:
-      - redis_full_data:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      - redis_data:/data
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
 
-  # Migration (runs and exits)
   migration:
-    build:
-      context: ../..
-      dockerfile: infra/docker/migration/Dockerfile
-    container_name: accessify_migration
+    image: ${CI_REGISTRY_IMAGE}/migration:${IMAGE_TAG}
     environment:
-      ConnectionStrings__server-db: >-
-        Host=postgres;Port=5432;Database=${POSTGRES_DB:-accessify-db};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}
-      ConnectionStrings__crawler-db: >-
-        Host=postgres;Port=5432;Database=${POSTGRES_DB:-accessify-db};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}
-      ConnectionStrings__accessibility-engine-db: >-
-        Host=postgres;Port=5432;Database=${POSTGRES_DB:-accessify-db};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}
-    depends_on:
-      postgres:
-        condition: service_healthy
-    restart: on-failure
+      ConnectionStrings__server-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__crawler-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__accessibility-engine-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=${POSTGRES_PASSWORD}
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+        max_attempts: 3
 
-  # Backend API
   server:
-    build:
-      context: ../..
-      dockerfile: accessify-ai.Server/Dockerfile
-    container_name: accessify_server
-    restart: unless-stopped
+    image: ${CI_REGISTRY_IMAGE}/server:${IMAGE_TAG}
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ASPNETCORE_URLS:        http://+:5000
-      ConnectionStrings__server-db: >-
-        Host=postgres;Port=5432;Database=${POSTGRES_DB:-accessify-db};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}
-      ConnectionStrings__messageBroker: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672
+      ASPNETCORE_URLS: http://+:5000
+      ConnectionStrings__server-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__messageBroker: amqp://guest:${RABBITMQ_PASS}@rabbitmq:5672
       ConnectionStrings__cache: redis:6379
-    depends_on:
-      postgres:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      migration:
-        condition: service_completed_successfully
-    healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:5000/health || exit 1"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 15s
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
 
-  # Real-time
   realtime:
-    build:
-      context: ../..
-      dockerfile: accessify-ai.RealTime/Dockerfile
-    container_name: accessify_realtime
-    restart: unless-stopped
+    image: ${CI_REGISTRY_IMAGE}/realtime:${IMAGE_TAG}
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ASPNETCORE_URLS:        http://+:5001
-      ConnectionStrings__messageBroker: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672
-    depends_on:
-      rabbitmq:
-        condition: service_healthy
+      ASPNETCORE_URLS: http://+:5001
+      ConnectionStrings__messageBroker: amqp://guest:${RABBITMQ_PASS}@rabbitmq:5672
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
 
-  # Crawler
   crawler:
-    build:
-      context: ../..
-      dockerfile: accessify-ai.Crawler/Dockerfile
-    container_name: accessify_crawler
-    restart: unless-stopped
+    image: ${CI_REGISTRY_IMAGE}/crawler:${IMAGE_TAG}
     environment:
-      ConnectionStrings__crawler-db: >-
-        Host=postgres;Port=5432;Database=${POSTGRES_DB:-accessify-db};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}
-      ConnectionStrings__messageBroker: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672
-    depends_on:
-      postgres:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_healthy
-      migration:
-        condition: service_completed_successfully
+      ConnectionStrings__crawler-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__messageBroker: amqp://guest:${RABBITMQ_PASS}@rabbitmq:5672
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
 
-  # Accessibility-engine worker
   accessibility-engine:
-    build:
-      context: ../..
-      dockerfile: accessify-ai.AccessibilityEngine/Dockerfile
-    container_name: accessify_engine
-    restart: unless-stopped
+    image: ${CI_REGISTRY_IMAGE}/accessibility-engine:${IMAGE_TAG}
     environment:
-      ConnectionStrings__accessibility-engine-db: >-
-        Host=postgres;Port=5432;Database=${POSTGRES_DB:-accessify-db};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}
-      ConnectionStrings__messageBroker: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672
-    depends_on:
-      postgres:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_healthy
-      migration:
-        condition: service_completed_successfully
+      ConnectionStrings__accessibility-engine-db: Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__messageBroker: amqp://guest:${RABBITMQ_PASS}@rabbitmq:5672
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
 
-  # Frontend
   frontend:
-    build:
-      context: ../../accessify-ai.frontend
-      dockerfile: Dockerfile
-    container_name: accessify_frontend
-    restart: unless-stopped
+    image: ${CI_REGISTRY_IMAGE}/frontend:${IMAGE_TAG}
     environment:
-      NODE_ENV:            production
-      PORT:                3000
+      NODE_ENV: production
+      PORT: "3000"
       NEXT_PUBLIC_API_URL: http://proxy:8080
-    depends_on:
-      server:
-        condition: service_healthy
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
 
-  # Proxy
   proxy:
-    build:
-      context: ../..
-      dockerfile: accessify-ai.Proxy/Dockerfile
-    container_name: accessify_proxy
-    restart: unless-stopped
-    ports:
-      - "8080:8080"
+    image: ${CI_REGISTRY_IMAGE}/proxy:${IMAGE_TAG}
     environment:
       ASPNETCORE_URLS: http://+:8080
-      services__frontend__http__0:  http://frontend:3000
-      services__server__http__0:    http://server:5000
+      services__frontend__http__0: http://frontend:3000
+      services__server__http__0: http://server:5000
       services__real-time__http__0: http://realtime:5001
-    depends_on:
-      server:
-        condition: service_healthy
-      frontend:
-        condition: service_started
+      AllowedOrigins__0: https://${STACK_NAME}.doe25.swarm.chas-lab.dev
+    networks:
+      - internal
+      - traefik-public
+    deploy:
+      mode: replicated
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.constraint-label=traefik-public"
+        - "traefik.swarm.network=traefik-public"
+
+        - "traefik.http.routers.${STACK_NAME}-http.rule=Host(`${STACK_NAME}.doe25.swarm.chas-lab.dev`)"
+        - "traefik.http.routers.${STACK_NAME}-http.entrypoints=http"
+        - "traefik.http.routers.${STACK_NAME}-http.middlewares=https-redirect"
+
+        - "traefik.http.routers.${STACK_NAME}-https.rule=Host(`${STACK_NAME}.doe25.swarm.chas-lab.dev`)"
+        - "traefik.http.routers.${STACK_NAME}-https.entrypoints=https"
+        - "traefik.http.routers.${STACK_NAME}-https.tls=true"
+        - "traefik.http.routers.${STACK_NAME}-https.tls.certresolver=le"
+
+        - "traefik.http.services.${STACK_NAME}.loadbalancer.server.port=8080"
+
+networks:
+  internal:
+    driver: overlay
+  traefik-public:
+    external: true
 
 volumes:
-  postgres_full_data:
-  rabbitmq_full_data:
-  redis_full_data:
-
-
+  postgres_data:
+  rabbitmq_data:
+  redis_data:
