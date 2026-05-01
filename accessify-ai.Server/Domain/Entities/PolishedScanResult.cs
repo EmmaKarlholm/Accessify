@@ -6,7 +6,7 @@ namespace accessify_ai.Server.Domain.Entities
 {
     public class PolishedScanResult
     {
-        public string Id { get; set; } = string.Empty;
+        public string Id { get; set; } = Guid.NewGuid().ToString();
         public string BaseUrl { get; set; } = string.Empty;
         public DateTime ScanResultDateTime { get; set; } = DateTime.UtcNow;
         public ICollection<AxeResultDto> AxeResults { get; set; } = new List<AxeResultDto>();

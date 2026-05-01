@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
@@ -13,24 +14,21 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
     {
         public static async Task HandleAsync(IHttpClientFactory httpClientFactory, ScanWebsiteCommand[] cmd, IAccessibilityScanner scanner, IScanRepository _respository, CancellationToken ct, IMessageBus bus)
         {
-            var scanResult = await scanner.ScanAsync(cmd.Select(x => x.Url).ToList());
+            var scanResults = new List<ScanResultDto>();
 
-            foreach (var result in scanResult)
+            foreach (var subpage in cmd)
             {
+                var result = await scanner.ScanAsync(subpage.Url);
+
                 _respository.CreateScanResult
                 (
                     new ScanResult
                     {
-                        Url = result.Url,
+                        Url = subpage.Url,
                         AxeResultJson = JsonSerializer.Serialize(result)
                     }
                 );
-            }
 
-            var allAxeResults = new List<AxeResultDto>();
-
-            foreach (var result in scanResult)
-            {
                 var violations = result.Violations
                     .Select(violation => new AxeViolationDto
                     {
@@ -46,29 +44,33 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
 
                 var passes = result.Passes.Count();
 
-                var axeResult = new AxeResultDto
-                {
-                    Url = result.Url,
-                    Violations = violations,
-                    Passes = passes
-                };
-
-                allAxeResults.Add(axeResult);
+                scanResults.Add
+                (
+                    new ScanResultDto
+                    {
+                        ScanId = subpage.ScanId,
+                        PolishedScanResultId = subpage.PolishedScanResultId,
+                        AxeResult = new AxeResultDto
+                        {
+                            Url = result.Url,
+                            Violations = violations,
+                            Passes = passes
+                        }
+                    }
+                );
             }
 
-            var finalScanResult = new ScanResultDto
+            var batchedScanResult = new BatchedScanResultsDto
             {
-                ScanId = cmd[0].ScanId,
-                PolishedScanResultId = cmd[0].PolishedScanResultId,
-                AxeResults = allAxeResults
+                ScanResults = scanResults
             };
 
-            var httpClient = httpClientFactory.CreateClient();
-            var endpointUrl = "/api/scans/results";
+            var httpClient = httpClientFactory.CreateClient("");
+            var endpointUrl = "https://localhost:7500/api/scans/results"; //change in prod from hardcoded uri
 
             try
             {
-                var response = await httpClient.PostAsJsonAsync(endpointUrl, finalScanResult, ct);
+                var response = await httpClient.PostAsJsonAsync(endpointUrl, batchedScanResult, ct);
 
                 if (!response.IsSuccessStatusCode)
                 {

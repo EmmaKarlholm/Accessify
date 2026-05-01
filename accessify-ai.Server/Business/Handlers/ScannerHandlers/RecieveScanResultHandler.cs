@@ -14,14 +14,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             var remainingAllowed = polishedScanResult.ExpectedAmount - currentScannedUrlsCount;
 
             if (remainingAllowed > 0)
-            {
-                var resultsToAdd = cmd.AxeResults.Take(remainingAllowed);
-
-                foreach (var axeResult in resultsToAdd)
-                {
-                    _scanRepository.InsertAxeResultsIntoScanResult(polishedScanResult, axeResult);
-                }
-            }
+                _scanRepository.InsertAxeResultsIntoScanResult(polishedScanResult, cmd.AxeResult);
         }
     }
 }

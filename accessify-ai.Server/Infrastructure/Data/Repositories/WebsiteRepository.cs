@@ -49,6 +49,9 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
         {
             return await _dbContext.UserWebsites
                 .Include(uw => uw.Website)
+                    .ThenInclude(w => w.PolishedScanResults)
+                .Include(uw => uw.Website)
+                    .ThenInclude(w => w.SubPages)
                 .FirstOrDefaultAsync(uw => uw.Id == userWebsiteId);
         }
 
