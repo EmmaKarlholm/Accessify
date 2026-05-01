@@ -49,7 +49,7 @@ namespace accessify_ai.Server.Presentation.Scanners
                             scanResult.PolishedScanResultId,
                             scanResult.AxeResult
                         );
-                        await bus.InvokeAsync(cmd, ct);
+                        await bus.PublishAsync(cmd);
                     }
 
                     return TypedResults.Created();
