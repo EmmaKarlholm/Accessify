@@ -60,10 +60,6 @@ namespace accessify_ai.Infrastructure.Data
                 builder.HasKey(psr => psr.Id);
 
                 builder
-                    .Property(psr => psr.Id)
-                    .ValueGeneratedOnAdd();
-
-                builder
                     .Property(psr => psr.BaseUrl)
                     .IsRequired();
 
