@@ -5,12 +5,13 @@ export function proxy(request: NextRequest) {
   // Intercept all requests and check if they are authenticated, redirect them to correct page
   const token = request.cookies.get("accessify_auth")?.value
   const isLoginPage = request.nextUrl.pathname.startsWith("/login")
+  const isRootPage = request.nextUrl.pathname === "/"
 
   if (token && isLoginPage) {
     return NextResponse.redirect(new URL("/", request.url))
   }
 
-  if (!token && !isLoginPage) {
+  if (!token && !isLoginPage && !isRootPage) {
     return NextResponse.redirect(new URL("/login", request.url))
   }
 
