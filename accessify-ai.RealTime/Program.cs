@@ -1,11 +1,14 @@
 using System.Text.Json;
 using accessify_ai.RealTime.Hubs;
+using Microsoft.AspNetCore.SignalR;
 using Wolverine;
 using Wolverine.RabbitMQ;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
+
+builder.Services.AddSingleton<IUserIdProvider, QueryStringUserIdProvider>();
 
 builder.Services
     .AddSignalR()
