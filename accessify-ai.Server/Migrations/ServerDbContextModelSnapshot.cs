@@ -254,12 +254,15 @@ namespace accessifyai.Server.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<int>("LinksDiscovered")
+                        .IsConcurrencyToken()
                         .HasColumnType("integer");
 
                     b.Property<int>("PagesFinished")
+                        .IsConcurrencyToken()
                         .HasColumnType("integer");
 
                     b.Property<int>("PendingTasks")
+                        .IsConcurrencyToken()
                         .HasColumnType("integer");
 
                     b.Property<string>("RootUrl")
@@ -282,6 +285,9 @@ namespace accessifyai.Server.Migrations
                     b.Property<string>("BaseUrl")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int>("ExpectedAmount")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("ScanResultDateTime")
                         .HasColumnType("timestamp with time zone");
