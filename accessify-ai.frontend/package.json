@@ -22,6 +22,7 @@
     "radix-ui": "^1.4.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
+    "@microsoft/signalr": "^7.0.5",
     "react-hook-form": "^7.72.0",
     "set-cookie-parser": "^3.1.0",
     "shadcn": "^4.1.0",
