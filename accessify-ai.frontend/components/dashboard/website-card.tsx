@@ -4,13 +4,7 @@ import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useState, KeyboardEvent } from "react"
 import { toast } from "sonner"
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card"
 import { Button } from "../ui/button"
 import { Input } from "../ui/input"
 import { CalendarWithClockIcon } from "@/components/ui/calendar-with-clock-icon"
