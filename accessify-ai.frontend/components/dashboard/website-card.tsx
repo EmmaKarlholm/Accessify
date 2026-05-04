@@ -34,7 +34,7 @@ export default function WebsiteCard({
             fill
             className="object-cover"
             sizes="(max-width: 640px) 100vw, 24rem"
-            src={imageUrl ?? "/images/websitecard_placeholder.png"}
+            src={imageUrl ?? "/images/websitecard_placeholder.png"} //TODO: FIX REAL PLACEHOLDER SCREENSHOT
             alt="placeholder"
           />
         </div>
