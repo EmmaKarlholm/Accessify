@@ -4,7 +4,6 @@ import {
   ShieldCheck,
   ClipboardCheck,
 } from "lucide-react"
-
 import { SidebarItem } from "@/components/ui/sidebar"
 
 export const mySidebarItems: SidebarItem[] = [
