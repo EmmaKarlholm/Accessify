@@ -44,20 +44,22 @@ export default function WebsiteCard({
   const router = useRouter()
   const [cardState, setCardState] = useState<CardState>("defaultState")
   const [currentTitle, setCurrentTitle] = useState(title)
+  const [titleInputField, setTitleInputField] = useState(title)
 
   // Title handling
   const handleTitleUpdate = async () => {
-    if (currentTitle === title) {
+    if (titleInputField === currentTitle) {
       setCardState("defaultState")
       return
     }
 
-    const result = await updateWebsiteTitle(guid, currentTitle)
+    const result = await updateWebsiteTitle(guid, titleInputField)
 
     if (!result.success) {
       toast.error(result.message ?? "Failed to rename website")
-      setCurrentTitle(title)
+      setTitleInputField(currentTitle)
     } else {
+      setCurrentTitle(titleInputField)
       toast.success("Website renamed successfully")
       onUpdateTitle?.()
     }
@@ -66,7 +68,7 @@ export default function WebsiteCard({
   }
 
   const handleTitleCancel = () => {
-    setCurrentTitle(title)
+    setTitleInputField(currentTitle)
     setCardState("defaultState")
   }
 
@@ -95,6 +97,7 @@ export default function WebsiteCard({
   }
 
   // -= Define TopHalf Contents =-
+  // -----------------------------
   const renderTopHalf = () => {
     // DropdownClicked mode
     if (cardState === "dropdownClicked") {
@@ -127,8 +130,8 @@ export default function WebsiteCard({
           <p className="text-base font-semibold">Edit Name</p>
           <Input
             autoFocus
-            value={currentTitle}
-            onChange={e => setCurrentTitle(e.target.value)}
+            value={titleInputField}
+            onChange={t => setTitleInputField(t.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Website name"
             className="rounded-full text-center"
@@ -164,53 +167,37 @@ export default function WebsiteCard({
     )
   }
 
-  // deleteSiteClicked mode
-  if (cardState === "deleteSiteClicked") {
-    return (
-      <Card className="flex min-h-88 w-full max-w-68 flex-col items-center justify-center rounded-xl px-6 text-center">
-        <div className="absolute top-2 right-2 z-10">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-10 w-10 rounded-full bg-[rgb(139,174,107)] text-black shadow-sm hover:bg-[rgb(202,250,180)]"
-            onClick={() => setCardState("defaultState")}
-          >
-            <div className="flex flex-col gap-1">
-              <div className="h-1.5 w-1.5 rounded-full bg-gray-800" />
-              <div className="h-1.5 w-1.5 rounded-full bg-gray-800" />
-              <div className="h-1.5 w-1.5 rounded-full bg-gray-800" />
-            </div>
-            <span className="sr-only">Close dropdownClicked</span>
-          </Button>
-        </div>
-        <p className="text-lg font-bold">Remove {currentTitle}?</p>
-        <p className="mt-3 text-sm text-muted-foreground">
-          This action will delete all data <strong>Accessify</strong> has stored
-          about your website, as well as any code generated. Are you sure?
-        </p>
-        <div className="mt-6 flex gap-2">
-          <Button
-            variant="destructive"
-            className="rounded-full px-6"
-            onClick={handleDelete}
-          >
-            Delete
-          </Button>
-          <Button
-            variant="outline"
-            className="rounded-full px-6"
-            onClick={() => setCardState("defaultState")}
-          >
-            Cancel
-          </Button>
-        </div>
-      </Card>
-    )
-  }
-
   return (
     <>
       <Card className="group relative flex min-h-88 w-full max-w-68 flex-col rounded-xl pt-0">
+        {/* -= Delete User Website confirmation overlay =- */}
+        {cardState === "deleteSiteClicked" && (
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-xl bg-card px-6 text-center">
+            <p className="text-lg font-bold">Remove {currentTitle}?</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              This action will delete all data <strong>Accessify</strong> has
+              stored about your website, as well as any code generated. Are you
+              sure?
+            </p>
+            <div className="mt-6 flex gap-2">
+              <Button
+                variant="destructive"
+                className="rounded-full px-6"
+                onClick={handleDelete}
+              >
+                Delete
+              </Button>
+              <Button
+                variant="outline"
+                className="rounded-full px-6"
+                onClick={() => setCardState("defaultState")}
+              >
+                Cancel
+              </Button>
+            </div>
+          </div>
+        )}
+
         {/* -= Dropdown Button =- */}
         <div className="absolute top-2 right-2 z-10">
           <Button
@@ -253,10 +240,28 @@ export default function WebsiteCard({
             })}
           </span>
         </div>
-        <CardHeader className="space-y-1 pt-3 pb-2">
-          <CardTitle className="line-clamp-1 text-lg">{currentTitle}</CardTitle>
-          <p className="truncate text-sm text-muted-foreground">{baseUrl}</p>
-        </CardHeader>
+
+        {/* -= Title + URL rendering =- */}
+        <div className="flex flex-row items-center justify-between px-4 pt-3 pb-2">
+          <div className="min-w-0">
+            <CardTitle className="line-clamp-1 text-lg">
+              {currentTitle}
+            </CardTitle>
+            <p className="truncate text-sm text-muted-foreground">{baseUrl}</p>
+          </div>
+
+          {/* -= Score display =-*/}
+          {/* TODO: Link the arbitrary number to real data */}
+          {/* TODO: Set up Recharts to render using the displayed number */}
+          <div className="flex shrink-0 flex-col items-center gap-1">
+            {/* Placeholder below */}
+            <div className="relative flex h-16 w-16 items-center justify-center rounded-full border-4 border-[rgb(139,174,107)] bg-transparent">
+              <span className="text-base font-bold">84.5</span>
+            </div>
+            {/* Placeholder above */}
+            <span className="text-xs text-muted-foreground">Score</span>
+          </div>
+        </div>
 
         {/* -= Render of the card's Footer =- */}
         <CardFooter className="mt-auto justify-end rounded-b-[inherit] bg-transparent">
