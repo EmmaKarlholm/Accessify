@@ -7,6 +7,7 @@ export interface SidebarItem {
   icon?: React.ComponentType<{ className?: string }>
   active?: boolean
 }
+
 interface SidebarProps {
   items: SidebarItem[]
   userName?: string
@@ -18,6 +19,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
       <h2 className="mb-6 text-xl font-bold text-slate-800">
         Hello, {userName}
       </h2>
+
       <nav className="space-y-1">
         <ul className="space-y-2">
           {items.map((item, index) => (
@@ -28,7 +30,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                   "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
                   item.active
                     ? "bg-[#DDECDD] text-green-900"
-                    : "text-slate-600 hover:bg-slate-200/50 hover:text-slate-900"
+                    : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
                 )}
               >
                 <div className="flex items-center gap-3">
@@ -42,6 +44,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                   )}
                   <span>{item.name}</span>
                 </div>
+
                 {item.active && (
                   <div className="flex h-6 w-6 items-center justify-center rounded-full bg-green-600 text-[10px] shadow-sm">
                     🐸
