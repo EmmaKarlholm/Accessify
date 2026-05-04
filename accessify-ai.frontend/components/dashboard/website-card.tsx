@@ -209,7 +209,7 @@ export default function WebsiteCard({
               <div className="h-1.5 w-1.5 rounded-full bg-gray-800" />
               <div className="h-1.5 w-1.5 rounded-full bg-gray-800" />
             </div>
-            <span className="sr-only">Open dropdownClicked</span>
+            <span className="sr-only">Open menu</span>
           </Button>
         </div>
 
