@@ -10,12 +10,14 @@ export default async function MainHeader() {
 
   return (
     <header className="flex h-24 w-full items-center justify-between px-4 [background:radial-gradient(circle,var(--color-primary-tint-800)_14%,var(--color-primary-shade-200)_100%)] sm:px-18">
-      <Image
-        src="/images/brand/logo.png"
-        alt="Accessify Logotype"
-        width={206}
-        height={50}
-      />
+      <Link href="/">
+        <Image
+          src="/images/brand/logo.png"
+          alt="Accessify Logotype"
+          width={206}
+          height={50}
+        />
+      </Link>
 
       {isLoggedIn ? (
         // TODO: Implement user profile dropdown when image is clicked
