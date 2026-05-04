@@ -1,0 +1,57 @@
+import Link from "next/link"
+import { cn } from "@/lib/utils"
+
+export interface SidebarItem {
+  name: string
+  href: string
+  icon?: React.ComponentType<{ className?: string }>
+  active?: boolean
+}
+interface SidebarProps {
+  items: SidebarItem[]
+  userName?: string
+}
+
+export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
+  return (
+    <div className="h-full">
+      <h2 className="mb-6 text-xl font-bold text-slate-800">
+        Hello, {userName}
+      </h2>
+      <nav className="space-y-1">
+        <ul className="space-y-2">
+          {items.map((item, index) => (
+            <li key={index}>
+              <Link
+                href={item.href}
+                className={cn(
+                  "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
+                  item.active
+                    ? "bg-[#DDECDD] text-green-900"
+                    : "text-slate-600 hover:bg-slate-200/50 hover:text-slate-900"
+                )}
+              >
+                <div className="flex items-center gap-3">
+                  {item.icon && (
+                    <item.icon
+                      className={cn(
+                        "h-5 w-5",
+                        item.active ? "text-green-700" : "text-slate-400"
+                      )}
+                    />
+                  )}
+                  <span>{item.name}</span>
+                </div>
+                {item.active && (
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-green-600 text-[10px] shadow-sm">
+                    🐸
+                  </div>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  )
+}
