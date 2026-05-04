@@ -1,39 +1,18 @@
 import { ReactNode } from "react"
 import MainHeader from "@/components/ui/main-header"
 import MainFooter from "@/components/ui/main-footer"
-import { Sidebar, SidebarItem } from "@/components/ui/sidebar"
-import {
-  LayoutDashboard,
-  CheckSquare,
-  ShieldCheck,
-  ClipboardCheck,
-} from "lucide-react"
-
-const mySidebarItems: SidebarItem[] = [
-  { name: "Overview", href: "/dashboard", icon: LayoutDashboard, active: true },
-  {
-    name: "Issue Review",
-    href: "/dashboard/issue-review",
-    icon: ClipboardCheck,
-  },
-  {
-    name: "Manual Checks",
-    href: "/dashboard/manual-checks",
-    icon: ShieldCheck,
-  },
-  { name: "Placeholder", href: "#", icon: CheckSquare },
-  { name: "Placeholder", href: "#", icon: CheckSquare },
-]
+import { Sidebar } from "@/components/ui/sidebar"
+import { mySidebarItems } from "./constants"
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-[#8FBC8F] text-slate-900">
       <MainHeader />
-      <div className="container mx-auto flex max-w-7xl flex-1 gap-6 px-4 py-8">
-        <aside className="hidden h-fit w-70 shrink-0 self-center rounded-[2rem] bg-[#F3F6F3] p-6 shadow-sm md:block">
-          <Sidebar items={mySidebarItems} userName="Username" />
+      <div className="container mx-auto flex max-w-7xl flex-1 gap-6 px-4 py-6 md:gap-8 md:py-8">
+        <aside className="w-280px hidden h-fit shrink-0 self-start rounded-[2rem] bg-white p-6 shadow-sm md:block">
+          <Sidebar items={mySidebarItems} userName="Guest" />
         </aside>
-        <main className="flex-1 overflow-y-auto rounded-[2rem] bg-[#F3F6F3] p-8 shadow-sm">
+        <main className="w-full flex-1 overflow-y-auto md:rounded-[2rem] md:bg-white md:p-8 md:shadow-sm">
           {children}
         </main>
       </div>
