@@ -47,6 +47,7 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
           {filteredWebsites.map(website => (
             <WebsiteCard
               key={website.baseUrl}
+              guid={website.siteId}
               title={website.title}
               baseUrl={website.baseUrl}
               imageUrl={null} //TODO: FIX PLACEHOLDER SCREENSHOT
