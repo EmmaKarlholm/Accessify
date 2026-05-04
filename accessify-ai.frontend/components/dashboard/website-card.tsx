@@ -96,7 +96,7 @@ export default function WebsiteCard({
     // DropdownClicked mode
     if (cardState === "dropdownClicked") {
       return (
-        <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 pt-12">
+        <div className="flex h-48 w-full flex-col items-center justify-center gap-3 pt-12">
           <Button
             variant="outline"
             className="w-48 gap-2 rounded-full"
@@ -120,7 +120,7 @@ export default function WebsiteCard({
     // changeNameClicked mode
     if (cardState === "changeNameClicked") {
       return (
-        <div className="flex aspect-video w-full flex-col items-center justify-center gap-4 px-6 pt-12">
+        <div className="flex h-48 w-full flex-col items-center justify-center gap-4 px-6 pt-12">
           <p className="text-base font-semibold">Edit Name</p>
           <Input
             autoFocus
@@ -149,7 +149,7 @@ export default function WebsiteCard({
     // Image rendering
     // TODO: Unplaceholder this image.
     return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-t-xl">
+      <div className="relative h-48 w-full overflow-hidden rounded-t-xl">
         <Image
           fill
           className="object-cover"
