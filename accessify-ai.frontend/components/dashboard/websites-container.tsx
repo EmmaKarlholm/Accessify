@@ -15,12 +15,12 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
         <h1 className="text-2xl font-bold">My Websites</h1>
         <div className="flex items-center gap-3">
           <WebsiteActionsContainer />
-          <div className="relative flex-1 lg:flex-none">
-            <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <div className="relative w-56">
             <Input
               placeholder="Search websites"
-              className="w-full rounded-full pl-9 lg:w-56"
+              className="h-12 rounded-full px-6 pr-9 text-sm"
             />
+            <Search className="absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           </div>
         </div>
       </div>
