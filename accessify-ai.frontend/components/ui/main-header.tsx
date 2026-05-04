@@ -1,8 +1,17 @@
 import Image from "next/image"
 import Link from "next/link"
 import { cookies } from "next/headers"
+import { User, Menu } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
-import { User } from "lucide-react"
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetTitle,
+} from "@/components/ui/sheet"
+import { Sidebar } from "@/components/ui/sidebar"
+import { mySidebarItems } from "@/app/accessibility-dashboard/constants"
 
 export default async function MainHeader() {
   const token = (await cookies()).get("accessify_auth")?.value
@@ -18,30 +27,45 @@ export default async function MainHeader() {
           height={50}
         />
       </Link>
-
-      {isLoggedIn ? (
-        // TODO: Implement user profile dropdown when image is clicked
-        <User
-          className="rounded-4xl border-4 border-accent-base text-accent-base"
-          width={50}
-          height={50}
-        />
-      ) : (
-        <div className="flex items-center gap-3">
-          <Button
-            asChild
-            className="h-11 rounded-full bg-accent px-6 text-lg text-black"
+      <div className="flex items-center gap-3">
+        {isLoggedIn ? (
+          // TODO: Implement user profile dropdown when image is clicked
+          <User
+            className="rounded-4xl border-4 border-accent-base text-accent-base"
+            width={50}
+            height={50}
+          />
+        ) : (
+          <div className="flex items-center gap-3">
+            <Button
+              asChild
+              className="h-11 rounded-full bg-accent px-6 text-lg text-black"
+            >
+              <Link href="/login">Sign in</Link>
+            </Button>
+            <Button
+              asChild
+              className="h-11 rounded-full bg-accent-shade-500 px-6 text-lg text-white"
+            >
+              <Link href="/login?mode=register">Create Account</Link>
+            </Button>
+          </div>
+        )}
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden">
+              <Menu className="h-6 w-6 text-slate-800" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent
+            side="right"
+            className="w-[85%] border-none bg-[#F3F6F3] px-6 pt-12"
           >
-            <Link href="/login">Sign in</Link>
-          </Button>
-          <Button
-            asChild
-            className="h-11 rounded-full bg-accent-shade-500 px-6 text-lg text-white"
-          >
-            <Link href="/login?mode=register">Create Account</Link>
-          </Button>
-        </div>
-      )}
+            <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+            <Sidebar items={mySidebarItems} userName="Guest" />
+          </SheetContent>
+        </Sheet>
+      </div>
     </header>
   )
 }
