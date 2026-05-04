@@ -38,7 +38,7 @@ export default async function MainHeader() {
             asChild
             className="h-11 rounded-full bg-accent-shade-500 px-6 text-lg text-white"
           >
-            <Link href="/register">Create Account</Link>
+            <Link href="/login?mode=register">Create Account</Link>
           </Button>
         </div>
       )}

@@ -7,8 +7,14 @@ import { ForgotPasswordForm } from "./forgot-password-form"
 
 type AuthForm = "login" | "register" | "forgot-password"
 
-export default function AuthContainer() {
-  const [mode, setMode] = React.useState<AuthForm>("login")
+type AuthContainerProps = {
+  initialMode?: AuthForm
+}
+
+export default function AuthContainer({
+  initialMode = "login",
+}: AuthContainerProps) {
+  const [mode, setMode] = React.useState<AuthForm>(initialMode)
 
   const renderForm = () => {
     switch (mode) {
