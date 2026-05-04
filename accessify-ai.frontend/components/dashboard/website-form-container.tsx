@@ -9,8 +9,12 @@ export function WebsiteActionsContainer() {
 
   return (
     <>
-      <Button size="lg" onClick={() => setIsModalOpen(true)}>
-        + Add New Website
+      <Button
+        size="lg"
+        onClick={() => setIsModalOpen(true)}
+        className="h-12 rounded-full bg-accent-tint-100 px-6 text-sm"
+      >
+        Add a website<span className="ml-1">+</span>
       </Button>
 
       <CreateWebsiteForm

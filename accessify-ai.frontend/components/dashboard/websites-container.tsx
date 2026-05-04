@@ -1,0 +1,59 @@
+"use client"
+
+import { WebsiteActionsContainer } from "./website-form-container"
+import WebsiteCard from "./website-card"
+import { Input } from "@/components/ui/input"
+import { Search } from "lucide-react"
+import { GetWebsitesResponse } from "@/lib/api/generated/models"
+import { useState } from "react"
+
+type WebsitesContainerProps = {
+  websites: GetWebsitesResponse[]
+}
+
+export function WebsitesContainer({ websites }: WebsitesContainerProps) {
+  const [query, setQuery] = useState("")
+
+  const filteredWebsites = websites.filter(
+    website =>
+      website.title.toLowerCase().includes(query.toLowerCase()) ||
+      website.baseUrl.toLowerCase().includes(query.toLowerCase())
+  )
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 md:items-center md:justify-between lg:flex-row">
+        <h1 className="text-2xl font-bold">My Websites</h1>
+        <div className="flex items-center gap-3">
+          <WebsiteActionsContainer />
+          <div className="relative w-56">
+            <Input
+              placeholder="Search websites"
+              className="h-12 rounded-full px-6 pr-9 text-sm"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+            />
+            <Search className="absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          </div>
+        </div>
+      </div>
+
+      {filteredWebsites.length === 0 ? (
+        <p className="flex justify-center text-muted-foreground">
+          No Search Results
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredWebsites.map(website => (
+            <WebsiteCard
+              key={website.baseUrl}
+              title={website.title}
+              baseUrl={website.baseUrl}
+              imageUrl={null} //TODO: FIX PLACEHOLDER SCREENSHOT
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
