@@ -4,6 +4,6 @@ namespace accessify_ai.AccessibilityEngine.Infrastructure.Interfaces
 {
     public interface IAccessibilityScanner
     {
-        public Task<List<AxeResult>> ScanAsync(List<string> urls);
+        public Task<AxeResult> ScanAsync(string url);
     }
 }

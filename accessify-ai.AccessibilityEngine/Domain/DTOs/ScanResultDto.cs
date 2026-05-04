@@ -3,6 +3,7 @@ namespace accessify_ai.AccessibilityEngine.Domain.DTOs
     public record ScanResultDto
     {
         public Guid ScanId { get; set; }
-        public List<AxeResultDto> AxeResults { get; init; } = new();
+        public string PolishedScanResultId { get; set; } = string.Empty;
+        public AxeResultDto AxeResult { get; set; } = null!;
     }
 }

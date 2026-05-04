@@ -15,7 +15,7 @@ namespace accessify_ai.AccessibilityEngine.Infrastructure.Repositories
         }
         public void CreateScanResult(ScanResult scanResult)
         {
-            _dbContext.Add(scanResult);
+            _dbContext.ScanResults.Add(scanResult);
         }
 
     }

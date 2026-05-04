@@ -1,6 +1,6 @@
 ﻿namespace accessify_ai.Server.Domain.Entities
 {
-	public class Scan // TODO: iterate over this, since design has changed
+	public class Scan
 	{
 		public Guid Id { get; set; }
 		public int SequenceId { get; set; }

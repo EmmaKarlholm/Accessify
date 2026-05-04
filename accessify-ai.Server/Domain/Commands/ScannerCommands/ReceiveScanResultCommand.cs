@@ -2,7 +2,10 @@ using accessify_ai.Server.Domain.DTOs;
 
 namespace accessify_ai.Server.Domain.Commands.ScannerCommands
 {
-    public record ReceiveScanResultCommand(
+    public record ReceiveScanResultCommand
+    (
         Guid ScanId,
-        List<AxeResultDto> AxeResults);
+        string PolishedScanResultId,
+        AxeResultDto AxeResult
+    );
 }

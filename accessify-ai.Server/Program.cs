@@ -24,6 +24,7 @@ using System.Threading.RateLimiting;
 using accessify_ai.Crawler.Domain.Commands;
 using accessify_ai.Server.Domain.Commands.ScannerCommands;
 using accessify_ai.Server.Domain.Commands.WebsiteCommands;
+using accessify_ai.Server.Presentation.Scanners;
 using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
 
@@ -179,6 +180,7 @@ app.MapDefaultEndpoints();
 
 app.MapUserEndpoints();
 app.MapWebsiteEndpoints();
+app.MapScannerEndpoints();
 
 app.UseFileServer();
 
