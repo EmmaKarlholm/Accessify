@@ -28,11 +28,17 @@ export default async function MainHeader() {
         />
       ) : (
         <div className="flex items-center gap-3">
-          <Button asChild variant="outline">
-            <Link href="/login">Login</Link>
+          <Button
+            asChild
+            className="h-11 rounded-full bg-accent px-6 text-lg text-black"
+          >
+            <Link href="/login">Sign in</Link>
           </Button>
-          <Button asChild>
-            <Link href="/login">Create account</Link>
+          <Button
+            asChild
+            className="h-11 rounded-full bg-accent-shade-500 px-6 text-lg text-white"
+          >
+            <Link href="/login?mode=register">Create Account</Link>
           </Button>
         </div>
       )}
