@@ -43,14 +43,14 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
           No Search Results
         </p>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-[repeat(auto-fit,17rem)] justify-start gap-4">
           {filteredWebsites.map(website => (
             <WebsiteCard
               key={website.baseUrl}
               guid={website.siteId}
               title={website.title}
               baseUrl={website.baseUrl}
-              imageUrl={null} //TODO: FIX PLACEHOLDER SCREENSHOT
+              imageUrl={`https://api.microlink.io/?url=${encodeURIComponent(website.baseUrl)}&screenshot=true&meta=false&embed=screenshot.url`}
             />
           ))}
         </div>

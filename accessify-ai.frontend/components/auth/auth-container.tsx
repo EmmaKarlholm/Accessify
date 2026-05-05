@@ -42,7 +42,7 @@ export default function AuthContainer({
     <div>
       <Dialog open>
         <DialogContent
-          className="md:top-1/2 md:right-10 md:left-auto md:w-full md:max-w-xl md:translate-x-0 md:-translate-y-1/2 md:px-20 md:py-10"
+          className="md:top-1/2 md:right-auto md:left-1/2 md:w-full md:max-w-xl md:-translate-x-1/2 md:-translate-y-1/2 md:px-20 md:py-10"
           showCloseButton={false}
         >
           {renderForm()}

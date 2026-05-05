@@ -163,7 +163,7 @@ export default function WebsiteCard({
 
   return (
     <>
-      <Card className="group relative flex min-h-88 w-full max-w-68 flex-col rounded-xl pt-0">
+      <Card className="group relative flex min-h-68 w-68 flex-col rounded-xl pt-0">
         {/* -= Delete User Website confirmation overlay =- */}
         {cardState === "deleteSiteClicked" && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-xl bg-card px-6 text-center">
