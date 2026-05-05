@@ -8,4 +8,5 @@
 export interface GetWebsitesResponse {
   title: string;
   baseUrl: string;
+  siteId: string;
 }
