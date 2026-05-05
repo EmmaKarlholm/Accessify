@@ -115,7 +115,7 @@ frontend build:
       - accessify-ai.frontend/.next/
     expire_in: 1 day
 
-# Hadolint: lint Dockerfiles 
+# Hadolint: lint Dockerfiles
 hadolint:
   stage: quality
   image: hadolint/hadolint:latest-alpine
@@ -139,7 +139,7 @@ hadolint:
         - "**/Dockerfile"
         - "infra/docker/Dockerfile.*"
 
-# yamllint: catches indentation/syntax errors in CI + compose 
+# yamllint: catches indentation/syntax errors in CI + compose
 yamllint:
   stage: quality
   image: pipelinecomponents/yamllint:latest

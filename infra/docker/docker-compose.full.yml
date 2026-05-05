@@ -100,7 +100,7 @@ services:
       retries: 5
       start_period: 15s
 
-  # Real-time hub 
+  # Real-time hub
   realtime:
     build:
       context: ../..
@@ -115,7 +115,7 @@ services:
       rabbitmq:
         condition: service_healthy
 
-  # Crawler worker 
+  # Crawler worker
   crawler:
     build:
       context: ../..
