@@ -50,7 +50,7 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
               guid={website.siteId}
               title={website.title}
               baseUrl={website.baseUrl}
-              imageUrl={null} //TODO: FIX PLACEHOLDER SCREENSHOT
+              imageUrl={`https://api.microlink.io/?url=${encodeURIComponent(website.baseUrl)}&screenshot=true&meta=false&embed=screenshot.url`} //TODO: FIX PLACEHOLDER SCREENSHOT
             />
           ))}
         </div>
