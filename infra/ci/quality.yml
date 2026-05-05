@@ -4,16 +4,16 @@
 # Security scans (Trivy, Gitleaks, SAST) live in security.yml.
 #
 # What blocks a merge?
-#   ✗ blocks → must pass to merge
-#   ⚠ warns  → allow_failure: true, visible in MR but doesn't block
+#   blocks → must pass to merge
+#   warns  → allow_failure: true, visible in MR but doesn't block
 #
-#   ✗ dotnet build       – the solution must compile
-#   ✗ dotnet format      – consistent code style (run `dotnet format` locally)
-#   ✗ dotnet test        – auto-skips until *.Tests.csproj exists
-#   ✗ frontend lint      – ESLint must pass
-#   ✗ frontend build     – Next.js must build cleanly
-#   ✗ hadolint           – Dockerfiles must follow best practices
-#   ⚠ yamllint           – warn-only during transition; tighten later
+#   dotnet build       – the solution must compile
+#   dotnet format      – consistent code style (run `dotnet format` locally)
+#   dotnet test        – auto-skips until *.Tests.csproj exists
+#   frontend lint      – ESLint must pass
+#   frontend build     – Next.js must build cleanly
+#   hadolint           – Dockerfiles must follow best practices
+#   yamllint           – warn-only during transition; tighten later
 
 # ── Templates (hidden jobs, prefix `.`) ──────────────────────────────
 # Note: GitLab CI does shallow-merge of `cache:` when using `extends:`.

@@ -1,5 +1,6 @@
 stages:
   - quality
+  - test          # GitLab SAST + Secret Detection templates default to this stage
   - security
   - build
   - deploy
@@ -15,7 +16,7 @@ include:
   - local: infra/ci/quality.yml
   - local: infra/ci/security.yml
 
-# ── Docker builds (child pipeline) ────────────────────────────────────
+# Docker builds (child pipeline)
 docker builds:
   stage: build
   trigger:
@@ -25,7 +26,7 @@ docker builds:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
 
-# ── Deploy (child pipeline) ───────────────────────────────────────────
+# Deploy (child pipeline)
 deploy:
   stage: deploy
   trigger:
