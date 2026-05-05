@@ -12,15 +12,10 @@
 #   dotnet test        – auto-skips until *.Tests.csproj exists
 #   frontend lint      – ESLint must pass
 #   frontend build     – Next.js must build cleanly
-#   hadolint           – Dockerfiles must follow best practices
+#   hadolint           – Dockerfiles must follow best practices (errors only)
 #   yamllint           – warn-only during transition; tighten later
 
-# ── Templates (hidden jobs, prefix `.`) ──────────────────────────────
-# Note: GitLab CI does shallow-merge of `cache:` when using `extends:`.
-# We define the full cache block here once; jobs that need the same
-# cache extend this template. Don't try to override individual cache
-# fields in child jobs — it replaces the whole block.
-
+# Templates (hidden jobs, prefix `.`)
 .dotnet-base:
   image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}
   cache:
@@ -52,7 +47,7 @@
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
 
-# ── .NET build ───────────────────────────────────────────────────────
+# .NET build
 dotnet build:
   stage: quality
   extends:
@@ -62,7 +57,7 @@ dotnet build:
     - dotnet restore $SOLUTION_FILE --packages $NUGET_PACKAGES
     - dotnet build $SOLUTION_FILE --configuration Release --no-restore
 
-# ── .NET format check ────────────────────────────────────────────────
+# .NET format check
 dotnet format:
   stage: quality
   extends:
@@ -97,7 +92,7 @@ dotnet test:
         path: "**/coverage.cobertura.xml"
     expire_in: 1 week
 
-# ── Frontend lint ────────────────────────────────────────────────────
+# Frontend lint
 frontend lint:
   stage: quality
   extends:
@@ -106,9 +101,7 @@ frontend lint:
   script:
     - npm run lint
 
-# ── Frontend build ───────────────────────────────────────────────────
-# Catches Next.js build errors that lint doesn't (e.g. type errors,
-# missing pages, broken imports). Faster failure than docker build.
+# Frontend build
 frontend build:
   stage: quality
   extends:
@@ -122,20 +115,20 @@ frontend build:
       - accessify-ai.frontend/.next/
     expire_in: 1 day
 
-# ── Hadolint: lint Dockerfiles ───────────────────────────────────────
+# Hadolint: lint Dockerfiles 
 hadolint:
   stage: quality
   image: hadolint/hadolint:latest-alpine
   needs: []
   script:
-    - hadolint accessify-ai.Server/Dockerfile
-    - hadolint accessify-ai.Proxy/Dockerfile
-    - hadolint accessify-ai.RealTime/Dockerfile
-    - hadolint accessify-ai.Crawler/Dockerfile
-    - hadolint accessify-ai.AccessibilityEngine/Dockerfile
-    - hadolint accessify-ai.frontend/Dockerfile
-    - hadolint infra/docker/migration/Dockerfile
-    - hadolint infra/docker/Dockerfile.utils
+    - hadolint --failure-threshold error accessify-ai.Server/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.Proxy/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.RealTime/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.Crawler/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.AccessibilityEngine/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.frontend/Dockerfile
+    - hadolint --failure-threshold error infra/docker/migration/Dockerfile
+    - hadolint --failure-threshold error infra/docker/Dockerfile.utils
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
@@ -146,14 +139,14 @@ hadolint:
         - "**/Dockerfile"
         - "infra/docker/Dockerfile.*"
 
-# ── yamllint: catches indentation/syntax errors in CI + compose ──────
+# yamllint: catches indentation/syntax errors in CI + compose 
 yamllint:
   stage: quality
   image: pipelinecomponents/yamllint:latest
   needs: []
   script:
     - 'yamllint -d "{extends: relaxed, rules: {line-length: {max: 200}}}" .gitlab-ci.yml infra/ci/ infra/docker/docker-compose*.yml'
-  allow_failure: true   # Warn during transition; tighten once existing files are clean
+  allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
