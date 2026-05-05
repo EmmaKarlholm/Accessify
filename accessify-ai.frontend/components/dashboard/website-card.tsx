@@ -4,6 +4,7 @@ import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useState, KeyboardEvent } from "react"
 import { toast } from "sonner"
+import { ChartCircle } from "@/components/ui/chart-circle"
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card"
 import { Button } from "../ui/button"
 import { Input } from "../ui/input"
@@ -247,14 +248,7 @@ export default function WebsiteCard({
           {/* -= Score display =-*/}
           {/* TODO: Link the arbitrary number to real data */}
           {/* TODO: Set up Recharts to render using the displayed number */}
-          <div className="flex shrink-0 flex-col items-center gap-1">
-            {/* Placeholder below */}
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-full border-4 border-[rgb(139,174,107)] bg-transparent">
-              <span className="text-base font-bold">84.5</span>
-            </div>
-            {/* Placeholder above */}
-            <span className="text-xs text-muted-foreground">Score</span>
-          </div>
+              <ChartCircle percent={84.5} size="small" />
         </div>
 
         {/* -= Render of the card's Footer =- */}
