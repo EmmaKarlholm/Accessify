@@ -68,5 +68,5 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
 
   const data = await response.json()
 
-  redirect(`/userDashboard/${data.siteId}`)
+  redirect(`/accessibility-dashboard/${data.siteId}`)
 }
