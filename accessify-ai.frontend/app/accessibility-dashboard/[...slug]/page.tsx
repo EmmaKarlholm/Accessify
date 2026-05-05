@@ -12,6 +12,13 @@ import { Button } from "@/components/ui/button"
 
 export default async function AccessibilityDashboardPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+
+  const proxyUrl = process.env.PROXY_HTTPS
+  const response = await fetch(`${proxyUrl}/api/scans/${slug}`, {
+    cache: "no-store",
+  })
+  const scanData = await response.json()
+
   return (
     <div className="space-y-6 md:space-y-4">
       <div className="flex justify-end gap-3 md:hidden">
