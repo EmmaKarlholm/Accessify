@@ -3,31 +3,88 @@
 
 stages:
   - build
+  - scan
 
+# ── Shared template ───────────────────────────────────────────────────
 .docker-build:
   stage: build
   image: docker:29
-  rules:
-    - when: on_success
   before_script:
     - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-  script:
     - |
       if [ "$CI_COMMIT_REF_NAME" = "$CI_DEFAULT_BRANCH" ]; then
-        TAG=latest
+        export MOVING_TAG=latest
       else
-        TAG=$CI_COMMIT_REF_SLUG
+        export MOVING_TAG=$CI_COMMIT_REF_SLUG
       fi
+      echo "→ Building ${SERVICE_NAME} | sha=${CI_COMMIT_SHA} moving=${MOVING_TAG}"
+  script:
     - >
       docker buildx build
       --push
-      --tag ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:${TAG}
+      --tag ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:${CI_COMMIT_SHA}
+      --tag ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:${MOVING_TAG}
       --cache-from ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:latest
-      --cache-from ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:${TAG}
+      --cache-from ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:${MOVING_TAG}
       --build-arg BUILDKIT_INLINE_CACHE=1
+      --label "org.opencontainers.image.revision=${CI_COMMIT_SHA}"
+      --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
       -f ${DOCKERFILE_PATH}
       ${BUILD_CONTEXT}
 
+# ── .NET services (build context = repo root) ─────────────────────────
+build server:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: server
+    DOCKERFILE_PATH: accessify-ai.Server/Dockerfile
+    BUILD_CONTEXT: ./
+
+build proxy:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: proxy
+    DOCKERFILE_PATH: accessify-ai.Proxy/Dockerfile
+    BUILD_CONTEXT: ./
+
+build realtime:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: realtime
+    DOCKERFILE_PATH: accessify-ai.RealTime/Dockerfile
+    BUILD_CONTEXT: ./
+
+build crawler:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: crawler
+    DOCKERFILE_PATH: accessify-ai.Crawler/Dockerfile
+    BUILD_CONTEXT: ./
+
+build accessibility-engine:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: accessibility-engine
+    DOCKERFILE_PATH: accessify-ai.AccessibilityEngine/Dockerfile
+    BUILD_CONTEXT: ./
+
+# ── Migration (build context = repo root, multi-project image) ────────
+build migration:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: migration
+    DOCKERFILE_PATH: infra/docker/migration/Dockerfile
+    BUILD_CONTEXT: ./
+
+# ── Frontend (build context = frontend dir) ───────────────────────────
+build frontend:
+  extends: .docker-build
+  variables:
+    SERVICE_NAME: frontend
+    DOCKERFILE_PATH: accessify-ai.frontend/Dockerfile
+    BUILD_CONTEXT: ./accessify-ai.frontend
+
+# ── Utils image (CI-only, rebuilt on demand) ──────────────────────────
 build utils:
   stage: build
   image: docker:29
@@ -47,52 +104,25 @@ build utils:
     - when: manual
       allow_failure: true
 
-build server:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: server
-    DOCKERFILE_PATH: infra/docker/api/Dockerfile
-    BUILD_CONTEXT: ./
-
-build frontend:
-  extends: .docker-build
+# ── Trivy image scans ─────────────────────────────────────────────────
+trivy images:
+  stage: scan
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  needs:
+    - build server
+    - build proxy
+    - build realtime
+    - build crawler
+    - build accessibility-engine
+    - build migration
+    - build frontend
+  script:
+    - |
+      for IMG in server proxy realtime crawler accessibility-engine migration frontend; do
+        echo "── Scanning ${IMG} ──"
+        trivy image --exit-code 0 --severity HIGH,CRITICAL --no-progress \
+          ${CI_REGISTRY_IMAGE}/${IMG}:${CI_COMMIT_SHA} || true
+      done
   allow_failure: true
-  variables:
-    SERVICE_NAME: frontend
-    DOCKERFILE_PATH: infra/docker/frontend/Dockerfile
-    BUILD_CONTEXT: ./accessify-ai.frontend
-
-build proxy:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: proxy
-    DOCKERFILE_PATH: infra/docker/proxy/Dockerfile
-    BUILD_CONTEXT: ./
-
-build crawler:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: crawler
-    DOCKERFILE_PATH: infra/docker/crawler/Dockerfile
-    BUILD_CONTEXT: ./
-
-build realtime:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: realtime
-    DOCKERFILE_PATH: infra/docker/realtime/Dockerfile
-    BUILD_CONTEXT: ./
-
-build accessibility-engine:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: accessibility-engine
-    DOCKERFILE_PATH: infra/docker/accessibility-engine/Dockerfile
-    BUILD_CONTEXT: ./
-
-build migration:
-  extends: .docker-build
-  variables:
-    SERVICE_NAME: migration
-    DOCKERFILE_PATH: infra/docker/migration/Dockerfile
-    BUILD_CONTEXT: ./
