@@ -1,3 +1,6 @@
+# ─────────────────────────────────────────────────────────────────────
+# Quality stage – code-quality checks.
+# ─────────────────────────────────────────────────────────────────────
 # Security scans (Trivy, Gitleaks, SAST) live in security.yml.
 #
 # What blocks a merge?
@@ -13,6 +16,11 @@
 #   ⚠ yamllint           – warn-only during transition; tighten later
 
 # ── Templates (hidden jobs, prefix `.`) ──────────────────────────────
+# Note: GitLab CI does shallow-merge of `cache:` when using `extends:`.
+# We define the full cache block here once; jobs that need the same
+# cache extend this template. Don't try to override individual cache
+# fields in child jobs — it replaces the whole block.
+
 .dotnet-base:
   image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}
   cache:
@@ -22,15 +30,6 @@
     fallback_keys:
       - nuget-dev
       - nuget-main
-
-.dotnet-cache-readonly:
-  extends: .dotnet-base
-  cache:
-    policy: pull
-
-.dotnet-cache-readwrite:
-  extends: .dotnet-base
-  cache:
     policy: pull-push
 
 .frontend-base:
@@ -43,7 +42,7 @@
     fallback_keys:
       - npm-dev
       - npm-main
-    policy: pull
+    policy: pull-push
   before_script:
     - cd accessify-ai.frontend
     - npm ci --cache .npm --prefer-offline
@@ -53,36 +52,31 @@
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
 
-# .NET build – feature branches read cache, dev/main writes it 
+# ── .NET build ───────────────────────────────────────────────────────
 dotnet build:
   stage: quality
-  extends: .dotnet-cache-readonly
+  extends:
+    - .dotnet-base
+    - .mr-or-branch-rules
   script:
     - dotnet restore $SOLUTION_FILE --packages $NUGET_PACKAGES
     - dotnet build $SOLUTION_FILE --configuration Release --no-restore
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
-      # Override cache policy on protected branches → pushes to cache
-      cache:
-        policy: pull-push
-    - if: $CI_COMMIT_BRANCH
 
-# .NET format check 
+# ── .NET format check ────────────────────────────────────────────────
 dotnet format:
   stage: quality
   extends:
-    - .dotnet-cache-readonly
+    - .dotnet-base
     - .mr-or-branch-rules
   needs: ["dotnet build"]
   script:
     - dotnet format $SOLUTION_FILE --verify-no-changes --no-restore
 
-# .NET tests (auto-skip when no test projects exist yet)
+# ── .NET tests (auto-skip when no test projects exist yet) ───────────
 dotnet test:
   stage: quality
   extends:
-    - .dotnet-cache-readonly
+    - .dotnet-base
     - .mr-or-branch-rules
   needs: ["dotnet build"]
   script:
@@ -103,7 +97,7 @@ dotnet test:
         path: "**/coverage.cobertura.xml"
     expire_in: 1 week
 
-# Frontend lint 
+# ── Frontend lint ────────────────────────────────────────────────────
 frontend lint:
   stage: quality
   extends:
@@ -112,7 +106,7 @@ frontend lint:
   script:
     - npm run lint
 
-# Frontend build 
+# ── Frontend build ───────────────────────────────────────────────────
 # Catches Next.js build errors that lint doesn't (e.g. type errors,
 # missing pages, broken imports). Faster failure than docker build.
 frontend build:
@@ -128,7 +122,7 @@ frontend build:
       - accessify-ai.frontend/.next/
     expire_in: 1 day
 
-# Hadolint: lint Dockerfiles 
+# ── Hadolint: lint Dockerfiles ───────────────────────────────────────
 hadolint:
   stage: quality
   image: hadolint/hadolint:latest-alpine
@@ -152,7 +146,7 @@ hadolint:
         - "**/Dockerfile"
         - "infra/docker/Dockerfile.*"
 
-# yamllint: catches indentation/syntax errors in CI + compose 
+# ── yamllint: catches indentation/syntax errors in CI + compose ──────
 yamllint:
   stage: quality
   image: pipelinecomponents/yamllint:latest
