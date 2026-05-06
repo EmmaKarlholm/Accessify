@@ -20,11 +20,14 @@ namespace accessify_ai.Server.Presentation.Scanners
             async Task<Results<Ok<PolishedScanResult>, Accepted>>
             (
                 StartScanRequest req,
+                ClaimsPrincipal user,
                 IMessageBus bus,
                 CancellationToken ct
             ) =>
             {
-                var cmd = new StartScanCommand(req.UserId, req.BaseUrl);
+                var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
+                    ?? throw new InvalidOperationException("User ID claim not found");
+                var cmd = new StartScanCommand(userId, req.BaseUrl);
                 var result = await bus.InvokeAsync<PolishedScanResult?>(cmd, ct);
 
                 if (result is not null)
