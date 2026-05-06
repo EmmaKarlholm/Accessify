@@ -28,6 +28,8 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
                 .Where(wu => wu.UserId == userId)
                 .Include(wu => wu.Website)
                 .ThenInclude(w => w.PolishedScanResults)
+                .Include(wu => wu.Website)
+                .ThenInclude(w => w.SubPages)
                 .ToListAsync();
         }
 

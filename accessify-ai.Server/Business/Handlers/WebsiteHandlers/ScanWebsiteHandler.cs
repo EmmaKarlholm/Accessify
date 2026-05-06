@@ -114,6 +114,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                     return (new GetWebsitesResponse(
                         userWebsite.Title,
                         website.BaseUrl,
+                        website.Id,
                         [.. website.SubPages.Select(sp => new SubPageResponse(
                             sp.Id,
                             sp.SequenceId,
@@ -138,6 +139,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                 return (new GetWebsitesResponse(
                     userWebsite.Title,
                     website.BaseUrl,
+                    website.Id,
                     [.. website.SubPages.Select(sp => new SubPageResponse(
                         sp.Id,
                         sp.SequenceId,
