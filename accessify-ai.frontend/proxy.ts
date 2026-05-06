@@ -6,8 +6,11 @@ export function proxy(request: NextRequest) {
   // Intercept all requests and check if they are authenticated, redirect them to correct page
   const token = request.cookies.get("accessify_auth")?.value
   const hasValidToken = Boolean(token && token !== "undefined" && token !== "null")
-  const isLoginPage = request.nextUrl.pathname.startsWith("/login")
-  const isRootPage = request.nextUrl.pathname === "/"
+  const pathname = request.nextUrl.pathname
+  const isLoginPage = pathname.startsWith("/login")
+  const isAboutPage = pathname.startsWith("/about")
+  const isRootPage = pathname === "/"
+  const isPublicPage = isRootPage || isLoginPage || isAboutPage
 
   if (hasValidToken && isLoginPage) {
     return NextResponse.redirect(new URL("/", request.url))
@@ -17,7 +20,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/dashboard", request.url))
   }
 
-  if (!hasValidToken && !isLoginPage && !isRootPage) {
+  if (!hasValidToken && !isPublicPage) {
     return NextResponse.redirect(new URL("/login", request.url))
   }
 
