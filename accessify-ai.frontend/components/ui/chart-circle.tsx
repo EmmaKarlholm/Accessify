@@ -2,6 +2,7 @@
 
 import { RadialBarChart, RadialBar, PolarAngleAxis } from "recharts"
 import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
+import { cn } from "@/lib/utils"
 
 type ChartCircleProps = {
   percent: number
@@ -74,12 +75,12 @@ export function ChartCircle({
   } satisfies ChartConfig
 
   return (
-    <div className={`flex flex-col items-center gap-1 ${className}`}>
-      <div className={`relative ${containerSize}`}>
+    <div className={cn("flex flex-col items-center gap-1", className)}>
+      <div className={cn("relative", containerSize)}>
         {/* -= Background ring =- */}
         <ChartContainer
           config={backgroundColour}
-          className={`absolute inset-0 ${containerSize}`}
+          className={cn("absolute inset-0", containerSize)}
         >
           <RadialBarChart
             width={canvasSize}
@@ -104,7 +105,7 @@ export function ChartCircle({
         {/* -= Foreground ring =- */}
         <ChartContainer
           config={foregroundColour}
-          className={`absolute inset-0 ${containerSize}`}
+          className={cn("absolute inset-0", containerSize)}
         >
           <RadialBarChart
             width={canvasSize}
@@ -126,11 +127,12 @@ export function ChartCircle({
           </RadialBarChart>
         </ChartContainer>
 
-        {/* -= Foreground ring =- */}
+        {/* -= Percentage / Score Label =- */}
         <span
-          className={`absolute inset-0 flex items-center justify-center font-bold ${textSize}`}
+          className={cn("absolute inset-0 flex items-center justify-center font-bold", textSize)}
         >
-            {percent}{size === "large" ? "%" : ""}
+          {percent}
+          {size === "large" ? "%" : ""}
         </span>
       </div>
 
