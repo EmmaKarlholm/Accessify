@@ -19,7 +19,7 @@ export default async function DashboardLayout({
         <aside className="w-280px hidden h-fit shrink-0 self-start rounded-[2rem] bg-white p-6 shadow-sm md:block">
           <Sidebar items={mySidebarItems(siteId)} userName="Guest" />
         </aside>
-        <main className="w-full flex-1 overflow-y-auto md:rounded-[2rem] md:bg-white md:p-8 md:shadow-sm">
+        <main className="h-150 w-full flex-1 overflow-y-auto md:rounded-[2rem] md:bg-white md:p-8 md:shadow-sm">
           {children}
         </main>
       </div>
