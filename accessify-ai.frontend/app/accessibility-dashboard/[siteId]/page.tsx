@@ -24,6 +24,8 @@ export default async function AccessibilityDashboardPage({
       cache: "no-store",
     }
   )
+  console.log(`${proxyUrl}/api/scans/me?UserWebsiteIds=${siteId}&Limit=1`)
+
   const scanData = await response.json()
 
   return (
@@ -233,3 +235,7 @@ export default async function AccessibilityDashboardPage({
     </div>
   )
 }
+
+
+// from scalar: https://server-accessify_ai.dev.localhost:7500/api/scans/me?UserWebsiteIds=019dfc63-d978-78b9-ac98-8c12310b0a98&Limit=1
+// from fe: https://localhost:7012/api/scans/me?UserWebsiteIds=019dfc63-d978-78b9-ac98-8c12310b0a98&Limit=1

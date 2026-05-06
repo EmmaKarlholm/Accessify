@@ -2,11 +2,15 @@ import {
   Table,
   TableHeader,
   TableBody,
-  TableFooter,
   TableHead,
   TableRow,
   TableCell,
 } from "@/components/ui/table"
+import {
+  ScanUserResponseDto,
+  AxeViolationDto,
+  AxeResultDto,
+} from "@/lib/api/generated/models"
 
 export default async function IssueReviewPage({
   params,
@@ -14,6 +18,17 @@ export default async function IssueReviewPage({
   params: Promise<{ siteId: string }>
 }) {
   const { siteId } = await params
+
+  const proxyUrl = process.env.PROXY_HTTPS
+  const response = await fetch(
+    `${proxyUrl}/api/scans/me?UserWebsiteIds=${siteId}&Limit=1`,
+    {
+      cache: "no-store",
+    }
+  )
+  const scanData: ScanUserResponseDto = await response.json()
+
+
   return (
     <div className="rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
       <Table>
@@ -27,14 +42,25 @@ export default async function IssueReviewPage({
         </TableHeader>
         <TableBody>
           <TableRow>
-            {/* Dynamic loading of issues' titles. Currently this is just hardcoded to match figma design! Nyehe >:3 */}
             <TableCell className="font-medium underline">
               Text Alternatives
             </TableCell>
             <TableCell className="text-right">Images</TableCell>
             <TableCell className="text-center">1</TableCell>
-            <TableCell className="text-red-800 bg-red-200 text-center">Kirkical</TableCell>
+            <TableCell className="bg-red-200 text-center text-red-800">
+              Kirkical
+            </TableCell>
           </TableRow>
+          {scanData.axeResults?.map(result =>
+            result.violations?.map(violationResult => (
+              <TableRow key={violationResult.id}>
+                <TableCell>{violationResult.description}</TableCell>
+                <TableCell>{violationResult.tags}</TableCell>
+                <TableCell>69</TableCell>
+                <TableCell>{violationResult.impact}</TableCell>
+              </TableRow>
+            ))
+          )}
         </TableBody>
       </Table>
     </div>
