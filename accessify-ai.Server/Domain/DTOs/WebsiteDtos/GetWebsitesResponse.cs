@@ -4,6 +4,7 @@ namespace accessify_ai.Server.Domain.DTOs.WebsiteDtos
     (
         string Title,
         string BaseUrl,
+        Guid SiteId,
         SubPageResponse[] SubPages
     );
 }
