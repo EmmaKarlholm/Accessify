@@ -27,7 +27,7 @@ namespace accessify_ai.Server.Presentation.Scanners
             {
                 var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
                     ?? throw new InvalidOperationException("User ID claim not found");
-                var cmd = new StartScanCommand(userId, req.BaseUrl);
+                var cmd = new StartScanCommand(userId, req.UserWebsiteId);
                 var result = await bus.InvokeAsync<PolishedScanResult?>(cmd, ct);
 
                 if (result is not null)

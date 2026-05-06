@@ -30,7 +30,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             const int crawlRuleMinutes = 1;
 
             // Get UserWebsite and website
-            var userWebsite = await _websiteRepository.GetUserWebsiteByUserIdBaseUrlAsync(cmd.UserId, cmd.BaseUrl, ct)
+            var userWebsite = await _websiteRepository.GetUserWebsiteByUserIdBaseUrlAsync(cmd.UserId, cmd.UserWebsiteId, ct)
              ?? throw new InvalidOperationException("Website not found for user.");
 
             var website = userWebsite.Website;

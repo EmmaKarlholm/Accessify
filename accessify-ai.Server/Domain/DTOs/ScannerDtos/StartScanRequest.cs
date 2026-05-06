@@ -2,6 +2,6 @@ namespace accessify_ai.Server.Domain.DTOs.ScannerDtos
 {
     public record StartScanRequest
     (
-        string BaseUrl
+        Guid? UserWebsiteId
     );
 }
