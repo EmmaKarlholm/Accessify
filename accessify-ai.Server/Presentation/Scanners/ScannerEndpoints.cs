@@ -84,6 +84,7 @@ namespace accessify_ai.Server.Presentation.Scanners
                             userId,
                             req.ScanIds,
                             req.WebsiteBaseUrls,
+                            req.UserWebsiteIds,
                             req.From,
                             req.To,
                             req.Limit
