@@ -2,6 +2,7 @@ import Image from "next/image";
 import MainFooter from "@/components/ui/main-footer";
 import MainHeader from "@/components/ui/main-header";
 import kermit from "@/public/images/brand/kermit.png";
+import Link from "next/link";
 
 export default function Page() {
   return (
@@ -9,9 +10,12 @@ export default function Page() {
       <MainHeader />
       <div className="flex flex-1 flex-col gap-8 p-10 [background:linear-gradient(90deg,#8BAE6B_2%,#CBFBB5_100%)]">
         <div className="flex flex-1 flex-row items-start justify-center">
-          <div className="w-full max-w-6xl h-[640px] rounded-xl bg-slate-50/60 p-10 shadow-sm">
+          <div className="relative w-full max-w-6xl h-[640px] rounded-xl bg-slate-50/60 p-10 shadow-sm">
             <div className="flex h-full flex-col gap-8 md:flex-row md:items-center md:justify-between">
               <div className="max-w-md text-left">
+                <button className="absolute left-4 top-4 rounded-xl px-4 py-2 font-bold text-black hover:bg-accent">
+                  <Link href="/"> Home </Link>
+                </button>
                 <p className="text-[#111] text-3xl font-extrabold tracking-tight">
                   Accessify: Our mission?
                 </p>
