@@ -46,6 +46,6 @@ export const simpleFields: {
   placeholder: string
 }[] = [
   { name: "username", label: "Username", placeholder: "New username" },
-  { name: "fullname", label: "Full Name", placeholder: "What is your name?" },
+  { name: "fullname", label: "Full Name", placeholder: "What is your new name?" },
   { name: "email", label: "Email", placeholder: "New email address" },
 ]
