@@ -6,16 +6,21 @@ import {
 } from "lucide-react"
 import { SidebarItem } from "@/components/ui/sidebar"
 
-export const mySidebarItems: SidebarItem[] = [
-  { name: "Overview", href: "/dashboard", icon: LayoutDashboard, active: true },
+export const mySidebarItems = (siteId: string): SidebarItem[] => [
+  {
+    name: "Overview",
+    href: `/accessibility-dashboard/${siteId}`,
+    icon: LayoutDashboard,
+    active: true,
+  },
   {
     name: "Issue Review",
-    href: "/dashboard/issue-review",
+    href: `/accessibility-dashboard/${siteId}/issue-review`,
     icon: ClipboardCheck,
   },
   {
     name: "Manual Checks",
-    href: "/dashboard/manual-checks",
+    href: `/accessibility-dashboard/${siteId}/manual-checks`,
     icon: ShieldCheck,
   },
   { name: "Placeholder 1", href: "#", icon: CheckSquare },
