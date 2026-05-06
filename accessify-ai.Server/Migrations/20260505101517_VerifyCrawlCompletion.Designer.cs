@@ -12,8 +12,8 @@ using accessify_ai.Infrastructure.Data;
 namespace accessifyai.Server.Migrations
 {
     [DbContext(typeof(ServerDbContext))]
-    [Migration("20260429140012_AddedCrawlTimeWebsite")]
-    partial class AddedCrawlTimeWebsite
+    [Migration("20260505101517_VerifyCrawlCompletion")]
+    partial class VerifyCrawlCompletion
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -250,10 +250,68 @@ namespace accessifyai.Server.Migrations
                         });
                 });
 
+            modelBuilder.Entity("accessify_ai.Server.Business.Handlers.CrawlSaga", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("CompletionCheckScheduled")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("LinksDiscovered")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PagesFinished")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PendingTasks")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RootUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CrawlSagas");
+                });
+
+            modelBuilder.Entity("accessify_ai.Server.Business.Handlers.ScannerSaga", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("PagesFinished")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PendingTasks")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RootUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("TotalPages")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ScannerSagas");
+                });
+
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.PolishedScanResult", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
 
                     b.Property<string>("BaseUrl")
                         .IsRequired()
@@ -278,9 +336,8 @@ namespace accessifyai.Server.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("PolishedScanResultId")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<Guid>("PolishedScanResultId")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("ScanDateTime")
                         .HasColumnType("timestamp with time zone");
@@ -447,6 +504,9 @@ namespace accessifyai.Server.Migrations
                     b.Property<int>("CurrentCrawlDepth")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("IsScanInProgress")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime?>("LastCrawlStart")
                         .HasColumnType("timestamp with time zone");
 
@@ -459,9 +519,6 @@ namespace accessifyai.Server.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("SequenceId"));
-
-                    b.Property<bool>("isCrawlRunning")
-                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 
@@ -531,7 +588,7 @@ namespace accessifyai.Server.Migrations
 
                     b.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeResultDto", "AxeResults", b1 =>
                         {
-                            b1.Property<string>("PolishedScanResultId");
+                            b1.Property<Guid>("PolishedScanResultId");
 
                             b1.Property<int>("__synthesizedOrdinal")
                                 .ValueGeneratedOnAdd();
@@ -554,7 +611,7 @@ namespace accessifyai.Server.Migrations
 
                             b1.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeViolationDto", "Violations", b2 =>
                                 {
-                                    b2.Property<string>("AxeResultDtoPolishedScanResultId");
+                                    b2.Property<Guid>("AxeResultDtoPolishedScanResultId");
 
                                     b2.Property<int>("AxeResultDto__synthesizedOrdinal");
 
@@ -587,7 +644,7 @@ namespace accessifyai.Server.Migrations
 
                                     b2.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeNodeDto", "Nodes", b3 =>
                                         {
-                                            b3.Property<string>("AxeViolationDtoAxeResultDtoPolishedScanResultId");
+                                            b3.Property<Guid>("AxeViolationDtoAxeResultDtoPolishedScanResultId");
 
                                             b3.Property<int>("AxeViolationDtoAxeResultDto__synthesizedOrdinal");
 

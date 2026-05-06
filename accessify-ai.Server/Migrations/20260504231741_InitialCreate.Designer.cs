@@ -12,8 +12,8 @@ using accessify_ai.Infrastructure.Data;
 namespace accessifyai.Server.Migrations
 {
     [DbContext(typeof(ServerDbContext))]
-    [Migration("20260429152751_AddedCrawlSaga")]
-    partial class AddedCrawlSaga
+    [Migration("20260504231741_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -257,12 +257,15 @@ namespace accessifyai.Server.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<int>("LinksDiscovered")
+                        .IsConcurrencyToken()
                         .HasColumnType("integer");
 
                     b.Property<int>("PagesFinished")
+                        .IsConcurrencyToken()
                         .HasColumnType("integer");
 
                     b.Property<int>("PendingTasks")
+                        .IsConcurrencyToken()
                         .HasColumnType("integer");
 
                     b.Property<string>("RootUrl")
@@ -279,8 +282,9 @@ namespace accessifyai.Server.Migrations
 
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.PolishedScanResult", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
 
                     b.Property<string>("BaseUrl")
                         .IsRequired()
@@ -305,9 +309,8 @@ namespace accessifyai.Server.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("PolishedScanResultId")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<Guid>("PolishedScanResultId")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("ScanDateTime")
                         .HasColumnType("timestamp with time zone");
@@ -474,6 +477,9 @@ namespace accessifyai.Server.Migrations
                     b.Property<int>("CurrentCrawlDepth")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("IsScanInProgress")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime?>("LastCrawlStart")
                         .HasColumnType("timestamp with time zone");
 
@@ -486,9 +492,6 @@ namespace accessifyai.Server.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("SequenceId"));
-
-                    b.Property<bool>("isCrawlRunning")
-                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 
@@ -558,7 +561,7 @@ namespace accessifyai.Server.Migrations
 
                     b.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeResultDto", "AxeResults", b1 =>
                         {
-                            b1.Property<string>("PolishedScanResultId");
+                            b1.Property<Guid>("PolishedScanResultId");
 
                             b1.Property<int>("__synthesizedOrdinal")
                                 .ValueGeneratedOnAdd();
@@ -581,7 +584,7 @@ namespace accessifyai.Server.Migrations
 
                             b1.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeViolationDto", "Violations", b2 =>
                                 {
-                                    b2.Property<string>("AxeResultDtoPolishedScanResultId");
+                                    b2.Property<Guid>("AxeResultDtoPolishedScanResultId");
 
                                     b2.Property<int>("AxeResultDto__synthesizedOrdinal");
 
@@ -614,7 +617,7 @@ namespace accessifyai.Server.Migrations
 
                                     b2.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeNodeDto", "Nodes", b3 =>
                                         {
-                                            b3.Property<string>("AxeViolationDtoAxeResultDtoPolishedScanResultId");
+                                            b3.Property<Guid>("AxeViolationDtoAxeResultDtoPolishedScanResultId");
 
                                             b3.Property<int>("AxeViolationDtoAxeResultDto__synthesizedOrdinal");
 

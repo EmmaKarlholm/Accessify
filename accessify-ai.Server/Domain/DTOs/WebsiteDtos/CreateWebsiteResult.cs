@@ -1,5 +1,3 @@
-using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
-
 namespace accessify_ai.Server.Domain.DTOs.WebsiteDtos
 {
     /// <summary>

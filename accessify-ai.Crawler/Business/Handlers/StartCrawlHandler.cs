@@ -1,9 +1,5 @@
-using accessify_ai.Crawler;
 using accessify_ai.Crawler.Domain.Commands;
-using accessify_ai.Infrastructure.Data;
 using Crawler.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
-using Wolverine;
 using Wolverine.Attributes;
 
 public class StartCrawlHandler
@@ -32,6 +28,9 @@ public class StartCrawlHandler
             cmd.JobId,
             targetId,
             cmd.WebsiteId,
+            cmd.UserId,
+            cmd.ScanId,
+            cmd.PolishedScanResultId,
             cmd.BaseUrl,
             cmd.DepthRemaining
         );

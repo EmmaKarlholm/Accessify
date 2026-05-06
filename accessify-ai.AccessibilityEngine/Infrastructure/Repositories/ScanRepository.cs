@@ -1,8 +1,6 @@
-using System.Runtime.CompilerServices;
 using AccessibilityEngine.Domain.Entities;
 using AccessibilityEngine.Infrastructure.Data;
 using accessify_ai.AccessibilityEngine.Infrastructure.Interfaces;
-using Deque.AxeCore.Commons;
 
 namespace accessify_ai.AccessibilityEngine.Infrastructure.Repositories
 {
@@ -13,9 +11,10 @@ namespace accessify_ai.AccessibilityEngine.Infrastructure.Repositories
         {
             _dbContext = dbContext;
         }
-        public void CreateScanResult(ScanResult scanResult)
+        public async Task CreateScanResult(ScanResult scanResult)
         {
             _dbContext.ScanResults.Add(scanResult);
+            await _dbContext.SaveChangesAsync();
         }
 
     }

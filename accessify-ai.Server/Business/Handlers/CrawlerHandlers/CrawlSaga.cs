@@ -1,21 +1,20 @@
-using System.ComponentModel.DataAnnotations;
 using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
-using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using accessify_ai.Server.Domain.Events;
+using JasperFx;
 using Wolverine;
 
 namespace accessify_ai.Server.Business.Handlers
 {
-    public class CrawlSaga : Saga
+    public class CrawlSaga : Saga, IRevisioned
     {
         public Guid Id { get; set; }
         public required string RootUrl { get; set; }
-        [ConcurrencyCheck]
         public int PendingTasks { get; set; }
-        [ConcurrencyCheck]
         public int PagesFinished { get; set; }
-        [ConcurrencyCheck]
         public int LinksDiscovered { get; set; }
+        public bool CompletionCheckScheduled { get; set; }
+
         public static (CrawlSaga, StartCrawlCommand) Start(StartCrawlSagaCommand cmd)
         {
             var state = new CrawlSaga
@@ -24,12 +23,15 @@ namespace accessify_ai.Server.Business.Handlers
                 RootUrl = cmd.BaseUrl.AbsoluteUri,
                 PendingTasks = 1,
                 PagesFinished = 0,
-                LinksDiscovered = 0
+                LinksDiscovered = 1
             };
 
             var crawlCommand = new StartCrawlCommand(
                 cmd.JobId,
                 cmd.WebsiteId,
+                cmd.UserId,
+                cmd.ScanId,
+                cmd.PolishedScanResultId,
                 cmd.BaseUrl,
                 cmd.DepthRemaining
             );
@@ -37,7 +39,7 @@ namespace accessify_ai.Server.Business.Handlers
             return (state, crawlCommand);
         }
 
-        public async Task<OutgoingMessages> HandleAsync
+        public OutgoingMessages Handle
         (
             LinksDiscoveredCommand cmd,
             ILogger<CrawlSaga> logger
@@ -45,24 +47,66 @@ namespace accessify_ai.Server.Business.Handlers
         {
             var messages = new OutgoingMessages();
 
-            PendingTasks += cmd.LinksDiscovered - cmd.PagesFinished;
-
             // UI
             PagesFinished += cmd.PagesFinished;
             LinksDiscovered += cmd.LinksDiscovered;
 
+            PendingTasks = Math.Max(0, LinksDiscovered - PagesFinished);
+
             logger.LogInformation("Crawl progress for Job ID {JobId}: Pages Finished: {PagesFinished}, Links Discovered: {LinksDiscovered}, Pending Tasks: {PendingTasks}", Id, PagesFinished, LinksDiscovered, PendingTasks);
 
-            // TODO: Publish event with crawl progress to update UI
+            double progressPercentage = LinksDiscovered > 0 ? (double)PagesFinished / LinksDiscovered : 0;
 
-            if (PendingTasks == 0)
+            messages.Add(new RealtimeMessage(
+                cmd.UserId,
+                "crawl-progress",
+                Id.ToString(),
+                "Crawl Progress",
+                progressPercentage,
+                DateTimeOffset.UtcNow
+            ));
+
+            // If there are not pending tasks, schedule verification with delay to account of weird ordering of messages
+            if (PendingTasks == 0 && !CompletionCheckScheduled)
             {
-                logger.LogInformation("Crawl completed for Job ID {JobId}. Total Pages: {PagesFinished}, Total Links: {LinksDiscovered}", Id, PagesFinished, LinksDiscovered);
-                // TODO: Publish event that crawl got completed to UI
-
-                messages.Add(new FinalizeWebsiteCrawlCommand(cmd.WebsiteId));
-                MarkCompleted();
+                logger.LogInformation("Crawl PendingTasks reached 0 for Job ID {JobId}, scheduling completion verification", Id);
+                CompletionCheckScheduled = true;
+                messages.Add(new VerifyCrawlCompletionCommand(Id, cmd.UserId));
             }
+
+            return messages;
+        }
+
+        public OutgoingMessages Handle
+        (
+            VerifyCrawlCompletionCommand cmd,
+            ILogger<CrawlSaga> logger
+        )
+        {
+            var messages = new OutgoingMessages();
+
+            // Do not mark it as complete if there are pending tasks
+            if (PendingTasks > 0)
+            {
+                logger.LogInformation("Completion check for Job ID {JobId}: PendingTasks is {PendingTasks}, crawl still in progress", Id, PendingTasks);
+                CompletionCheckScheduled = false;
+                return messages;
+            }
+
+            logger.LogInformation("Crawl completed for Job ID {JobId}. Total Pages: {PagesFinished}, Total Links: {LinksDiscovered}", Id, PagesFinished, LinksDiscovered);
+
+            double progressPercentage = LinksDiscovered > 0 ? (double)PagesFinished / LinksDiscovered : 0;
+
+            messages.Add(new RealtimeMessage(
+                cmd.UserId,
+                "crawl-finished",
+                Id.ToString(),
+                "Crawl Finished",
+                progressPercentage,
+                DateTimeOffset.UtcNow
+            ));
+
+            MarkCompleted();
 
             return messages;
         }

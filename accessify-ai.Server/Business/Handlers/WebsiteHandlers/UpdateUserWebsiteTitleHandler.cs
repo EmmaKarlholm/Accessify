@@ -1,52 +1,52 @@
 using accessify_ai.Server.Domain.Commands.WebsiteCommands;
 using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
-using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 
-namespace accessify_ai.Server.Domain.Handlers;
-
-public static class UpdateUserWebsiteTitleHandler
+namespace accessify_ai.Server.Domain.Handlers
 {
-    public static async Task<UpdateUserWebsiteResponse> HandleAsync
-    (
-        UpdateUserWebsiteTitleCommand cmd,
-        IWebsiteRepository websiteRepository,
-        CancellationToken ct
-    )
+    public static class UpdateUserWebsiteTitleHandler
     {
-        var existingUserWebsites = await websiteRepository.GetUserWebsites(cmd.UserId);
-
-        if (existingUserWebsites is not null)
+        public static async Task<UpdateUserWebsiteResponse> HandleAsync
+        (
+            UpdateUserWebsiteTitleCommand cmd,
+            IWebsiteRepository websiteRepository,
+            CancellationToken ct
+        )
         {
-            foreach (var userSite in existingUserWebsites)
+            var existingUserWebsites = await websiteRepository.GetUserWebsites(cmd.UserId);
+
+            if (existingUserWebsites is not null)
             {
-                if (string.Equals(userSite.Title, cmd.Title, StringComparison.OrdinalIgnoreCase))
+                foreach (var userSite in existingUserWebsites)
                 {
-                    return new UpdateUserWebsiteResponse
-                    (
-                        Succeeded: false,
-                        UserWebsiteResponse: null,
-                        IsDuplicate: true
-                    );
+                    if (string.Equals(userSite.Title, cmd.Title, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return new UpdateUserWebsiteResponse
+                        (
+                            Succeeded: false,
+                            UserWebsiteResponse: null,
+                            IsDuplicate: true
+                        );
+                    }
                 }
             }
+
+            var userWebsite = await websiteRepository.UpdateUserWebsiteTitle(cmd.UserWebsiteId, cmd.UserId, cmd.Title, ct);
+
+            if (userWebsite is null)
+            {
+                return new UpdateUserWebsiteResponse(false, null);
+            }
+
+            var response = new UserWebsiteResponse
+            (
+                userWebsite.Id,
+                userWebsite.SequenceId,
+                userWebsite.Title,
+                userWebsite.Website.BaseUrl
+            );
+
+            return new UpdateUserWebsiteResponse(true, response);
         }
-
-        var userWebsite = await websiteRepository.UpdateUserWebsiteTitle(cmd.UserWebsiteId, cmd.UserId, cmd.Title, ct);
-
-        if (userWebsite is null)
-        {
-            return new UpdateUserWebsiteResponse(false, null);
-        }
-
-        var response = new UserWebsiteResponse
-        (
-            userWebsite.Id,
-            userWebsite.SequenceId,
-            userWebsite.Title,
-            userWebsite.Website.BaseUrl
-        );
-
-        return new UpdateUserWebsiteResponse(true, response);
     }
 }

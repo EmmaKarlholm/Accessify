@@ -9,7 +9,6 @@ using Npgsql;
 using accessify_ai.Crawler;
 using accessify_ai.Crawler.Domain.Commands;
 using Wolverine.Persistence;
-using Wolverine.Configuration;
 
 var builder = Host.CreateApplicationBuilder(args);
 

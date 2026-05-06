@@ -4,7 +4,8 @@ using Wolverine;
 using Microsoft.AspNetCore.Http.HttpResults;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.AccessibilityEngine.Domain.DTOs;
-using Org.BouncyCastle.Cms;
+using accessify_ai.AccessibilityEngine.Domain.Commands.ScannerCommands;
+using System.Security.Claims;
 
 namespace accessify_ai.Server.Presentation.Scanners
 {
@@ -23,7 +24,7 @@ namespace accessify_ai.Server.Presentation.Scanners
                 CancellationToken ct
             ) =>
             {
-                var cmd = new StartScanCommand(req.userWebsiteId);
+                var cmd = new StartScanCommand(req.UserId, req.BaseUrl);
                 var result = await bus.InvokeAsync<PolishedScanResult?>(cmd, ct);
 
                 if (result is not null)
@@ -41,23 +42,16 @@ namespace accessify_ai.Server.Presentation.Scanners
                     CancellationToken ct
                 ) =>
                 {
-                    foreach (var scanResult in req.ScanResults)
-                    {
-                        var cmd = new ReceiveScanResultCommand
-                        (
-                            scanResult.ScanId,
-                            scanResult.PolishedScanResultId,
-                            scanResult.AxeResult
-                        );
-                        await bus.PublishAsync(cmd);
-                    }
+                    await bus.PublishAsync(new ProcessScanCommand(
+                        req.ScanResults
+                    ));
 
                     return TypedResults.Created();
                 }
             );
 
             group.MapGet(
-                "/{scanId}",
+                "/{scanId:guid}",
                 async Task<Results<Ok<ScanResponseDto>, NotFound>>
                 (
                     Guid scanId,
@@ -72,6 +66,34 @@ namespace accessify_ai.Server.Presentation.Scanners
                         : TypedResults.Ok(result);
                 }
             );
+            group.MapGet(
+                "/me",
+                async Task<Results<Ok<List<ScanUserResponseDto>>, NotFound>>
+                (
+                    [AsParameters] GetScanRequest req,
+                    ClaimsPrincipal user,
+                    IMessageBus bus,
+                    CancellationToken ct
+                ) =>
+                {
+                    var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
+                        ?? throw new InvalidOperationException("User ID claim not found");
+
+                    var result = await bus.InvokeAsync<List<ScanUserResponseDto>>(
+                        new GetMyScanCommand(
+                            userId,
+                            req.ScanIds,
+                            req.WebsiteBaseUrls,
+                            req.From,
+                            req.To,
+                            req.Limit
+                        ), ct);
+
+                    return result is null || result.Count == 0
+                        ? TypedResults.NotFound()
+                        : TypedResults.Ok(result);
+                }
+            ).RequireAuthorization();
         }
     }
 }

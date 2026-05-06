@@ -5,25 +5,25 @@
 namespace accessifyai.Server.Migrations
 {
     /// <inheritdoc />
-    public partial class UpdatePolishedScanResult : Migration
+    public partial class VerifyCrawlCompletion : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<int>(
-                name: "ExpectedAmount",
-                table: "PolishedScanResults",
-                type: "integer",
+            migrationBuilder.AddColumn<bool>(
+                name: "CompletionCheckScheduled",
+                table: "CrawlSagas",
+                type: "boolean",
                 nullable: false,
-                defaultValue: 0);
+                defaultValue: false);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "ExpectedAmount",
-                table: "PolishedScanResults");
+                name: "CompletionCheckScheduled",
+                table: "CrawlSagas");
         }
     }
 }

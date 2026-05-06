@@ -1,14 +1,13 @@
-using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 
 public class TwoLinkEmailTemplate
 (
     string title,
-    string paragraph, 
-    string linkText, 
-    Uri url, 
-    string paragraph2, 
-    string linkText2, 
+    string paragraph,
+    string linkText,
+    Uri url,
+    string paragraph2,
+    string linkText2,
     Uri url2
 )
     : IEmailTemplate

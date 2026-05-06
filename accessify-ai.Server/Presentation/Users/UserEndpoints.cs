@@ -9,7 +9,6 @@ using accessify_ai.Server.Presentation.Validators.Extensions;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using Wolverine;
 

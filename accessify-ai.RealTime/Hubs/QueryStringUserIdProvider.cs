@@ -1,13 +1,14 @@
 using Microsoft.AspNetCore.SignalR;
 
-namespace accessify_ai.RealTime.Hubs;
-
-public sealed class QueryStringUserIdProvider : IUserIdProvider
+namespace accessify_ai.RealTime.Hubs
 {
-    public string? GetUserId(HubConnectionContext connection)
+    public sealed class QueryStringUserIdProvider : IUserIdProvider
     {
-        var httpContext = connection.GetHttpContext();
-        var userId = httpContext?.Request.Query["userId"].ToString();
-        return string.IsNullOrWhiteSpace(userId) ? null : userId;
+        public string? GetUserId(HubConnectionContext connection)
+        {
+            var httpContext = connection.GetHttpContext();
+            var userId = httpContext?.Request.Query["userId"].ToString();
+            return string.IsNullOrWhiteSpace(userId) ? null : userId;
+        }
     }
 }

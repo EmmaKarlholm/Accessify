@@ -1,34 +1,35 @@
 using Microsoft.EntityFrameworkCore;
 using accessify_ai.Infrastructure.Data;
 
-namespace accessify_ai.ServerMigrationService;
-
-public class Worker(
-    IServiceProvider serviceProvider,
-    IHostApplicationLifetime hostLifetime,
-    ILogger<Worker> logger) : BackgroundService
+namespace accessify_ai.ServerMigrationService
 {
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    public class Worker(
+        IServiceProvider serviceProvider,
+        IHostApplicationLifetime hostLifetime,
+        ILogger<Worker> logger) : BackgroundService
     {
-        logger.LogInformation("Starting database migration...");
-
-        try
+        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
-            using var scope = serviceProvider.CreateScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<ServerDbContext>();
+            logger.LogInformation("Starting database migration...");
 
-            await dbContext.Database.MigrateAsync(stoppingToken);
+            try
+            {
+                using var scope = serviceProvider.CreateScope();
+                var dbContext = scope.ServiceProvider.GetRequiredService<ServerDbContext>();
 
-            logger.LogInformation("Migration successful.");
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "An error occurred while migrating the database.");
-            Environment.ExitCode = 1; // Signal failure to Aspire
-        }
-        finally
-        {
-            hostLifetime.StopApplication();
+                await dbContext.Database.MigrateAsync(stoppingToken);
+
+                logger.LogInformation("Migration successful.");
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "An error occurred while migrating the database.");
+                Environment.ExitCode = 1; // Signal failure to Aspire
+            }
+            finally
+            {
+                hostLifetime.StopApplication();
+            }
         }
     }
 }

@@ -1,7 +1,6 @@
 using accessify_ai.Infrastructure.Data;
 using accessify_ai.Infrastructure.Data.Interfaces;
 using accessify_ai.Infrastructure.Data.Repositories;
-using accessify_ai.Server.Domain.Commands.UserCommands;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 using accessify_ai.Server.Infrastructure.Data.Repositories;
@@ -21,12 +20,10 @@ using Wolverine.Postgresql;
 using Wolverine.RabbitMQ;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
-using accessify_ai.Crawler.Domain.Commands;
-using accessify_ai.Server.Domain.Commands.ScannerCommands;
-using accessify_ai.Server.Domain.Commands.WebsiteCommands;
 using accessify_ai.Server.Presentation.Scanners;
 using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
+using Humanizer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -121,22 +118,11 @@ builder.Host.UseWolverine(opts =>
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
 
     opts.UseRabbitMqUsingNamedConnection("messageBroker")
-        .AutoProvision();
-
+        .AutoProvision()
+        .UseConventionalRouting();
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
-    opts.Policies.OnException<Wolverine.SagaConcurrencyException>()
-    .RetryTimes(10);
-
-
-    opts.PublishMessage<CreateUserCommand>()
-        .Locally();
-
-    opts.ListenToRabbitQueue("accessify_server_queue");
-
-    opts.PublishMessage<ScanWebsiteCommand>()
-        .ToRabbitQueue("accessify_engine_queue");
 
     opts.PublishMessage<StartCrawlCommand>()
         .ToRabbitQueue("accessify_seed_queue");
@@ -144,6 +130,21 @@ builder.Host.UseWolverine(opts =>
     opts.ListenToRabbitQueue("accessify_server_queue")
     .DefaultIncomingMessage<AddSubPageCommand>()
     .MaximumParallelMessages(5);
+
+    opts.MessagePartitioning
+        .UseInferredMessageGrouping()
+        .PublishToPartitionedLocalMessaging("saga_updates", 4, topology =>
+        {
+            topology.MessagesImplementing<LinksDiscoveredCommand>();
+            topology.MessagesImplementing<ScanProgressCommand>();
+        });
+
+    opts.Policies.OnException<Wolverine.SagaConcurrencyException>()
+        .RetryWithCooldown(
+            50.Milliseconds(), 100.Milliseconds(), 250.Milliseconds(),
+            500.Milliseconds(), 1.Seconds(), 2.Seconds(),
+            5.Seconds(), 5.Seconds(), 5.Seconds(), 5.Seconds()
+        );
 
 });
 
