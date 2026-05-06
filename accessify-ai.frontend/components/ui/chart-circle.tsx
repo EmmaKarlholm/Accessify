@@ -28,7 +28,7 @@ const setColour = (value: number) => {
 
 const sizeConfig = {
   small: {
-    thickness: 80,
+    canvasSize: 80,
     containerSize: "h-20 w-20",
     textSize: "text-sm",
     backgroundInnerRadius: "65%",
@@ -37,7 +37,7 @@ const sizeConfig = {
     foregroundOuterRadius: "100%",
   },
   large: {
-    thickness: 144,
+    canvasSize: 144,
     containerSize: "h-36 w-36",
     textSize: "text-2xl",
     backgroundInnerRadius: "80%",
@@ -56,7 +56,7 @@ export function ChartCircle({
   const data = [{ value: percent }]
   const color = setColour(percent)
   const {
-    thickness,
+    canvasSize,
     containerSize,
     textSize,
     backgroundInnerRadius,
@@ -82,8 +82,8 @@ export function ChartCircle({
           className={`absolute inset-0 ${containerSize}`}
         >
           <RadialBarChart
-            width={thickness}
-            height={thickness}
+            width={canvasSize}
+            height={canvasSize}
             data={[{ value: 100 }]}
             startAngle={90}
             endAngle={-270}
@@ -107,8 +107,8 @@ export function ChartCircle({
           className={`absolute inset-0 ${containerSize}`}
         >
           <RadialBarChart
-            width={thickness}
-            height={thickness}
+            width={canvasSize}
+            height={canvasSize}
             data={data}
             startAngle={90}
             endAngle={90 - (percent / 100) * 360}
@@ -126,6 +126,7 @@ export function ChartCircle({
           </RadialBarChart>
         </ChartContainer>
 
+        {/* -= Foreground ring =- */}
         <span
           className={`absolute inset-0 flex items-center justify-center font-bold ${textSize}`}
         >
