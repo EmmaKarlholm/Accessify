@@ -7,6 +7,7 @@ import { toast } from "sonner"
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card"
 import { Button } from "../ui/button"
 import { Input } from "../ui/input"
+import Link from "next/link"
 import { CalendarWithClockIcon } from "@/components/ui/calendar-with-clock-icon"
 import { deleteWebsite } from "@/app/actions/delete-userwebsite"
 import { updateWebsiteTitle } from "@/app/actions/update-userwebsite-title"
@@ -259,7 +260,11 @@ export default function WebsiteCard({
 
         {/* -= Render of the card's Footer =- */}
         <CardFooter className="mt-auto justify-end rounded-b-[inherit] bg-transparent">
-          <Button className="w-40 rounded-2xl">View Dashboard</Button>
+          <Button className="w-40 rounded-2xl">
+            <Link href={`/accessibility-dashboard/${guid}`}>
+              View Dashboard
+            </Link>
+          </Button>
         </CardFooter>
       </Card>
     </>
