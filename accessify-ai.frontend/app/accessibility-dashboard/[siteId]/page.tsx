@@ -24,7 +24,7 @@ export default async function AccessibilityDashboardPage({
       cache: "no-store",
     }
   )
-  // const scanData = await response.json() // TODO: Live preview breaks as long as the endpoint is not fixed if this is uncommented.
+  const scanData = await response.json()
 
   return (
     <div className="space-y-6 md:space-y-4">
