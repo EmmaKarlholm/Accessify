@@ -13,6 +13,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                 UserId: cmd.UserId,
                 ScanIds: cmd.ScanIds,
                 WebsiteBaseUrls: cmd.WebsiteBaseUrls,
+                UserWebsiteIds: cmd.UserWebsiteIds,
                 From: cmd.From,
                 To: cmd.To,
                 Limit: cmd.Limit > 0 ? cmd.Limit : 50

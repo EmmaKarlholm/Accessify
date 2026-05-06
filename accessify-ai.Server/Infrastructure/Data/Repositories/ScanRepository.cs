@@ -100,6 +100,11 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
                 query = query.Where(s => filter.WebsiteBaseUrls.Contains(s.UserWebsite.Website.BaseUrl));
             }
 
+            if (filter.UserWebsiteIds is { Length: > 0 })
+            {
+                query = query.Where(s => filter.UserWebsiteIds.Contains(s.UserWebsiteId));
+            }
+
             if (filter.From.HasValue)
             {
                 query = query.Where(s => s.ScanDateTime >= filter.From.Value);
