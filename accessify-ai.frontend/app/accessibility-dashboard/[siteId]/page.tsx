@@ -9,6 +9,7 @@ import {
   Accessibility,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { cookies } from "next/headers"
 
 export default async function AccessibilityDashboardPage({
   params,
@@ -17,16 +18,22 @@ export default async function AccessibilityDashboardPage({
 }) {
   const { siteId } = await params
 
+  const cookieName = "accessify_auth"
+  const cookieStore = await cookies()
+  const userCookies = cookieStore.get(cookieName)?.value
+
   const proxyUrl = process.env.PROXY_HTTPS
   const response = await fetch(
     `${proxyUrl}/api/scans/me?UserWebsiteIds=${siteId}&Limit=1`,
     {
       cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `${cookieName}=${userCookies}`,
+      },
     }
   )
-  console.log(`${proxyUrl}/api/scans/me?UserWebsiteIds=${siteId}&Limit=1`)
-
-  const scanData = await response.json()
+  console.log(response)
 
   return (
     <div className="space-y-6 md:space-y-4">
@@ -235,7 +242,3 @@ export default async function AccessibilityDashboardPage({
     </div>
   )
 }
-
-
-// from scalar: https://server-accessify_ai.dev.localhost:7500/api/scans/me?UserWebsiteIds=019dfc63-d978-78b9-ac98-8c12310b0a98&Limit=1
-// from fe: https://localhost:7012/api/scans/me?UserWebsiteIds=019dfc63-d978-78b9-ac98-8c12310b0a98&Limit=1
