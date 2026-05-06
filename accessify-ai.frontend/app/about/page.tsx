@@ -16,14 +16,16 @@ export default function Page() {
                 <button className="absolute left-4 top-4 rounded-xl px-4 py-2 font-bold text-black hover:bg-accent">
                   <Link href="/"> Home </Link>
                 </button>
-                <p className="text-[#111] text-3xl font-extrabold tracking-tight">
-                  Accessify: Our mission?
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-                  Paste your website link below. Accessify scans your website and
-                  generates the HTML/CSS fixes you need to stay legal and
-                  accessible.
-                </p>
+                <div className="absolute left-6 top-16 max-w-md">
+                  <p className="text-[#111] text-3xl font-extrabold tracking-tight">
+                    Accessify: Our mission?
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+                    Paste your website link below. Accessify scans your website and
+                    generates the HTML/CSS fixes you need to stay legal and
+                    accessible.
+                  </p>
+                </div>
               </div>
               <div className="flex w-full max-w-md justify-end">
                 <Image
