@@ -11,7 +11,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { Sidebar } from "@/components/ui/sidebar"
-import { mySidebarItems } from "@/app/accessibility-dashboard/[...slug]/constants"
+import { mySidebarItems } from "@/app/accessibility-dashboard/[siteId]/constants"
 
 export default async function MainHeader() {
   const token = (await cookies()).get("accessify_auth")?.value
