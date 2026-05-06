@@ -31,7 +31,7 @@ export default async function SignedOutHeroHeader() {
           </Button>
           <Button
             asChild
-            className="h-11 rounded-full bg-accent-shade-500 px-6 text-lg text-white"
+            className="hidden h-11 rounded-full bg-accent-shade-500 px-6 text-lg text-white sm:block"
           >
             <Link href="/login?mode=register">Create Account</Link>
           </Button>
@@ -45,7 +45,7 @@ export default async function SignedOutHeroHeader() {
             alt="Signed-out dashboard preview"
             width={320}
             height={240}
-            className="h-18 w-auto max-w-[150px] rounded-2xl object-contain sm:h-22 sm:max-w-[170px]"
+            className="hidden h-18 w-auto max-w-[150px] rounded-2xl object-contain sm:block sm:h-22 sm:max-w-[170px]"
             priority
           />
           <div className="max-w-xl">
