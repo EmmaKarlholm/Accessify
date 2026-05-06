@@ -219,7 +219,7 @@ export default function WebsiteCard({
 
         {/* -= Render of the card's BottomHal f=- */}
         {/* TODO: Last Scanned should grab DateTime to be displayed. */}
-        {/* TODO: Grab data of the Score and render a graph*/}
+        {/* TODO: Grab data of the Score. */}
         <div className="flex items-center justify-between px-4 pt-3 text-sm">
           <div className="flex items-center gap-2 text-muted-foreground">
             <span>
@@ -247,7 +247,6 @@ export default function WebsiteCard({
 
           {/* -= Score display =-*/}
           {/* TODO: Link the arbitrary number to real data */}
-          {/* TODO: Set up Recharts to render using the displayed number */}
               <ChartCircle percent={84.5} size="small" displayLabel={true} />
         </div>
 
