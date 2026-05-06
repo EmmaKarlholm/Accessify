@@ -248,7 +248,7 @@ export default function WebsiteCard({
           {/* -= Score display =-*/}
           {/* TODO: Link the arbitrary number to real data */}
           {/* TODO: Set up Recharts to render using the displayed number */}
-              <ChartCircle percent={84.5} size="small" />
+              <ChartCircle percent={84.5} size="small" displayLabel={true} />
         </div>
 
         {/* -= Render of the card's Footer =- */}

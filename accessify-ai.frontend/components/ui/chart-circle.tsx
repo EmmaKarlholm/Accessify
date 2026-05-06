@@ -6,6 +6,7 @@ import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
 type ChartCircleProps = {
   percent: number
   size: "small" | "large"
+  displayLabel?: boolean
   className?: string
 }
 
@@ -30,18 +31,39 @@ const sizeConfig = {
     thickness: 80,
     containerSize: "h-20 w-20",
     textSize: "text-sm",
+    backgroundInnerRadius: "65%",
+    backgroundOuterRadius: "90%",
+    foregroundInnerRadius: "70%",
+    foregroundOuterRadius: "100%",
   },
   large: {
-    thickness: 160,
-    containerSize: "h-40 w-40",
+    thickness: 144,
+    containerSize: "h-36 w-36",
     textSize: "text-2xl",
+    backgroundInnerRadius: "80%",
+    backgroundOuterRadius: "100%",
+    foregroundInnerRadius: "70%",
+    foregroundOuterRadius: "100%",
   },
 }
 
-export function ChartCircle({ percent, size, className }: ChartCircleProps) {
+export function ChartCircle({
+  percent,
+  size,
+  displayLabel = false,
+  className,
+}: ChartCircleProps) {
   const data = [{ value: percent }]
   const color = setColour(percent)
-  const { thickness, containerSize, textSize } = sizeConfig[size]
+  const {
+    thickness,
+    containerSize,
+    textSize,
+    backgroundInnerRadius,
+    backgroundOuterRadius,
+    foregroundInnerRadius,
+    foregroundOuterRadius,
+  } = sizeConfig[size]
 
   const foregroundColour = {
     percent: { color },
@@ -65,8 +87,8 @@ export function ChartCircle({ percent, size, className }: ChartCircleProps) {
             data={[{ value: 100 }]}
             startAngle={90}
             endAngle={-270}
-            innerRadius="65%"
-            outerRadius="90%"
+            innerRadius={backgroundInnerRadius}
+            outerRadius={backgroundOuterRadius}
             margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
           >
             <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
@@ -90,8 +112,8 @@ export function ChartCircle({ percent, size, className }: ChartCircleProps) {
             data={data}
             startAngle={90}
             endAngle={90 - (percent / 100) * 360}
-            innerRadius="70%"
-            outerRadius="100%"
+            innerRadius={foregroundInnerRadius}
+            outerRadius={foregroundOuterRadius}
             margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
           >
             <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
@@ -104,12 +126,16 @@ export function ChartCircle({ percent, size, className }: ChartCircleProps) {
           </RadialBarChart>
         </ChartContainer>
 
-        <span className={`absolute inset-0 flex items-center justify-center font-bold ${textSize}`}>
-          {percent}
+        <span
+          className={`absolute inset-0 flex items-center justify-center font-bold ${textSize}`}
+        >
+            {percent}{size === "large" ? "%" : ""}
         </span>
       </div>
 
-      <span className="text-xs text-muted-foreground">Score</span>
+      {displayLabel ? (
+        <span className="text-xs text-muted-foreground">Score</span>
+      ) : null}
     </div>
   )
 }
