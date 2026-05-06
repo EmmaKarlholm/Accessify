@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { cookies } from "next/headers"
-import { User, Menu } from "lucide-react"
+import { User, Menu, MonitorCheck, UserRound, LogOut } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -11,7 +11,17 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { Sidebar } from "@/components/ui/sidebar"
-import { mySidebarItems } from "@/app/accessibility-dashboard/constants"
+
+const sidebarItems = [
+  {
+    name: "My Websites",
+    href: "/dashboard",
+    icon: MonitorCheck,
+    active: true,
+  },
+  { name: "Profile", href: "/profile", icon: UserRound },
+  { name: "Sign out", href: "/", icon: LogOut }, //TODO: MAKE THIS ACTUALLY SIGN OUT USER
+]
 
 export default async function MainHeader() {
   const token = (await cookies()).get("accessify_auth")?.value
@@ -62,7 +72,7 @@ export default async function MainHeader() {
             className="w-[85%] border-none bg-[#F3F6F3] px-6 pt-12"
           >
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-            <Sidebar items={mySidebarItems} userName="Guest" />
+            <Sidebar items={sidebarItems} userName="Guest" />
           </SheetContent>
         </Sheet>
       </div>
