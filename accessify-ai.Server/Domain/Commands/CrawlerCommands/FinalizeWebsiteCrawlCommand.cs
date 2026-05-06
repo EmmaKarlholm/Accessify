@@ -1,6 +1,6 @@
 namespace accessify_ai.Server.Domain.Commands.CrawlerCommands
 {
-    public record FinalizeWebsiteCrawlCommand(
+    public record FinalizeScanJobCommand(
         Guid WebsiteId
     );
 }

@@ -1,6 +1,7 @@
 
 using accessify_ai.Server.Domain.DTOs;
 using accessify_ai.Server.Domain.Entities;
+using accessify_ai.Server.Domain.Utilities;
 
 namespace accessify_ai.Server.Infrastructure.Data.Interfaces
 {
@@ -11,6 +12,10 @@ namespace accessify_ai.Server.Infrastructure.Data.Interfaces
         public void InsertAxeResultsIntoScanResult(PolishedScanResult polishedScanResult, AxeResultDto axeResult);
         public Task CreateScan(Scan scan);
         public Task<Scan?> GetScanById(Guid scanId);
-        public Task<PolishedScanResult?> GetScanResultById(string scanId);
+        public Task<PolishedScanResult?> GetScanResultById(Guid psrId);
+        public Task<PolishedScanResult?> GetLastScanResultForWebsiteAsync(Guid websiteId, CancellationToken ct);
+        public Task<bool> UserHasAccessToScanResult(Guid scanId, Guid userId);
+        public Task<Scan?> GetScanByUserIdPolishedScanResult(string userId, Guid polishedScanResultId);
+        public Task<IEnumerable<Scan>> GetScansAsync(ScanFilter filter, CancellationToken ct);
     }
 }

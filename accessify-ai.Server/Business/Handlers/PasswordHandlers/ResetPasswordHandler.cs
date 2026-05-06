@@ -1,5 +1,4 @@
 ﻿using accessify_ai.Server.Domain.Commands.UserCommands;
-using accessify_ai.Server.Domain.DTOs.UserDtos;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Domain.Utilities;
 using Microsoft.AspNetCore.Identity;

@@ -1,7 +1,7 @@
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Entities;
-using accessify_ai.Server.Domain.Events;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using accessify_ai.Server.Domain.Events;
 using Wolverine;
 using Wolverine.Attributes;
 
@@ -22,7 +22,7 @@ namespace accessify_ai.Server.Business.Handlers
             // Add subpages to database
             var newPages = new List<SubPage>();
 
-            if (cmd.CrawlTargetUrl.Any())
+            if (cmd.CrawlTargetUrl.Count != 0)
             {
                 newPages = [.. cmd.CrawlTargetUrl.Select(url => new SubPage
                 {
@@ -37,8 +37,17 @@ namespace accessify_ai.Server.Business.Handlers
             messages.Add(new LinksDiscoveredCommand(
                 cmd.JobId,
                 cmd.WebsiteId,
+                cmd.UserId,
                 1,
                 cmd.CrawlTargetUrl.Count
+            ));
+
+            messages.Add(new ScanProgressCommand(
+                cmd.JobId,
+                cmd.WebsiteId,
+                cmd.UserId,
+                0,
+                newPages.Count
             ));
 
             logger.LogInformation("Added {NewPagesCount} new pages for website ID {WebsiteId} from URL {BaseUrl}", newPages.Count, cmd.WebsiteId, cmd.CrawlTargetUrl);
@@ -46,9 +55,13 @@ namespace accessify_ai.Server.Business.Handlers
             foreach (var page in newPages)
             {
                 logger.LogInformation("Discovered new page with ID {PageId} for website ID {WebsiteId}: {BaseUrl}", page.Id, cmd.WebsiteId, page.BaseUrl);
+                // Publish event for each discovered page to update UI and trigger scanning of the new page
                 messages.Add(new PageDiscoveredEvent(
-                    page.Id,
-                    new Uri(page.BaseUrl)
+                    cmd.JobId,
+                    cmd.ScanId,
+                    cmd.PolishedScanResultId,
+                    cmd.UserId,
+                    page.BaseUrl
                 ));
             }
 

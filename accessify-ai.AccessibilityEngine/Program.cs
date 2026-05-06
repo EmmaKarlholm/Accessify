@@ -1,7 +1,6 @@
 using AccessibilityEngine.Infrastructure.Data;
 using accessify_ai.AccessibilityEngine;
-using accessify_ai.AccessibilityEngine.Domain.Commands;
-using accessify_ai.AccessibilityEngine.Domain.DTOs;
+using accessify_ai.AccessibilityEngine.Domain.Events;
 using accessify_ai.AccessibilityEngine.Infrastructure.Interfaces;
 using accessify_ai.AccessibilityEngine.Infrastructure.Repositories;
 using Humanizer;
@@ -42,13 +41,17 @@ builder.UseWolverine(opts =>
     opts.Policies.UseDurableInboxOnAllListeners();
 
     opts.UseRabbitMqUsingNamedConnection("messageBroker")
-        .AutoProvision();
+        .AutoProvision()
+        .UseConventionalRouting(c =>
+        {
+            c.QueueNameForListener(type => $"accessify_engine_{type.Name}");
+            c.ConfigureListeners((listener, context) =>
+            {
+                listener.MaximumParallelMessages(5);
+            });
+        });
 
-    opts.ListenToRabbitQueue("accessify_engine_queue")
-        .DefaultIncomingMessage<ScanWebsiteCommand>()
-        .MaximumParallelMessages(5);
-
-    opts.BatchMessagesOf<ScanWebsiteCommand>(batching =>
+    opts.BatchMessagesOf<PageDiscoveredEvent>(batching =>
     {
         batching.BatchSize = 5;
         batching.TriggerTime = 500.Milliseconds();

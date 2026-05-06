@@ -3,31 +3,31 @@ using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Domain.Utilities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
-using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using Wolverine.Attributes;
+using Wolverine;
+using accessify_ai.Server.Domain.Commands.ScannerCommands;
 
 namespace accessify_ai.Server.Business.Handlers
 {
     public class CreateWebsiteHandler
     {
         [Transactional]
-        public async Task<(CreateWebsiteResult?, StartCrawlSagaCommand?)> HandleAsync
+        public async Task<CreateWebsiteResult?> HandleAsync
         (
             CreateWebsiteCommand cmd,
             IWebsiteRepository websiteRepository,
             ILogger<CreateWebsiteHandler> logger,
+            IMessageBus bus,
             CancellationToken ct
         )
         {
             // Define max crawl depth and rules for when a new crawl/scan should be made
             // TODO: These should be moved to a config file or something
-            const int maxCrawlDepth = 5;
-            const int crawlRuleMinutes = 1;
 
             // Command is validated before this handler, so a false result here is defensive.
             if (!WebsiteUrl.TryNormalize(cmd.BaseURL, out var normalizedBaseUrl))
             {
-                return (null, null);
+                return null;
             }
 
             var errorList = new List<string>();
@@ -52,14 +52,13 @@ namespace accessify_ai.Server.Business.Handlers
 
             if (errorList.Count > 0)
             {
-                return (new CreateWebsiteResult(null, errorList), null);
+                return new CreateWebsiteResult(null, errorList);
             }
 
             // TODO: Optional Improvement, additional check for if website exists via ping?
 
-            // Check if there needs to be a new scan or if website already exist
 
-            bool isNewWebsite = false;
+            // Add new website or get existing
 
             var website = await websiteRepository.GetWebsiteAsync(cmd.BaseURL, ct);
 
@@ -71,45 +70,10 @@ namespace accessify_ai.Server.Business.Handlers
                     CurrentCrawlDepth = 0,
                     BaseUrl = cmd.BaseURL,
                 };
-                isNewWebsite = true;
-            }
-
-            // Check if we should make a new crawl
-
-            StartCrawlSagaCommand? crawlSagaCommand = null;
-
-            bool isCooldownActive = website.LastCrawlStart.HasValue &&
-            (DateTime.UtcNow - website.LastCrawlStart.Value).TotalMinutes < crawlRuleMinutes;
-
-            // If crawl is not running and cooldown is not active, or if the crawl depth is below the max, we start a new crawl
-            if ((!website.isCrawlRunning && !isCooldownActive) || website.CurrentCrawlDepth < maxCrawlDepth)
-            {
-                website.isCrawlRunning = true;
-                website.LastCrawlStart = DateTime.UtcNow;
-                website.CurrentCrawlDepth = maxCrawlDepth;
-
-                logger.LogInformation("Starting new crawl for website ID {WebsiteId} at URL {BaseUrl}", website.Id, website.BaseUrl);
-
-                crawlSagaCommand = new StartCrawlSagaCommand
-                (
-                    Guid.NewGuid(),
-                    website.Id,
-                    new Uri(website.BaseUrl),
-                    maxCrawlDepth
-                );
-            }
-
-            // Either add a new website or update exisitng one
-            if (isNewWebsite)
-            {
                 await websiteRepository.AddWebsiteAsync(website, ct);
             }
-            else if (crawlSagaCommand is not null)
-            {
-                await websiteRepository.UpdateWebsiteAsync(website, ct);
-            }
 
-            // Either way we add the new website for the user and return the info
+            // Either way, add the new website for the user and return the info
             var userWebsite = new UserWebsite
             {
                 Title = cmd.Title,
@@ -117,8 +81,16 @@ namespace accessify_ai.Server.Business.Handlers
                 UserId = cmd.UserId
             };
 
-            await websiteRepository.AddUserWebsite(userWebsite);
+            await websiteRepository.AddUserWebsite(userWebsite, ct);
             logger.LogInformation("Created new website for user ID {UserId}: {BaseUrl}", cmd.UserId, userWebsite.Website.BaseUrl);
+
+            // Start new crawl/scan or return existing scan result
+
+            await bus.SendAsync(new StartScanCommand
+            (
+                cmd.UserId,
+                website.BaseUrl
+            ));
 
             var result = new CreateWebsiteResult(
                 new CreateWebsiteResponse(
@@ -128,7 +100,7 @@ namespace accessify_ai.Server.Business.Handlers
                 ),
                 errorList
             );
-            return (result, crawlSagaCommand);
+            return result;
 
         }
     }

@@ -1,8 +1,6 @@
 using accessify_ai.Crawler;
 using accessify_ai.Crawler.Domain.Commands;
-using accessify_ai.Infrastructure.Data;
 using Crawler.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Wolverine;
 using Wolverine.Attributes;
@@ -33,6 +31,9 @@ public class CrawlPageHandler
                 cmd.JobId,
                 cmd.CrawlTargetId,
                 cmd.WebsiteId,
+                cmd.UserId,
+                cmd.ScanId,
+                cmd.PolishedScanResultId,
                 new List<Uri>(),
                 cmd.DepthRemaining - 1
             ));
@@ -55,6 +56,9 @@ public class CrawlPageHandler
                 cmd.JobId,
                 cmd.CrawlTargetId,
                 cmd.WebsiteId,
+                cmd.UserId,
+                cmd.ScanId,
+                cmd.PolishedScanResultId,
                 new List<Uri>(),
                 cmd.DepthRemaining - 1
             ));
@@ -102,6 +106,9 @@ public class CrawlPageHandler
                 cmd.JobId,
                 cmd.CrawlTargetId,
                 cmd.WebsiteId,
+                cmd.UserId,
+                cmd.ScanId,
+                cmd.PolishedScanResultId,
                 new List<Uri>(),
                 cmd.DepthRemaining - 1
             ));
@@ -113,6 +120,9 @@ public class CrawlPageHandler
             cmd.JobId,
             cmd.CrawlTargetId,
             cmd.WebsiteId,
+            cmd.UserId,
+            cmd.ScanId,
+            cmd.PolishedScanResultId,
             newLinks,
             cmd.DepthRemaining - 1
             ));
@@ -125,6 +135,9 @@ public class CrawlPageHandler
                 cmd.JobId,
                 cmd.CrawlTargetId,
                 cmd.WebsiteId,
+                cmd.UserId,
+                cmd.ScanId,
+                cmd.PolishedScanResultId,
                 link,
                 cmd.DepthRemaining - 1
             ));

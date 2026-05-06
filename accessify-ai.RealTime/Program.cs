@@ -17,13 +17,20 @@ builder.Services
         options.PayloadSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
 
-builder.Host.UseWolverine(opts =>
+builder.UseWolverine(opts =>
 {
-    opts.UseRabbitMqUsingNamedConnection("messageBroker")
-        .AutoProvision();
+    opts.Policies.UseDurableInboxOnAllListeners();
 
-    opts.ListenToRabbitQueue("accessify_realtime_queue")
-        .DefaultIncomingMessage<RealtimeMessage>();
+    opts.UseRabbitMqUsingNamedConnection("messageBroker")
+        .AutoProvision()
+        .UseConventionalRouting(c =>
+        {
+            c.QueueNameForListener(type => $"accessify_realtime_{type.Name}");
+            c.ConfigureListeners((listener, context) =>
+            {
+                listener.MaximumParallelMessages(5);
+            });
+        });
 });
 
 var app = builder.Build();

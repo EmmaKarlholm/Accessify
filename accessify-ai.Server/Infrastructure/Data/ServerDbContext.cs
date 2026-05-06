@@ -13,6 +13,7 @@ namespace accessify_ai.Infrastructure.Data
         public DbSet<UserWebsite> UserWebsites => Set<UserWebsite>();
         public DbSet<SubPage> SubPages => Set<SubPage>();
         public DbSet<CrawlSaga> CrawlSagas => Set<CrawlSaga>();
+        public DbSet<ScannerSaga> ScannerSagas => Set<ScannerSaga>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -110,8 +111,17 @@ namespace accessify_ai.Infrastructure.Data
                     .HasIndex(e => e.SequenceId);
             });
 
-            modelBuilder.Entity<CrawlSaga>()
-            .HasKey(s => s.Id);
+            modelBuilder.Entity<CrawlSaga>(builder =>
+            {
+                builder.HasKey(s => s.Id);
+                builder.Property(s => s.Version).IsConcurrencyToken();
+            });
+
+            modelBuilder.Entity<ScannerSaga>(builder =>
+            {
+                builder.HasKey(s => s.Id);
+                builder.Property(s => s.Version).IsConcurrencyToken();
+            });
         }
     }
 }

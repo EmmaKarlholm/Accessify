@@ -9,7 +9,17 @@ namespace accessify_ai.Server.Business.Handlers
         public static async Task<List<GetWebsitesResponse>> HandleAsync(GetWebsitesCommand cmd, IWebsiteRepository websiteRepository, CancellationToken ct)
         {
             var result = await websiteRepository.GetUserWebsites(cmd.UserId);
-            return result.Select(w => new GetWebsitesResponse(w.Title, w.Website.BaseUrl, w.Id)).ToList();
+            return [.. result.Select(w =>
+            new GetWebsitesResponse(
+                w.Title,
+                w.Website.BaseUrl,
+                [.. w.Website.SubPages
+                .Select(sp => new SubPageResponse(
+                    sp.Id,
+                    sp.SequenceId,
+                    sp.BaseUrl
+                ))]
+            ))];
         }
     }
 }

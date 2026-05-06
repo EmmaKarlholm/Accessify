@@ -1,20 +1,17 @@
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
-using accessify_ai.Server.Domain.Entities;
-using accessify_ai.Server.Domain.Events;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
-using Wolverine;
 using Wolverine.Attributes;
 
 namespace accessify_ai.Server.Business.Handlers
 {
-    public class FinalizeWebsiteCrawlHandler
+    public class FinalizeScanJobHandler
     {
         [Transactional]
         public async Task HandleAsync
         (
-            FinalizeWebsiteCrawlCommand cmd,
+            FinalizeScanJobCommand cmd,
             IWebsiteRepository websiteRepository,
-            ILogger<FinalizeWebsiteCrawlHandler> logger,
+            ILogger<FinalizeScanJobHandler> logger,
             CancellationToken ct
         )
         {
@@ -22,13 +19,13 @@ namespace accessify_ai.Server.Business.Handlers
 
             if (website != null)
             {
-                website.isCrawlRunning = false;
+                website.IsScanInProgress = false;
                 await websiteRepository.UpdateWebsiteAsync(website, ct);
-                logger.LogInformation("Finalized crawl for website ID {WebsiteId}", cmd.WebsiteId);
+                logger.LogInformation("Finalized scan job for website ID {WebsiteId}", cmd.WebsiteId);
             }
             else
             {
-                logger.LogWarning("Website not found for finalizing crawl: {WebsiteId}", cmd.WebsiteId);
+                logger.LogWarning("Website not found for finalizing scan job: {WebsiteId}", cmd.WebsiteId);
             }
         }
     }

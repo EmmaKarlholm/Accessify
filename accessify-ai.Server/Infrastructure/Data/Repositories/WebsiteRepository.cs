@@ -129,5 +129,16 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
 
             return true;
         }
+
+        public Task<UserWebsite?> GetUserWebsiteByUserIdBaseUrlAsync(string userId, string baseUrl, CancellationToken ct = default)
+        {
+            return _dbContext.UserWebsites
+                .Where(uw => uw.UserId == userId && uw.Website.BaseUrl == baseUrl)
+                .Include(uw => uw.Website)
+                    .ThenInclude(w => w.PolishedScanResults)
+                .Include(uw => uw.Website)
+                    .ThenInclude(w => w.SubPages)
+                .FirstOrDefaultAsync(ct);
+        }
     }
 }

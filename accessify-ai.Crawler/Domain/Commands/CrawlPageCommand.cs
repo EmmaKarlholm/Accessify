@@ -5,6 +5,9 @@ namespace accessify_ai.Crawler.Domain.Commands
         Guid JobId,
         Guid CrawlTargetId,
         Guid WebsiteId,
+        string UserId,
+        Guid ScanId,
+        Guid PolishedScanResultId,
         Uri CrawlTargetUrl,
         int DepthRemaining
     );

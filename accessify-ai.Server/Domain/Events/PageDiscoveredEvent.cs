@@ -1,6 +1,13 @@
-namespace accessify_ai.Server.Domain.Events;
+using Wolverine.Attributes;
 
-public record PageDiscoveredEvent(
-    Guid Id,
-    Uri Uri
-);
+namespace accessify_ai.Server.Domain.Events
+{
+    [MessageIdentity("page-discovered")]
+    public record PageDiscoveredEvent(
+        Guid JobId,
+        Guid ScanId,
+        Guid PolishedScanResultId,
+        string UserId,
+        string Url
+    );
+}

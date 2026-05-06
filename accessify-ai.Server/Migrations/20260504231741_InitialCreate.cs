@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
@@ -53,6 +52,22 @@ namespace accessifyai.Server.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "CrawlSagas",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    RootUrl = table.Column<string>(type: "text", nullable: false),
+                    PendingTasks = table.Column<int>(type: "integer", nullable: false),
+                    PagesFinished = table.Column<int>(type: "integer", nullable: false),
+                    LinksDiscovered = table.Column<int>(type: "integer", nullable: false),
+                    Version = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CrawlSagas", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Websites",
                 columns: table => new
                 {
@@ -61,7 +76,9 @@ namespace accessifyai.Server.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     BaseUrl = table.Column<string>(type: "text", nullable: false),
                     CurrentCrawlDepth = table.Column<int>(type: "integer", nullable: false),
-                    PolishedScanResultId = table.Column<string>(type: "text", nullable: false)
+                    PolishedScanResultId = table.Column<string>(type: "text", nullable: false),
+                    IsScanInProgress = table.Column<bool>(type: "boolean", nullable: false),
+                    LastCrawlStart = table.Column<DateTime>(type: "timestamp with time zone", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -178,7 +195,7 @@ namespace accessifyai.Server.Migrations
                 name: "PolishedScanResults",
                 columns: table => new
                 {
-                    Id = table.Column<string>(type: "text", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     BaseUrl = table.Column<string>(type: "text", nullable: false),
                     ScanResultDateTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     WebsiteId = table.Column<Guid>(type: "uuid", nullable: false),
@@ -253,7 +270,7 @@ namespace accessifyai.Server.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ScanDateTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     UserWebsiteId = table.Column<Guid>(type: "uuid", nullable: false),
-                    PolishedScanResultId = table.Column<string>(type: "text", nullable: false)
+                    PolishedScanResultId = table.Column<Guid>(type: "uuid", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -372,6 +389,9 @@ namespace accessifyai.Server.Migrations
 
             migrationBuilder.DropTable(
                 name: "AspNetUserTokens");
+
+            migrationBuilder.DropTable(
+                name: "CrawlSagas");
 
             migrationBuilder.DropTable(
                 name: "Scans");
