@@ -33,7 +33,9 @@ export default async function SignedOutHeroHeader() {
             asChild
             className="hidden h-11 rounded-full bg-accent-shade-500 px-6 text-lg text-white sm:block"
           >
-            <Link href="/login?mode=register">Create Account</Link>
+            <Link href="/login?mode=register" className="flex items-center justify-center pt-1.5">
+              Create Account
+            </Link>
           </Button>
         </div>
       </header>
