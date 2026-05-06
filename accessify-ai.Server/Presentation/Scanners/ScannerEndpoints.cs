@@ -34,7 +34,7 @@ namespace accessify_ai.Server.Presentation.Scanners
                     return TypedResults.Ok(result);
 
                 return TypedResults.Accepted("Scanning job started");
-            });
+            }).RequireAuthorization();
 
             group.MapPost(
                 "/results",
