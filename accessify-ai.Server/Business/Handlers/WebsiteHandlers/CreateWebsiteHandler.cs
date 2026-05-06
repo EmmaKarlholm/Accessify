@@ -89,7 +89,7 @@ namespace accessify_ai.Server.Business.Handlers
             await bus.SendAsync(new StartScanCommand
             (
                 cmd.UserId,
-                website.BaseUrl
+                userWebsite.Id
             ));
 
             var result = new CreateWebsiteResult(
