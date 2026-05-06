@@ -10,14 +10,21 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-export default async function AccessibilityDashboardPage({ params }: { params: Promise<{ siteId: string }> }) {
+export default async function AccessibilityDashboardPage({
+  params,
+}: {
+  params: Promise<{ siteId: string }>
+}) {
   const { siteId } = await params
 
   const proxyUrl = process.env.PROXY_HTTPS
-  const response = await fetch(`${proxyUrl}/api/scans/${siteId}`, {
-    cache: "no-store",
-  })
-  const scanData = await response.json()
+  const response = await fetch(
+    `${proxyUrl}/api/scans/me?UserWebsiteIds=${siteId}&Limit=1`,
+    {
+      cache: "no-store",
+    }
+  )
+  const scanData = await response.json() // TODO: currently not being used
 
   return (
     <div className="space-y-6 md:space-y-4">
