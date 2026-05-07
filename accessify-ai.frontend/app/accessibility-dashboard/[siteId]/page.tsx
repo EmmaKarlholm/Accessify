@@ -158,12 +158,14 @@ export default async function AccessibilityDashboardPage({
               Save website <Bookmark className="ml-2 h-4 w-4" />
             </Button>
             */}
+            {/* This button does not make sense right now since the user already has the website saved
             <Button
               variant="outline"
               className="w-fit rounded-full border-slate-400 bg-transparent pr-3 pl-4 text-slate-800 hover:bg-slate-100"
             >
               Download Scan <Download className="ml-2 h-4 w-4" />
             </Button>
+            */}
           </div>
         </div>
       </div>
