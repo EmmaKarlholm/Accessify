@@ -48,6 +48,17 @@ export default async function AccessibilityDashboardPage({
         ) ?? 0),
       0
     ) ?? 0
+  
+  const passesCount =
+    axeResults?.reduce(
+      (total, axeResult) => total + (Number(axeResult.passes) ?? 0),
+      0
+    ) ?? 0
+
+  const amountPassedPercent = (
+    (passesCount / (violationCount + passesCount)) *
+    100
+  ).toFixed(1)
 
   return (
     <div className="space-y-6 md:space-y-4">
@@ -130,22 +141,24 @@ export default async function AccessibilityDashboardPage({
           <h2 className="text-xl font-bold">Website Score</h2>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <div className="flex h-36 w-36 shrink-0 items-center justify-center rounded-full border-10 border-slate-200 border-t-[#EE6B6E]">
-              <div className="text-3xl font-bold text-slate-900">25%</div>
+              <div className="text-3xl font-bold text-slate-900">
+                {amountPassedPercent}
+              </div>
             </div>
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 rounded-md border border-[#EE6B6E]/30 bg-[#F5D8D8] px-2 py-1 text-xs font-semibold text-[#C83B3B]">
                 Non-compliant <AlertTriangle className="h-3.5 w-3.5" />
               </div>
               <p className="text-sm text-slate-600">
-                Only about 25% of your website&apos;s code is considered
-                compliant.
+                About {amountPassedPercent}% of your website&apos;s code is
+                considered compliant.
               </p>
               <p className="text-xs text-slate-500">
                 Websites with a score below 95% are considered non-compliant
                 according to WCAG guidelines.
               </p>
               <Link
-                href="/dashboard/issue-review"
+                href={`/accessibility-dashboard/${siteId}/issue-review`}
                 className="block text-sm font-medium text-slate-800 underline underline-offset-2 hover:text-slate-600"
               >
                 Resolve issues in order to improve your Website&apos;s score.
