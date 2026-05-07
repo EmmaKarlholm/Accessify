@@ -60,6 +60,33 @@ export default async function AccessibilityDashboardPage({
     100
   ).toFixed(1)
 
+  const severityCounts = {
+    critical: 0,
+    high: 0,
+    medium: 0,
+    low: 0,
+  }
+
+  axeResults?.forEach(axeResult => {
+    axeResult.violations?.forEach(violation => {
+      const nodes = violation.nodes?.length ?? 0
+      switch (violation.impact) {
+        case "critical":
+          severityCounts.critical += nodes
+          break
+        case "serious":
+          severityCounts.high += nodes
+          break
+        case "moderate":
+          severityCounts.medium += nodes
+          break
+        case "minor":
+          severityCounts.low += nodes
+          break
+      }
+    })
+  })
+
   return (
     <div className="space-y-6 md:space-y-4">
       <div className="flex justify-end gap-3 md:hidden">
@@ -215,28 +242,36 @@ export default async function AccessibilityDashboardPage({
                 <span className="h-3 w-3 rounded-full bg-[#EE6B6E]" />
                 <div>
                   <p className="font-semibold text-slate-900">Critical</p>
-                  <p className="text-xs text-slate-500">500 issues</p>
+                  <p className="text-xs text-slate-500">
+                    {severityCounts.critical} issues
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-slate-700" />
                 <div>
                   <p className="font-semibold text-slate-900">High</p>
-                  <p className="text-xs text-slate-500">333 issues</p>
+                  <p className="text-xs text-slate-500">
+                    {severityCounts.high} issues
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-[#F4C553]" />
                 <div>
                   <p className="font-semibold text-slate-900">Medium</p>
-                  <p className="text-xs text-slate-500">50 issues</p>
+                  <p className="text-xs text-slate-500">
+                    {severityCounts.medium} issues
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-[#8FBC8F]" />
                 <div>
                   <p className="font-semibold text-slate-900">Low</p>
-                  <p className="text-xs text-slate-500">Low issues</p>
+                  <p className="text-xs text-slate-500">
+                    {severityCounts.low} issues
+                  </p>
                 </div>
               </div>
             </div>
