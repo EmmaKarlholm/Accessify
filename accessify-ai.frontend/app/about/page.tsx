@@ -13,7 +13,7 @@ export default function Page() {
         <div className="flex flex-1 flex-row items-start justify-center">
           <div className="relative w-full max-w-6xl min-h-[640px] rounded-xl bg-slate-50/60 p-10 shadow-sm">
             <div className="flex h-full flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-md text-left pt-12">
+              <div className="max-w-2xl text-left pt-12">
                 <button className="absolute left-4 top-4 rounded-xl px-4 py-2 font-bold text-black hover:bg-accent">
                   <Link href="/"> Home </Link>
                 </button>
