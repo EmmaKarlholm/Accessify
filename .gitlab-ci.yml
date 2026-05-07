@@ -1,5 +1,7 @@
 stages:
   - quality
+  - test          # GitLab SAST + Secret Detection templates default to this stage
+  - security
   - build
   - deploy
 
@@ -10,26 +12,11 @@ variables:
   DOTNET_NOLOGO: "true"
   DOTNET_CLI_TELEMETRY_OPTOUT: "true"
 
-# Runs on EVERY push. Nuget packages cashed
-dotnet build:
-  stage: quality
-  image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}
-  cache:
-    key: nuget-${CI_COMMIT_REF_SLUG}
-    paths:
-      - .nuget/packages
-    policy: pull-push
-    fallback_keys:
-      - nuget-dev
-      - nuget-main
-  script:
-    - dotnet restore $SOLUTION_FILE --packages $NUGET_PACKAGES
-    - dotnet build $SOLUTION_FILE --configuration Release --no-restore
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH
+include:
+  - local: infra/ci/quality.yml
+  - local: infra/ci/security.yml
 
-# Docker Build Template Only on MRs or dev/main. Skipped on plain feature branch pushes.
+# Docker builds (child pipeline)
 docker builds:
   stage: build
   trigger:
@@ -39,7 +26,7 @@ docker builds:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
 
-# Deploy
+# Deploy (child pipeline)
 deploy:
   stage: deploy
   trigger:
@@ -50,4 +37,3 @@ deploy:
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-

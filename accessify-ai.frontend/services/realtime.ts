@@ -15,12 +15,14 @@ export interface RealtimeService {
 }
 
 export class SignalRRealtimeService implements RealtimeService {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private connection: any = null
   private callbacks: Array<(msg: RealtimeMessage) => void> = []
   private _isConnected = false
 
   async connect(userId: string | null): Promise<void> {
-    const { HubConnectionBuilder, LogLevel } = await import("@microsoft/signalr")
+    const { HubConnectionBuilder, LogLevel } =
+      await import("@microsoft/signalr")
 
     const base = process.env.NEXT_PUBLIC_PROXY_URL ?? ""
     const query = userId ? `?userId=${encodeURIComponent(userId)}` : ""
@@ -32,8 +34,12 @@ export class SignalRRealtimeService implements RealtimeService {
       .configureLogging(LogLevel.Error)
       .build()
 
-    this.connection.on("realtimeMessage", (msg: RealtimeMessage) => this.handleMessage(msg))
-    this.connection.on("RealtimeMessage", (msg: RealtimeMessage) => this.handleMessage(msg))
+    this.connection.on("realtimeMessage", (msg: RealtimeMessage) =>
+      this.handleMessage(msg)
+    )
+    this.connection.on("RealtimeMessage", (msg: RealtimeMessage) =>
+      this.handleMessage(msg)
+    )
 
     await this.connection.start()
     this._isConnected = true

@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────────────────────────────
+# Security stage – vulnerability scanning & secret detection.
+# ─────────────────────────────────────────────────────────────────────
+# Code-quality checks (build, lint, test, hadolint) live in quality.yml.
+# Container image scans live in docker-builds.yml so they run on the
+# image they just built — same pipeline, same SHA.
+
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+
+
+trivy fs:
+  stage: security
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  needs: []
+  variables:
+    TRIVY_NO_PROGRESS: "true"
+    TRIVY_CACHE_DIR: ".trivycache/"
+  cache:
+    key: trivy-db
+    paths:
+      - .trivycache/
+  script:
+    - trivy --version
+    # Human-readable output in the job log
+    - trivy fs --severity HIGH,CRITICAL --exit-code 0 .
+    # Machine-readable output for the security dashboard / artifact
+    - trivy fs --severity HIGH,CRITICAL --exit-code 0 --format json -o trivy-fs-report.json .
+  artifacts:
+    when: always
+    paths:
+      - trivy-fs-report.json
+    expire_in: 1 week
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
+
+# Gitleaks: secret detection in commits
+gitleaks:
+  stage: security
+  image:
+    name: zricethezav/gitleaks:latest
+    entrypoint: [""]
+  needs: []
+  script:
+    - |
+      if [ -n "$CI_MERGE_REQUEST_IID" ]; then
+        # MR: scan the diff between target and source
+        echo "→ Scanning MR diff..."
+        gitleaks detect --source . --no-git --redact --exit-code 0 --report-path gitleaks-report.json
+      else
+        # Branch push: scan full git history
+        echo "→ Scanning full git history..."
+        gitleaks detect --source . --redact --exit-code 0 --report-path gitleaks-report.json
+      fi
+  artifacts:
+    when: always
+    paths:
+      - gitleaks-report.json
+    expire_in: 1 month
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"

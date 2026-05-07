@@ -5,7 +5,6 @@ stages:
   - deploy
   - cleanup
 
-# ── Deploy to Swarm via Portainer ────────────────────────────
 deploy app:
   stage: deploy
   allow_failure: true
@@ -20,7 +19,6 @@ deploy app:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
-# ── Cleanup: Remove review environment ───────────────────────
 stop review:
   stage: cleanup
   image: ${CI_REGISTRY_IMAGE}/utils:latest

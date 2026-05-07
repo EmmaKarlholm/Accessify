@@ -1,0 +1,32 @@
+# Frontend build context = accessify-ai.frontend/
+# Tighter than the .NET filter because the context is much smaller.
+
+# VCS / OS / IDE
+.git
+.gitignore
+.dockerignore
+.DS_Store
+Thumbs.db
+*.swp
+
+# Node / Next.js build artifacts
+node_modules
+.next
+out
+.pnp
+.pnp.*
+.yarn
+.npm
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets
+.env
+.env.local
+*.env.local
+*.pem
+
+# Docs / meta
+README.md
+Dockerfile
