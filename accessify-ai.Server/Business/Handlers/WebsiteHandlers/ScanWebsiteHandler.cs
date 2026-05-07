@@ -54,14 +54,24 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                 await _websiteRepository.UpdateWebsiteAsync(website, ct);
 
                 // Create new empty polished scan result in the database to be updated with the crawl and scan progress, this is needed to show progress in the UI
+                var polishedScanResultId = Guid.NewGuid();
                 var polishedScanResult = new PolishedScanResult
                 {
+                    Id = polishedScanResultId,
                     BaseUrl = website.BaseUrl,
                     Website = website
                 };
 
+                var scanId = Guid.NewGuid();
+
                 // Create new empty Scan for user and associate it with the new polished scan result
-                var scan = new Scan { UserWebsite = userWebsite };
+                var scan = new Scan
+                {
+                    Id = scanId,
+                    UserWebsite = userWebsite,
+                    PolishedScanResultId = polishedScanResultId,
+                    PolishedScanResult = polishedScanResult
+                };
                 await _scanRepository.CreateScan(scan);
 
                 await _scanRepository.CreatePolishedScanResult(polishedScanResult, scan);
@@ -72,27 +82,15 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                 // Start scan for base url
                 var startScannerSagaCommand = new StartScannerSagaCommand(
                     sharedJobId,
-                    scan.Id,
-                    polishedScanResult.Id,
-                    cmd.UserId,
-                    new Uri(website.BaseUrl)
-                );
-
-                await bus.PublishAsync(startScannerSagaCommand);
-
-                // Start crawl for rest of the website, this will trigger the scan for each discovered page
-                var crawlSagaCommand = new StartCrawlSagaCommand
-                (
-                    sharedJobId,
                     website.Id,
-                    cmd.UserId,
                     scan.Id,
                     polishedScanResult.Id,
+                    cmd.UserId,
                     new Uri(website.BaseUrl),
                     maxCrawlDepth
                 );
 
-                await bus.SendAsync(crawlSagaCommand);
+                await bus.PublishAsync(startScannerSagaCommand);
 
                 // return null to show that we are starting a new crawl and scan
                 return (null, null);

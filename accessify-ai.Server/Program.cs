@@ -116,10 +116,17 @@ builder.Host.UseWolverine(opts =>
 
     opts.Policies.UseDurableInboxOnAllListeners();
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
+    opts.Policies.UseDurableLocalQueues();
 
     opts.UseRabbitMqUsingNamedConnection("messageBroker")
         .AutoProvision()
-        .UseConventionalRouting();
+        .UseConventionalRouting(c =>
+        {
+            // Exclude saga types, this prevents doubling of messages
+            c.ExcludeTypes(t =>
+                t == typeof(ScanProgressCommand) ||
+                t == typeof(LinksDiscoveredCommand));
+        });
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
