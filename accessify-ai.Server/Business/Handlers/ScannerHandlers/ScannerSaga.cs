@@ -13,7 +13,7 @@ namespace accessify_ai.Server.Business.Handlers
         public int PendingTasks { get; set; }
         public int PagesFinished { get; set; }
         public int TotalPages { get; set; }
-        public static (ScannerSaga, PageDiscoveredEvent) Start(StartScannerSagaCommand cmd)
+        public static (ScannerSaga, PageDiscoveredEvent, StartCrawlSagaCommand) Start(StartScannerSagaCommand cmd)
         {
             var state = new ScannerSaga
             {
@@ -32,7 +32,19 @@ namespace accessify_ai.Server.Business.Handlers
                 cmd.BaseUrl.AbsoluteUri
             );
 
-            return (state, scanMainPageEvent);
+            // Start crawl for rest of the website, this will trigger the scan for each discovered page
+            var crawlSagaCommand = new StartCrawlSagaCommand
+            (
+                cmd.JobId,
+                cmd.WebsiteId,
+                cmd.UserId,
+                cmd.ScanId,
+                cmd.PolishedScanResultId,
+                new Uri(cmd.BaseUrl.AbsoluteUri),
+                cmd.MaxCrawlDepth
+            );
+
+            return (state, scanMainPageEvent, crawlSagaCommand);
         }
 
         public async Task<OutgoingMessages> HandleAsync

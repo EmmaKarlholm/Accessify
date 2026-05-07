@@ -80,6 +80,22 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
             await _dbContext.SubPages.AddRangeAsync(subPages, ct);
         }
 
+        public async Task<HashSet<string>> GetExistingSubPageUrls(Guid websiteId, IReadOnlyCollection<string> urls, CancellationToken ct = default)
+        {
+            if (urls.Count == 0)
+            {
+                return new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            }
+
+            var existingUrls = await _dbContext.SubPages
+                .AsNoTracking()
+                .Where(sp => sp.WebsiteId == websiteId && urls.Contains(sp.BaseUrl))
+                .Select(sp => sp.BaseUrl)
+                .ToListAsync(ct);
+
+            return new HashSet<string>(existingUrls, StringComparer.OrdinalIgnoreCase);
+        }
+
         public async Task AddWebsiteAsync(Website website, CancellationToken ct = default)
         {
             await _dbContext.Websites.AddAsync(website, ct);
