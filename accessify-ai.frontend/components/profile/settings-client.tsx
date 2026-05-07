@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import RequestDeletionContainer from "@/components/auth/request-account-deletion-container"
 import { UpdateUserInfoForm } from "@/components/profile/update-user-info"
-import { Trash2 } from "lucide-react"
+import { Trash2, ArrowLeft } from "lucide-react"
 
 type SettingsClientProps = {
   prefilledData: {
@@ -24,6 +25,14 @@ export default function SettingsClient({
   return (
     <div className="flex flex-col gap-4">
       <section className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
+        <Link
+          href="/dashboard"
+          className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-900"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          My Websites
+        </Link>
+
         <div className="mb-2">
           <h1 className="text-2xl font-bold text-slate-900">
             Account Settings
