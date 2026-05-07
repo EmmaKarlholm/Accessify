@@ -1,5 +1,54 @@
+import Image from "next/image";
+import MainFooter from "@/components/ui/main-footer";
+import MainHeader from "@/components/ui/main-header";
+import kermit from "@/public/images/brand/kermit.png";
+import kermitPhone from "@/public/images/brand/kermit_phone.png";
+import Link from "next/link";
+
 export default function Page() {
-    return (
-    <p>This is the about page</p>
-  );
+  return (
+    <div className="min-h-svh flex flex-col">
+      <MainHeader />
+      <div className="flex flex-1 flex-col gap-8 p-10 [background:linear-gradient(90deg,#8BAE6B_2%,#CBFBB5_100%)]">
+        <div className="flex flex-1 flex-row items-start justify-center">
+          <div className="relative w-full max-w-6xl min-h-[640px] rounded-xl bg-slate-50/60 p-10 shadow-sm">
+            <div className="flex h-full flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-md text-left pt-12">
+                <button className="absolute left-4 top-4 rounded-xl px-4 py-2 font-bold text-black hover:bg-accent">
+                  <Link href="/"> Home </Link>
+                </button>
+                <p className="text-[#111] text-3xl font-extrabold tracking-tight">
+                  Accessify: Our mission?
+                </p>
+                <p className="mt-2 text-lg text-muted-foreground">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat animi alias ratione sunt at laboriosam quos fugiat soluta qui vero fugit distinctio ea tempore non debitis natus, maxime asperiores modi?
+                </p>
+                <div className="mt-4 lg:hidden">
+                  <Image
+                    src={kermitPhone}
+                    alt="Accessify"
+                    className="mx-auto h-auto w-full max-w-[240px] object-contain sm:max-w-[280px]"
+                  />
+                </div>
+                <p className="mt-4 text-lg text-muted-foreground">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto tenetur obcaecati ratione necessitatibus excepturi dignissimos voluptatum, ipsa assumenda. Velit voluptas error sed soluta et a molestias ea quo quis deleniti.
+                </p>
+                <p className="mt-4 text-lg text-muted-foreground">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis dolor velit ea a dolorum labore accusamus dolores eaque, voluptas, assumenda, quisquam quos possimus tempora iste pariatur? Perferendis expedita omnis ea?
+                </p>
+              </div>
+              <div className="hidden w-full max-w-md justify-end lg:flex">
+                <Image
+                  src={kermit}
+                  alt="Accessify"
+                  className="h-auto w-full object-contain"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <MainFooter/>
+    </div>
+  )
 }
