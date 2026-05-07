@@ -46,10 +46,26 @@ export default function Page() {
                 </p>
 
                 <p className="mt-4 text-lg text-[#111]">
-                  Accessibility is not only about following laws — it is about creating inclusive digital experiences for everyone.
-                  Millions of people rely on accessible websites in their daily lives. If a website is difficult to navigate, missing text alternatives, or impossible to use with assistive tools, many users may be excluded from accessing products, services, and information.</p>
+                  Accessibility is not only about following laws — it is about creating inclusive digital
+                  experiences for everyone.
+                  Millions of people rely on accessible websites in their daily lives. If a website is
+                  difficult to navigate, missing text alternatives, or impossible to use with assistive tools,
+                  many users may be excluded from accessing products, services, and information.
+                  <br />
+                  Following WCAG helps businesses:
+                  </p>
+                  <ul className="list-disc pl-6 space-y-1 text-[#111]">
+                    <li>Comply with accessibility laws such as the European Accessibility Act EAA</li>
+                    <li>Reduce the risk of legal issues and fines</li>
+                    <li>Improve user experience for all visitors</li>
+                    <li>Reach a wider audience</li>
+                    <li>Build trust and strengthen their brand reputation</li>
+                  </ul>
                 <p className="mt-4 text-lg text-[#111]">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis dolor velit ea a dolorum labore accusamus dolores eaque, voluptas, assumenda, quisquam quos possimus tempora iste pariatur? Perferendis expedita omnis ea?
+                  Accessibility improvements often benefit everyone —
+                  not just users with disabilities. Clear navigation,
+                  readable content, and well-structured websites create a
+                  better experience for all users.
                 </p>
               </div>
               <div className="hidden w-full max-w-md justify-end lg:flex">
