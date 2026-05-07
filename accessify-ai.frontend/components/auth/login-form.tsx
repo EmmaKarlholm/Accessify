@@ -112,6 +112,7 @@ export function LoginForm({
         />
         <div className="flex flex-col gap-1">
           <Button
+            type="button"
             onClick={switchToForgotPasswordAction}
             variant="link"
             className="m-0 cursor-pointer self-start p-0 underline"
@@ -146,6 +147,7 @@ export function LoginForm({
       <div className="mt-5 flex flex-col text-center">
         <p>New user?</p>
         <Button
+          type="button"
           onClick={switchToRegisterAction}
           variant="link"
           className="cursor-pointer underline"
