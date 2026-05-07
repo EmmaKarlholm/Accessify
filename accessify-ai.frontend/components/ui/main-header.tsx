@@ -11,6 +11,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { Sidebar } from "@/components/ui/sidebar"
+import { HeaderAuthButtons } from "../auth/header-auth-buttons"
 
 const sidebarItems = [
   {
@@ -47,18 +48,7 @@ export default async function MainHeader() {
           />
         ) : (
           <div className="flex items-center gap-3">
-            <Button
-              asChild
-              className="h-11 rounded-full bg-accent px-6 text-lg text-black"
-            >
-              <Link href="/login">Sign in</Link>
-            </Button>
-            <Button
-              asChild
-              className="h-11 rounded-full bg-accent-shade-500 px-6 text-lg text-white"
-            >
-              <Link href="/login?mode=register">Create Account</Link>
-            </Button>
+            <HeaderAuthButtons />
           </div>
         )}
         <Sheet>
