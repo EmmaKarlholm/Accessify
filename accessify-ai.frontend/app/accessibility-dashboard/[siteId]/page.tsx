@@ -85,10 +85,16 @@ export default async function AccessibilityDashboardPage({
               </div>
             </div>
             <p className="mt-1 text-sm font-medium text-slate-800">
-              www.yourURL.com
+              {scanData[0].baseUrl}
             </p>
             <p className="mb-4 text-xs text-slate-600 md:mb-0">
-              Scan finalized January 1, 2000, 10:41
+              Scan finalized{" "}
+              {scanData[0].scanDateTime
+                ? new Date(scanData[0].scanDateTime).toLocaleString("en-SE", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })
+                : "N/A"}
             </p>
             <Button className="w-fit gap-2 rounded-full bg-[#8FBC8F] font-bold text-slate-900 hover:bg-[#7DAA7D] md:hidden">
               Rescan <RefreshCcw className="h-4 w-4" />
