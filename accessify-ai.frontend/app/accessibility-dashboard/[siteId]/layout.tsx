@@ -17,9 +17,9 @@ export default async function DashboardLayout({
       <MainHeader />
       <div className="container mx-auto flex max-w-7xl flex-1 gap-6 px-4 py-6 md:gap-8 md:py-8">
         <aside className="w-280px hidden h-fit shrink-0 self-start rounded-[2rem] bg-white p-6 shadow-sm md:block">
-          <Sidebar items={mySidebarItems(siteId)} userName="Guest" />
+          <Sidebar items={mySidebarItems(siteId)} />
         </aside>
-        <main className="w-full flex-1 overflow-y-auto md:rounded-[2rem] md:bg-white md:p-8 md:shadow-sm">
+        <main className="h-150 w-full flex-1 overflow-y-auto md:rounded-[2rem] md:bg-white md:p-8 md:shadow-sm">
           {children}
         </main>
       </div>

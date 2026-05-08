@@ -13,6 +13,7 @@ namespace accessify_ai.Server.Business.Handlers
             new GetWebsitesResponse(
                 w.Title,
                 w.Website.BaseUrl,
+                w.Id,
                 [.. w.Website.SubPages
                 .Select(sp => new SubPageResponse(
                     sp.Id,

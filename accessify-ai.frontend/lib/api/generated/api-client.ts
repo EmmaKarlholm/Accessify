@@ -9,12 +9,28 @@ import type {
   CreateUserRequest,
   CreateWebsiteRequest,
   CreateWebsiteResponse,
+  DeleteApiUsersConfirmParams,
+  DeleteUserRequest,
   ForgotPasswordRequest,
+  GetApiScansMeParams,
   GetWebsitesResponse,
   HttpValidationProblemDetails,
   IdentityError,
   LoginUserRequest,
+  PolishedScanResult,
+  RecieveBatchedScanResultsDto,
   ResetPasswordRequest,
+  ScanResponseDto,
+  ScanUserResponseDto,
+  StartScanRequest,
+  UpdateUserEmailRequest,
+  UpdateUserFullnameRequest,
+  UpdateUserFullnameResponse,
+  UpdateUserPasswordRequest,
+  UpdateUserResponse,
+  UpdateUserUsernameRequest,
+  UpdateUserWebsiteResponse,
+  UpdateUserWebsiteTitleRequest,
   UserResponse
 } from './models';
 
@@ -297,6 +313,294 @@ export const postApiUsersResetPassword = async (resetPasswordRequest: ResetPassw
 
 
 
+export type patchApiUsersEmailResponse200 = {
+  data: UpdateUserResponse
+  status: 200
+}
+
+export type patchApiUsersEmailResponse400 = {
+  data: UpdateUserResponse
+  status: 400
+}
+
+export type patchApiUsersEmailResponseSuccess = (patchApiUsersEmailResponse200) & {
+  headers: Headers;
+};
+export type patchApiUsersEmailResponseError = (patchApiUsersEmailResponse400) & {
+  headers: Headers;
+};
+
+export type patchApiUsersEmailResponse = (patchApiUsersEmailResponseSuccess | patchApiUsersEmailResponseError)
+
+export const getPatchApiUsersEmailUrl = () => {
+
+
+
+
+  return `/api/api/users/email`
+}
+
+export const patchApiUsersEmail = async (updateUserEmailRequest: UpdateUserEmailRequest, options?: RequestInit): Promise<patchApiUsersEmailResponse> => {
+
+  const res = await fetch(getPatchApiUsersEmailUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      updateUserEmailRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: patchApiUsersEmailResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as patchApiUsersEmailResponse
+}
+
+
+
+export type patchApiUsersUsernameResponse200 = {
+  data: UpdateUserResponse
+  status: 200
+}
+
+export type patchApiUsersUsernameResponse400 = {
+  data: UpdateUserResponse
+  status: 400
+}
+
+export type patchApiUsersUsernameResponseSuccess = (patchApiUsersUsernameResponse200) & {
+  headers: Headers;
+};
+export type patchApiUsersUsernameResponseError = (patchApiUsersUsernameResponse400) & {
+  headers: Headers;
+};
+
+export type patchApiUsersUsernameResponse = (patchApiUsersUsernameResponseSuccess | patchApiUsersUsernameResponseError)
+
+export const getPatchApiUsersUsernameUrl = () => {
+
+
+
+
+  return `/api/api/users/username`
+}
+
+export const patchApiUsersUsername = async (updateUserUsernameRequest: UpdateUserUsernameRequest, options?: RequestInit): Promise<patchApiUsersUsernameResponse> => {
+
+  const res = await fetch(getPatchApiUsersUsernameUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      updateUserUsernameRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: patchApiUsersUsernameResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as patchApiUsersUsernameResponse
+}
+
+
+
+export type patchApiUsersPasswordResponse200 = {
+  data: UpdateUserResponse
+  status: 200
+}
+
+export type patchApiUsersPasswordResponse400 = {
+  data: UpdateUserResponse
+  status: 400
+}
+
+export type patchApiUsersPasswordResponseSuccess = (patchApiUsersPasswordResponse200) & {
+  headers: Headers;
+};
+export type patchApiUsersPasswordResponseError = (patchApiUsersPasswordResponse400) & {
+  headers: Headers;
+};
+
+export type patchApiUsersPasswordResponse = (patchApiUsersPasswordResponseSuccess | patchApiUsersPasswordResponseError)
+
+export const getPatchApiUsersPasswordUrl = () => {
+
+
+
+
+  return `/api/api/users/password`
+}
+
+export const patchApiUsersPassword = async (updateUserPasswordRequest: UpdateUserPasswordRequest, options?: RequestInit): Promise<patchApiUsersPasswordResponse> => {
+
+  const res = await fetch(getPatchApiUsersPasswordUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      updateUserPasswordRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: patchApiUsersPasswordResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as patchApiUsersPasswordResponse
+}
+
+
+
+export type patchApiUsersFullnameResponse200 = {
+  data: UpdateUserFullnameResponse
+  status: 200
+}
+
+export type patchApiUsersFullnameResponse400 = {
+  data: UpdateUserFullnameResponse
+  status: 400
+}
+
+export type patchApiUsersFullnameResponseSuccess = (patchApiUsersFullnameResponse200) & {
+  headers: Headers;
+};
+export type patchApiUsersFullnameResponseError = (patchApiUsersFullnameResponse400) & {
+  headers: Headers;
+};
+
+export type patchApiUsersFullnameResponse = (patchApiUsersFullnameResponseSuccess | patchApiUsersFullnameResponseError)
+
+export const getPatchApiUsersFullnameUrl = () => {
+
+
+
+
+  return `/api/api/users/fullname`
+}
+
+export const patchApiUsersFullname = async (updateUserFullnameRequest: UpdateUserFullnameRequest, options?: RequestInit): Promise<patchApiUsersFullnameResponse> => {
+
+  const res = await fetch(getPatchApiUsersFullnameUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      updateUserFullnameRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: patchApiUsersFullnameResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as patchApiUsersFullnameResponse
+}
+
+
+
+export type postApiUsersRequestUserDeletionResponse200 = {
+  data: string
+  status: 200
+}
+
+export type postApiUsersRequestUserDeletionResponse400 = {
+  data: string
+  status: 400
+}
+
+export type postApiUsersRequestUserDeletionResponseSuccess = (postApiUsersRequestUserDeletionResponse200) & {
+  headers: Headers;
+};
+export type postApiUsersRequestUserDeletionResponseError = (postApiUsersRequestUserDeletionResponse400) & {
+  headers: Headers;
+};
+
+export type postApiUsersRequestUserDeletionResponse = (postApiUsersRequestUserDeletionResponseSuccess | postApiUsersRequestUserDeletionResponseError)
+
+export const getPostApiUsersRequestUserDeletionUrl = () => {
+
+
+
+
+  return `/api/api/users/request-user-deletion`
+}
+
+export const postApiUsersRequestUserDeletion = async (deleteUserRequest: DeleteUserRequest, options?: RequestInit): Promise<postApiUsersRequestUserDeletionResponse> => {
+
+  const res = await fetch(getPostApiUsersRequestUserDeletionUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      deleteUserRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: postApiUsersRequestUserDeletionResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as postApiUsersRequestUserDeletionResponse
+}
+
+
+
+export type deleteApiUsersConfirmResponse200 = {
+  data: string
+  status: 200
+}
+
+export type deleteApiUsersConfirmResponse400 = {
+  data: string
+  status: 400
+}
+
+export type deleteApiUsersConfirmResponseSuccess = (deleteApiUsersConfirmResponse200) & {
+  headers: Headers;
+};
+export type deleteApiUsersConfirmResponseError = (deleteApiUsersConfirmResponse400) & {
+  headers: Headers;
+};
+
+export type deleteApiUsersConfirmResponse = (deleteApiUsersConfirmResponseSuccess | deleteApiUsersConfirmResponseError)
+
+export const getDeleteApiUsersConfirmUrl = (params: DeleteApiUsersConfirmParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/api/users/confirm?${stringifiedParams}` : `/api/api/users/confirm`
+}
+
+export const deleteApiUsersConfirm = async (params: DeleteApiUsersConfirmParams, options?: RequestInit): Promise<deleteApiUsersConfirmResponse> => {
+
+  const res = await fetch(getDeleteApiUsersConfirmUrl(params),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteApiUsersConfirmResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as deleteApiUsersConfirmResponse
+}
+
+
+
 export type postApiWebsitesResponse201 = {
   data: CreateWebsiteResponse
   status: 201
@@ -384,4 +688,297 @@ export const getApiWebsites = async ( options?: RequestInit): Promise<getApiWebs
 
   const data: getApiWebsitesResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as getApiWebsitesResponse
+}
+
+
+
+export type patchApiWebsitesTitleIdResponse200 = {
+  data: UpdateUserWebsiteResponse
+  status: 200
+}
+
+export type patchApiWebsitesTitleIdResponse400 = {
+  data: UpdateUserWebsiteResponse
+  status: 400
+}
+
+export type patchApiWebsitesTitleIdResponse404 = {
+  data: void
+  status: 404
+}
+
+export type patchApiWebsitesTitleIdResponse409 = {
+  data: string
+  status: 409
+}
+
+export type patchApiWebsitesTitleIdResponseSuccess = (patchApiWebsitesTitleIdResponse200) & {
+  headers: Headers;
+};
+export type patchApiWebsitesTitleIdResponseError = (patchApiWebsitesTitleIdResponse400 | patchApiWebsitesTitleIdResponse404 | patchApiWebsitesTitleIdResponse409) & {
+  headers: Headers;
+};
+
+export type patchApiWebsitesTitleIdResponse = (patchApiWebsitesTitleIdResponseSuccess | patchApiWebsitesTitleIdResponseError)
+
+export const getPatchApiWebsitesTitleIdUrl = (id: string,) => {
+
+
+
+
+  return `/api/api/websites/title/${id}`
+}
+
+export const patchApiWebsitesTitleId = async (id: string,
+    updateUserWebsiteTitleRequest: UpdateUserWebsiteTitleRequest, options?: RequestInit): Promise<patchApiWebsitesTitleIdResponse> => {
+
+  const res = await fetch(getPatchApiWebsitesTitleIdUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      updateUserWebsiteTitleRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: patchApiWebsitesTitleIdResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as patchApiWebsitesTitleIdResponse
+}
+
+
+
+export type deleteApiWebsitesIdResponse200 = {
+  data: string
+  status: 200
+}
+
+export type deleteApiWebsitesIdResponse400 = {
+  data: string
+  status: 400
+}
+
+export type deleteApiWebsitesIdResponse404 = {
+  data: void
+  status: 404
+}
+
+export type deleteApiWebsitesIdResponseSuccess = (deleteApiWebsitesIdResponse200) & {
+  headers: Headers;
+};
+export type deleteApiWebsitesIdResponseError = (deleteApiWebsitesIdResponse400 | deleteApiWebsitesIdResponse404) & {
+  headers: Headers;
+};
+
+export type deleteApiWebsitesIdResponse = (deleteApiWebsitesIdResponseSuccess | deleteApiWebsitesIdResponseError)
+
+export const getDeleteApiWebsitesIdUrl = (id: string,) => {
+
+
+
+
+  return `/api/api/websites/${id}`
+}
+
+export const deleteApiWebsitesId = async (id: string, options?: RequestInit): Promise<deleteApiWebsitesIdResponse> => {
+
+  const res = await fetch(getDeleteApiWebsitesIdUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteApiWebsitesIdResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as deleteApiWebsitesIdResponse
+}
+
+
+
+export type postApiScansResponse200 = {
+  data: PolishedScanResult
+  status: 200
+}
+
+export type postApiScansResponse202 = {
+  data: void
+  status: 202
+}
+
+export type postApiScansResponseSuccess = (postApiScansResponse200 | postApiScansResponse202) & {
+  headers: Headers;
+};
+;
+
+export type postApiScansResponse = (postApiScansResponseSuccess)
+
+export const getPostApiScansUrl = () => {
+
+
+
+
+  return `/api/api/scans`
+}
+
+export const postApiScans = async (startScanRequest: StartScanRequest, options?: RequestInit): Promise<postApiScansResponse> => {
+
+  const res = await fetch(getPostApiScansUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      startScanRequest,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: postApiScansResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as postApiScansResponse
+}
+
+
+
+export type postApiScansResultsResponse201 = {
+  data: void
+  status: 201
+}
+
+export type postApiScansResultsResponseSuccess = (postApiScansResultsResponse201) & {
+  headers: Headers;
+};
+;
+
+export type postApiScansResultsResponse = (postApiScansResultsResponseSuccess)
+
+export const getPostApiScansResultsUrl = () => {
+
+
+
+
+  return `/api/api/scans/results`
+}
+
+export const postApiScansResults = async (recieveBatchedScanResultsDto: RecieveBatchedScanResultsDto, options?: RequestInit): Promise<postApiScansResultsResponse> => {
+
+  const res = await fetch(getPostApiScansResultsUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      recieveBatchedScanResultsDto,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: postApiScansResultsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as postApiScansResultsResponse
+}
+
+
+
+export type getApiScansScanIdResponse200 = {
+  data: ScanResponseDto
+  status: 200
+}
+
+export type getApiScansScanIdResponse404 = {
+  data: void
+  status: 404
+}
+
+export type getApiScansScanIdResponseSuccess = (getApiScansScanIdResponse200) & {
+  headers: Headers;
+};
+export type getApiScansScanIdResponseError = (getApiScansScanIdResponse404) & {
+  headers: Headers;
+};
+
+export type getApiScansScanIdResponse = (getApiScansScanIdResponseSuccess | getApiScansScanIdResponseError)
+
+export const getGetApiScansScanIdUrl = (scanId: string,) => {
+
+
+
+
+  return `/api/api/scans/${scanId}`
+}
+
+export const getApiScansScanId = async (scanId: string, options?: RequestInit): Promise<getApiScansScanIdResponse> => {
+
+  const res = await fetch(getGetApiScansScanIdUrl(scanId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getApiScansScanIdResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getApiScansScanIdResponse
+}
+
+
+
+export type getApiScansMeResponse200 = {
+  data: ScanUserResponseDto[]
+  status: 200
+}
+
+export type getApiScansMeResponse404 = {
+  data: void
+  status: 404
+}
+
+export type getApiScansMeResponseSuccess = (getApiScansMeResponse200) & {
+  headers: Headers;
+};
+export type getApiScansMeResponseError = (getApiScansMeResponse404) & {
+  headers: Headers;
+};
+
+export type getApiScansMeResponse = (getApiScansMeResponseSuccess | getApiScansMeResponseError)
+
+export const getGetApiScansMeUrl = (params?: GetApiScansMeParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/api/scans/me?${stringifiedParams}` : `/api/api/scans/me`
+}
+
+export const getApiScansMe = async (params?: GetApiScansMeParams, options?: RequestInit): Promise<getApiScansMeResponse> => {
+
+  const res = await fetch(getGetApiScansMeUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getApiScansMeResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getApiScansMeResponse
 }

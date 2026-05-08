@@ -1,5 +1,7 @@
 import Link from "next/link"
 import { cn } from "@/lib/utils"
+import { cookies } from "next/headers"
+import { UserResponse } from "@/lib/api/generated/models"
 
 export interface SidebarItem {
   name: string
@@ -10,14 +12,17 @@ export interface SidebarItem {
 
 interface SidebarProps {
   items: SidebarItem[]
-  userName?: string
 }
 
-export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
+export async function Sidebar({ items }: SidebarProps) {
+  const cookieStore = await cookies()
+  const userData = cookieStore.get("userData")?.value
+  const user: UserResponse | null = userData ? JSON.parse(userData) : null
+  const displayName = user?.fullname ?? "Guest"
   return (
     <div className="h-full">
       <h2 className="mb-6 text-xl font-bold text-slate-800">
-        Hello, {userName}
+        Hello, {displayName}
       </h2>
 
       <nav className="space-y-1">
