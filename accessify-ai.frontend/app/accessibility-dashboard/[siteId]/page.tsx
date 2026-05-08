@@ -6,6 +6,7 @@ import {
   RefreshCcw,
   Link2,
   Accessibility,
+  CheckCheck,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cookies } from "next/headers"
@@ -175,9 +176,15 @@ export default async function AccessibilityDashboardPage({
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <ChartCircle percent={Number(amountPassedPercent)} size="large" />
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-md border border-[#EE6B6E]/30 bg-[#F5D8D8] px-2 py-1 text-xs font-semibold text-[#C83B3B]">
-                Non-compliant <AlertTriangle className="h-3.5 w-3.5" />
-              </div>
+              {Number(amountPassedPercent) >= 95 ? (
+                <div className="inline-flex items-center gap-2 rounded-md border border-green-300 bg-green-100 px-2 py-1 text-xs font-semibold text-green-700">
+                  WCAG Compliant <CheckCheck className="h-3.5 w-3.5" />
+                </div>
+              ) : (
+                <div className="inline-flex items-center gap-2 rounded-md border border-[#EE6B6E]/30 bg-[#F5D8D8] px-2 py-1 text-xs font-semibold text-[#C83B3B]">
+                  Non-compliant <AlertTriangle className="h-3.5 w-3.5" />
+                </div>
+              )}
               <p className="text-sm text-slate-600">
                 About {amountPassedPercent}% of your website&apos;s code is
                 considered compliant.
