@@ -1,14 +1,9 @@
 import MainFooter from "@/components/ui/main-footer"
 import MainHeader from "@/components/ui/main-header"
-import { Sidebar } from "@/components/ui/sidebar"
-import { Settings, CircleX, LogOut } from "lucide-react"
+import { ProfileSidebarNav } from "@/components/profile/profile-sidebar-nav"
 import { cookies } from "next/headers"
 
-export default async function ProfileLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default async function ProfileLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies()
   let userName = "Guest"
   try {
@@ -16,23 +11,12 @@ export default async function ProfileLayout({
     if (raw) userName = JSON.parse(decodeURIComponent(raw))?.username || "Guest"
   } catch {}
 
-  const sidebarItems = [
-    {
-      name: "Account Settings",
-      href: "/profile",
-      icon: Settings,
-      active: true,
-    },
-    { name: "Account Deletion", href: "/profile#danger", icon: CircleX },
-    { name: "Sign out", href: "/", icon: LogOut },
-  ]
-
   return (
     <div className="flex min-h-screen flex-col bg-accent-tint-200">
       <MainHeader />
       <div className="flex flex-1 flex-col gap-4 p-4 md:flex-row md:gap-6 md:p-6">
         <aside className="hidden h-fit w-56 shrink-0 rounded-2xl bg-white p-4 md:block">
-          <Sidebar items={sidebarItems} userName={userName} />
+          <ProfileSidebarNav userName={userName} />
         </aside>
         <main className="flex-1">{children}</main>
       </div>
