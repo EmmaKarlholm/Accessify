@@ -9,5 +9,6 @@ import type { SubPageResponse } from './subPageResponse';
 export interface GetWebsitesResponse {
   title: string;
   baseUrl: string;
+  siteId: string;
   subPages: SubPageResponse[];
 }

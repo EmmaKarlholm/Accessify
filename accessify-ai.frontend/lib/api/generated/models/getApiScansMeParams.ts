@@ -8,6 +8,7 @@
 export type GetApiScansMeParams = {
 ScanIds?: string[];
 WebsiteBaseUrls?: string[];
+UserWebsiteIds?: string[];
 From?: string;
 To?: string;
 /**

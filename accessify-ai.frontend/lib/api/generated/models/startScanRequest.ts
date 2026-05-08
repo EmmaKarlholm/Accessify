@@ -6,6 +6,5 @@
  */
 
 export interface StartScanRequest {
-  userId: string;
-  baseUrl: string;
+  userWebsiteId: string;
 }
