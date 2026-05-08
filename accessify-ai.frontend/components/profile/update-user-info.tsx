@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/field"
 import { useRouter } from "next/navigation"
 import { Input } from "@/components/ui/input"
-import { Pencil, PencilOff } from "lucide-react"
+import { Info, Pencil, PencilOff } from "lucide-react"
 import { updateEmail } from "@/app/actions/update-email"
 import { updateFullname } from "@/app/actions/update-fullname"
 import { updateUsername } from "@/app/actions/update-username"
@@ -171,7 +171,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
       className="flex flex-col gap-1"
     >
       <FieldGroup className="flex flex-col">
-        {simpleFields.map(({ name, label, placeholder }) => (
+        {simpleFields.map(({ name, label, placeholder, tooltip }) => (
           <Controller
             key={name}
             name={name}
@@ -183,6 +183,15 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
               >
                 <FieldLabel className="mb-3 text-base font-bold text-slate-900">
                   {label}
+                  {tooltip && (
+                    <span className="group relative inline-flex items-center">
+                      <Info className="h-4 w-4 cursor-pointer fill-slate-700 text-white" />
+
+                      <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-slate-900 p-3 text-center text-xs font-normal text-white group-hover:visible">
+                        {tooltip}
+                      </span>
+                    </span>
+                  )}
                 </FieldLabel>
                 <div className="flex items-center gap-3">
                   <Input

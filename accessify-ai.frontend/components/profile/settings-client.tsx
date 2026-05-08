@@ -30,8 +30,6 @@ export default function SettingsClient({
   if (pageState === "deletePage") {
     return (
       <section className="rounded-3xl bg-[rgb(243,246,243)] p-6 shadow-sm md:p-8">
-
-
         <AccountDeletionForm email={prefilledData.email} />
       </section>
     )

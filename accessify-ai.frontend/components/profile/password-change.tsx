@@ -5,7 +5,7 @@ import { UseFormReturn } from "react-hook-form"
 import { Controller } from "react-hook-form"
 import { Input } from "@/components/ui/input"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import { Pencil, PencilOff } from "lucide-react"
+import { Info, Pencil, PencilOff } from "lucide-react"
 import { FormValues } from "@/components/profile/update-user-info-schema"
 
 interface PasswordChangeProps {
@@ -29,30 +29,39 @@ export function PasswordChange({
     form.clearErrors(["password", "currentPassword", "confirmPassword"])
   }
 
-  if (passwordLocked) {
-    return (
-      <Field className="py-5">
-        <FieldLabel className="mb-3 text-base font-bold text-slate-900">
+if (passwordLocked) {
+  const passwordTooltip = "The password needs to fulfill the following requirements: 12-100 characters, and consist of uppercase letters, lowercase letters and numbers."
+  return (
+    <Field className="py-5">
+      <FieldLabel className="mb-3 text-base font-bold text-slate-900">
+        <span className="flex items-center gap-1.5">
           Password
-        </FieldLabel>
-        <div className="flex items-center gap-3">
-          <Input
-            disabled
-            placeholder="••••••••••••••"
-            className={inputClass(false)}
-          />
-          <button
-            type="button"
-            onClick={() => setPasswordLocked(false)}
-            className={pencilClass(false)}
-            aria-label="Edit password"
-          >
-            <Pencil className="h-4 w-4" />
-          </button>
-        </div>
-      </Field>
-    )
-  }
+          <span className="group relative inline-flex items-center">
+            <Info className="h-4 w-4 cursor-pointer fill-slate-700 text-white" />
+            <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-slate-900 p-3 text-center text-xs font-normal text-white group-hover:visible">
+              {passwordTooltip}
+            </span>
+          </span>
+        </span>
+      </FieldLabel>
+      <div className="flex items-center gap-3">
+        <Input
+          disabled
+          placeholder="••••••••••••••"
+          className={inputClass(false)}
+        />
+        <button
+          type="button"
+          onClick={() => setPasswordLocked(false)}
+          className={pencilClass(false)}
+          aria-label="Edit password"
+        >
+          <Pencil className="h-4 w-4" />
+        </button>
+      </div>
+    </Field>
+  )
+}
 
   return (
     <>

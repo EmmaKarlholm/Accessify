@@ -17,14 +17,19 @@ export const formSchema = z
         .string()
         .min(12, "Password must be at least 12 characters")
         .max(100, "Password must be at most 100 characters")
+        // Regexp info:
+        //   \p{Ll} is all lower case,
+        //   \p{Lu} is all upper case,
+        //   and adding /u allows for unicode, such as åäö etc
         .regex(
-          // Regexp info:
-          //   \p{Ll} is all lower case,
-          //   \p{Lu} is all upper case,
-          //   +$/u adds all unicode characters
-          /^(?=.*\p{Ll})(?=.*\p{Lu}).+$/u,
-          "Password must contain at least one lower and one upper case character"
-        ),
+          /(?=.*\p{Ll})/u,
+          "Password must contain at least one lowercase character"
+        )
+        .regex(
+          /(?=.*\p{Lu})/u,
+          "Password must contain at least one uppercase character"
+        )
+        .regex(/(?=.*\d)/, "Password must contain at least one digit"),
     ]),
     currentPassword: z.string(),
     confirmPassword: z.string(),
@@ -40,12 +45,25 @@ export const formSchema = z
 
 export type FormValues = z.infer<typeof formSchema>
 
+const emailTooltip =
+  "A valid email address is required, ensure it follows the following structure: name@domain.com"
+
 export const simpleFields: {
   name: "username" | "fullname" | "email"
   label: string
   placeholder: string
+  tooltip?: string
 }[] = [
   { name: "username", label: "Username", placeholder: "New username" },
-  { name: "fullname", label: "Full Name", placeholder: "What is your new name?" },
-  { name: "email", label: "Email", placeholder: "New email address" },
+  {
+    name: "fullname",
+    label: "Full Name",
+    placeholder: "What is your new name?",
+  },
+  {
+    name: "email",
+    label: "Email",
+    placeholder: "New email address",
+    tooltip: emailTooltip,
+  },
 ]
