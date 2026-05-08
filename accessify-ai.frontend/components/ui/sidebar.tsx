@@ -3,11 +3,18 @@ import { cn } from "@/lib/utils"
 import { cookies } from "next/headers"
 import { UserResponse } from "@/lib/api/generated/models"
 
+export interface SidebarChildItem {
+  name: string
+  href: string
+  active?: boolean
+}
+
 export interface SidebarItem {
   name: string
   href: string
   icon?: React.ComponentType<{ className?: string }>
   active?: boolean
+  children?: SidebarChildItem[]
 }
 
 interface SidebarProps {
@@ -56,6 +63,26 @@ export async function Sidebar({ items }: SidebarProps) {
                   </div>
                 )}
               </Link>
+
+              {item.children && item.children.length > 0 && (
+                <ul className="mt-1 space-y-1 pl-4">
+                  {item.children.map((child, childIndex) => (
+                    <li key={childIndex}>
+                      <Link
+                        href={child.href}
+                        className={cn(
+                          "flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+                          child.active
+                            ? "bg-[#DDECDD] text-green-900"
+                            : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
+                        )}
+                      >
+                        {child.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
