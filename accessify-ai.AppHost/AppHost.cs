@@ -62,11 +62,21 @@ var crawler = builder.AddProject<Projects.accessify_ai_Crawler>("crawler")
     .WaitFor(rabbitmq)
     .WaitFor(cache);
 
+var playwright = builder
+    .AddContainer("browserless", "ghcr.io/browserless/chromium")
+    .WithHttpEndpoint(port: 3000, targetPort: 3000, name: "ws")
+    .WithEnvironment("CONCURRENT", "10")
+    .WithEnvironment("MAX_QUEUE_LENGTH", "10")
+    .WithEnvironment("TOKEN", "accessify-token");
+
 var accessibilityEngine = builder.AddProject<Projects.accessify_ai_AccessibilityEngine>("accessibility-engine")
     .WithReference(accessibilityEngineDb)
     .WithReference(rabbitmq)
+    .WithEnvironment("Browserless__Endpoint", playwright.GetEndpoint("ws"))
+    .WithEnvironment("Browserless__Token", "accessify-token")
     .WaitFor(accessibilityMigrator)
-    .WaitFor(rabbitmq);
+    .WaitFor(rabbitmq)
+    .WaitFor(playwright);
 
 var webfrontend = builder.AddJavaScriptApp("frontend", "../accessify-ai.frontend")
     .WithHttpEndpoint(env: "PORT");
