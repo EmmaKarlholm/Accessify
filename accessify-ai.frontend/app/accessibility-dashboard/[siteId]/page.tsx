@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { cookies } from "next/headers"
 import { ScanUserResponseDto } from "@/lib/api/generated/models"
 import { RescanButton } from "@/components/ui/rescan-button"
+import { ChartCircle } from "@/components/ui/chart-circle"
 
 export default async function AccessibilityDashboardPage({
   params,
@@ -172,11 +173,7 @@ export default async function AccessibilityDashboardPage({
         <div className="space-y-6 rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
           <h2 className="text-xl font-bold">Website Score</h2>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="flex h-36 w-36 shrink-0 items-center justify-center rounded-full border-10 border-slate-200 border-t-[#EE6B6E]">
-              <div className="text-3xl font-bold text-slate-900">
-                {amountPassedPercent}
-              </div>
-            </div>
+            <ChartCircle percent={Number(amountPassedPercent)} size="large" />
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 rounded-md border border-[#EE6B6E]/30 bg-[#F5D8D8] px-2 py-1 text-xs font-semibold text-[#C83B3B]">
                 Non-compliant <AlertTriangle className="h-3.5 w-3.5" />
