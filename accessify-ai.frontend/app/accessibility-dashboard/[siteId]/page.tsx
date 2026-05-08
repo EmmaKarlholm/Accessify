@@ -4,13 +4,13 @@ import {
   AlertTriangle,
   Scale,
   RefreshCcw,
-  Bookmark,
   Link2,
   Accessibility,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cookies } from "next/headers"
 import { ScanUserResponseDto } from "@/lib/api/generated/models"
+import { RescanButton } from "@/components/ui/rescan-button"
 
 export default async function AccessibilityDashboardPage({
   params,
@@ -48,7 +48,7 @@ export default async function AccessibilityDashboardPage({
         ) ?? 0),
       0
     ) ?? 0
-  
+
   const passesCount =
     axeResults?.reduce(
       (total, axeResult) => total + (Number(axeResult.passes) ?? 0),
@@ -144,12 +144,8 @@ export default async function AccessibilityDashboardPage({
             </Button>
           </div>
           <div className="hidden flex-col items-end gap-2 md:flex">
-            <Button
-              variant="outline"
-              className="w-fit rounded-full border-slate-400 bg-transparent pr-3 pl-4 text-slate-800 hover:bg-slate-100"
-            >
-              Rescan <RefreshCcw className="ml-2 h-4 w-4" />
-            </Button>
+            <RescanButton siteId={siteId} />
+            {/*TODO: Add rescan functionality to RescanButton */}
             {/* This button does not make sense right now since the user already has the website saved
             <Button
               variant="outline"
