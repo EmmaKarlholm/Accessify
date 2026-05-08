@@ -6,13 +6,8 @@ import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import { Field, FieldError, FieldGroup } from "@/components/ui/field"
+import { InputToggleable } from "@/components/ui/input-toggleable"
 import { requestDeletionAction } from "@/app/actions/auth"
 import {
   requestAccountDeletionSchema,
@@ -52,7 +47,7 @@ export function AccountDeletionForm({ email }: AccountDeletionFormProps) {
   }
 
   return (
-      <form
+    <form
       onSubmit={e => {
         // Mirror password into confirmPassword before validation runs
         form.setValue("confirmPassword", form.getValues("password"))
@@ -72,22 +67,20 @@ export function AccountDeletionForm({ email }: AccountDeletionFormProps) {
         </p>
       </div>
 
-      <FieldGroup className="w-full max-w-lg">
+      <FieldGroup className="w-full max-w-55">
         <Controller
           name="password"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <Input
+              <InputToggleable
                 {...field}
+                unlocked={true}
                 type="password"
                 placeholder="Password"
                 autoComplete="current-password"
-                className="h-12 bg-white"
               />
-              {fieldState.invalid && (
-                <FieldError errors={[fieldState.error]} />
-              )}
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />

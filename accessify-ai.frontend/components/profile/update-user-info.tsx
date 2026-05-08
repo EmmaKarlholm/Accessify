@@ -12,8 +12,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { useRouter } from "next/navigation"
-import { Input } from "@/components/ui/input"
-import { Info, Pencil, PencilOff } from "lucide-react"
+import { Info } from "lucide-react"
 import { updateEmail } from "@/app/actions/update-email"
 import { updateFullname } from "@/app/actions/update-fullname"
 import { updateUsername } from "@/app/actions/update-username"
@@ -24,6 +23,8 @@ import {
   simpleFields,
 } from "@/components/profile/update-user-info-schema"
 import { PasswordChange } from "@/components/profile/password-change"
+import { InputToggleable } from "@/components/ui/input-toggleable"
+import { EditToggleButton } from "@/components/ui/edit-toggle-button"
 
 interface UpdateUserInfoFormProps {
   prefilledData: { username: string; fullname: string; email: string }
@@ -151,26 +152,12 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
     }
   }
 
-  const pencilClass = (unlocked: boolean) =>
-    `flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
-      unlocked
-        ? "bg-slate-200 text-slate-600 hover:bg-slate-300"
-        : "bg-[rgb(143,188,143)] text-white hover:bg-[rgb(125,170,125)]"
-    }`
-
-  const inputClass = (unlocked: boolean) =>
-    `h-10 flex-1 transition-colors ${
-      !unlocked
-        ? "border-transparent bg-[rgb(243,246,243)] text-slate-700 disabled:opacity-100"
-        : "border-slate-300 bg-white"
-    }`
-
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
       className="flex flex-col gap-1"
     >
-      <FieldGroup className="flex flex-col">
+      <FieldGroup className="flex flex-col gap-8">
         {simpleFields.map(({ name, label, placeholder, tooltip }) => (
           <Controller
             key={name}
@@ -179,44 +166,35 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
             render={({ field, fieldState }) => (
               <Field
                 data-invalid={fieldState.invalid}
-                className="border-b border-slate-100 py-5"
+                className="flex flex-col gap-2"
               >
-                <FieldLabel className="mb-3 text-base font-bold text-slate-900">
-                  {label}
-                  {tooltip && (
-                    <span className="group relative inline-flex items-center">
-                      <Info className="h-4 w-4 cursor-pointer fill-slate-700 text-white" />
-
-                      <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-slate-900 p-3 text-center text-xs font-normal text-white group-hover:visible">
-                        {tooltip}
+                <FieldLabel className="text-base font-bold text-slate-900">
+                  <span className="flex items-center gap-1.5">
+                    {label}
+                    {tooltip && (
+                      <span className="group relative inline-flex items-center">
+                        <Info className="h-4 w-4 cursor-pointer fill-slate-700 text-white" />
+                        <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-slate-900 p-3 text-center text-xs font-normal text-white group-hover:visible">
+                          {tooltip}
+                        </span>
                       </span>
-                    </span>
-                  )}
+                    )}
+                  </span>
                 </FieldLabel>
-                <div className="flex items-center gap-3">
-                  <Input
+                <div className="flex w-full max-w-98.5 items-center gap-4">
+                  <InputToggleable
                     {...field}
-                    disabled={!editable[name]}
+                    unlocked={editable[name]}
                     placeholder={placeholder}
                     autoComplete="off"
-                    className={inputClass(editable[name])}
                   />
-                  <button
-                    type="button"
+                  <EditToggleButton
+                    unlocked={editable[name]}
                     onClick={() =>
                       setEditable(prev => ({ ...prev, [name]: !prev[name] }))
                     }
-                    className={pencilClass(editable[name])}
-                    aria-label={
-                      editable[name] ? `Stop editing ${label}` : `Edit ${label}`
-                    }
-                  >
-                    {editable[name] ? (
-                      <PencilOff className="h-4 w-4" />
-                    ) : (
-                      <Pencil className="h-4 w-4" />
-                    )}
-                  </button>
+                    label={label}
+                  />
                 </div>
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]} className="mt-1.5" />
@@ -226,18 +204,14 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
           />
         ))}
 
-        <PasswordChange
-          form={form}
-          pencilClass={pencilClass}
-          inputClass={inputClass}
-        />
+        <PasswordChange form={form} />
       </FieldGroup>
 
-      <div className="flex justify-end pt-4">
+      <div className="flex justify-center pt-4">
         <Button
           disabled={isLoading}
           type="submit"
-          className="rounded-full bg-[rgb(143,188,143)] px-8 font-semibold text-slate-900 hover:bg-[rgb(125,170,125)]"
+          className="h-10 rounded-full bg-[rgb(143,188,143)] px-6 py-1.25 font-semibold text-slate-900 hover:bg-[rgb(125,170,125)]"
         >
           {isLoading ? "Saving…" : "Save Changes"}
         </Button>
