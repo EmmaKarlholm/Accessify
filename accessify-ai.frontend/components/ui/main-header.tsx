@@ -62,7 +62,7 @@ export default async function MainHeader() {
             className="w-[85%] border-none bg-[#F3F6F3] px-6 pt-12"
           >
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-            <Sidebar items={sidebarItems} userName="Guest" />
+            <Sidebar items={sidebarItems} />
           </SheetContent>
         </Sheet>
       </div>
