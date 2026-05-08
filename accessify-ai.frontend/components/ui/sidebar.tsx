@@ -6,6 +6,7 @@ import { UserResponse } from "@/lib/api/generated/models"
 export interface SidebarChildItem {
   name: string
   href: string
+  icon?: React.ComponentType<{ className?: string }>
   active?: boolean
 }
 
@@ -71,13 +72,25 @@ export async function Sidebar({ items }: SidebarProps) {
                       <Link
                         href={child.href}
                         className={cn(
-                          "flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+                          "flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors",
                           child.active
                             ? "bg-[#DDECDD] text-green-900"
                             : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
                         )}
                       >
-                        {child.name}
+                        <div className="flex items-center gap-3">
+                          {child.icon && (
+                            <child.icon
+                              className={cn(
+                                "h-5 w-5",
+                                child.active
+                                  ? "text-green-700"
+                                  : "text-slate-400"
+                              )}
+                            />
+                          )}
+                          {child.name}
+                        </div>
                       </Link>
                     </li>
                   ))}

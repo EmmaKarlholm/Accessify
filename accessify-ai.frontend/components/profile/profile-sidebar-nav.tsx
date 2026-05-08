@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation"
 import { Sidebar } from "@/components/ui/sidebar"
-import { Settings, MonitorCheck, LogOut } from "lucide-react"
+import { Settings, MonitorCheck, UserRound, CircleX, LogOut } from "lucide-react"
 
 export function ProfileSidebarNav({ userName }: { userName: string }) {
   const pathname = usePathname()
@@ -17,17 +17,19 @@ export function ProfileSidebarNav({ userName }: { userName: string }) {
     {
       name: "Profile",
       href: "/profile",
-      icon: Settings,
+      icon: UserRound,
       active: pathname.startsWith("/profile"),
       children: [
         {
           name: "Account Settings",
           href: "/profile",
+          icon: Settings,
           active: pathname === "/profile",
         },
         {
           name: "Account Deletion",
           href: "/profile/deletion",
+          icon: CircleX,
           active: pathname === "/profile/deletion",
         },
       ],
