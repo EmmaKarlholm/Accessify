@@ -47,6 +47,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
       currentPassword: "",
       confirmPassword: "",
     },
+    reValidateMode: "onSubmit",
   })
 
   const bringFluentValidationErrors = (

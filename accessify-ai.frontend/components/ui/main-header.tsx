@@ -10,23 +10,30 @@ import {
   SheetTrigger,
   SheetTitle,
 } from "@/components/ui/sheet"
-import { Sidebar } from "@/components/ui/sidebar"
+import { MobileSidebarNav } from "@/components/ui/sidebar-mobile-nav"
 import { HeaderAuthButtons } from "../auth/header-auth-buttons"
 
-const sidebarItems = [
-  {
-    name: "My Websites",
-    href: "/dashboard",
-    icon: MonitorCheck,
-    active: true,
-  },
-  { name: "Profile", href: "/profile", icon: UserRound },
-  { name: "Sign out", href: "/", icon: LogOut }, //TODO: MAKE THIS ACTUALLY SIGN OUT USER
-]
+// const sidebarItems = [
+//   {
+//     name: "My Websites",
+//     href: "/dashboard",
+//     icon: MonitorCheck,
+//     active: true,
+//   },
+//   { name: "Profile", href: "/profile", icon: UserRound },
+//   { name: "Sign out", href: "/", icon: LogOut }, //TODO: MAKE THIS ACTUALLY SIGN OUT USER
+// ]
 
 export default async function MainHeader() {
-  const token = (await cookies()).get("accessify_auth")?.value
+  const cookieStore = await cookies()
+  const token = cookieStore.get("accessify_auth")?.value
   const isLoggedIn = Boolean(token)
+
+  let userName = "Guest"
+  try {
+    const raw = cookieStore.get("userData")?.value
+    if (raw) userName = JSON.parse(decodeURIComponent(raw))?.username || "Guest"
+  } catch {}
 
   return (
     <header className="flex h-24 w-full items-center justify-between px-4 [background:radial-gradient(circle,var(--color-primary-tint-800)_14%,var(--color-primary-shade-200)_100%)] sm:px-18">
@@ -62,7 +69,7 @@ export default async function MainHeader() {
             className="w-[85%] border-none bg-[#F3F6F3] px-6 pt-12"
           >
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-            <Sidebar items={sidebarItems} />
+            <MobileSidebarNav userName={userName} />
           </SheetContent>
         </Sheet>
       </div>
