@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { cookies } from "next/headers"
-import { User, Menu, MonitorCheck, UserRound, LogOut } from "lucide-react"
+import { User, Menu } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -12,17 +12,6 @@ import {
 } from "@/components/ui/sheet"
 import { MobileSidebarNav } from "@/components/ui/sidebar-mobile-nav"
 import { HeaderAuthButtons } from "../auth/header-auth-buttons"
-
-// const sidebarItems = [
-//   {
-//     name: "My Websites",
-//     href: "/dashboard",
-//     icon: MonitorCheck,
-//     active: true,
-//   },
-//   { name: "Profile", href: "/profile", icon: UserRound },
-//   { name: "Sign out", href: "/", icon: LogOut }, //TODO: MAKE THIS ACTUALLY SIGN OUT USER
-// ]
 
 export default async function MainHeader() {
   const cookieStore = await cookies()
