@@ -32,7 +32,21 @@ export async function updatePassword(
   if (!result.ok) {
     if (result.status === 400) {
       const error = await result.json()
-      return { success: false, validationErrors: error.errors }
+
+      // FluentValidation errors
+      if (error.errors) {
+        return { success: false, validationErrors: error.errors }
+      }
+
+      // Microsoft Identity errors
+      if (error.identityErrors) {
+        const validationErrors: Record<string, string[]> = {
+          password: error.identityErrors.map((error: { description: string }) => error.description)
+        }
+        return { success: false, validationErrors }
+      }
+
+      return { success: false, message: "Failed to update password" }
     }
 
     if (result.status === 401) {

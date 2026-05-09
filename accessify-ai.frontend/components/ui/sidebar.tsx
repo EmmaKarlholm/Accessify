@@ -1,28 +1,31 @@
 import Link from "next/link"
 import { cn } from "@/lib/utils"
-import { cookies } from "next/headers"
-import { UserResponse } from "@/lib/api/generated/models"
 
-export interface SidebarItem {
+export interface SidebarChildItem {
   name: string
   href: string
   icon?: React.ComponentType<{ className?: string }>
   active?: boolean
 }
 
-interface SidebarProps {
-  items: SidebarItem[]
+export interface SidebarItem {
+  name: string
+  href: string
+  icon?: React.ComponentType<{ className?: string }>
+  active?: boolean
+  children?: SidebarChildItem[]
 }
 
-export async function Sidebar({ items }: SidebarProps) {
-  const cookieStore = await cookies()
-  const userData = cookieStore.get("userData")?.value
-  const user: UserResponse | null = userData ? JSON.parse(userData) : null
-  const displayName = user?.fullname ?? "Guest"
+interface SidebarProps {
+  items: SidebarItem[]
+  userName?: string
+}
+
+export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
   return (
     <div className="h-full">
       <h2 className="mb-6 text-xl font-bold text-slate-800">
-        Hello, {displayName}
+        Hello, {userName}
       </h2>
 
       <nav className="space-y-1">
@@ -56,6 +59,38 @@ export async function Sidebar({ items }: SidebarProps) {
                   </div>
                 )}
               </Link>
+
+              {item.children && item.children.length > 0 && (
+                <ul className="mt-1 space-y-1 pl-4">
+                  {item.children.map((child, childIndex) => (
+                    <li key={childIndex}>
+                      <Link
+                        href={child.href}
+                        className={cn(
+                          "flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors",
+                          child.active
+                            ? "bg-[#DDECDD] text-green-900"
+                            : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
+                        )}
+                      >
+                        <div className="flex items-center gap-3">
+                          {child.icon && (
+                            <child.icon
+                              className={cn(
+                                "h-5 w-5",
+                                child.active
+                                  ? "text-green-700"
+                                  : "text-slate-400"
+                              )}
+                            />
+                          )}
+                          {child.name}
+                        </div>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
