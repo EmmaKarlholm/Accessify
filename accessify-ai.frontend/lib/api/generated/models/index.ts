@@ -25,6 +25,7 @@ export * from './polishedScanResult';
 export * from './recieveBatchedScanResultsDto';
 export * from './resetPasswordRequest';
 export * from './scan';
+export * from './scanIdResponseDto';
 export * from './scanResponseDto';
 export * from './scanResultDto';
 export * from './scanUserResponseDto';

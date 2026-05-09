@@ -19,8 +19,20 @@ export class SignalRRealtimeService implements RealtimeService {
   private connection: any = null
   private callbacks: Array<(msg: RealtimeMessage) => void> = []
   private _isConnected = false
+  private connectionPromise: Promise<void> | null = null
+  private refCount = 0
 
   async connect(userId: string | null): Promise<void> {
+    this.refCount++
+    if (this.connectionPromise) {
+      return this.connectionPromise
+    }
+
+    this.connectionPromise = this.doConnect(userId)
+    return this.connectionPromise
+  }
+
+  private async doConnect(userId: string | null): Promise<void> {
     const { HubConnectionBuilder, LogLevel } =
       await import("@microsoft/signalr")
 
@@ -41,14 +53,26 @@ export class SignalRRealtimeService implements RealtimeService {
       this.handleMessage(msg)
     )
 
-    await this.connection.start()
-    this._isConnected = true
+    try {
+      await this.connection.start()
+      this._isConnected = true
+    } catch (e) {
+      this.connectionPromise = null
+      this.refCount--
+      throw e
+    }
   }
 
   async disconnect(): Promise<void> {
-    if (this.connection) {
-      await this.connection.stop()
+    this.refCount--
+    if (this.refCount <= 0) {
+      this.refCount = 0
+      if (this.connection) {
+        await this.connection.stop()
+        this.connection = null
+      }
       this._isConnected = false
+      this.connectionPromise = null
     }
   }
 
@@ -72,10 +96,24 @@ export class TestRealtimeService implements RealtimeService {
   private callbacks: Array<(msg: RealtimeMessage) => void> = []
   private _isConnected = false
   private userId: string | null = null
+  private connectionPromise: Promise<void> | null = null
+  private refCount = 0
+  private isDisconnecting = false
 
   async connect(userId: string | null): Promise<void> {
+    this.refCount++
+    if (this.connectionPromise) {
+      return this.connectionPromise
+    }
+
+    this.connectionPromise = this.doConnect(userId)
+    return this.connectionPromise
+  }
+
+  private async doConnect(userId: string | null): Promise<void> {
     this._isConnected = true
     this.userId = userId || "test-user"
+    this.isDisconnecting = false
 
     // Simulate connection established
     await new Promise(resolve => setTimeout(resolve, 100))
@@ -85,7 +123,13 @@ export class TestRealtimeService implements RealtimeService {
   }
 
   async disconnect(): Promise<void> {
-    this._isConnected = false
+    this.refCount--
+    if (this.refCount <= 0) {
+      this.refCount = 0
+      this._isConnected = false
+      this.connectionPromise = null
+      this.isDisconnecting = true
+    }
   }
 
   onMessage(callback: (msg: RealtimeMessage) => void): () => void {
@@ -143,7 +187,9 @@ export class TestRealtimeService implements RealtimeService {
     ]
 
     for (const msg of messages) {
+      if (this.isDisconnecting) return
       await new Promise(resolve => setTimeout(resolve, 800))
+      if (this.isDisconnecting) return
       this.handleMessage(msg)
     }
   }

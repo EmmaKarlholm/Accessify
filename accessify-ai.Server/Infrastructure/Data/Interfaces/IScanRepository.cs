@@ -17,5 +17,6 @@ namespace accessify_ai.Server.Infrastructure.Data.Interfaces
         public Task<bool> UserHasAccessToScanResult(Guid scanId, Guid userId);
         public Task<Scan?> GetScanByUserIdPolishedScanResult(string userId, Guid polishedScanResultId);
         public Task<IEnumerable<Scan>> GetScansAsync(ScanFilter filter, CancellationToken ct);
+        public Task<Guid?> GetScanIdByUserWebsiteId(Guid userWebsiteId, string userId, CancellationToken ct);
     }
 }
