@@ -98,6 +98,25 @@ namespace accessify_ai.Server.Presentation.Scanners
                         : TypedResults.Ok(result);
                 }
             ).RequireAuthorization();
+            group.MapGet(
+                "/me/{userWebsiteId:guid}",
+                async Task<Results<Ok<ScanIdResponseDto>, NotFound>>
+                (
+                    Guid userWebsiteId,
+                    ClaimsPrincipal user,
+                    IMessageBus bus,
+                    CancellationToken ct
+                ) =>
+                {
+                    var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
+                        ?? throw new InvalidOperationException("User ID claim not found");
+                    var result = await bus.InvokeAsync<ScanIdResponseDto>(new GetScanIdCommand(userWebsiteId, userId), ct);
+
+                    return result is null
+                        ? TypedResults.NotFound()
+                        : TypedResults.Ok(result);
+                }
+            ).RequireAuthorization();
         }
     }
 }

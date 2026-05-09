@@ -20,6 +20,7 @@ import type {
   PolishedScanResult,
   RecieveBatchedScanResultsDto,
   ResetPasswordRequest,
+  ScanIdResponseDto,
   ScanResponseDto,
   ScanUserResponseDto,
   StartScanRequest,
@@ -981,4 +982,50 @@ export const getApiScansMe = async (params?: GetApiScansMeParams, options?: Requ
 
   const data: getApiScansMeResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as getApiScansMeResponse
+}
+
+
+
+export type getApiScansMeUserWebsiteIdResponse200 = {
+  data: ScanIdResponseDto
+  status: 200
+}
+
+export type getApiScansMeUserWebsiteIdResponse404 = {
+  data: void
+  status: 404
+}
+
+export type getApiScansMeUserWebsiteIdResponseSuccess = (getApiScansMeUserWebsiteIdResponse200) & {
+  headers: Headers;
+};
+export type getApiScansMeUserWebsiteIdResponseError = (getApiScansMeUserWebsiteIdResponse404) & {
+  headers: Headers;
+};
+
+export type getApiScansMeUserWebsiteIdResponse = (getApiScansMeUserWebsiteIdResponseSuccess | getApiScansMeUserWebsiteIdResponseError)
+
+export const getGetApiScansMeUserWebsiteIdUrl = (userWebsiteId: string,) => {
+
+
+
+
+  return `/api/api/scans/me/${userWebsiteId}`
+}
+
+export const getApiScansMeUserWebsiteId = async (userWebsiteId: string, options?: RequestInit): Promise<getApiScansMeUserWebsiteIdResponse> => {
+
+  const res = await fetch(getGetApiScansMeUserWebsiteIdUrl(userWebsiteId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getApiScansMeUserWebsiteIdResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getApiScansMeUserWebsiteIdResponse
 }

@@ -14,5 +14,6 @@ export interface Scan {
   scanDateTime?: string;
   userWebsiteId?: string;
   userWebsite?: UserWebsite;
+  polishedScanResultId?: string;
   polishedScanResult?: PolishedScanResult;
 }

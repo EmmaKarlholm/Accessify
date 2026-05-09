@@ -25,7 +25,11 @@ export default function LoadingContainer({
     const run = async () => {
       await realtime.connect(userId)
       unsubscribe = realtime.onMessage(msg => {
-        if (msg.progress && msg.type === "scan-progress") {
+        if (
+          msg.progress &&
+          msg.type === "scan-progress" &&
+          msg.subjectId === scanId
+        ) {
           setProgress(msg.progress)
         }
       })

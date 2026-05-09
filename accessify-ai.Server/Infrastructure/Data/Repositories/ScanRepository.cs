@@ -120,5 +120,14 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
             .Take(filter.Limit)
             .ToListAsync(ct);
         }
+
+        public Task<Guid?> GetScanIdByUserWebsiteId(Guid userWebsiteId, string userId, CancellationToken ct)
+        {
+            return _dbContext.Scans
+                .Where(s => s.UserWebsiteId == userWebsiteId && s.UserWebsite.UserId == userId)
+                .OrderByDescending(s => s.ScanDateTime)
+                .Select(s => (Guid?)s.Id)
+                .FirstOrDefaultAsync(ct);
+        }
     }
 }
