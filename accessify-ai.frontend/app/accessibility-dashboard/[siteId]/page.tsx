@@ -1,19 +1,12 @@
-import Link from "next/link"
-import {
-  Download,
-  AlertTriangle,
-  Scale,
-  RefreshCcw,
-  Accessibility,
-  CheckCheck,
-} from "lucide-react"
+import { Download, RefreshCcw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cookies } from "next/headers"
 import { ScanUserResponseDto } from "@/lib/api/generated/models"
 import { RescanButton } from "@/components/ui/rescan-button"
-import { ChartCircle } from "@/components/ui/chart-circle"
 import { IssueSeverityCard } from "@/components/ui/issue-severity"
 import { WebsiteScoreCard } from "@/components/ui/website-score"
+import { LearnAboutRegulationsCard } from "@/components/ui/learn-about-regulations"
+import { IssueTypesCard } from "@/components/ui/issue-types"
 
 export default async function AccessibilityDashboardPage({
   params,
@@ -174,76 +167,17 @@ export default async function AccessibilityDashboardPage({
           amountPassedPercent={Number(amountPassedPercent)}
           siteId={siteId}
         />
-        <div className="space-y-6 rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
-          <h2 className="text-xl font-bold">Learn about regulations</h2>
-          <div className="flex flex-col items-start gap-3">
-            {/* Hiding this since it wont be used as of now
-            <Button
-              variant="secondary"
-              className="w-64 justify-between rounded-full bg-[#C1D7C1] text-green-900 hover:bg-[#A9CBA9]"
-            >
-              Estimate Potential Fines <Link2 className="h-4 w-4" />
-            </Button>     
-            */}
-            <Link href={"/wcag"}>
-              <Button
-                variant="secondary"
-                className="w-64 justify-between rounded-full bg-[#C1D7C1] text-green-900 hover:bg-[#A9CBA9]"
-              >
-                Why WCAG Matters <Accessibility className="h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
-          <div className="flex items-center gap-4 pt-3">
-            <Scale className="h-10 w-10 shrink-0 text-slate-800" />
-            <p className="max-w-200 text-sm leading-snug text-slate-600">
-              Understanding and adhering to accessibility regulations is not
-              just legal; it is smart business.
-            </p>
-          </div>
-        </div>
+
+        <LearnAboutRegulationsCard />
+
         <IssueSeverityCard
           critical={severityCounts.critical}
           high={severityCounts.high}
           medium={severityCounts.medium}
           low={severityCounts.low}
         />
-        <div className="space-y-6 rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
-          <div>
-            <h2 className="text-xl font-bold">Issue Types</h2>
-            <p className="mt-1 text-xs text-slate-500">Types of issues</p>
-          </div>
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-full border-[6px] border-slate-200">
-              <span className="text-xs font-medium text-muted-foreground">
-                Chart Area
-              </span>
-            </div>
-            <div className="flex w-full flex-1 flex-col gap-4 text-sm">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-pink-400" />
-                  <span className="font-semibold text-slate-900">Type 1</span>
-                </div>
-                <span className="text-xs text-slate-500">500 issues</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-[#F4C553]" />
-                  <span className="font-semibold text-slate-900">Type 2</span>
-                </div>
-                <span className="text-xs text-slate-500">333 issues</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-[#34D399]" />
-                  <span className="font-semibold text-slate-900">Type 3</span>
-                </div>
-                <span className="text-xs text-slate-500">50 issues</span>
-              </div>
-            </div>
-          </div>
-        </div>
+
+        <IssueTypesCard />
       </div>
     </div>
   )
