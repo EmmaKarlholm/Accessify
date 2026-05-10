@@ -1,9 +1,4 @@
-import {
-  LayoutDashboard,
-  CheckSquare,
-  ShieldCheck,
-  ClipboardCheck,
-} from "lucide-react"
+import { LayoutDashboard, ShieldCheck, ClipboardCheck } from "lucide-react"
 import { SidebarItem } from "@/components/ui/sidebar"
 
 export const mySidebarItems = (siteId: string): SidebarItem[] => [
@@ -23,6 +18,4 @@ export const mySidebarItems = (siteId: string): SidebarItem[] => [
     href: `/accessibility-dashboard/${siteId}/manual-checks`,
     icon: ShieldCheck,
   },
-  { name: "Placeholder 1", href: "#", icon: CheckSquare },
-  { name: "Placeholder 2", href: "#", icon: CheckSquare },
 ]
