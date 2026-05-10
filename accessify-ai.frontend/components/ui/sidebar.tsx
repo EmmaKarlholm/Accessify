@@ -35,7 +35,9 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
       <nav className="space-y-1">
         <ul className="space-y-2">
           {items.map((item, index) => {
-            const isActive = pathname === item.href
+            const isActive = item.children?.length
+              ? pathname.startsWith(item.href)
+              : pathname === item.href
             return (
               <li key={index}>
                 <Link
