@@ -1,5 +1,8 @@
+"use client"
+
 import Link from "next/link"
 import { cn } from "@/lib/utils"
+import { usePathname } from "next/navigation"
 
 export interface SidebarChildItem {
   name: string
@@ -22,6 +25,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
+  const pathname = usePathname()
   return (
     <div className="h-full">
       <h2 className="mb-6 text-xl font-bold text-slate-800">
@@ -30,69 +34,75 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
 
       <nav className="space-y-1">
         <ul className="space-y-2">
-          {items.map((item, index) => (
-            <li key={index}>
-              <Link
-                href={item.href}
-                className={cn(
-                  "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
-                  item.active
-                    ? "bg-[#DDECDD] text-green-900"
-                    : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  {item.icon && (
-                    <item.icon
-                      className={cn(
-                        "h-5 w-5",
-                        item.active ? "text-green-700" : "text-slate-400"
-                      )}
-                    />
+          {items.map((item, index) => {
+            const isActive = pathname === item.href
+            return (
+              <li key={index}>
+                <Link
+                  href={item.href}
+                  className={cn(
+                    "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
+                    isActive
+                      ? "bg-[#DDECDD] text-green-900"
+                      : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
                   )}
-                  <span>{item.name}</span>
-                </div>
-
-                {item.active && (
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-green-600 text-[10px] shadow-sm">
-                    🐸
-                  </div>
-                )}
-              </Link>
-
-              {item.children && item.children.length > 0 && (
-                <ul className="mt-1 space-y-1 pl-4">
-                  {item.children.map((child, childIndex) => (
-                    <li key={childIndex}>
-                      <Link
-                        href={child.href}
+                >
+                  <div className="flex items-center gap-3">
+                    {item.icon && (
+                      <item.icon
                         className={cn(
-                          "flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors",
-                          child.active
-                            ? "bg-[#DDECDD] text-green-900"
-                            : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
+                          "h-5 w-5",
+                          isActive ? "text-green-700" : "text-slate-400"
                         )}
-                      >
-                        <div className="flex items-center gap-3">
-                          {child.icon && (
-                            <child.icon
-                              className={cn(
-                                "h-5 w-5",
-                                child.active
-                                  ? "text-green-700"
-                                  : "text-slate-400"
+                      />
+                    )}
+                    <span>{item.name}</span>
+                  </div>
+
+                  {isActive && (
+                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-green-600 text-[10px] shadow-sm">
+                      🐸
+                    </div>
+                  )}
+                </Link>
+
+                {item.children && item.children.length > 0 && (
+                  <ul className="mt-1 space-y-1 pl-4">
+                    {item.children.map((child, childIndex) => {
+                      const isChildActive = pathname === child.href
+                      return (
+                        <li key={childIndex}>
+                          <Link
+                            href={child.href}
+                            className={cn(
+                              "flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors",
+                              isChildActive
+                                ? "bg-[#DDECDD] text-green-900"
+                                : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
+                            )}
+                          >
+                            <div className="flex items-center gap-3">
+                              {child.icon && (
+                                <child.icon
+                                  className={cn(
+                                    "h-5 w-5",
+                                    isChildActive
+                                      ? "text-green-700"
+                                      : "text-slate-400"
+                                  )}
+                                />
                               )}
-                            />
-                          )}
-                          {child.name}
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
+                              {child.name}
+                            </div>
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </nav>
     </div>
