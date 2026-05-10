@@ -13,6 +13,7 @@ import { ScanUserResponseDto } from "@/lib/api/generated/models"
 import { RescanButton } from "@/components/ui/rescan-button"
 import { ChartCircle } from "@/components/ui/chart-circle"
 import { IssueSeverityCard } from "@/components/ui/issue-severity"
+import { WebsiteScoreCard } from "@/components/ui/website-score"
 
 export default async function AccessibilityDashboardPage({
   params,
@@ -168,40 +169,11 @@ export default async function AccessibilityDashboardPage({
         </div>
       </div>
 
-      {/* NOTE: Below are hardcoded mockup components, showing how data could be displayed after a scan. These are supposed to be replaced by modular components. */}
-
       <div className="grid gap-6 md:grid-cols-2 md:gap-4">
-        <div className="space-y-6 rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
-          <h2 className="text-xl font-bold">Website Score</h2>
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <ChartCircle percent={Number(amountPassedPercent)} size="large" />
-            <div className="space-y-3">
-              {Number(amountPassedPercent) >= 95 ? (
-                <div className="inline-flex items-center gap-2 rounded-md border border-green-300 bg-green-100 px-2 py-1 text-xs font-semibold text-green-700">
-                  WCAG Compliant <CheckCheck className="h-3.5 w-3.5" />
-                </div>
-              ) : (
-                <div className="inline-flex items-center gap-2 rounded-md border border-[#EE6B6E]/30 bg-[#F5D8D8] px-2 py-1 text-xs font-semibold text-[#C83B3B]">
-                  Non-compliant <AlertTriangle className="h-3.5 w-3.5" />
-                </div>
-              )}
-              <p className="text-sm text-slate-600">
-                About {amountPassedPercent}% of your website&apos;s code is
-                considered compliant.
-              </p>
-              <p className="text-xs text-slate-500">
-                Websites with a score below 95% are considered non-compliant
-                according to WCAG guidelines.
-              </p>
-              <Link
-                href={`/accessibility-dashboard/${siteId}/issue-review`}
-                className="block text-sm font-medium text-slate-800 underline underline-offset-2 hover:text-slate-600"
-              >
-                Resolve issues in order to improve your Website&apos;s score.
-              </Link>
-            </div>
-          </div>
-        </div>
+        <WebsiteScoreCard
+          amountPassedPercent={Number(amountPassedPercent)}
+          siteId={siteId}
+        />
         <div className="space-y-6 rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
           <h2 className="text-xl font-bold">Learn about regulations</h2>
           <div className="flex flex-col items-start gap-3">
