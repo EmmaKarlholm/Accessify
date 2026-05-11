@@ -46,8 +46,8 @@ export function IssueTypesCard({ issueTypes }: { issueTypes: IssueType[] }) {
               data={chartData}
               dataKey="value"
               nameKey="name"
-              innerRadius="55%"
-              outerRadius="85%"
+              innerRadius="50%"
+              outerRadius="100%"
               strokeWidth={0}
             />
           </PieChart>
