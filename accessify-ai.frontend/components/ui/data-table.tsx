@@ -37,11 +37,11 @@ export function DataTable<TData, TValue>({
 
   return (
     <div>
-      <div className="rounded-md border bg-white">
+      <div className="bg-transparent">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
-              <TableRow key={headerGroup.id} className="underline">
+              <TableRow key={headerGroup.id} className="border-none">
                 {headerGroup.headers.map(header => {
                   return (
                     <TableHead key={header.id}>
@@ -63,7 +63,7 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
-                  className="border-b"
+                  className="border-none"
                 >
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>
@@ -89,7 +89,7 @@ export function DataTable<TData, TValue>({
         </Table>
       </div>
 
-      {/* Pagination Controls */}
+      {/* Pagination Controls*/}
       <div className="flex items-center justify-end space-x-2 py-4">
         <Button
           variant="outline"
