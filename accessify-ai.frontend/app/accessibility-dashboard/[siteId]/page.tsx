@@ -84,6 +84,21 @@ export default async function AccessibilityDashboardPage({
     })
   })
 
+  const ruleIdCounts: Record<string, number> = {}
+
+  axeResults?.forEach(axeResult => {
+    axeResult.violations?.forEach(violation => {
+      if (!violation.id) return
+      ruleIdCounts[violation.id] =
+        (ruleIdCounts[violation.id] ?? 0) + (violation.nodes?.length ?? 0)
+    })
+  })
+
+  const topThreeIssueTypes = Object.entries(ruleIdCounts)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 3)
+    .map(([id, count]) => ({ id, count }))
+
   return (
     <div className="space-y-6 md:space-y-4">
       <GeneralDataCard
@@ -108,7 +123,7 @@ export default async function AccessibilityDashboardPage({
           low={severityCounts.low}
         />
 
-        <IssueTypesCard />
+        <IssueTypesCard issueTypes={topThreeIssueTypes} />
       </div>
     </div>
   )

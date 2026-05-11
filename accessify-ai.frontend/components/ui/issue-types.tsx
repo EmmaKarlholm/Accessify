@@ -1,41 +1,74 @@
-//THIS COMPONENT IS RIGHT NOW HARD CODED AND NEEDS TO BE FILLED WITH REAL DATA
-export function IssueTypesCard() {
-    return (
-        <div className="space-y-6 rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
-          <div>
-            <h2 className="text-xl font-bold">Issue Types</h2>
-            <p className="mt-1 text-xs text-slate-500">Types of issues</p>
-          </div>
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-full border-[6px] border-slate-200">
-              <span className="text-xs font-medium text-muted-foreground">
-                Chart Area
+"use client"
+
+import { PieChart, Pie } from "recharts"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "./chart"
+
+const colors = ["#F472B6", "#F4C553", "#34D399"]
+
+type IssueType = {
+  id: string
+  count: number
+}
+
+export function IssueTypesCard({ issueTypes }: { issueTypes: IssueType[] }) {
+  const chartData = issueTypes.map((item, index) => ({
+    name: item.id,
+    value: item.count,
+    fill: colors[index],
+  }))
+
+  const ChartConfig = Object.fromEntries(
+    issueTypes.map((item, index) => [
+      item.id,
+      { label: item.id, color: colors[index] },
+    ])
+  ) satisfies ChartConfig
+
+  return (
+    <div className="space-y-6 rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
+      <div>
+        <h2 className="text-xl font-bold">Issue Types</h2>
+        <p className="mt-1 text-xs text-slate-500">Types of issues</p>
+      </div>
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+        <ChartContainer
+          config={ChartConfig}
+          className="aspect-square h-42 w-42 shrink-0"
+        >
+          <PieChart>
+            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+            <Pie
+              data={chartData}
+              dataKey="value"
+              nameKey="name"
+              innerRadius="55%"
+              outerRadius="85%"
+              strokeWidth={0}
+            />
+          </PieChart>
+        </ChartContainer>
+        <div className="flex w-full flex-1 flex-col gap-4 text-sm">
+          {issueTypes.map((item, index) => (
+            <div key={item.id} className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span
+                  className="h-3 w-3 shrink-0 rounded-full"
+                  style={{ backgroundColor: colors[index] }}
+                />
+                <span className="font-semibold text-slate-900">{item.id}</span>
+              </div>
+              <span className="text-xs text-slate-500">
+                {item.count} issues
               </span>
             </div>
-            <div className="flex w-full flex-1 flex-col gap-4 text-sm">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-pink-400" />
-                  <span className="font-semibold text-slate-900">Type 1</span>
-                </div>
-                <span className="text-xs text-slate-500">500 issues</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-[#F4C553]" />
-                  <span className="font-semibold text-slate-900">Type 2</span>
-                </div>
-                <span className="text-xs text-slate-500">333 issues</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-[#34D399]" />
-                  <span className="font-semibold text-slate-900">Type 3</span>
-                </div>
-                <span className="text-xs text-slate-500">50 issues</span>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-    )
+      </div>
+    </div>
+  )
 }
