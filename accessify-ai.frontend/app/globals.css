@@ -417,3 +417,72 @@
     @apply font-sans;
   }
 }
+
+/* NEW COLORS */
+/* These colors are grouped and named just like they are in Figma. Select any item in a wireframe and you will get the name of the colors it uses. */
+/* {
+  "Brand": {
+    "kermit-green": "#8bae6b",
+    "accent": "#424a3c",
+    "primary": "#eceee0"
+  },
+  "Background": {
+    "BK-white": "#f9fbfa",
+    "anti-flash-white": "#f0f0f0",
+    "BK-light-green": "#f7fcf6"
+  },
+  "Text": {
+    "text-black": "#1d1f1c",
+    "text-dark": "#333333",
+    "text-grey": "#62675f"
+  },
+  "UI": {
+    "white": "#ffffff",
+    "soft-reed": "#eff6ef",
+    "grey-text": "#62675f",
+    "disable": "#d0d0d0",
+    "moss-green": "#bcd4a6",
+    "forest-green": "#2b5309",
+    "error": "#9a2d2d",
+    "frog-green": "#d7e8c7"
+  },
+  "Issue Type": {
+    "low": "#eceee0",
+    "BK-sunny": "#fff2c2",
+    "BK-pink": "#efcfcf",
+    "BK-peach": "#ffe0d1",
+    "brown": "#895d15",
+    "critical": "#9a2d2d"
+  },
+  "Message": {
+    "success": "#56a559",
+    "info": "#333333",
+    "success-BG": "#eff6ef",
+    "info-BG": "#e9ebee"
+  },
+  "Pie Chart": {
+    "lily-bush": "#e69090",
+    "olive": "#8fba7b",
+    "amber": "#e3b367",
+    "dull-red": "#af9693",
+    "sky-blue": "#9cdbf2"
+  },
+  "Website Score": {
+    "gold-lichen": "#d1cf39",
+    "sage": "#78b77a",
+    "lily-bush": "#e69090",
+    "grey": "#c4c4c4"
+  },
+  "Buttons": {
+    "primary-hover": "#a9bf95",
+    "primary-pressed": "#96aa85",
+    "primary-2-hover": "#555c50",
+    "primary-2-pressed": "#686e63",
+    "secondary-hover": "#d4d6ca",
+    "secondary-pressed": "#bdbeb3",
+    "cancel-hover": "#8b2929",
+    "cancel-pressed": "#7b2424",
+    "cancel-2-hover": "#e0e2e1",
+    "cancel-2-pressed": "#c7c9c8"
+  }
+} */
