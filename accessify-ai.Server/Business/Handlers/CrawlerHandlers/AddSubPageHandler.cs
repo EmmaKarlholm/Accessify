@@ -22,12 +22,23 @@ namespace accessify_ai.Server.Business.Handlers
             // Add subpages to database
             var newPages = new List<SubPage>();
 
-            if (cmd.CrawlTargetUrl.Count != 0)
+            var targetUrls = cmd.CrawlTargetUrl
+                .Select(url => url.AbsoluteUri)
+                .Where(url => !string.IsNullOrWhiteSpace(url))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            var existingUrls = await websiteRepository.GetExistingSubPageUrls(cmd.WebsiteId, targetUrls, ct);
+            var newUrls = targetUrls
+                .Where(url => !existingUrls.Contains(url))
+                .ToList();
+
+            if (newUrls.Count != 0)
             {
-                newPages = [.. cmd.CrawlTargetUrl.Select(url => new SubPage
+                newPages = [.. newUrls.Select(url => new SubPage
                 {
                     WebsiteId = cmd.WebsiteId,
-                    BaseUrl = url.AbsoluteUri,
+                    BaseUrl = url,
                     Depth = cmd.DepthRemaining
                 })];
                 await websiteRepository.AddSubPagesToWebsite(newPages, ct);
@@ -39,7 +50,7 @@ namespace accessify_ai.Server.Business.Handlers
                 cmd.WebsiteId,
                 cmd.UserId,
                 1,
-                cmd.CrawlTargetUrl.Count
+                newPages.Count
             ));
 
             messages.Add(new ScanProgressCommand(
