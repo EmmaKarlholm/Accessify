@@ -40,12 +40,12 @@ export default async function IssueReviewPage({
   const aggregatedViolations = Object.values(
     flatViolations.reduce(
       (acc, violation) => {
-        const safeId = violation.id || "unknown issue"
+        const compositeKey = `${violation.id || "unknown"}|${violation.description || "unknown"}`
 
-        if (!acc[safeId]) {
-          acc[safeId] = { ...violation, pageCount: 1 }
+        if (!acc[compositeKey]) {
+          acc[compositeKey] = { ...violation, pageCount: 1 }
         } else {
-          acc[safeId].pageCount += 1
+          acc[compositeKey].pageCount += 1
         }
         return acc
       },
