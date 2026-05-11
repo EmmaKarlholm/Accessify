@@ -1,26 +1,26 @@
 # syntax=docker/dockerfile:1.7
 
 ARG NODE_VERSION=20
-ARG ALIPINE_VERSION=3.20
+ARG ALPINE_VERSION=3.22
 
 
-FROM node:${NODE_VERSION}-alpine${ALIPINE_VERSION} AS deps
+FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-FROM node:${NODE_VERSION}-alpine${ALIPINE_VERSION} AS build
+FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NODE_TELEMETRY_DISABLED=1
 RUN npm run build
 
-FROM node:${NODE_VERSION}-alpine${ALIPINE_VERSION} AS runtime
+FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS runtime
 WORKDIR /app
 
 RUN apk add --no-cache tzdata
-RUN addgroup -S appgroup && adduser -S -G addgroup appuser
+RUN addgroup -S appgroup && adduser -S -G appgroup appuser
 
 COPY --from=build --chown=appuser:appgroup /app/.next/standalone ./
 COPY --from=build --chown=appuser:appgroup /app/.next/static ./.next/static

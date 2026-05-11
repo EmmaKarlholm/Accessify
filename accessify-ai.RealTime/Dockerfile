@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 ARG DOTNET_VERSION=10.0
-ARG ALPINE_VERSION=3.20
+ARG ALPINE_VERSION=3.22
 
 FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}-alpine${ALPINE_VERSION} AS build
 WORKDIR /src

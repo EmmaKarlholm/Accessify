@@ -1,0 +1,5 @@
+# Auto-generated files — false positives from Orval-generated API client
+accessify-ai.frontend/lib/api/generated/
+
+# Third-party UI components (shadcn) — not our code to fix
+accessify-ai.frontend/components/ui/chart.tsx
