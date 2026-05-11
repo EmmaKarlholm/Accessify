@@ -67,11 +67,12 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                       alt="frog icon"
                       width={28}
                       height={28}
+                      className="translate-x-5 translate-y-3.5"
                     />
                   )}
                 </Link>
 
-                {item.children && item.children.length > 0 && (
+                {item.children && item.children.length > 0 && isActive && (
                   <ul className="mt-1 space-y-1 pl-4">
                     {item.children.map((child, childIndex) => {
                       const isChildActive = pathname === child.href
