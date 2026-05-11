@@ -3,6 +3,8 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { AxeViolationDto } from "@/lib/api/generated/models"
 
+export type AggregatedViolation = AxeViolationDto & { pageCount: number }
+
 const getSeverityClass = (severity: string | undefined) => {
   const baseClasses =
     "rounded-full px-3 py-1 text-sm font-medium inline-block w-24 text-center capitalize"
@@ -22,7 +24,7 @@ const getSeverityClass = (severity: string | undefined) => {
   return `${baseClasses} ${style}`
 }
 
-export const columns: ColumnDef<AxeViolationDto>[] = [
+export const columns: ColumnDef<AggregatedViolation>[] = [
   {
     accessorKey: "description",
     header: "Issue",
@@ -36,9 +38,11 @@ export const columns: ColumnDef<AxeViolationDto>[] = [
     cell: ({ row }) => <div className="text-center">{row.original.id}</div>,
   },
   {
-    id: "pages",
+    accessorKey: "pageCount",
     header: () => <div className="text-center text-black">Pages</div>,
-    cell: () => <div className="text-center">69</div>,
+    cell: ({ row }) => (
+      <div className="text-center">{row.original.pageCount}</div>
+    ),
   },
   {
     accessorKey: "impact",
