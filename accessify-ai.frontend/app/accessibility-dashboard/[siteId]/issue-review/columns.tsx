@@ -4,17 +4,22 @@ import { ColumnDef } from "@tanstack/react-table"
 import { AxeViolationDto } from "@/lib/api/generated/models"
 
 const getSeverityClass = (severity: string | undefined) => {
-  const impactColor = {
-    critical: "bg-red-600",
-    serious: "bg-red-400",
-    moderate: "bg-red-200",
-    minor: "bg-red-100",
+  const baseClasses =
+    "rounded-full px-3 py-1 text-sm font-medium inline-block w-24 text-center capitalize"
+
+  const impactStyles = {
+    critical: "bg-[#FADBD8] text-[#78281F]",
+    serious: "bg-[#FDEBD0] text-[#7E5109]",
+    moderate: "bg-[#FCF3CF] text-[#7D6608]",
+    minor: "bg-[#D5F5E3] text-[#145A32]",
   } as const
 
-  type ImpactType = keyof typeof impactColor
-  return severity && severity in impactColor
-    ? impactColor[severity as ImpactType]
-    : ""
+  type ImpactType = keyof typeof impactStyles
+  const style =
+    severity && severity in impactStyles
+      ? impactStyles[severity as ImpactType]
+      : "bg-gray-100 text-gray-800"
+  return `${baseClasses} ${style}`
 }
 
 export const columns: ColumnDef<AxeViolationDto>[] = [
