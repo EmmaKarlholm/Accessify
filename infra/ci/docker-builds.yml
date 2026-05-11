@@ -99,10 +99,12 @@ build utils:
       --build-arg BUILDKIT_INLINE_CACHE=1
       -f infra/docker/Dockerfile.utils .
   rules:
-    - changes:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
         - infra/docker/Dockerfile.utils
-    - when: manual
-      allow_failure: true
+    -if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
+      changes:
+        - infra/docker/Dockerfile.utils
 
 # ── Trivy image scans ─────────────────────────────────────────────────
 trivy images:
