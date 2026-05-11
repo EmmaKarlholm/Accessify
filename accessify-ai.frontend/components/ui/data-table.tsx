@@ -29,6 +29,7 @@ export function DataTable<TData, TValue>({
   data,
 }: DataTableProps<TData, TValue>) {
   const table = useReactTable({
+    // Ignore this warning above. It is handled by "use no memo" statement at top-level.
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
