@@ -1,6 +1,10 @@
 # Docker Image Builds
 # All services build in parallel.
 
+workflow:
+  rules:
+    - when: always
+
 stages:
   - build
   - scan
@@ -101,6 +105,7 @@ build utils:
   rules:
     - changes:
         - infra/docker/Dockerfile.utils
+      when: on_success
     - when: manual
       allow_failure: true
 
