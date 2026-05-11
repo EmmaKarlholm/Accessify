@@ -71,17 +71,18 @@ dotnet test:
   stage: quality
   extends:
     - .dotnet-base
-    - .mr-or-branch-rules
   needs: ["dotnet build"]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      exists:
+        - "**/*.Tests.csproj"
+    - if: $CI_COMMIT_BRANCH
+      exists:
+        - "**/*.Tests.csproj"
   script:
-    - |
-      if find . -name "*.Tests.csproj" -not -path "*/node_modules/*" | grep -q .; then
-        dotnet test $SOLUTION_FILE --configuration Release --no-build \
-          --logger "junit;LogFilePath=test-results-{assembly}.xml" \
-          --collect:"XPlat Code Coverage"
-      else
-        echo "ℹ No test projects found (yet) – skipping. Add accessify-ai.*.Tests/ to enable."
-      fi
+    - dotnet test $SOLUTION_FILE --configuration Release --no-build
+        --logger "junit;LogFilePath=test-results-{assembly}.xml"
+        --collect:"XPlat Code Coverage"
   artifacts:
     when: always
     reports:
