@@ -9,8 +9,9 @@ export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
   const isLoginPage = pathname.startsWith("/login")
   const isAboutPage = pathname.startsWith("/about")
+  const isWcagPage = pathname.startsWith("/wcag")
   const isRootPage = pathname === "/"
-  const isPublicPage = isRootPage || isLoginPage || isAboutPage
+  const isPublicPage = isRootPage || isLoginPage || isAboutPage || isWcagPage
 
   if (hasValidToken && isLoginPage) {
     return NextResponse.redirect(new URL("/", request.url))
