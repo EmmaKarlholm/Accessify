@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { usePathname } from "next/navigation"
-
+import Image from "next/image"
 export interface SidebarChildItem {
   name: string
   href: string
@@ -62,9 +62,12 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                   </div>
 
                   {isActive && (
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-green-600 text-[10px] shadow-sm">
-                      🐸
-                    </div>
+                    <Image
+                      src="/images/brand/sidebarfrog_icon.svg"
+                      alt="frog icon"
+                      width={28}
+                      height={28}
+                    />
                   )}
                 </Link>
 
