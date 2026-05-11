@@ -2,7 +2,6 @@
 //this is more or less just a copy of the global header. im doing a seperate one like this to avoid having to
 // match gradients since this one somewhat diffeers in size and style compared the actual global header.
 //this also makes the root file more readable.
-
 import Image from "next/image"
 import Link from "next/link"
 import { HeaderAuthButtons } from "../auth/header-auth-buttons"
@@ -27,7 +26,7 @@ export default async function SignedOutHeroHeader() {
       <div className="w-full px-6 py-10 sm:px-18">
         <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-center sm:gap-4 sm:text-left">
           <Image
-            src="/images/signedout_dashboard_header_frog.png"
+            src="/images/brand/signedout_dashboard_header_frog.png"
             alt="Signed-out dashboard preview"
             width={320}
             height={240}
