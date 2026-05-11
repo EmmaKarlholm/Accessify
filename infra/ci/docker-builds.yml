@@ -1,6 +1,10 @@
 # Docker Image Builds
 # All services build in parallel.
 
+workflow:
+  rules:
+    - when: always
+
 stages:
   - build
   - scan
@@ -99,12 +103,11 @@ build utils:
       --build-arg BUILDKIT_INLINE_CACHE=1
       -f infra/docker/Dockerfile.utils .
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      changes:
+    - changes:
         - infra/docker/Dockerfile.utils
-    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
-      changes:
-        - infra/docker/Dockerfile.utils
+      when: on_success
+    - when: manual
+      allow_failure: true
 
 # ── Trivy image scans ─────────────────────────────────────────────────
 trivy images:
