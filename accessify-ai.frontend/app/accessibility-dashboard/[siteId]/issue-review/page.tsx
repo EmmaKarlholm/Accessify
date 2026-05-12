@@ -1,19 +1,12 @@
 import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableHead,
-  TableRow,
-  TableCell,
-} from "@/components/ui/table"
-import {
   ScanUserResponseDto,
   AxeViolationDto,
-  AxeResultDto,
 } from "@/lib/api/generated/models"
-
 import { cookies } from "next/headers"
-import { string } from "zod"
+import { columns, AggregatedViolation } from "./columns"
+import { DataTable } from "@/components/ui/data-table"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { IssuesAccordion } from "@/components/ui/issues-accordion"
 
 export default async function IssueReviewPage({
   params,
@@ -38,57 +31,60 @@ export default async function IssueReviewPage({
     }
   )
 
-  console.log(response)
   const scanData: ScanUserResponseDto[] = await response.json()
-  const axeResults = scanData[0].axeResults
+  const axeResults = scanData[0]?.axeResults
 
-  const getSeverityClass = (severity: string | undefined) => {
-    const impactColor = {
-      critical: "bg-red-600",
-      serious: "bg-red-400",
-      moderate: "bg-red-200",
-      minor: "bg-red-100",
-    } as const
+  const flatViolations: AxeViolationDto[] =
+    axeResults?.flatMap(result => result.violations || []) || []
 
-    type impactType = keyof typeof impactColor
+  const aggregatedViolations = Object.values(
+    flatViolations.reduce(
+      (acc, violation) => {
+        const compositeKey = `${violation.id || "unknown"}|${violation.description || "unknown"}`
 
-    return impactColor[severity as impactType]
-  }
+        if (!acc[compositeKey]) {
+          acc[compositeKey] = { ...violation, pageCount: 1 }
+        } else {
+          acc[compositeKey].pageCount += 1
+        }
+        return acc
+      },
+      {} as Record<string, AggregatedViolation>
+    )
+  )
 
   return (
-    <div className=" rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
-      <Table>
-        <TableHeader>
-          <TableRow className="underline">
-            <TableHead className="min-w-1/2 text-black">Issue</TableHead>
-            <TableHead className="text-center text-black">Type</TableHead>
-            <TableHead className="text-center text-black">Pages</TableHead>
-            <TableHead className="text-center text-black">Severity</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody className="overflow-scroll">
-          {axeResults?.map(x =>
-            x.violations?.map(violationResult => (
-              <TableRow className="border-none" key={violationResult.id}>
-                <TableCell>
-                  <p className="min-w-1/2 text-wrap">
-                    {violationResult.description}
-                  </p>
-                </TableCell>
-                <TableCell className="text-center">
-                  {violationResult.id}
-                </TableCell>
-                <TableCell className="text-center">69</TableCell>
-                <TableCell
-                  className={`text-center ${getSeverityClass(violationResult.impact)}`}
-                >
-                  {violationResult.impact}
-                </TableCell>
-              </TableRow>
-            ))
-          )}
-        </TableBody>
-      </Table>
+    <div className="w-full">
+      <Tabs defaultValue="all-issues" className="w-full">
+        <TabsList className="flex h-auto w-full justify-start space-x-2 bg-transparent p-0">
+          <TabsTrigger
+            value="all-issues"
+            className="rounded-t-2xl rounded-b-none border-none bg-[#A5D0A5] px-8 py-3 text-lg font-semibold text-gray-800 data-[state=active]:bg-[#F3F6F3] data-[state=active]:text-black"
+          >
+            All Issues
+          </TabsTrigger>
+          <TabsTrigger
+            value="issues-by-page"
+            className="rounded-t-2xl rounded-b-none border-none bg-[#A5D0A5] px-8 py-3 text-lg font-semibold text-gray-800 data-[state=active]:bg-[#F3F6F3] data-[state=active]:text-black"
+          >
+            Issues by Page
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent
+          value="all-issues"
+          className="mt-0 rounded-tr-3xl rounded-b-3xl bg-[#F3F6F3] p-6 shadow-sm"
+        >
+          <DataTable columns={columns} data={aggregatedViolations} />
+        </TabsContent>
+
+        <TabsContent
+          value="issues-by-page"
+          className="mt-0 rounded-tr-3xl rounded-b-3xl bg-[#F3F6F3] p-6 shadow-sm"
+        >
+          <IssuesAccordion results={axeResults || []} />
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }
