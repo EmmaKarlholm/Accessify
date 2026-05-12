@@ -484,5 +484,9 @@
     "cancel-pressed": "#7b2424",
     "cancel-2-hover": "#e0e2e1",
     "cancel-2-pressed": "#c7c9c8"
-  }
+  },
+  "Gradients": {
+    "radiant": "linear-gradient(180deg, #8BAE6B 2.41%, #CBFBB5 100%)",
+    "hero-radiant": "radial-gradient(88.12% 63.33% at 50% 50%, #FBFFF6 13.94%, #B8C2AF 99.99%)"
+  },
 } */
