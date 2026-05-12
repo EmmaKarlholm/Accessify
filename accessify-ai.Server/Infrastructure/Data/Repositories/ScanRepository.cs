@@ -129,5 +129,15 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
                 .Select(s => (Guid?)s.Id)
                 .FirstOrDefaultAsync(ct);
         }
+
+        public async Task<Dictionary<Guid, Scan>> GetLatestScansByUserWebsiteIds(
+            IEnumerable<Guid> userWebsiteIds, string userId, CancellationToken ct)
+        {
+            return await _dbContext.Scans
+                .Where(s => userWebsiteIds.Contains(s.UserWebsiteId) && s.UserWebsite.UserId == userId)
+                .GroupBy(s => s.UserWebsiteId)
+                .Select(g => g.OrderByDescending(s => s.ScanDateTime).First())
+                .ToDictionaryAsync(s => s.UserWebsiteId, ct);
+        }
     }
 }
