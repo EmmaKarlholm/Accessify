@@ -4,11 +4,11 @@ import { WebsiteActionsContainer } from "./website-form-container"
 import WebsiteCard from "./website-card"
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
-import { GetWebsitesResponse } from "@/lib/api/generated/models"
 import { useState } from "react"
+import { GetUserWebsiteSummaryResponse } from "@/lib/api/generated/models/getUserWebsiteSummaryResponse"
 
 type WebsitesContainerProps = {
-  websites: GetWebsitesResponse[]
+  websites: GetUserWebsiteSummaryResponse[]
 }
 
 export function WebsitesContainer({ websites }: WebsitesContainerProps) {
@@ -50,6 +50,8 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
               guid={website.siteId}
               title={website.title}
               baseUrl={website.baseUrl}
+              accessibilityScore={website.accessibilityScore}
+              scanDateTime={website.lastestScanDateTime}
               imageUrl={`https://api.microlink.io/?url=${encodeURIComponent(website.baseUrl)}&screenshot=true&meta=false&embed=screenshot.url`}
             />
           ))}

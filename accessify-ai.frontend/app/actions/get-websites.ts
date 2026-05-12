@@ -1,9 +1,11 @@
 "use server"
 
 import { cookies } from "next/headers"
-import type { GetWebsitesResponse } from "@/lib/api/generated/models"
+import { GetUserWebsiteSummaryResponse } from "@/lib/api/generated/models/getUserWebsiteSummaryResponse"
 
-export async function fetchWebsites(): Promise<GetWebsitesResponse[]> {
+export async function fetchWebsites(): Promise<
+  GetUserWebsiteSummaryResponse[]
+> {
   const proxyUrl = process.env.PROXY_HTTPS
   if (!proxyUrl) {
     throw new Error("PROXY_HTTPS is not set")
@@ -17,7 +19,7 @@ export async function fetchWebsites(): Promise<GetWebsitesResponse[]> {
 
   let response: Response
   try {
-    response = await fetch(`${proxyUrl}/api/websites`, {
+    response = await fetch(`${proxyUrl}/api/websites/summary`, {
       method: "GET",
       headers: {
         Cookie: userCookies,
@@ -31,5 +33,5 @@ export async function fetchWebsites(): Promise<GetWebsitesResponse[]> {
     throw new Error(await response.text())
   }
 
-  return (await response.json()) as GetWebsitesResponse[]
+  return (await response.json()) as GetUserWebsiteSummaryResponse[]
 }

@@ -176,6 +176,24 @@ namespace accessify_ai.Server.Presentation.Websites
                 return TypedResults.Ok("Website successfully deleted.");
             });
 
+            group.MapGet(
+                "/summary",
+                async Task<Results<Ok<List<GetUserWebsiteSummaryResponse>>, NotFound>>
+                (
+                    ClaimsPrincipal user,
+                    IMessageBus bus,
+                    CancellationToken ct
+                ) =>
+                {
+                    var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
+                        ?? throw new InvalidOperationException("User ID claim not found");
+                    var result = await bus.InvokeAsync<List<GetUserWebsiteSummaryResponse>>(new GetUserWebsiteSummaryCommand(userId), ct);
+
+                    return result is null
+                        ? TypedResults.NotFound()
+                        : TypedResults.Ok(result);
+                }
+            ).RequireAuthorization();
         }
     }
 }

@@ -1,12 +1,12 @@
 "use server"
 
 import React from "react"
-import { GetWebsitesResponse } from "@/lib/api/generated/models"
 import { fetchWebsites } from "@/app/actions/get-websites"
 import { WebsitesContainer } from "@/components/dashboard/websites-container"
+import { GetUserWebsiteSummaryResponse } from "@/lib/api/generated/models/getUserWebsiteSummaryResponse"
 
 export default async function Page() {
-  let websites: GetWebsitesResponse[]
+  let websites: GetUserWebsiteSummaryResponse[]
   try {
     websites = await fetchWebsites()
   } catch {
