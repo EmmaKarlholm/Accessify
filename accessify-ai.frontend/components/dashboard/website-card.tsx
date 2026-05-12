@@ -24,6 +24,8 @@ type WebsiteCardProps = {
   baseUrl: string
   imageUrl?: string | null
   guid: string
+  accessibilityScore: number | string
+  scanDateTime: string
   onUpdateTitle?: () => void
   onDelete?: () => void
 }
@@ -33,6 +35,8 @@ export default function WebsiteCard({
   baseUrl,
   imageUrl,
   guid,
+  accessibilityScore,
+  scanDateTime,
   onUpdateTitle,
   onDelete,
 }: WebsiteCardProps) {
@@ -226,7 +230,7 @@ export default function WebsiteCard({
             <span>Last Scanned</span>
           </div>
           <span className="font-medium text-[rgb(139,174,107)]">
-            {new Date().toLocaleDateString("en-GB", {
+            {new Date(scanDateTime).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "long",
               year: "numeric",
@@ -245,7 +249,11 @@ export default function WebsiteCard({
 
           {/* -= Score display =-*/}
           {/* TODO: Link the arbitrary number to real data */}
-              <ChartCircle percent={84.5} size="small" displayLabel={true} />
+          <ChartCircle
+            percent={Number(accessibilityScore)}
+            size="small"
+            displayLabel={true}
+          />
         </div>
 
         {/* -= Render of the card's Footer =- */}
