@@ -23,7 +23,6 @@ type WebsiteCardProps = {
   title: string
   baseUrl: string
   imageUrl?: string | null
-  //dashboardHref: string
   guid: string
   onUpdateTitle?: () => void
   onDelete?: () => void
@@ -148,8 +147,6 @@ export default function WebsiteCard({
       )
     }
 
-    // Image rendering
-    // TODO: Unplaceholder this image.
     return (
       <div className="relative h-48 w-full overflow-hidden rounded-t-xl">
         <Image
