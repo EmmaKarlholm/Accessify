@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { cookies } from "next/headers"
-import { User, Menu } from "lucide-react"
+import { User, Menu, User2, UserIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -25,22 +25,22 @@ export default async function MainHeader() {
   } catch {}
 
   return (
-    <header className="flex h-24 w-full items-center justify-between px-4 [background:radial-gradient(circle,var(--color-primary-tint-800)_14%,var(--color-primary-shade-200)_100%)] sm:px-18">
+    <header className="flex h-24 w-full items-center justify-between bg-gradient-hero-radiant px-4 sm:px-18">
       <Link href="/">
         <Image
           src="/images/brand/logo.png"
           alt="Accessify Logotype"
-          width={206}
-          height={50}
+          width={178}
+          height={42}
         />
       </Link>
       <div className="flex items-center gap-3">
         {isLoggedIn ? (
           // TODO: Implement user profile dropdown when image is clicked
-          <User
-            className="rounded-4xl border-4 border-accent-base text-accent-base"
-            width={50}
-            height={50}
+          <UserIcon
+            className="rounded-4xl bg-ui-moss-green p-2 text-text-dark"
+            width={40}
+            height={40}
           />
         ) : (
           <div className="flex items-center gap-3">
@@ -50,7 +50,7 @@ export default async function MainHeader() {
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="md:hidden">
-              <Menu className="h-6 w-6 text-slate-800" />
+              <Menu className="h-6 w-6" />
             </Button>
           </SheetTrigger>
           <SheetContent
