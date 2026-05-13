@@ -22,7 +22,7 @@ export default function Page() {
                   <ArrowLeft />
                   Home
                 </Link>
-                <p className="text-3xl font-extrabold tracking-tight text-[#111]">
+                <p className="text-3xl font-extrabold tracking-tight">
                   Accessify: Our mission?
                 </p>
                 <p className="mt-2 text-lg text-muted-foreground">
@@ -31,6 +31,7 @@ export default function Page() {
                   soluta qui vero fugit distinctio ea tempore non debitis natus,
                   maxime asperiores modi?
                 </p>
+                h
                 <div className="mt-4 lg:hidden">
                   <Image
                     src={kermitPhone}

@@ -22,13 +22,11 @@ export default function Page() {
                   <ArrowLeft />
                   Home
                 </Link>
-                <p className="text-3xl font-extrabold tracking-tight text-[#111]">
+                <p className="text-3xl font-extrabold tracking-tight">
                   WCAG, and Why it Matters
                 </p>
-                <p className="mt-2 text-lg font-bold text-[#111]">
-                  What is WCAG?
-                </p>
-                <p className="mt-2 text-lg text-[#111]">
+                <p className="mt-2 text-lg font-bold">What is WCAG?</p>
+                <p className="mt-2 text-lg">
                   The World Wide Web Consortium created the Web Content
                   Accessibility Guidelines (WCAG) to help make websites
                   accessible to everyone, including people with disabilities.
@@ -37,13 +35,13 @@ export default function Page() {
                   use for people with visual, hearing, motor, and cognitive
                   impairments. These guidelines help ensure that websites{" "}
                 </p>
-                <ul className="list-disc space-y-1 pl-6 text-[#111]">
+                <ul className="list-disc space-y-1 pl-6">
                   <li>Easy to see and read</li>
                   <li>Easy to navigate using a keyboard or screen reader</li>
                   <li>Understandable and user-friendly</li>
                   <li>Compatible with assistive technologies</li>
                 </ul>
-                <p className="mt-2 text-lg text-[#111]">
+                <p className="mt-2 text-lg">
                   WCAG is built around four main principles: websites should be
                   Perceivable, Operable, Understandable, and Robust.
                 </p>
@@ -51,14 +49,12 @@ export default function Page() {
                   <Image
                     src={kermitPhone2}
                     alt="Accessify"
-                    className="mx-auto h-auto w-full max-w-[240px] object-contain sm:max-w-[280px]"
+                    className="mx-auto h-auto w-full max-w-60 object-contain sm:max-w-60"
                   />
                 </div>
-                <p className="mt-2 text-lg font-bold text-[#111]">
-                  Why Does WCAG Matter?
-                </p>
+                <p className="mt-2 text-lg font-bold">Why Does WCAG Matter?</p>
 
-                <p className="mt-4 text-lg text-[#111]">
+                <p className="mt-4 text-lg">
                   Accessibility is not only about following laws — it is about
                   creating inclusive digital experiences for everyone. Millions
                   of people rely on accessible websites in their daily lives. If
@@ -68,7 +64,7 @@ export default function Page() {
                   <br />
                   Following WCAG helps businesses:
                 </p>
-                <ul className="list-disc space-y-1 pl-6 text-[#111]">
+                <ul className="list-disc space-y-1 pl-6">
                   <li>
                     Comply with accessibility laws such as the European
                     Accessibility Act EAA
@@ -78,7 +74,7 @@ export default function Page() {
                   <li>Reach a wider audience</li>
                   <li>Build trust and strengthen their brand reputation</li>
                 </ul>
-                <p className="mt-4 text-lg text-[#111]">
+                <p className="mt-4 text-lg">
                   Accessibility improvements often benefit everyone — not just
                   users with disabilities. Clear navigation, readable content,
                   and well-structured websites create a better experience for
