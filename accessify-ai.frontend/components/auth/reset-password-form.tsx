@@ -62,18 +62,26 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
     const result = await resetPasswordAction(resetPasswordData)
 
     if (!result.success) {
-      form.setError("password", {
-        type: "server",
-        message: result.message,
-      })
+      if (result.validationErrors) {
+        const messages = Object.values(result.validationErrors).flat()
+        form.setError("password", {
+          type: "server",
+          message: (messages as string[]).join(" "),
+        })
+      } else {
+        form.setError("password", {
+          type: "server",
+          message: result.message,
+        })
+      }
+
       setIsLoading(false)
       return
     }
 
     setSuccess(true)
     toast.success("Password reset successful!")
-    // router.push("/login")
-    // router.refresh()
+
     setIsLoading(false)
   }
 
