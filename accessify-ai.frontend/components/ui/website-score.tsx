@@ -17,7 +17,7 @@ export function WebsiteScoreCard({ amountPassedPercent, siteId }: {
                 WCAG Compliant <CheckCheck className="h-3.5 w-3.5" />
               </div>
             ) : (
-              <div className="inline-flex items-center gap-2 rounded-md border border-[#EE6B6E]/30 bg-[#F5D8D8] px-2 py-1 text-xs font-semibold text-[#C83B3B]">
+              <div className="inline-flex items-center gap-2 rounded-md border border-issue-critical bg-issue-pink px-2 py-1 text-xs font-semibold text-issue-critical">
                 Non-compliant <AlertTriangle className="h-3.5 w-3.5" />
               </div>
             )}
