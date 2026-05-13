@@ -30,7 +30,7 @@ export function IssueTypesCard({ issueTypes }: { issueTypes: IssueType[] }) {
   ) satisfies ChartConfig
 
   return (
-    <div className="space-y-6 rounded-3xl bg-[#F3F6F3] p-6 shadow-sm">
+    <div className="rounded-3x1 space-y-6 bg-ui-soft-reed p-6 shadow-sm">
       <div>
         <h2 className="text-xl font-bold">Issue Types</h2>
         <p className="mt-1 text-xs text-slate-500">Types of issues</p>
