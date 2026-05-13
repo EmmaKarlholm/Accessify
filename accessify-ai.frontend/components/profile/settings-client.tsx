@@ -25,11 +25,9 @@ export default function SettingsClient({
   if (pageState === "deletePage") {
     return (
       <section className="rounded-[20px] bg-white p-6 shadow-sm">
-        <section className="rounded-[20px] bg-[#EFF6EF] p-6 md:p-8">
+        <section className="rounded-[20px] bg-ui-soft-reed p-6 md:p-8">
           <div className="mb-2">
-            <h1 className="text-2xl font-bold text-slate-900">
-              Account Deletion
-            </h1>
+            <h1 className="text-2xl font-bold">Account Deletion</h1>
             <AccountDeletionForm email={prefilledData.email} />
           </div>
         </section>
@@ -41,21 +39,17 @@ export default function SettingsClient({
     <div className="rounded-[20px] bg-white p-6 shadow-sm">
       <Link
         href="/dashboard"
-        className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-900"
+        className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         My Websites
       </Link>
 
-      <section className="rounded-[20px] bg-[#EFF6EF] p-6 md:p-8">
+      <section className="rounded-[20px] bg-ui-soft-reed p-6 md:p-8">
         <div className="mb-2">
-          <h1 className="text-2xl font-bold text-slate-900">
-            Account Settings
-          </h1>
+          <h1 className="text-2xl font-bold">Account Settings</h1>
           {memberSince && (
-            <p className="mt-2 text-sm text-slate-900">
-              Accessify User since {memberSince}
-            </p>
+            <p className="mt-2 text-sm">Accessify User since {memberSince}</p>
           )}
         </div>
         <div className="mt-8">

@@ -56,12 +56,12 @@ export function AccountDeletionForm({ email }: AccountDeletionFormProps) {
       className="flex flex-col items-center gap-6 py-6 text-center"
     >
       <div className="flex flex-col gap-3">
-        <p className="max-w-lg text-sm leading-relaxed text-slate-700">
+        <p className="max-w-lg text-sm leading-relaxed">
           Deletion of your account associated with{" "}
           <span className="font-bold">{email}</span> will also remove all the
           analytics, data and scans saved.
         </p>
-        <p className="max-w-lg text-sm leading-relaxed text-slate-700">
+        <p className="max-w-lg text-sm leading-relaxed">
           If you want to proceed, please enter your password and then click
           &ldquo;Delete Account.&rdquo;
         </p>
@@ -90,11 +90,15 @@ export function AccountDeletionForm({ email }: AccountDeletionFormProps) {
         <Button
           type="submit"
           disabled={isLoading}
-          className="rounded-full bg-[rgb(188,110,110)] font-semibold text-white hover:bg-[rgb(170,90,90)]"
+          className="rounded-full bg-ui-error px-4 font-semibold text-ui-white hover:bg-[rgb(170,90,90)]"
         >
           {isLoading ? "Sending…" : "Delete Account"}
         </Button>
-        <Button asChild variant="outline" className="rounded-full">
+        <Button
+          asChild
+          variant="outline"
+          className="rounded-full border border-brand-accent bg-brand-primary px-4"
+        >
           <Link href="/profile">Cancel</Link>
         </Button>
       </div>

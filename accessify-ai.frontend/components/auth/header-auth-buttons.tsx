@@ -16,15 +16,25 @@ export function HeaderAuthButtons() {
     }
 
     return (
-        <>
-            <Button onClick={() => openWith("login")} className="h-11 rounded-full bg-accent px-6 text-lg text-black">
-                Sign In
-            </Button>
+      <>
+        <Button
+          onClick={() => openWith("login")}
+          className="h-10 rounded-full bg-ui-moss-green px-6 text-lg text-text-dark"
+        >
+          Sign In
+        </Button>
 
-            <Button onClick={() => openWith("register")} className="h-11 rounded-full bg-accent-shade-500 px-6 text-lg text-white">
-                Create Account
-            </Button>
-            <AuthContainer open={open} onOpenChange={setOpen} initialMode={mode}></AuthContainer>
-        </>
+        <Button
+          onClick={() => openWith("register")}
+          className="h-10 rounded-full bg-brand-accent px-6 text-lg text-ui-white"
+        >
+          Create Account
+        </Button>
+        <AuthContainer
+          open={open}
+          onOpenChange={setOpen}
+          initialMode={mode}
+        ></AuthContainer>
+      </>
     )
 }

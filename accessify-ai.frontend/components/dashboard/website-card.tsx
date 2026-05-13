@@ -12,6 +12,7 @@ import Link from "next/link"
 import { CalendarWithClockIcon } from "@/components/ui/calendar-with-clock-icon"
 import { deleteWebsite } from "@/app/actions/delete-userwebsite"
 import { updateWebsiteTitle } from "@/app/actions/update-userwebsite-title"
+import { Pen, Trash2 } from "lucide-react"
 
 type CardState =
   | "defaultState"
@@ -104,19 +105,19 @@ export default function WebsiteCard({
         <div className="flex h-48 w-full flex-col items-center justify-center gap-3 pt-12">
           <Button
             variant="outline"
-            className="w-48 gap-2 rounded-full"
+            className="w-48 gap-2 rounded-full bg-brand-accent text-ui-white"
             onClick={() => setCardState("changeNameClicked")}
           >
-            ✏️ Change name
+            Change name <Pen />
           </Button>
           <Button
             variant="outline"
-            className="w-48 gap-2 rounded-full"
+            className="w-48 gap-2 rounded-full bg-brand-accent text-ui-white"
             onClick={() => {
               setCardState("deleteSiteClicked")
             }}
           >
-            🗑️ Remove Website
+            Remove Website <Trash2 />
           </Button>
         </div>
       )
@@ -136,12 +137,15 @@ export default function WebsiteCard({
             className="rounded-full text-center"
           />
           <div className="flex gap-2">
-            <Button className="rounded-full px-6" onClick={handleTitleUpdate}>
+            <Button
+              className="rounded-full bg-ui-moss-green px-6"
+              onClick={handleTitleUpdate}
+            >
               Save
             </Button>
             <Button
               variant="outline"
-              className="rounded-full px-6"
+              className="rounded-full bg-brand-primary px-6"
               onClick={handleTitleCancel}
             >
               Cancel
@@ -179,14 +183,14 @@ export default function WebsiteCard({
             <div className="mt-6 flex gap-2">
               <Button
                 variant="destructive"
-                className="rounded-full px-6"
+                className="rounded-full bg-ui-error px-6 text-ui-white"
                 onClick={handleDelete}
               >
                 Delete
               </Button>
               <Button
                 variant="outline"
-                className="rounded-full px-6"
+                className="rounded-full bg-brand-primary px-6"
                 onClick={() => setCardState("defaultState")}
               >
                 Cancel
@@ -200,7 +204,7 @@ export default function WebsiteCard({
           <Button
             variant="ghost"
             size="icon"
-            className="h-10 w-10 rounded-full bg-[rgb(139,174,107)] text-black shadow-sm hover:bg-[rgb(202,250,180)] data-[state=open]:bg-[rgb(202,250,180)]"
+            className="h-10 w-10 rounded-full border border-brand-accent bg-brand-primary hover:bg-[rgb(202,250,180)] data-[state=open]:bg-[rgb(202,250,180)]"
             onClick={() =>
               setCardState(prev =>
                 prev === "dropdownClicked" ? "defaultState" : "dropdownClicked"
@@ -229,7 +233,7 @@ export default function WebsiteCard({
             </span>
             <span>Last Scanned</span>
           </div>
-          <span className="font-medium text-[rgb(139,174,107)]">
+          <span className="font-medium text-text-grey">
             {new Date(scanDateTime).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "long",
@@ -258,7 +262,7 @@ export default function WebsiteCard({
 
         {/* -= Render of the card's Footer =- */}
         <CardFooter className="mt-auto justify-end rounded-b-[inherit] bg-transparent">
-          <Button className="w-40 rounded-2xl">
+          <Button className="w-40 rounded-2xl bg-ui-moss-green">
             <Link href={`/accessibility-dashboard/${guid}`}>
               View Dashboard
             </Link>

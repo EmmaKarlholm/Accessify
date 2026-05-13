@@ -169,12 +169,12 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
                 data-invalid={fieldState.invalid}
                 className="flex flex-col gap-2"
               >
-                <FieldLabel className="text-base font-bold text-slate-900">
+                <FieldLabel className="text-base font-bold">
                   <span className="flex items-center gap-1.5">
                     {label}
                     {tooltip && (
                       <span className="group relative inline-flex items-center">
-                        <Info className="h-4 w-4 cursor-pointer fill-slate-700 text-white" />
+                        <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-white" />
                         <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-slate-900 p-3 text-center text-xs font-normal text-white group-hover:visible">
                           {tooltip}
                         </span>
@@ -212,7 +212,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
         <Button
           disabled={isLoading}
           type="submit"
-          className="h-10 rounded-full bg-[rgb(143,188,143)] px-6 py-1.25 font-semibold text-slate-900 hover:bg-[rgb(125,170,125)]"
+          className="h-10 rounded-full bg-ui-moss-green px-6 py-1.25 font-semibold text-text-dark hover:bg-[rgb(125,170,125)]"
         >
           {isLoading ? "Saving…" : "Save Changes"}
         </Button>
