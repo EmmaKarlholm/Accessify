@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { cookies } from "next/headers"
-import { User, Menu, User2, UserIcon } from "lucide-react"
+import { Menu, UserIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
