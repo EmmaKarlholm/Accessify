@@ -3,11 +3,21 @@ import MainFooter from "@/components/ui/main-footer"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import DataFlowExplanation from "@/components/ui/data-flow-explanation"
+import { ResetPasswordForm } from "@/components/auth/reset-password-form"
+import { SigninModal } from "@/components/auth/signin-modal"
 
-export default function Page() {
+//TODO: add theos new buttons he is creating for the global header here so it looks the same.
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ token?: string; userId?: string; signin?: string }>
+}) {
+  const { token, userId, signin } = await searchParams
+
   return (
     <div className="flex min-h-svh flex-col">
       <SignedOutHeroHeader />
+
       <div className="flex flex-1 flex-col gap-16 bg-gradient-radiant p-10 pb-20">
         <div className="flex flex-row items-start justify-center">
           <div className="w-full max-w-2xl rounded-xl bg-brand-primary p-6 text-center shadow-sm">
@@ -37,6 +47,8 @@ export default function Page() {
         <DataFlowExplanation />
       </div>
       <MainFooter />
+      {token && userId && <ResetPasswordForm token={token} userId={userId} />}
+      {signin && <SigninModal />}
     </div>
   )
 }

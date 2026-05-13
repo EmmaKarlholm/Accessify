@@ -25,7 +25,10 @@ type LoginFormProps = {
   switchToLoginAction: () => void
 }
 
-export function ForgotPasswordForm({ switchToRegisterAction }: LoginFormProps) {
+export function ForgotPasswordForm({
+  switchToRegisterAction,
+  switchToLoginAction,
+}: LoginFormProps) {
   const [isLoading, setIsLoading] = React.useState(false)
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -56,7 +59,8 @@ export function ForgotPasswordForm({ switchToRegisterAction }: LoginFormProps) {
     <form id="form-forgot-password" onSubmit={form.handleSubmit(onSubmit)}>
       <DialogHeader>
         <Button
-          onClick={switchToRegisterAction}
+          onClick={switchToLoginAction}
+          type="button"
           variant="link"
           size="sm"
           className="absolute top-5 left-5 cursor-pointer text-text-black"
@@ -106,6 +110,7 @@ export function ForgotPasswordForm({ switchToRegisterAction }: LoginFormProps) {
           <p>New user?</p>
           <Button
             onClick={switchToRegisterAction}
+            type="button"
             variant="link"
             className="cursor-pointer text-text-black underline"
           >
