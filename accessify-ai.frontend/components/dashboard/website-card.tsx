@@ -200,7 +200,7 @@ export default function WebsiteCard({
           <Button
             variant="ghost"
             size="icon"
-            className="h-10 w-10 rounded-full bg-[rgb(139,174,107)] text-black shadow-sm hover:bg-[rgb(202,250,180)] data-[state=open]:bg-[rgb(202,250,180)]"
+            className="h-10 w-10 rounded-full border border-brand-accent bg-brand-primary hover:bg-[rgb(202,250,180)] data-[state=open]:bg-[rgb(202,250,180)]"
             onClick={() =>
               setCardState(prev =>
                 prev === "dropdownClicked" ? "defaultState" : "dropdownClicked"
@@ -229,7 +229,7 @@ export default function WebsiteCard({
             </span>
             <span>Last Scanned</span>
           </div>
-          <span className="font-medium text-[rgb(139,174,107)]">
+          <span className="font-medium text-text-grey">
             {new Date(scanDateTime).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "long",
@@ -258,7 +258,7 @@ export default function WebsiteCard({
 
         {/* -= Render of the card's Footer =- */}
         <CardFooter className="mt-auto justify-end rounded-b-[inherit] bg-transparent">
-          <Button className="w-40 rounded-2xl">
+          <Button className="w-40 rounded-2xl bg-ui-moss-green">
             <Link href={`/accessibility-dashboard/${guid}`}>
               View Dashboard
             </Link>
