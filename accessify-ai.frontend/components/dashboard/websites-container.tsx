@@ -43,7 +43,7 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
           No Search Results
         </p>
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fit,17rem)] justify-start gap-4">
+        <div className="grid grid-cols-[repeat(auto-fit,17rem)] justify-center gap-4 sm:justify-start">
           {filteredWebsites.map(website => (
             <WebsiteCard
               key={website.baseUrl}
