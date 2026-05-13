@@ -52,6 +52,23 @@ services:
       timeout: 3s
       retries: 10
 
+  browserless:
+    image: ghcr.io/browserless/chromium:latest
+    container_name: accessify_browserless
+    restart: unless-stopped
+    environment:
+      CONCURRENT: "10"
+      MAX_QUEUE_LENGTH: "10"
+      TOKEN: ${BROWSERLESS_TOKEN:-accessify-token}
+      TIMEOUT: "60000"
+    shm_size: 256mb
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
   # Migration (runs and exits)
   migration:
     build:
@@ -145,10 +162,14 @@ services:
       ConnectionStrings__accessibility-engine-db: >-
         Host=postgres;Port=5432;Database=${POSTGRES_DB:-accessify-db};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}
       ConnectionStrings__messageBroker: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672
+      Browserless__Endpoint: http://browserless:3000
+      Browserless__Token: ${BROWSERLESS_TOKEN:-accessify-token}
     depends_on:
       postgres:
         condition: service_healthy
       rabbitmq:
+        condition: service_healthy
+      browserless:
         condition: service_healthy
       migration:
         condition: service_completed_successfully
