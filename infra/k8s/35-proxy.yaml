@@ -1,0 +1,75 @@
+# Proxy är enda entrypoint utåt. Den routar /api/* → server,
+# /realtime/* → real-time, /* → frontend. Se accessify-ai.Proxy/appsettings.json.
+apiVersion: v1
+kind: Service
+metadata:
+  name: proxy
+  labels:
+    app: proxy
+    component: edge
+spec:
+  ports:
+    - port: 80
+      targetPort: 8080
+  selector:
+    app: proxy
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proxy
+  labels:
+    app: proxy
+    component: edge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: proxy
+  template:
+    metadata:
+      labels:
+        app: proxy
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry
+      containers:
+        - name: proxy
+          image: ${CI_REGISTRY_IMAGE}/proxy:${IMAGE_TAG}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Production
+            - name: ASPNETCORE_URLS
+              value: http://+:8080
+            # Service discovery overrides – matchar K8s service-namnen.
+            # YARP/.NET ServiceDiscovery använder dessa istället för appsettings.json.
+            - name: services__frontend__http__0
+              value: http://frontend:80
+            - name: services__server__http__0
+              value: http://server:80
+            - name: services__real-time__http__0
+              value: http://real-time:80
+            - name: AllowedOrigins__0
+              value: https://${APP_HOST}
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 30
