@@ -20,12 +20,12 @@ export function EditToggleButton({
       onClick={onClick}
       className={cn(
         "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors",
-        "bg-[rgb(143,188,143)] hover:bg-[rgb(125,170,125)]",
-        isPassword && unlocked && "ring-2 ring-slate-900"
+        "bg-ui-moss-green hover:bg-[rgb(125,170,125)]",
+        isPassword && unlocked && "ring-2"
       )}
       aria-label={unlocked ? `Stop editing ${label}` : `Edit ${label}`}
     >
-      <Pencil className="h-4 w-4 text-slate-900" />
+      <Pencil className="h-5 w-5" />
     </button>
   )
 }
