@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: accessibility-engine
+  labels:
+    app: accessibility-engine
+    component: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: accessibility-engine
+  template:
+    metadata:
+      labels:
+        app: accessibility-engine
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry
+      containers:
+        - name: accessibility-engine
+          image: ${CI_REGISTRY_IMAGE}/accessibility-engine:${IMAGE_TAG}
+          imagePullPolicy: Always
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: postgres-password
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: rabbitmq-password
+            - name: ConnectionStrings__accessibility-engine-db
+              value: "Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+            - name: ConnectionStrings__messageBroker
+              value: "amqp://guest:$(RABBITMQ_PASSWORD)@rabbitmq:5672"
+            - name: Browserless__Endpoint
+              value: "http://browserless:3000"
+            - name: Browserless__Token
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: browserless-token
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
