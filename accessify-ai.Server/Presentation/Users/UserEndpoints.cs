@@ -175,7 +175,7 @@ namespace accessify_ai.Server.Presentation.Users
 
                 if (!result)
                 {
-                    return TypedResults.BadRequest("Password reset failed. Please ensure the token is correct and try again.");
+                    return TypedResults.BadRequest("You have already used this password reset link before. Please request a new one.");
                 }
 
                 return TypedResults.Ok("Password reset successfully.");
