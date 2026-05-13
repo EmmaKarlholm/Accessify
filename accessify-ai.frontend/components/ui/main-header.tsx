@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sheet"
 import { MobileSidebarNav } from "@/components/ui/sidebar-mobile-nav"
 import { HeaderAuthButtons } from "../auth/header-auth-buttons"
+import { UserDropdown } from "./user-dropdown"
 
 export default async function MainHeader() {
   const cookieStore = await cookies()
@@ -19,9 +20,14 @@ export default async function MainHeader() {
   const isLoggedIn = Boolean(token)
 
   let userName = "Guest"
+  let userEmail = "example@example.com"
   try {
     const raw = cookieStore.get("userData")?.value
-    if (raw) userName = JSON.parse(decodeURIComponent(raw))?.username || "Guest"
+    if (raw) {
+      const userData = JSON.parse(decodeURIComponent(raw))
+      userName = userData?.username || "Guest"
+      userEmail = userData?.email || "example@example.com"
+    }
   } catch {}
 
   return (
@@ -36,12 +42,7 @@ export default async function MainHeader() {
       </Link>
       <div className="flex items-center gap-3">
         {isLoggedIn ? (
-          // TODO: Implement user profile dropdown when image is clicked
-          <UserIcon
-            className="rounded-4xl bg-ui-moss-green p-2 text-text-dark"
-            width={40}
-            height={40}
-          />
+          <UserDropdown userName={userName} email={userEmail} />
         ) : (
           <div className="flex items-center gap-3">
             <HeaderAuthButtons />
