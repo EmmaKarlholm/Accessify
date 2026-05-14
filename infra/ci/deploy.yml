@@ -5,16 +5,21 @@ stages:
   - deploy
   - cleanup
 
+variables:
+  KUBE_NAMESPACE: "group-12"
+
 deploy app:
   stage: deploy
-  allow_failure: true
   image: ${CI_REGISTRY_IMAGE}/utils:latest
   environment:
     name: review/$CI_COMMIT_REF_SLUG
-    url: https://$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG.doe25.swarm.chas-lab.dev
+    url: https://${CI_COMMIT_REF_SLUG}-accessify.labb.k3s.chas-lab.dev
     on_stop: stop review
+  variables:
+    IMAGE_TAG: "$CI_COMMIT_SHA"
+    APP_HOST: "${CI_COMMIT_REF_SLUG}-accessify.labb.k3s.chas-lab.dev"
   script:
-    - sh infra/scripts/deploy.sh
+    - python3 infra/k8s/scripts/deploy-k8s.py
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
@@ -26,7 +31,7 @@ stop review:
     name: review/$CI_COMMIT_REF_SLUG
     action: stop
   script:
-    - sh infra/scripts/delete-stack.sh
+    - python3 infra/k8s/scripts/delete-stack.py
   rules:
     - if: $CI_MERGE_REQUEST_IID
       when: manual

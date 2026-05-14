@@ -1,6 +1,6 @@
 stages:
   - quality
-  - test          # GitLab SAST + Secret Detection templates default to this stage
+  - test          
   - security
   - build
   - deploy
