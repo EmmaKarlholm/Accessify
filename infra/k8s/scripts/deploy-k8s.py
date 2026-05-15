@@ -202,7 +202,7 @@ def main() -> int:
     section("Waiting for migration job to complete")
     kubectl(
         "wait", "--for=condition=complete", "job/migration",
-        "-n", namespace, "--timeout=300s",
+        "-n", namespace, "--timeout=600s",
     )
 
     section("Applying application deployments")
