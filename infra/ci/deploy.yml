@@ -11,6 +11,7 @@ variables:
 deploy app:
   stage: deploy
   image: ${CI_REGISTRY_IMAGE}/utils:latest
+  pull_policy: always
   environment:
     name: review/$CI_COMMIT_REF_SLUG
     url: https://${CI_COMMIT_REF_SLUG}-accessify.labb.k3s.chas-lab.dev
@@ -27,6 +28,7 @@ deploy app:
 stop review:
   stage: cleanup
   image: ${CI_REGISTRY_IMAGE}/utils:latest
+  pull_policy: always
   environment:
     name: review/$CI_COMMIT_REF_SLUG
     action: stop
