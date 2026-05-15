@@ -67,4 +67,4 @@ pnpm-debug.log*
 next-env.d.ts
 
 # VSCode C# Dev Kit
-.csproj.lscache
+*.lscache
