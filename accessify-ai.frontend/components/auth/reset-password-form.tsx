@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog"
+import { getResetPasswordEmail } from "@/app/actions/get-email-from-token"
 import { resetPasswordAction } from "@/app/actions/reset-password"
 import { ResetPasswordRequest } from "@/lib/api/generated/models"
 import { useRouter } from "next/navigation"
@@ -50,6 +51,14 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
       confirmPassword: "",
     },
   })
+
+  React.useEffect(() => {
+    getResetPasswordEmail(userId, token).then(result => {
+      if (result.success) {
+        setEmail(result.email)
+      }
+    })
+  }, [userId, token])
 
   async function onSubmit(formData: z.infer<typeof formSchema>) {
     setIsLoading(true)
@@ -95,9 +104,9 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
       >
         {success ? (
           <div className="flex flex-col items-center gap-4 py-6 text-center">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full border-3 border-success-base">
+            <div className="border-success-base flex h-10 w-10 items-center justify-center rounded-full border-3 border-message-success">
               <svg
-                className="h-8 w-8 text-success-base"
+                className="text-success-base h-8 w-8 text-message-success"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -138,7 +147,7 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
                 type="submit"
                 autoFocus
                 size="lg"
-                className="rounded-full bg-accent px-8 text-accent-foreground hover:bg-accent-shade-100"
+                className="hover:bg-accent-shade-100 rounded-full bg-accent px-8 text-accent-foreground"
               >
                 Sign in
               </Button>
@@ -148,10 +157,17 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
           <form id="form-reset-password" onSubmit={form.handleSubmit(onSubmit)}>
             <DialogHeader>
               <DialogTitle className="text-center text-3xl">
-                Reset Password
+                Create New Password
               </DialogTitle>
             </DialogHeader>
             <FieldGroup className="mt-10">
+              <p className="text-center -translate-y-2 text-sm">
+                {email ? (
+                  <>Please enter a new password associated with {email}</>
+                ) : (
+                  <>Loading...</>
+                )}
+              </p>
               <Controller
                 name="password"
                 control={form.control}

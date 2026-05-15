@@ -180,12 +180,30 @@ namespace accessify_ai.Server.Presentation.Users
 
                 return TypedResults.Ok(result);
             });
+
+            group.MapGet("/reset-password/email", async Task<Results<Ok<ResetPasswordEmailResult>, BadRequest<string>>>
+            (
+                [AsParameters] ResetPasswordEmailRequest req,
+                IMessageBus bus,
+                CancellationToken ct
+            ) =>
+            {
+                var cmd = new ResetPasswordEmailCommand(req.UserId, req.Token);
+                var result = await bus.InvokeAsync<ResetPasswordEmailResult>(cmd, ct);
+
+                if (!result.WasSuccessful)
+                    return TypedResults.BadRequest("Invalid or expired reset link.");
+
+                return TypedResults.Ok(result);
+            });
+
             group.MapPatch("/email", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
             (
                 UpdateUserEmailRequest req,
                 ClaimsPrincipal loggedInUser,
                 IMessageBus bus,
-                CancellationToken ct) =>
+                CancellationToken ct
+            ) =>
             {
                 var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
 
