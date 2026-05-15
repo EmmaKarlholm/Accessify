@@ -9,7 +9,6 @@ using accessify_ai.Server.Presentation.Validators.Extensions;
 using FluentValidation;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using Wolverine;
 
@@ -197,7 +196,9 @@ namespace accessify_ai.Server.Presentation.Users
                 var validator = new InlineValidator<UpdateUserEmailRequest>();
                 validator.RuleFor(x => x.Email)
                     .NotEmpty().WithMessage("Email is required")
-                    .EmailAddress().WithMessage("Enter a valid e-mail");
+                    .EmailAddress().WithMessage("Enter a valid e-mail")
+                    .MaximumLength(254).WithMessage("Email must be at most 254 characters");
+
                 var validationResult = await validator.ValidateAsync(req, ct);
 
                 if (!validationResult.IsValid)

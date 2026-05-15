@@ -1,18 +1,13 @@
-using accessify_ai.Crawler;
 using accessify_ai.Crawler.Domain.Commands;
-using accessify_ai.Infrastructure.Data;
 using Crawler.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
-using Wolverine;
 using Wolverine.Attributes;
 
 public class StartCrawlHandler
 {
     [Transactional]
-    public static async Task Handle(
+    public static async Task<CrawlPageCommand> Handle(
         StartCrawlCommand cmd,
         IWebsiteRepository websiteRepository,
-        IMessageBus bus,
         ILogger<StartCrawlHandler> logger
     )
     {
@@ -21,6 +16,7 @@ public class StartCrawlHandler
         var crawlTarget = new CrawlTarget
         {
             Id = targetId,
+            WebsiteId = cmd.WebsiteId,
             BaseUrl = cmd.BaseUrl.AbsoluteUri,
         };
 
@@ -28,10 +24,15 @@ public class StartCrawlHandler
 
         logger.LogInformation("Created crawl target with ID {TargetId} for URL {BaseUrl}", targetId, cmd.BaseUrl);
 
-        await bus.PublishAsync(new CrawlPageCommand(
+        return new CrawlPageCommand(
+            cmd.JobId,
             targetId,
+            cmd.WebsiteId,
+            cmd.UserId,
+            cmd.ScanId,
+            cmd.PolishedScanResultId,
             cmd.BaseUrl,
             cmd.DepthRemaining
-        ));
+        );
     }
 }

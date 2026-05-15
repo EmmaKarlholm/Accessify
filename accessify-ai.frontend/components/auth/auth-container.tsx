@@ -1,14 +1,28 @@
 "use client"
 import { LoginForm } from "@/components/auth/login-form"
 import { RegistrationForm } from "./registration-form"
-import React from "react"
+import * as React from "react"
 import { Dialog, DialogContent } from "../ui/dialog"
 import { ForgotPasswordForm } from "./forgot-password-form"
 
 type AuthForm = "login" | "register" | "forgot-password"
 
-export default function AuthContainer() {
-  const [mode, setMode] = React.useState<AuthForm>("login")
+type AuthContainerProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  initialMode?: AuthForm
+}
+
+export default function AuthContainer({
+  open,
+  onOpenChange,
+  initialMode = "login",
+}: AuthContainerProps) {
+  const [mode, setMode] = React.useState<AuthForm>(initialMode)
+
+  React.useEffect(() => {
+    if (open) setMode(initialMode)
+  }, [open, initialMode])
 
   const renderForm = () => {
     switch (mode) {
@@ -34,11 +48,8 @@ export default function AuthContainer() {
 
   return (
     <div>
-      <Dialog open>
-        <DialogContent
-          className="md:top-1/2 md:right-10 md:left-auto md:w-full md:max-w-xl md:translate-x-0 md:-translate-y-1/2 md:px-20 md:py-10"
-          showCloseButton={false}
-        >
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="md:top-1/2 md:right-auto md:left-1/2 md:w-full md:max-w-xl md:-translate-x-1/2 md:-translate-y-1/2 md:px-20 md:py-10">
           {renderForm()}
         </DialogContent>
       </Dialog>

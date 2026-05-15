@@ -3,14 +3,19 @@
 import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { CreateWebsiteForm } from "./create-website-form"
+import { Plus } from "lucide-react"
 
 export function WebsiteActionsContainer() {
   const [isModalOpen, setIsModalOpen] = React.useState(false)
 
   return (
     <>
-      <Button size="lg" onClick={() => setIsModalOpen(true)}>
-        + Add New Website
+      <Button
+        size="lg"
+        onClick={() => setIsModalOpen(true)}
+        className="h-10 rounded-full bg-ui-moss-green px-6 text-sm"
+      >
+        Add Website <Plus />
       </Button>
 
       <CreateWebsiteForm

@@ -4,6 +4,8 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import { Toaster } from "sonner"
+import { RealtimeProgress } from "@/components/dashboard/realtime-progress"
+import { RealtimeWrapper } from "@/components/realtime-wrapper"
 
 const playfairDisplayHeading = Playfair_Display({
   subsets: ["latin"],
@@ -36,8 +38,11 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          {children}
-          <Toaster expand />
+          <RealtimeWrapper>
+            {children}
+            <Toaster expand />
+            <RealtimeProgress />
+          </RealtimeWrapper>
         </ThemeProvider>
       </body>
     </html>

@@ -1,0 +1,93 @@
+"use client"
+
+import { AggregatedViolation } from "@/app/accessibility-dashboard/[siteId]/issue-review/columns"
+import { getSeverityClass } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { ArrowLeft, ArrowRight, MapPin, Tag } from "lucide-react"
+
+interface SingularIssueProps {
+  issue: AggregatedViolation
+  affectedUrls: string[]
+  onBack: () => void
+  onNext: () => void
+  onPrev: () => void
+  hasPrev: boolean
+  hasNext: boolean
+}
+
+export function SingularIssueView({
+  issue,
+  affectedUrls,
+  onBack,
+  onNext,
+  onPrev,
+  hasPrev,
+  hasNext,
+}: SingularIssueProps) {
+  return (
+    <div className="w-full animate-in duration-500 fade-in slide-in-from-bottom-4">
+      <Button
+        variant="outline"
+        onClick={onBack}
+        className="mb-6 rounded-full border-gray-300 bg-transparent hover:bg-gray-100"
+      >
+        <ArrowLeft className="mr-2 h-4 w-4" /> All Issues
+      </Button>
+
+      <div className="space-y-8 rounded-3xl bg-[#F3F6F3] p-8 shadow-sm">
+        <div className="flex items-start justify-between border-b border-gray-200 pb-6">
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold text-gray-900 capitalize">
+              {issue.help || "Accessibility Issue"}
+            </h2>
+            <div className="flex flex-col space-y-3 text-gray-600">
+              <div className="flex items-center">
+                <Tag className="mr-2 h-4 w-4" />
+                <span className="capitalize">{issue.id}</span>
+              </div>
+              <div className="max-h-32 space-y-2 overflow-y-auto pr-4">
+                {affectedUrls.map((url, i) => (
+                  <div key={i} className="flex items-start">
+                    <MapPin className="mt-1 mr-2 h-4 w-4 shrink-0 text-[#95C095]" />
+                    <span className="break-all">{url}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className={`${getSeverityClass(issue.impact)}`}>
+            {issue.impact}
+          </div>
+        </div>
+        <div className="space-y-4 border-b border-gray-200 pb-6">
+          <h3 className="text-xl font-bold text-gray-900">Issue Description</h3>
+          <p className="leading-relaxed text-gray-700">{issue.description}</p>
+        </div>
+        <div className="rounded-2xl border-2 border-dashed border-[#A5D0A5] bg-[#E8F0E8] p-8 text-center">
+          <h3 className="mb-2 text-xl font-bold text-gray-900">Generate Fix</h3>
+          <p className="text-gray-600 italic">
+            AI remediation suggestions are coming soon...
+          </p>
+        </div>
+        <div className="flex items-center justify-between pt-4">
+          <Button
+            variant="outline"
+            className="rounded-full border-gray-300 bg-transparent"
+            onClick={onPrev}
+            disabled={!hasPrev}
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" /> Previous Issue
+          </Button>
+          <Button
+            variant="outline"
+            className="rounded-full border-gray-300 bg-transparent"
+            onClick={onNext}
+            disabled={!hasNext}
+          >
+            Next Issue <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -2,6 +2,8 @@
 .env
 *.env.local
 
+Directory.Build.props
+
 # OS
 .DS_Store
 Thumbs.db
@@ -63,3 +65,6 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# VSCode C# Dev Kit
+*.lscache

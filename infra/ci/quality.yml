@@ -1,0 +1,158 @@
+# ─────────────────────────────────────────────────────────────────────
+# Quality stage – code-quality checks.
+# ─────────────────────────────────────────────────────────────────────
+# Security scans (Trivy, Gitleaks, SAST) live in security.yml.
+#
+# What blocks a merge?
+#   blocks → must pass to merge
+#   warns  → allow_failure: true, visible in MR but doesn't block
+#
+#   dotnet build       – the solution must compile
+#   dotnet format      – consistent code style (run `dotnet format` locally)
+#   dotnet test        – auto-skips until *.Tests.csproj exists
+#   frontend lint      – ESLint must pass
+#   frontend build     – Next.js must build cleanly
+#   hadolint           – Dockerfiles must follow best practices (errors only)
+#   yamllint           – warn-only during transition; tighten later
+
+# Templates (hidden jobs, prefix `.`)
+.dotnet-base:
+  image: mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}
+  cache:
+    key: nuget-${CI_COMMIT_REF_SLUG}
+    paths:
+      - .nuget/packages
+    fallback_keys:
+      - nuget-dev
+      - nuget-main
+    policy: pull-push
+
+.frontend-base:
+  image: node:20-alpine
+  cache:
+    key: npm-${CI_COMMIT_REF_SLUG}
+    paths:
+      - accessify-ai.frontend/.npm
+    fallback_keys:
+      - npm-dev
+      - npm-main
+    policy: pull-push
+  before_script:
+    - cd accessify-ai.frontend
+    - npm ci --cache .npm --prefer-offline
+
+.mr-or-branch-rules:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+# .NET build
+dotnet build:
+  stage: quality
+  extends:
+    - .dotnet-base
+    - .mr-or-branch-rules
+  script:
+    - dotnet restore $SOLUTION_FILE --packages $NUGET_PACKAGES
+    - dotnet build $SOLUTION_FILE --configuration Release --no-restore
+
+# .NET format check
+dotnet format:
+  stage: quality
+  extends:
+    - .dotnet-base
+    - .mr-or-branch-rules
+  needs: ["dotnet build"]
+  script:
+    - dotnet format $SOLUTION_FILE --verify-no-changes --no-restore
+
+# ── .NET tests (auto-skip when no test projects exist yet) ───────────
+dotnet test:
+  stage: quality
+  extends:
+    - .dotnet-base
+  needs: ["dotnet build"]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      exists:
+        - "**/*.Tests.csproj"
+    - if: $CI_COMMIT_BRANCH
+      exists:
+        - "**/*.Tests.csproj"
+  script:
+    - dotnet test $SOLUTION_FILE --configuration Release --no-build
+        --logger "junit;LogFilePath=test-results-{assembly}.xml"
+        --collect:"XPlat Code Coverage"
+  artifacts:
+    when: always
+    reports:
+      junit: "**/test-results-*.xml"
+      coverage_report:
+        coverage_format: cobertura
+        path: "**/coverage.cobertura.xml"
+    expire_in: 1 week
+
+# Frontend lint
+frontend lint:
+  stage: quality
+  extends:
+    - .frontend-base
+    - .mr-or-branch-rules
+  script:
+    - npm run lint
+
+# Frontend build
+frontend build:
+  stage: quality
+  extends:
+    - .frontend-base
+    - .mr-or-branch-rules
+  script:
+    - npm run build
+  artifacts:
+    when: on_failure
+    paths:
+      - accessify-ai.frontend/.next/
+    expire_in: 1 day
+
+# Hadolint: lint Dockerfiles
+hadolint:
+  stage: quality
+  image: hadolint/hadolint:latest-alpine
+  needs: []
+  script:
+    - hadolint --failure-threshold error accessify-ai.Server/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.Proxy/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.RealTime/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.Crawler/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.AccessibilityEngine/Dockerfile
+    - hadolint --failure-threshold error accessify-ai.frontend/Dockerfile
+    - hadolint --failure-threshold error infra/docker/migration/Dockerfile
+    - hadolint --failure-threshold error infra/docker/Dockerfile.utils
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - "**/Dockerfile"
+        - "infra/docker/Dockerfile.*"
+    - if: $CI_COMMIT_BRANCH
+      changes:
+        - "**/Dockerfile"
+        - "infra/docker/Dockerfile.*"
+
+# yamllint: catches indentation/syntax errors in CI + compose
+yamllint:
+  stage: quality
+  image: pipelinecomponents/yamllint:latest
+  needs: []
+  script:
+    - 'yamllint -d "{extends: relaxed, rules: {line-length: {max: 200}}}" .gitlab-ci.yml infra/ci/ infra/docker/docker-compose*.yml'
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - "**/*.yml"
+        - "**/*.yaml"
+    - if: $CI_COMMIT_BRANCH
+      changes:
+        - "**/*.yml"
+        - "**/*.yaml"

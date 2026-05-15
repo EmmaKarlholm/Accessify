@@ -4,26 +4,35 @@ using accessify_ai.Server.Domain.DTOs.UserDtos;
 using accessify_ai.Server.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
-namespace accessify_ai.Server.Domain.Handlers;
-
-public static class UpdateUserFullnameHandler
+namespace accessify_ai.Server.Domain.Handlers
 {
-    public static async Task<UpdateUserFullnameResponse> HandleAsync(UpdateUserFullnameCommand cmd, IUserRepository userRepository, UserManager<User> userManager, CancellationToken ct)
+    public static class UpdateUserFullnameHandler
     {
-        var user = await userManager.FindByIdAsync(cmd.UserId);
-
-        if (user is null)
-            return new UpdateUserFullnameResponse(false, "User was not found.");
-
-        user.FullName = cmd.Fullname;
-
-        var result = await userRepository.UpdateUserFullname(user, ct);
-
-        if (result is null)
+        public static async Task<UpdateUserFullnameResponse> HandleAsync(UpdateUserFullnameCommand cmd, IUserRepository userRepository, UserManager<User> userManager, CancellationToken ct)
         {
-            return new UpdateUserFullnameResponse(false, "Updating full name failed.");
-        }
+            var user = await userManager.FindByIdAsync(cmd.UserId);
 
-        return new UpdateUserFullnameResponse(true, "Updating full name suceeded");
+            if (user is null)
+                return new UpdateUserFullnameResponse(false, "User was not found.", null);
+
+            user.FullName = cmd.Fullname;
+
+            var result = await userRepository.UpdateUserFullname(user, ct);
+
+            if (result is null)
+            {
+                return new UpdateUserFullnameResponse(false, "Updating full name failed.", null);
+            }
+
+            var response = new UserResponse
+            (
+                user.Id,
+                user.UserName!,
+                user.FullName,
+                user.Email!
+            );
+
+            return new UpdateUserFullnameResponse(true, "Updating full name suceeded", response);
+        }
     }
 }

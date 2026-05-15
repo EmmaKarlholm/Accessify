@@ -50,10 +50,12 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
     }
 
     if (response.status === 409) {
+      const errorMessage = await response.text()
+
       return {
         success: false,
         type: "CONFLICT",
-        message: "This website has already been added to your dashboard.",
+        message: errorMessage || "This action could not be finished.",
       }
     }
 
@@ -66,5 +68,5 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
 
   const data = await response.json()
 
-  redirect(`/userDashboard/${data.siteId}`)
+  redirect(`/accessibility-dashboard/${data.siteId}`)
 }

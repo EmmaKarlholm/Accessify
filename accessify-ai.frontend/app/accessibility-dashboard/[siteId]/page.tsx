@@ -1,0 +1,130 @@
+import { cookies } from "next/headers"
+import { ScanUserResponseDto } from "@/lib/api/generated/models"
+import { IssueSeverityCard } from "@/components/ui/issue-severity"
+import { WebsiteScoreCard } from "@/components/ui/website-score"
+import { LearnAboutRegulationsCard } from "@/components/ui/learn-about-regulations"
+import { IssueTypesCard } from "@/components/ui/issue-types"
+import { GeneralDataCard } from "@/components/ui/dashboard-general-data-card"
+
+export default async function AccessibilityDashboardPage({
+  params,
+}: {
+  params: Promise<{ siteId: string }>
+}) {
+  const { siteId } = await params
+
+  const cookieName = "accessify_auth"
+  const cookieStore = await cookies()
+  const userCookies = cookieStore.get(cookieName)?.value
+
+  const proxyUrl = process.env.PROXY_HTTPS
+  const response = await fetch(
+    `${proxyUrl}/api/scans/me?UserWebsiteIds=${siteId}&Limit=1`,
+    {
+      cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `${cookieName}=${userCookies}`,
+      },
+    }
+  )
+
+  const scanData: ScanUserResponseDto[] = await response.json()
+  const axeResults = scanData[0].axeResults
+
+  const violationCount =
+    axeResults?.reduce(
+      (total, axeResult) =>
+        total +
+        (axeResult.violations?.reduce(
+          (sum, violation) => sum + (violation.nodes?.length ?? 0),
+          0
+        ) ?? 0),
+      0
+    ) ?? 0
+
+  const passesCount =
+    axeResults?.reduce(
+      (total, axeResult) => total + (Number(axeResult.passes) ?? 0),
+      0
+    ) ?? 0
+
+  const amountPassedPercent = (
+    (passesCount / (violationCount + passesCount)) *
+    100
+  ).toFixed(1)
+
+  const baseUrl = scanData[0].baseUrl!
+  const scanDateTime = scanData[0].scanDateTime!
+
+  const severityCounts = {
+    critical: 0,
+    high: 0,
+    medium: 0,
+    low: 0,
+  }
+
+  axeResults?.forEach(axeResult => {
+    axeResult.violations?.forEach(violation => {
+      const nodes = violation.nodes?.length ?? 0
+      switch (violation.impact) {
+        case "critical":
+          severityCounts.critical += nodes
+          break
+        case "serious":
+          severityCounts.high += nodes
+          break
+        case "moderate":
+          severityCounts.medium += nodes
+          break
+        case "minor":
+          severityCounts.low += nodes
+          break
+      }
+    })
+  })
+
+  const ruleIdCounts: Record<string, number> = {}
+
+  axeResults?.forEach(axeResult => {
+    axeResult.violations?.forEach(violation => {
+      if (!violation.id) return
+      ruleIdCounts[violation.id] =
+        (ruleIdCounts[violation.id] ?? 0) + (violation.nodes?.length ?? 0)
+    })
+  })
+
+  const topThreeIssueTypes = Object.entries(ruleIdCounts)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 3)
+    .map(([id, count]) => ({ id, count }))
+
+  return (
+    <div className="space-y-6 md:space-y-4">
+      <GeneralDataCard
+        violationCount={violationCount}
+        baseUrl={baseUrl}
+        siteId={siteId}
+        scanDateTime={scanDateTime}
+      />
+
+      <div className="grid gap-6 md:grid-cols-2 md:gap-4">
+        <WebsiteScoreCard
+          amountPassedPercent={Number(amountPassedPercent)}
+          siteId={siteId}
+        />
+
+        <LearnAboutRegulationsCard />
+
+        <IssueSeverityCard
+          critical={severityCounts.critical}
+          high={severityCounts.high}
+          medium={severityCounts.medium}
+          low={severityCounts.low}
+        />
+
+        <IssueTypesCard issueTypes={topThreeIssueTypes} />
+      </div>
+    </div>
+  )
+}

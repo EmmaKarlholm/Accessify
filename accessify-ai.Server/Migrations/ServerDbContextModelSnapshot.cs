@@ -17,7 +17,7 @@ namespace accessifyai.Server.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.5")
+                .HasAnnotation("ProductVersion", "10.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63)
                 .HasAnnotation("WolverineEnabled", "true");
 
@@ -247,13 +247,98 @@ namespace accessifyai.Server.Migrations
                         });
                 });
 
+            modelBuilder.Entity("accessify_ai.Server.Business.Handlers.CrawlSaga", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("CompletionCheckScheduled")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("LinksDiscovered")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PagesFinished")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PendingTasks")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RootUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CrawlSagas");
+                });
+
+            modelBuilder.Entity("accessify_ai.Server.Business.Handlers.ScannerSaga", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("PagesFinished")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PendingTasks")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RootUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("TotalPages")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ScannerSagas");
+                });
+
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.PolishedScanResult", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("BaseUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("ScanResultDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("WebsiteId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WebsiteId");
+
+                    b.ToTable("PolishedScanResults");
+                });
+
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Scan", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<DateTime>("ScanDate")
+                    b.Property<Guid>("PolishedScanResultId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("ScanDateTime")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("SequenceId")
@@ -262,9 +347,38 @@ namespace accessifyai.Server.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("SequenceId"));
 
-                    b.Property<string>("UserId")
+                    b.Property<Guid>("UserWebsiteId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PolishedScanResultId");
+
+                    b.HasIndex("SequenceId");
+
+                    b.HasIndex("UserWebsiteId");
+
+                    b.ToTable("Scans");
+                });
+
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.SubPage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("BaseUrl")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int>("Depth")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SequenceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("SequenceId"));
 
                     b.Property<Guid>("WebsiteId")
                         .HasColumnType("uuid");
@@ -273,11 +387,9 @@ namespace accessifyai.Server.Migrations
 
                     b.HasIndex("SequenceId");
 
-                    b.HasIndex("UserId");
-
                     b.HasIndex("WebsiteId");
 
-                    b.ToTable("Scans");
+                    b.ToTable("SubPages");
                 });
 
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.User", b =>
@@ -349,6 +461,35 @@ namespace accessifyai.Server.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.UserWebsite", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("SequenceId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("WebsiteId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("WebsiteId");
+
+                    b.ToTable("UserWebsites");
+                });
+
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Website", b =>
                 {
                     b.Property<Guid>("Id")
@@ -359,26 +500,28 @@ namespace accessifyai.Server.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("CurrentCrawlDepth")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsScanInProgress")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LastCrawlStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PolishedScanResultId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("SequenceId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("SequenceId"));
 
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.HasKey("Id");
 
                     b.HasIndex("SequenceId");
-
-                    b.HasIndex("UserId", "BaseUrl")
-                        .IsUnique();
 
                     b.ToTable("Websites");
                 });
@@ -434,16 +577,143 @@ namespace accessifyai.Server.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.PolishedScanResult", b =>
+                {
+                    b.HasOne("accessify_ai.Server.Domain.Entities.Website", "Website")
+                        .WithMany("PolishedScanResults")
+                        .HasForeignKey("WebsiteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeResultDto", "AxeResults", b1 =>
+                        {
+                            b1.Property<Guid>("PolishedScanResultId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<int>("Passes");
+
+                            b1.Property<string>("Url")
+                                .IsRequired();
+
+                            b1.HasKey("PolishedScanResultId", "__synthesizedOrdinal");
+
+                            b1.ToTable("PolishedScanResults");
+
+                            b1
+                                .ToJson("AxeResults")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PolishedScanResultId");
+
+                            b1.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeViolationDto", "Violations", b2 =>
+                                {
+                                    b2.Property<Guid>("AxeResultDtoPolishedScanResultId");
+
+                                    b2.Property<int>("AxeResultDto__synthesizedOrdinal");
+
+                                    b2.Property<int>("__synthesizedOrdinal")
+                                        .ValueGeneratedOnAdd();
+
+                                    b2.Property<string>("Description")
+                                        .IsRequired();
+
+                                    b2.Property<string>("Help")
+                                        .IsRequired();
+
+                                    b2.Property<string>("HelpUrl")
+                                        .IsRequired();
+
+                                    b2.Property<string>("Id");
+
+                                    b2.Property<string>("Impact")
+                                        .IsRequired();
+
+                                    b2.PrimitiveCollection<string>("Tags")
+                                        .IsRequired();
+
+                                    b2.HasKey("AxeResultDtoPolishedScanResultId", "AxeResultDto__synthesizedOrdinal", "__synthesizedOrdinal");
+
+                                    b2.ToTable("PolishedScanResults");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("AxeResultDtoPolishedScanResultId", "AxeResultDto__synthesizedOrdinal");
+
+                                    b2.OwnsMany("accessify_ai.Server.Domain.DTOs.AxeNodeDto", "Nodes", b3 =>
+                                        {
+                                            b3.Property<Guid>("AxeViolationDtoAxeResultDtoPolishedScanResultId");
+
+                                            b3.Property<int>("AxeViolationDtoAxeResultDto__synthesizedOrdinal");
+
+                                            b3.Property<int>("AxeViolationDto__synthesizedOrdinal");
+
+                                            b3.Property<int>("__synthesizedOrdinal")
+                                                .ValueGeneratedOnAdd();
+
+                                            b3.Property<string>("Html")
+                                                .IsRequired();
+
+                                            b3.HasKey("AxeViolationDtoAxeResultDtoPolishedScanResultId", "AxeViolationDtoAxeResultDto__synthesizedOrdinal", "AxeViolationDto__synthesizedOrdinal", "__synthesizedOrdinal");
+
+                                            b3.ToTable("PolishedScanResults");
+
+                                            b3.WithOwner()
+                                                .HasForeignKey("AxeViolationDtoAxeResultDtoPolishedScanResultId", "AxeViolationDtoAxeResultDto__synthesizedOrdinal", "AxeViolationDto__synthesizedOrdinal");
+                                        });
+
+                                    b2.Navigation("Nodes");
+                                });
+
+                            b1.Navigation("Violations");
+                        });
+
+                    b.Navigation("AxeResults");
+
+                    b.Navigation("Website");
+                });
+
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Scan", b =>
                 {
-                    b.HasOne("accessify_ai.Server.Domain.Entities.User", "User")
+                    b.HasOne("accessify_ai.Server.Domain.Entities.PolishedScanResult", "PolishedScanResult")
+                        .WithMany()
+                        .HasForeignKey("PolishedScanResultId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("accessify_ai.Server.Domain.Entities.UserWebsite", "UserWebsite")
                         .WithMany("Scans")
+                        .HasForeignKey("UserWebsiteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PolishedScanResult");
+
+                    b.Navigation("UserWebsite");
+                });
+
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.SubPage", b =>
+                {
+                    b.HasOne("accessify_ai.Server.Domain.Entities.Website", "Website")
+                        .WithMany("SubPages")
+                        .HasForeignKey("WebsiteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Website");
+                });
+
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.UserWebsite", b =>
+                {
+                    b.HasOne("accessify_ai.Server.Domain.Entities.User", "User")
+                        .WithMany("UserWebsites")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("accessify_ai.Server.Domain.Entities.Website", "Website")
-                        .WithMany("Scans")
+                        .WithMany("UserWebsites")
                         .HasForeignKey("WebsiteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -453,27 +723,23 @@ namespace accessifyai.Server.Migrations
                     b.Navigation("Website");
                 });
 
-            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Website", b =>
-                {
-                    b.HasOne("accessify_ai.Server.Domain.Entities.User", "User")
-                        .WithMany("Websites")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.User", b =>
                 {
-                    b.Navigation("Scans");
+                    b.Navigation("UserWebsites");
+                });
 
-                    b.Navigation("Websites");
+            modelBuilder.Entity("accessify_ai.Server.Domain.Entities.UserWebsite", b =>
+                {
+                    b.Navigation("Scans");
                 });
 
             modelBuilder.Entity("accessify_ai.Server.Domain.Entities.Website", b =>
                 {
-                    b.Navigation("Scans");
+                    b.Navigation("PolishedScanResults");
+
+                    b.Navigation("SubPages");
+
+                    b.Navigation("UserWebsites");
                 });
 #pragma warning restore 612, 618
         }

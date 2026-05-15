@@ -1,4 +1,3 @@
-using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
 
 public class LinkEmailTemplate(string title, string paragraph, string linkText, Uri url) : IEmailTemplate

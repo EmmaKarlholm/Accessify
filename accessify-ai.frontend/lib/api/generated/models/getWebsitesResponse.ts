@@ -4,8 +4,11 @@
  * accessify-ai.Server | v1
  * OpenAPI spec version: 1.0.0
  */
+import type { SubPageResponse } from './subPageResponse';
 
 export interface GetWebsitesResponse {
   title: string;
   baseUrl: string;
+  siteId: string;
+  subPages: SubPageResponse[];
 }

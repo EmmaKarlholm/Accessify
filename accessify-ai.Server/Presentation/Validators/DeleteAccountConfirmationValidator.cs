@@ -1,4 +1,3 @@
-using accessify_ai.Server.Domain.DTOs.UserDtos;
 using accessify_ai.Server.Domain.DTOs.UserDtos.DeleteAccountConfirmationDtos;
 using FluentValidation;
 

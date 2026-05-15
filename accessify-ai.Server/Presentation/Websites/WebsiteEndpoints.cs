@@ -45,14 +45,27 @@ namespace accessify_ai.Server.Presentation.Websites
                         return TypedResults.ValidationProblem(validationResult.ToDictionary());
                     }
 
-                    var result = await bus.InvokeAsync<CreateWebsiteResponse?>(newWebsite, ct);
+                    var result = await bus.InvokeAsync<CreateWebsiteResult?>(newWebsite, ct);
 
-                    if (result == null)
+                    if (result is null)
                     {
-                        return TypedResults.Conflict("This website has already been added to your dashboard.");
+                        return TypedResults.Conflict("Failure when adding website.");
                     }
 
-                    return TypedResults.Created($"/api/users/websites/{result.siteId}", result);
+                    if (result.ErrorList.Count > 0)
+                    {
+                        return TypedResults.Conflict(string.Join(" ", result.ErrorList));
+                    }
+
+                    if (result.Website is null)
+                    {
+                        return TypedResults.Conflict("Website response was unknown.");
+                    }
+
+                    return TypedResults.Created(
+                        $"/api/users/websites/{result.Website.siteId}",
+                        result.Website
+                    );
                 })
                 .RequireRateLimiting("WebsiteAddRateLimit");
 
@@ -73,6 +86,114 @@ namespace accessify_ai.Server.Presentation.Websites
 
                 return TypedResults.Ok(result);
             });
+
+            group.MapPatch("/title/{id:guid}", async Task
+                <Results<Ok<UpdateUserWebsiteResponse>,
+                UnauthorizedHttpResult,
+                ValidationProblem,
+                NotFound,
+                Conflict<string>,
+                BadRequest<UpdateUserWebsiteResponse>>>
+            (
+                Guid id,
+                UpdateUserWebsiteTitleRequest req,
+                ClaimsPrincipal loggedInUser,
+                IMessageBus bus,
+                IValidator<UpdateUserWebsiteTitleCommand> validator,
+                CancellationToken ct
+            ) =>
+            {
+                var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                if (currentUserId is null)
+                {
+                    return TypedResults.Unauthorized();
+                }
+
+                var cmd = new UpdateUserWebsiteTitleCommand(id, currentUserId, req.Title);
+
+                var validationResult = await validator.ValidateAsync(cmd, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
+
+                var result = await bus.InvokeAsync<UpdateUserWebsiteResponse>(cmd, ct);
+
+                if (result.IsDuplicate)
+                {
+                    return TypedResults.Conflict("You already have a website with this title in your dashboard.");
+                }
+
+                if (!result.Succeeded)
+                {
+                    return TypedResults.BadRequest(result);
+                }
+
+
+                return TypedResults.Ok(result);
+            });
+
+            group.MapDelete("/{id:guid}", async Task
+                <Results<Ok<string>,
+                UnauthorizedHttpResult,
+                ValidationProblem,
+                NotFound,
+                BadRequest<string>>>
+            (
+                Guid id,
+                ClaimsPrincipal loggedInUser,
+                IMessageBus bus,
+                IValidator<DeleteUserWebsiteCommand> validator,
+                CancellationToken ct
+            ) =>
+            {
+                var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                if (currentUserId is null)
+                {
+                    return TypedResults.Unauthorized();
+                }
+
+                var cmd = new DeleteUserWebsiteCommand(id, currentUserId);
+
+                var validationResult = await validator.ValidateAsync(cmd, ct);
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
+
+                var result = await bus.InvokeAsync<bool>(cmd, ct);
+
+                if (!result)
+                {
+                    return TypedResults.NotFound();
+                }
+
+
+                return TypedResults.Ok("Website successfully deleted.");
+            });
+
+            group.MapGet(
+                "/summary",
+                async Task<Results<Ok<List<GetUserWebsiteSummaryResponse>>, NotFound>>
+                (
+                    ClaimsPrincipal user,
+                    IMessageBus bus,
+                    CancellationToken ct
+                ) =>
+                {
+                    var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
+                        ?? throw new InvalidOperationException("User ID claim not found");
+                    var result = await bus.InvokeAsync<List<GetUserWebsiteSummaryResponse>>(new GetUserWebsiteSummaryCommand(userId), ct);
+
+                    return result is null
+                        ? TypedResults.NotFound()
+                        : TypedResults.Ok(result);
+                }
+            ).RequireAuthorization();
         }
     }
 }

@@ -31,6 +31,17 @@ async function setCookiesFromResponse(result: Response) {
   })
 }
 
+export async function setUserCookieFromUpdateResponse(result: Response) {
+  const cookieStore = await cookies()
+  const body = await result.json()
+
+  if (body.userResponse) {
+    cookieStore.set("userData", JSON.stringify(body.userResponse), {
+      path: "/",
+    })
+  }
+}
+
 export async function loginAction(formData: {
   username: string
   password: string

@@ -1,0 +1,74 @@
+"use client"
+
+import { PieChart, Pie } from "recharts"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "./chart"
+
+const colors = ["#F472B6", "#F4C553", "#34D399"]
+
+type IssueType = {
+  id: string
+  count: number
+}
+
+export function IssueTypesCard({ issueTypes }: { issueTypes: IssueType[] }) {
+  const chartData = issueTypes.map((item, index) => ({
+    name: item.id,
+    value: item.count,
+    fill: colors[index],
+  }))
+
+  const ChartConfig = Object.fromEntries(
+    issueTypes.map((item, index) => [
+      item.id,
+      { label: item.id, color: colors[index] },
+    ])
+  ) satisfies ChartConfig
+
+  return (
+    <div className="rounded-3x1 space-y-6 bg-ui-soft-reed p-6 shadow-sm">
+      <div>
+        <h2 className="text-xl font-bold">Issue Types</h2>
+        <p className="mt-1 text-xs text-slate-500">Types of issues</p>
+      </div>
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+        <ChartContainer
+          config={ChartConfig}
+          className="aspect-square h-42 w-42 shrink-0"
+        >
+          <PieChart>
+            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+            <Pie
+              data={chartData}
+              dataKey="value"
+              nameKey="name"
+              innerRadius="50%"
+              outerRadius="100%"
+              strokeWidth={0}
+            />
+          </PieChart>
+        </ChartContainer>
+        <div className="flex w-full flex-1 flex-col gap-4 text-sm">
+          {issueTypes.map((item, index) => (
+            <div key={item.id} className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span
+                  className="h-3 w-3 shrink-0 rounded-full"
+                  style={{ backgroundColor: colors[index] }}
+                />
+                <span className="font-semibold text-slate-900">{item.id}</span>
+              </div>
+              <span className="text-xs text-slate-500">
+                {item.count} issues
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}

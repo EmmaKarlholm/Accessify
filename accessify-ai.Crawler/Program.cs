@@ -9,7 +9,6 @@ using Npgsql;
 using accessify_ai.Crawler;
 using accessify_ai.Crawler.Domain.Commands;
 using Wolverine.Persistence;
-using Wolverine.Configuration;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -53,6 +52,9 @@ builder.UseWolverine(opts =>
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
+
+    opts.PublishMessage<AddSubPageCommand>()
+    .ToRabbitQueue("accessify_server_queue");
 });
 
 // Default config for crawler. We have an identifier and make sure to not wait forever for a request.
@@ -66,6 +68,9 @@ builder.Services.AddHttpClient<CrawlerEngine>(client =>
     AllowAutoRedirect = true,
     MaxConnectionsPerServer = 100
 });
+
+// Redis multiplexer for caching and distributed locking
+builder.AddRedisClient("cache");
 
 
 builder.Services.AddDbContextWithWolverineIntegration<CrawlerDbContext>(options =>
