@@ -149,8 +149,8 @@ def main() -> int:
 
     section("Verifying cluster access")
     kubectl("config", "view", "--minify")
-    kubectl("get", "nodes")
-    kubectl("get", "ns", env["KUBE_NAMESPACE"])
+    kubectl("get", "pods", "-n", env["KUBE_NAMESPACE"])
+    kubectl("auth", "can-i", "create", "deployments", "-n", env["KUBE_NAMESPACE"])
 
     namespace = env["KUBE_NAMESPACE"]
     subst_vars = {
