@@ -8,14 +8,14 @@ import { HeaderAuthButtons } from "../auth/header-auth-buttons"
 
 export default async function SignedOutHeroHeader() {
   return (
-    <div className="w-full [background:radial-gradient(circle,var(--color-primary-tint-800)_14%,var(--color-primary-shade-200)_100%)]">
+    <div className="w-full bg-gradient-hero-radiant">
       <header className="flex h-24 w-full items-center justify-between px-4 sm:px-18">
         <Link href="/">
           <Image
             src="/images/brand/logo.png"
             alt="Accessify Logotype"
-            width={206}
-            height={50}
+            width={187}
+            height={42}
           />
         </Link>
         <div className="flex items-center gap-3">
@@ -34,7 +34,7 @@ export default async function SignedOutHeroHeader() {
             priority
           />
           <div className="max-w-xl">
-            <p className="text-3xl font-extrabold tracking-tight text-[#111] sm:text-4xl">
+            <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">
               It&apos;s not easy being green.
               <br />
               Being compliant should be.

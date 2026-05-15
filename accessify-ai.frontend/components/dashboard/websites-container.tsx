@@ -26,14 +26,14 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
         <h1 className="text-2xl font-bold">My Websites</h1>
         <div className="flex items-center gap-3">
           <WebsiteActionsContainer />
-          <div className="relative w-56">
+          <div className="relative w-64">
             <Input
               placeholder="Search websites"
-              className="h-12 rounded-full px-6 pr-9 text-sm"
+              className="h-10 rounded-full bg-ui-white px-6 pr-9 text-sm"
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
-            <Search className="absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           </div>
         </div>
       </div>
@@ -43,7 +43,7 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
           No Search Results
         </p>
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fit,17rem)] justify-start gap-4">
+        <div className="grid grid-cols-[repeat(auto-fit,17rem)] justify-center gap-4 sm:justify-start">
           {filteredWebsites.map(website => (
             <WebsiteCard
               key={website.baseUrl}

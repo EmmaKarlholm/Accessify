@@ -45,8 +45,8 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                   className={cn(
                     "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
                     isActive
-                      ? "bg-[#DDECDD] text-green-900"
-                      : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
+                      ? "bg-ui-frog-green"
+                      : "bg-ui-soft-reed text-ui-grey-text hover:bg-[#E8ECE8] hover:text-slate-900"
                   )}
                 >
                   <div className="flex items-center gap-3">
@@ -54,7 +54,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                       <item.icon
                         className={cn(
                           "h-5 w-5",
-                          isActive ? "text-green-700" : "text-slate-400"
+                          isActive ? "text-text-black" : "text-text-grey"
                         )}
                       />
                     )}
@@ -83,8 +83,8 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                             className={cn(
                               "flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors",
                               isChildActive
-                                ? "bg-[#DDECDD] text-green-900"
-                                : "bg-[#F3F6F3] text-slate-600 hover:bg-[#E8ECE8] hover:text-slate-900"
+                                ? "bg-ui-frog-green"
+                                : "bg-ui-soft-reed text-ui-grey-text hover:bg-[#E8ECE8] hover:text-slate-900"
                             )}
                           >
                             <div className="flex items-center gap-3">
@@ -93,8 +93,8 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                                   className={cn(
                                     "h-5 w-5",
                                     isChildActive
-                                      ? "text-green-700"
-                                      : "text-slate-400"
+                                      ? "text-text-black"
+                                      : "text-text-grey"
                                   )}
                                 />
                               )}

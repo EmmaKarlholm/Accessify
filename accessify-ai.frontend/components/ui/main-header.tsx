@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { cookies } from "next/headers"
-import { User, Menu } from "lucide-react"
+import { Menu } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sheet"
 import { MobileSidebarNav } from "@/components/ui/sidebar-mobile-nav"
 import { HeaderAuthButtons } from "../auth/header-auth-buttons"
+import { UserDropdown } from "./user-dropdown"
 
 export default async function MainHeader() {
   const cookieStore = await cookies()
@@ -19,29 +20,29 @@ export default async function MainHeader() {
   const isLoggedIn = Boolean(token)
 
   let userName = "Guest"
+  let userEmail = "example@example.com"
   try {
     const raw = cookieStore.get("userData")?.value
-    if (raw) userName = JSON.parse(decodeURIComponent(raw))?.username || "Guest"
+    if (raw) {
+      const userData = JSON.parse(decodeURIComponent(raw))
+      userName = userData?.username || "Guest"
+      userEmail = userData?.email || "example@example.com"
+    }
   } catch {}
 
   return (
-    <header className="flex h-24 w-full items-center justify-between px-4 [background:radial-gradient(circle,var(--color-primary-tint-800)_14%,var(--color-primary-shade-200)_100%)] sm:px-18">
+    <header className="flex h-24 w-full items-center justify-between bg-gradient-hero-radiant px-4 sm:px-18">
       <Link href="/">
         <Image
           src="/images/brand/logo.png"
           alt="Accessify Logotype"
-          width={206}
-          height={50}
+          width={178}
+          height={42}
         />
       </Link>
       <div className="flex items-center gap-3">
         {isLoggedIn ? (
-          // TODO: Implement user profile dropdown when image is clicked
-          <User
-            className="rounded-4xl border-4 border-accent-base text-accent-base"
-            width={50}
-            height={50}
-          />
+          <UserDropdown userName={userName} email={userEmail} />
         ) : (
           <div className="flex items-center gap-3">
             <HeaderAuthButtons />
@@ -50,7 +51,7 @@ export default async function MainHeader() {
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="md:hidden">
-              <Menu className="h-6 w-6 text-slate-800" />
+              <Menu className="h-6 w-6" />
             </Button>
           </SheetTrigger>
           <SheetContent

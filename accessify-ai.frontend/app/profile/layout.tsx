@@ -16,12 +16,7 @@ export default async function ProfileLayout({
   } catch {}
 
   return (
-    <div
-      className="flex min-h-screen flex-col"
-      style={{
-        background: "linear-gradient(180deg, #8BAE6B 2.41%, #CBFBB5 100%)",
-      }}
-    >
+    <div className="flex min-h-screen flex-col bg-gradient-radiant">
       <MainHeader />
       <div className="flex flex-1 flex-col gap-4 p-4 md:flex-row md:gap-6 md:p-6">
         <aside className="hidden h-fit w-56 shrink-0 rounded-2xl bg-white p-4 md:block">

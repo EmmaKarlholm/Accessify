@@ -30,11 +30,11 @@ export function PasswordChange({ form }: PasswordChangeProps) {
   if (passwordLocked) {
     return (
       <Field className="flex flex-col gap-2">
-        <FieldLabel className="text-base font-bold text-slate-900">
+        <FieldLabel className="text-base font-bold">
           <span className="flex items-center gap-1.5">
             Password
             <span className="group relative inline-flex items-center">
-              <Info className="h-4 w-4 cursor-pointer fill-slate-700 text-white" />
+              <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-white" />
               <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-slate-900 p-3 text-center text-xs font-normal text-white group-hover:visible">
                 {passwordTooltip}
               </span>
@@ -64,7 +64,7 @@ export function PasswordChange({ form }: PasswordChangeProps) {
             data-invalid={fieldState.invalid}
             className="flex flex-col gap-2"
           >
-            <FieldLabel className="text-base font-bold text-slate-900">
+            <FieldLabel className="text-base font-bold">
               Current Password
             </FieldLabel>
             <div className="flex w-full max-w-98.5 items-center gap-4">
@@ -94,11 +94,11 @@ export function PasswordChange({ form }: PasswordChangeProps) {
         control={form.control}
         render={({ field }) => (
           <Field className="flex flex-col gap-2">
-            <FieldLabel className="text-base font-bold text-slate-900">
+            <FieldLabel className="text-base font-bold">
               <span className="flex items-center gap-1.5">
                 New Password
                 <span className="group relative inline-flex items-center">
-                  <Info className="h-4 w-4 cursor-pointer fill-slate-700 text-white" />
+                  <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-white" />
                   <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-slate-900 p-3 text-center text-xs font-normal text-white group-hover:visible">
                     {passwordTooltip}
                   </span>
@@ -130,11 +130,11 @@ export function PasswordChange({ form }: PasswordChangeProps) {
 
           return (
             <Field data-invalid={isInvalid} className="flex flex-col gap-2">
-              <FieldLabel className="text-base font-bold text-slate-900">
+              <FieldLabel className="text-base font-bold">
                 <span className="flex items-center gap-1.5">
                   Confirm New Password
                   <span className="group relative inline-flex items-center">
-                    <Info className="h-4 w-4 cursor-pointer fill-slate-700 text-white" />
+                    <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-white" />
                     <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-slate-900 p-3 text-center text-xs font-normal text-white group-hover:visible">
                       {passwordTooltip}
                     </span>
