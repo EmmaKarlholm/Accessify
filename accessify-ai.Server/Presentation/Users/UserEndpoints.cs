@@ -155,7 +155,7 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Accepted("If an account with that email exists, a password reset link has been sent.");
             });
 
-            group.MapPost("/reset-password", async Task<Results<ValidationProblem, BadRequest<string>, Ok<string>>> (ResetPasswordRequest req, IMessageBus bus, IValidator<ResetPasswordRequest> validator, CancellationToken ct) =>
+            group.MapPost("/reset-password", async Task<Results<ValidationProblem, BadRequest<string>, Ok<ResetPasswordResult>>> (ResetPasswordRequest req, IMessageBus bus, IValidator<ResetPasswordRequest> validator, CancellationToken ct) =>
             {
                 var validationResult = await validator.ValidateAsync(req, ct);
 
@@ -171,14 +171,14 @@ namespace accessify_ai.Server.Presentation.Users
                     req.PasswordResetToken
                 );
 
-                var result = await bus.InvokeAsync<bool>(resetPassword, ct);
+                var result = await bus.InvokeAsync<ResetPasswordResult>(resetPassword, ct);
 
-                if (!result)
+                if (!result.WasSuccessful)
                 {
                     return TypedResults.BadRequest("You have already used this password reset link before. Please request a new one.");
                 }
 
-                return TypedResults.Ok("Password reset successfully.");
+                return TypedResults.Ok(result);
             });
             group.MapPatch("/email", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
             (

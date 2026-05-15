@@ -39,6 +39,7 @@ type UrlParams = {
 export function ResetPasswordForm({ token, userId }: UrlParams) {
   const [isLoading, setIsLoading] = React.useState(false)
   const [success, setSuccess] = React.useState(false)
+  const [email, setEmail] = React.useState<string | null>(null)
   const router = useRouter()
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -80,6 +81,7 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
     }
 
     setSuccess(true)
+    setEmail(result.email ?? null)
     toast.success("Password reset successful!")
 
     setIsLoading(false)
@@ -92,15 +94,40 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
         showCloseButton={false}
       >
         {success ? (
-          <div className="flex flex-col items-center gap-6 py-6 text-center">
+          <div className="flex flex-col items-center gap-4 py-6 text-center">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border-3 border-success-base">
+              <svg
+                className="h-8 w-8 text-success-base"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+
             <DialogHeader>
-              <DialogTitle className="text-center text-3xl">
+              <DialogTitle className="text-center text-3xl font-bold text-black">
                 Password updated!
               </DialogTitle>
             </DialogHeader>
-            <p className="text-center">
-              The password for YOUREMAILHERE has been updated.
+
+            <p className="text-center text-sm text-black">
+              {email ? (
+                <>
+                  The password for <span className="font-bold">{email}</span>{" "}
+                  has been updated.
+                </>
+              ) : (
+                "Your password has been updated."
+              )}
             </p>
+
             <form
               onSubmit={event => {
                 event.preventDefault()
@@ -109,10 +136,11 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
             >
               <Button
                 type="submit"
+                autoFocus
                 size="lg"
-                className="rounded-3xl px-8 py-5 text-xl"
+                className="rounded-full bg-accent px-8 text-accent-foreground hover:bg-accent-shade-100"
               >
-                Sign In
+                Sign in
               </Button>
             </form>
           </div>

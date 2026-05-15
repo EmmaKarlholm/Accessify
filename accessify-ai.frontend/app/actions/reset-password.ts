@@ -24,5 +24,9 @@ export async function resetPasswordAction(formData: ResetPasswordRequest) {
     return { success: false, message: await result.text() }
   }
 
-  return { success: true, message: await result.text() }
+  const data = await result.json()
+  return {
+    success: true,
+    email: data.email as string
+  }
 }
