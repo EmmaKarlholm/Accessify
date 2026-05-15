@@ -57,16 +57,16 @@ spec:
               memory: 1Gi
           readinessProbe:
             httpGet:
-              path: /
+              path: /pressure
               port: 3000
-            initialDelaySeconds: 10
+            initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /
+              path: /pressure
               port: 3000
-            initialDelaySeconds: 30
-            periodSeconds: 30
+            initialDelaySeconds: 15
+            periodSeconds: 20
           # /dev/shm-fix för Chromium (annars crashar tabbar under last)
           volumeMounts:
             - name: dshm
