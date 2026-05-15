@@ -1,6 +1,6 @@
 stages:
   - quality
-  - test          
+  - test
   - security
   - build
   - deploy

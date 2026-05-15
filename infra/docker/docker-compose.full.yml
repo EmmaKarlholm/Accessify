@@ -10,9 +10,9 @@ services:
     container_name: accessify_full_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER:     ${POSTGRES_USER:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB:       ${POSTGRES_DB:-accessify-db}
+      POSTGRES_DB: ${POSTGRES_DB:-accessify-db}
     volumes:
       - postgres_full_data:/var/lib/postgresql/data
       - ../init_db:/docker-entrypoint-initdb.d:ro
@@ -96,7 +96,7 @@ services:
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ASPNETCORE_URLS:        http://+:5000
+      ASPNETCORE_URLS: http://+:5000
       ConnectionStrings__server-db: >-
         Host=postgres;Port=5432;Database=${POSTGRES_DB:-accessify-db};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}
       ConnectionStrings__messageBroker: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672
@@ -126,7 +126,7 @@ services:
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ASPNETCORE_URLS:        http://+:5001
+      ASPNETCORE_URLS: http://+:5001
       ConnectionStrings__messageBroker: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672
     depends_on:
       rabbitmq:
@@ -182,8 +182,8 @@ services:
     container_name: accessify_frontend
     restart: unless-stopped
     environment:
-      NODE_ENV:            production
-      PORT:                3000
+      NODE_ENV: production
+      PORT: 3000
       NEXT_PUBLIC_API_URL: http://proxy:8080
     depends_on:
       server:
@@ -200,8 +200,8 @@ services:
       - "8080:8080"
     environment:
       ASPNETCORE_URLS: http://+:8080
-      services__frontend__http__0:  http://frontend:3000
-      services__server__http__0:    http://server:5000
+      services__frontend__http__0: http://frontend:3000
+      services__server__http__0: http://server:5000
       services__real-time__http__0: http://realtime:5001
     depends_on:
       server:
