@@ -1,3 +1,4 @@
+import { SignOutAction } from "@/app/actions/sign-out"
 import { SidebarItem } from "@/components/ui/sidebar"
 import {
   CircleX,
@@ -22,11 +23,6 @@ export const accessibilityDashboardSidebarItems = (
     href: `/accessibility-dashboard/${siteId}/issue-review`,
     icon: ClipboardCheck,
   },
-  //{
-  //  name: "Manual Checks",
-  //  href: `/accessibility-dashboard/${siteId}/manual-checks`,
-  //  icon: ShieldCheck,
-  //},
 ]
 
 export const mainSidebarItems: SidebarItem[] = [
@@ -53,8 +49,8 @@ export const mainSidebarItems: SidebarItem[] = [
     ],
   },
   {
-    name: "Sign out", // TODO: Make this actually sign out
-    href: "/",
+    name: "Sign out",
+    action: SignOutAction,
     icon: LogOut,
   },
 ]
