@@ -177,8 +177,8 @@ def main() -> int:
 
     section("Waiting for app-secrets to materialize (controller unsealing)")
     kubectl(
-        "wait", "--for=jsonpath={.metadata.name}=app-secrets",
-        "secret/app-secrets", "-n", namespace, "--timeout=30s",
+        "wait", "--for=condition=Synced",
+        "sealedsecret/app-secrets", "-n", namespace, "--timeout=200s",
     )
 
     section("Applying infra manifests (persistent across deploys)")
