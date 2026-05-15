@@ -5,6 +5,9 @@ stages:
   - deploy
   - cleanup
 
+variables:
+  KUBE_NAMESPACE: "doe25-group-12"
+
 deploy app:
   stage: deploy
   image: ${CI_REGISTRY_IMAGE}/utils:latest
