@@ -1,5 +1,6 @@
 using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
+using accessify_ai.Server.Domain.Commands.ScannerCommands;
 using accessify_ai.Server.Domain.Events;
 using JasperFx;
 using Wolverine;
@@ -13,6 +14,8 @@ namespace accessify_ai.Server.Business.Handlers
         public int PendingTasks { get; set; }
         public int PagesFinished { get; set; }
         public int TotalPages { get; set; }
+        public bool CompletionCheckScheduled { get; set; }
+        public DateTimeOffset LastProgressAt { get; set; }
         public static (ScannerSaga, PageDiscoveredEvent, StartCrawlSagaCommand) Start(StartScannerSagaCommand cmd)
         {
             var state = new ScannerSaga
@@ -21,7 +24,8 @@ namespace accessify_ai.Server.Business.Handlers
                 RootUrl = cmd.BaseUrl.AbsoluteUri,
                 PendingTasks = 1,
                 PagesFinished = 0,
-                TotalPages = 1
+                TotalPages = 1,
+                LastProgressAt = DateTimeOffset.UtcNow
             };
 
             var scanMainPageEvent = new PageDiscoveredEvent(
@@ -55,6 +59,9 @@ namespace accessify_ai.Server.Business.Handlers
         {
             var messages = new OutgoingMessages();
 
+            // Track when we last received progress
+            LastProgressAt = DateTimeOffset.UtcNow;
+
             // UI
             PagesFinished += cmd.PagesFinished;
             TotalPages += cmd.TotalPages;
@@ -87,8 +94,63 @@ namespace accessify_ai.Server.Business.Handlers
                     DateTimeOffset.UtcNow
                 ));
 
-                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId));
+                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId));
                 MarkCompleted();
+            }
+            else if (!CompletionCheckScheduled)
+            {
+                // Schedule check in case we stop recieving progress updates
+                CompletionCheckScheduled = true;
+                messages.Add(new VerifyScanCompletionCommand(Id, cmd.UserId, cmd.WebsiteId, cmd.ScanId));
+            }
+
+            return messages;
+        }
+
+        public OutgoingMessages Handle
+        (
+            VerifyScanCompletionCommand cmd,
+            ILogger<ScannerSaga> logger
+        )
+        {
+            var messages = new OutgoingMessages();
+            CompletionCheckScheduled = false;
+
+            if (PendingTasks == 0)
+            {
+                // Already completed normally
+                return messages;
+            }
+
+            var staleDuration = DateTimeOffset.UtcNow - LastProgressAt;
+            // Force completion so we dont wait indefinitely if we suddenly stop receiving progress updates
+            if (staleDuration > TimeSpan.FromMinutes(5))
+            {
+                logger.LogWarning(
+                    "Scan saga {JobId} stale for {Duration}. Forcing completion with {PagesFinished}/{TotalPages} pages.",
+                    Id, staleDuration, PagesFinished, TotalPages);
+
+                messages.Add(new RealtimeMessage(
+                    cmd.UserId,
+                    "scan-completed",
+                    Id.ToString(),
+                    "Scan Completed",
+                    1,
+                    DateTimeOffset.UtcNow
+                ));
+
+                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId));
+                MarkCompleted();
+            }
+            else
+            {
+                logger.LogInformation(
+                    "Scan completion check for Job ID {JobId}: {PendingTasks} pending, last progress {Ago}s ago. Re-scheduling check.",
+                    Id, PendingTasks, staleDuration.TotalSeconds);
+
+                // Schedule another check
+                CompletionCheckScheduled = true;
+                messages.Add(new VerifyScanCompletionCommand(Id, cmd.UserId, cmd.WebsiteId, cmd.ScanId));
             }
 
             return messages;

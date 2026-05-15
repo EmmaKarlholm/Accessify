@@ -11,6 +11,7 @@ namespace accessify_ai.Server.Business.Handlers
         (
             FinalizeScanJobCommand cmd,
             IWebsiteRepository websiteRepository,
+            IScanRepository scanRepository,
             ILogger<FinalizeScanJobHandler> logger,
             CancellationToken ct
         )
@@ -27,6 +28,8 @@ namespace accessify_ai.Server.Business.Handlers
             {
                 logger.LogWarning("Website not found for finalizing scan job: {WebsiteId}", cmd.WebsiteId);
             }
+
+            await scanRepository.MarkScanAsCompleted(cmd.ScanId, ct);
         }
     }
 }

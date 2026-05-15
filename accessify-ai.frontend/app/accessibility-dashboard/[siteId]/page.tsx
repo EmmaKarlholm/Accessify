@@ -1,10 +1,68 @@
 import { cookies } from "next/headers"
-import { ScanUserResponseDto } from "@/lib/api/generated/models"
+import {
+  ScanIdResponseDto,
+  ScanUserResponseDto,
+} from "@/lib/api/generated/models"
 import { IssueSeverityCard } from "@/components/ui/issue-severity"
 import { WebsiteScoreCard } from "@/components/ui/website-score"
 import { LearnAboutRegulationsCard } from "@/components/ui/learn-about-regulations"
 import { IssueTypesCard } from "@/components/ui/issue-types"
 import { GeneralDataCard } from "@/components/ui/dashboard-general-data-card"
+import LoadingContainer from "@/components/loading/loading-container"
+
+async function fetchScanData(siteId: string, userCookies: string | undefined) {
+  const proxyUrl = process.env.PROXY_HTTPS
+
+  try {
+    const response = await fetch(
+      `${proxyUrl}/api/scans/me?UserWebsiteIds=${siteId}&Limit=1`,
+      {
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: `accessify_auth=${userCookies}`,
+        },
+      }
+    )
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch scan data")
+    }
+
+    const scanData: ScanUserResponseDto[] = await response.json()
+    return scanData
+  } catch (error) {
+    console.error("Error fetching scan data:", error)
+    return null
+  }
+}
+
+async function fetchScanProgress(
+  siteId: string,
+  userCookies: string | undefined
+) {
+  const proxyUrl = process.env.PROXY_HTTPS
+
+  try {
+    const response = await fetch(`${proxyUrl}/api/scans/me/${siteId}`, {
+      cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessify_auth=${userCookies}`,
+      },
+    })
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch scan data")
+    }
+
+    const scanProgress: ScanIdResponseDto = await response.json()
+    return scanProgress
+  } catch (error) {
+    console.error("Error fetching scan data:", error)
+    return null
+  }
+}
 
 export default async function AccessibilityDashboardPage({
   params,
@@ -17,19 +75,31 @@ export default async function AccessibilityDashboardPage({
   const cookieStore = await cookies()
   const userCookies = cookieStore.get(cookieName)?.value
 
-  const proxyUrl = process.env.PROXY_HTTPS
-  const response = await fetch(
-    `${proxyUrl}/api/scans/me?UserWebsiteIds=${siteId}&Limit=1`,
-    {
-      cache: "no-store",
-      headers: {
-        "Content-Type": "application/json",
-        Cookie: `${cookieName}=${userCookies}`,
-      },
-    }
-  )
+  // Fetch scan progress to check if the scan is still in progress
+  const scanProgress = await fetchScanProgress(siteId, userCookies)
 
-  const scanData: ScanUserResponseDto[] = await response.json()
+  if (scanProgress) {
+    const isScanInProgress = !scanProgress.isCompleted
+    if (isScanInProgress) {
+      return (
+        <LoadingContainer
+          scanId={scanProgress.scanId}
+          userId={userCookies || ""}
+        />
+      )
+    }
+  }
+
+  const scanData = await fetchScanData(siteId, userCookies)
+
+  if (!scanData || scanData.length === 0) {
+    return (
+      <div className="flex h-64 items-center justify-center">
+        <p className="text-gray-500">No scan data available for this site.</p>
+      </div>
+    )
+  }
+
   const axeResults = scanData[0].axeResults
 
   const violationCount =

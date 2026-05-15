@@ -16,6 +16,7 @@ export * from './deleteApiUsersConfirmParams';
 export * from './deleteUserRequest';
 export * from './forgotPasswordRequest';
 export * from './getApiScansMeParams';
+export * from './getUserWebsiteSummaryResponse';
 export * from './getWebsitesResponse';
 export * from './httpValidationProblemDetails';
 export * from './httpValidationProblemDetailsErrors';

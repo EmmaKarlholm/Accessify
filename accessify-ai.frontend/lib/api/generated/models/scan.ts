@@ -12,6 +12,7 @@ export interface Scan {
   /** @pattern ^-?(?:0|[1-9]\d*)$ */
   sequenceId?: number | string;
   scanDateTime?: string;
+  isCompleted?: boolean;
   userWebsiteId?: string;
   userWebsite?: UserWebsite;
   polishedScanResultId?: string;
