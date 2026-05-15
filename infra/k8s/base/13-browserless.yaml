@@ -56,17 +56,15 @@ spec:
               cpu: "1"
               memory: 1Gi
           readinessProbe:
-            httpGet:
-              path: /pressure
+            tcpSocket:
               port: 3000
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 10
           livenessProbe:
-            httpGet:
-              path: /pressure
+            tcpSocket:
               port: 3000
-            initialDelaySeconds: 15
-            periodSeconds: 20
+            initialDelaySeconds: 30
+            periodSeconds: 30
           # /dev/shm-fix för Chromium (annars crashar tabbar under last)
           volumeMounts:
             - name: dshm
