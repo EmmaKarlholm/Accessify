@@ -13,10 +13,11 @@ export interface SidebarChildItem {
 
 export interface SidebarItem {
   name: string
-  href: string
+  href?: string
   icon?: React.ComponentType<{ className?: string }>
   active?: boolean
   children?: SidebarChildItem[]
+  action?: () => Promise<void>
 }
 
 interface SidebarProps {
@@ -36,12 +37,40 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
         <ul className="space-y-2">
           {items.map((item, index) => {
             const isActive = item.children?.length
-              ? pathname.startsWith(item.href)
+              ? pathname.startsWith(item.href ?? "")
               : pathname === item.href
+
+            if (item.action) {
+              return (
+                <li key={index}>
+                  <Link
+                    href="#"
+                    onClick={e => {
+                      e.preventDefault()
+                      item.action?.()
+                    }}
+                    className={cn(
+                      "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
+                      "bg-ui-soft-reed text-ui-grey-text hover:bg-[#E8ECE8] hover:text-slate-900"
+                    )}
+                  >
+                    <div className="flex items-center gap-3">
+                      {item.icon && (
+                        <item.icon
+                          className={cn("h-5 w-5", "text-text-grey")}
+                        />
+                      )}
+                      <span>{item.name}</span>
+                    </div>
+                  </Link>
+                </li>
+              )
+            }
+
             return (
               <li key={index}>
                 <Link
-                  href={item.href}
+                  href={item.href ?? ""}
                   className={cn(
                     "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
                     isActive
