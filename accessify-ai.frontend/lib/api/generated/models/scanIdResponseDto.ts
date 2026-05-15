@@ -6,5 +6,6 @@
  */
 
 export interface ScanIdResponseDto {
-  scanId?: string;
+  scanId: string;
+  isCompleted: boolean;
 }

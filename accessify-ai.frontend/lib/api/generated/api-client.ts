@@ -13,6 +13,7 @@ import type {
   DeleteUserRequest,
   ForgotPasswordRequest,
   GetApiScansMeParams,
+  GetUserWebsiteSummaryResponse,
   GetWebsitesResponse,
   HttpValidationProblemDetails,
   IdentityError,
@@ -798,6 +799,52 @@ export const deleteApiWebsitesId = async (id: string, options?: RequestInit): Pr
 
   const data: deleteApiWebsitesIdResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as deleteApiWebsitesIdResponse
+}
+
+
+
+export type getApiWebsitesSummaryResponse200 = {
+  data: GetUserWebsiteSummaryResponse[]
+  status: 200
+}
+
+export type getApiWebsitesSummaryResponse404 = {
+  data: void
+  status: 404
+}
+
+export type getApiWebsitesSummaryResponseSuccess = (getApiWebsitesSummaryResponse200) & {
+  headers: Headers;
+};
+export type getApiWebsitesSummaryResponseError = (getApiWebsitesSummaryResponse404) & {
+  headers: Headers;
+};
+
+export type getApiWebsitesSummaryResponse = (getApiWebsitesSummaryResponseSuccess | getApiWebsitesSummaryResponseError)
+
+export const getGetApiWebsitesSummaryUrl = () => {
+
+
+
+
+  return `/api/api/websites/summary`
+}
+
+export const getApiWebsitesSummary = async ( options?: RequestInit): Promise<getApiWebsitesSummaryResponse> => {
+
+  const res = await fetch(getGetApiWebsitesSummaryUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getApiWebsitesSummaryResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getApiWebsitesSummaryResponse
 }
 
 

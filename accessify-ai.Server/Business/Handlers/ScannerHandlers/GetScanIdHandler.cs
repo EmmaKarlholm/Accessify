@@ -11,10 +11,13 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             var scanId = await _scanRepository.GetScanIdByUserWebsiteId(cmd.UserWebsiteId, cmd.UserId, ct)
                 ?? throw new InvalidOperationException($"Scan with ID {cmd.UserWebsiteId} not found");
 
+            bool isCompleted = await _scanRepository.GetScanResultIsCompleted(scanId, ct);
+
             return new ScanIdResponseDto
-            {
-                ScanId = scanId
-            };
+            (
+                scanId,
+                isCompleted
+            );
         }
     }
 }

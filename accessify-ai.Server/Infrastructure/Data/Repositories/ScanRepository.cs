@@ -139,5 +139,20 @@ namespace accessify_ai.Server.Infrastructure.Data.Repositories
                 .Select(g => g.OrderByDescending(s => s.ScanDateTime).First())
                 .ToDictionaryAsync(s => s.UserWebsiteId, ct);
         }
+
+        public Task<bool> GetScanResultIsCompleted(Guid scanId, CancellationToken ct)
+        {
+            return _dbContext.Scans
+                .Where(s => s.Id == scanId)
+                .Select(s => s.IsCompleted)
+                .FirstOrDefaultAsync(ct);
+        }
+
+        public async Task MarkScanAsCompleted(Guid scanId, CancellationToken ct)
+        {
+            await _dbContext.Scans
+            .Where(s => s.Id == scanId)
+            .ExecuteUpdateAsync(s => s.SetProperty(scan => scan.IsCompleted, true), ct);
+        }
     }
 }
