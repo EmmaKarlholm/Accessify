@@ -65,3 +65,4 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!infra/k8s/scripts/sealed-secrets-cert.pem
