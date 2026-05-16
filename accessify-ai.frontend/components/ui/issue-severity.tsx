@@ -36,8 +36,8 @@ export function IssueSeverityCard({
   return (
     <div className="space-y-6 bg-ui-soft-reed p-6 shadow-sm">
       <div>
-        <h2 className="text-xl font-bold">Issue Severity</h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <h2 className="text-xl font-bold text-text-black">Issue Severity</h2>
+        <p className="mt-1 text-xs text-ui-grey-text">
           Types of issue severity based on potential fines and WCAG impact
         </p>
       </div>
@@ -62,29 +62,29 @@ export function IssueSeverityCard({
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-pie-lily-bush" />
             <div>
-              <p className="font-semibold text-slate-900">Critical</p>
-              <p className="text-xs text-slate-500">{critical} issues</p>
+              <p className="font-semibold text-ui-grey-text">Critical</p>
+              <p className="text-xs text-ui-grey-text">{critical} issues</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-ui-grey-text" />
             <div>
-              <p className="font-semibold text-slate-900">High</p>
-              <p className="text-xs text-slate-500">{high} issues</p>
+              <p className="font-semibold text-ui-grey-text">High</p>
+              <p className="text-xs text-ui-grey-text">{high} issues</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-pie-amber" />
             <div>
-              <p className="font-semibold text-slate-900">Medium</p>
-              <p className="text-xs text-slate-500">{medium} issues</p>
+              <p className="font-semibold text-ui-grey-text">Medium</p>
+              <p className="text-xs text-ui-grey-text">{medium} issues</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-pie-olive" />
             <div>
-              <p className="font-semibold text-slate-900">Low</p>
-              <p className="text-xs text-slate-500">{low} issues</p>
+              <p className="font-semibold text-ui-grey-text">Low</p>
+              <p className="text-xs text-ui-grey-text">{low} issues</p>
             </div>
           </div>
         </div>

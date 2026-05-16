@@ -70,13 +70,13 @@ export function IssueTabs({
       <TabsList className="flex h-auto w-full justify-start space-x-2 bg-transparent p-0">
         <TabsTrigger
           value="all-issues"
-          className="rounded-t-2xl rounded-b-none border-none bg-ui-moss-green px-8 py-3 text-lg font-semibold text-gray-800 data-[state=active]:bg-ui-white data-[state=active]:text-black"
+          className="rounded-t-2xl rounded-b-none border-none bg-ui-moss-green px-8 py-3 text-lg font-semibold text-text-black data-[state=active]:bg-ui-white data-[state=active]:text-black"
         >
           All Issues
         </TabsTrigger>
         <TabsTrigger
           value="issues-by-page"
-          className="rounded-t-2xl rounded-b-none border-none bg-ui-moss-green px-8 py-3 text-lg font-semibold text-gray-800 data-[state=active]:bg-ui-white data-[state=active]:text-black"
+          className="rounded-t-2xl rounded-b-none border-none bg-ui-moss-green px-8 py-3 text-lg font-semibold text-text-black data-[state=active]:bg-ui-white data-[state=active]:text-black"
         >
           Issues by Page
         </TabsTrigger>

@@ -212,9 +212,9 @@ export default function WebsiteCard({
             }
           >
             <div className="flex flex-col gap-1">
-              <div className="h-1.5 w-1.5 rounded-full bg-gray-800" />
-              <div className="h-1.5 w-1.5 rounded-full bg-gray-800" />
-              <div className="h-1.5 w-1.5 rounded-full bg-gray-800" />
+              <div className="h-1.5 w-1.5 rounded-full bg-text-dark" />
+              <div className="h-1.5 w-1.5 rounded-full bg-text-dark" />
+              <div className="h-1.5 w-1.5 rounded-full bg-text-dark" />
             </div>
             <span className="sr-only">Open menu</span>
           </Button>

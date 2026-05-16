@@ -13,15 +13,15 @@ export default function DeletionSuccessContainer() {
           showCloseButton={false}
         >
           <div className="flex flex-col items-center space-y-6">
-            <div className="rounded-full bg-green-100 p-3">
-              <CheckCircle2 className="h-12 w-12 text-green-600" />
+            <div className="rounded-full bg-bg-light-green p-3">
+              <CheckCircle2 className="h-12 w-12 text-message-success" />
             </div>
 
             <div className="space-y-2">
-              <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+              <h1 className="text-3xl font-bold tracking-tight text-foreground">
                 Account Deleted
               </h1>
-              <p className="text-slate-500">
+              <p className="text-muted-foreground">
                 Your account and all associated data have been permanently
                 removed from our systems. We&apos;re sorry to see you go!
               </p>
@@ -33,7 +33,7 @@ export default function DeletionSuccessContainer() {
 
             <Link
               href="/"
-              className="text-sm text-slate-400 transition-colors hover:text-slate-600"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               Go to Homepage
             </Link>
