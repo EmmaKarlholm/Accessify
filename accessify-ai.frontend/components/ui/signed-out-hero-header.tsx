@@ -34,7 +34,7 @@ export default async function SignedOutHeroHeader() {
             priority
           />
           <div className="max-w-xl">
-            <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <p className="text-3xl font-extrabold tracking-tight text-text-dark sm:text-4xl">
               It&apos;s not easy being green.
               <br />
               Being compliant should be.
