@@ -8,7 +8,11 @@ import {
   type ChartConfig,
 } from "./chart"
 
-const colors = ["#F472B6", "#F4C553", "#34D399"]
+const colors = [
+  "var(--color-pie-olive)",
+  "var(--color-pie-dull-red)",
+  "var(--color-pie-amber)",
+]
 
 type IssueType = {
   id: string

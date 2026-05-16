@@ -7,18 +7,10 @@ export function LearnAboutRegulationsCard() {
       <div className="space-y-6 bg-ui-soft-reed p-6 shadow-sm">
         <h2 className="text-xl font-bold">Learn about regulations</h2>
         <div className="flex flex-col items-start gap-3">
-          {/* Hiding this since it wont be used as of now
-            <Button
-              variant="secondary"
-              className="w-64 justify-between rounded-full bg-[#C1D7C1] text-green-900 hover:bg-[#A9CBA9]"
-            >
-              Estimate Potential Fines <Link2 className="h-4 w-4" />
-            </Button>     
-            */}
           <Link href={"/wcag"}>
             <Button
               variant="secondary"
-              className="w-64 justify-between rounded-full bg-[#C1D7C1] text-green-900 hover:bg-[#A9CBA9]"
+              className="w-64 justify-between rounded-full border-brand-accent bg-brand-primary text-brand-accent hover:to-btn-primary-hover"
             >
               Why WCAG Matters <Accessibility className="h-4 w-4" />
             </Button>

@@ -66,7 +66,7 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
-                  className="cursor-pointer border-none transition-colors hover:bg-[#E8F0E8]"
+                  className="cursor-pointer border-none transition-colors hover:bg-ui-frog-green"
                   onClick={() => onRowClick && onRowClick(row.original)}
                 >
                   {row.getVisibleCells().map(cell => (

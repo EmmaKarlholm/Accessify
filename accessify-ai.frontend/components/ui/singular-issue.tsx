@@ -34,7 +34,7 @@ export function SingularIssueView({
         <ArrowLeft className="mr-2 h-4 w-4" /> All Issues
       </Button>
 
-      <div className="space-y-8 rounded-3xl bg-[#F3F6F3] p-8 shadow-sm">
+      <div className="space-y-8 rounded-3xl bg-ui-soft-reed p-8 shadow-sm">
         <div className="flex items-start justify-between border-b border-gray-200 pb-6">
           <div className="space-y-4">
             <h2 className="text-2xl font-bold text-gray-900 capitalize">
@@ -48,7 +48,7 @@ export function SingularIssueView({
               <div className="max-h-32 space-y-2 overflow-y-auto pr-4">
                 {affectedUrls.map((url, i) => (
                   <div key={i} className="flex items-start">
-                    <MapPin className="mt-1 mr-2 h-4 w-4 shrink-0 text-[#95C095]" />
+                    <MapPin className="mt-1 mr-2 h-4 w-4 shrink-0 text-text-grey" />
                     <span className="break-all">{url}</span>
                   </div>
                 ))}
@@ -63,7 +63,7 @@ export function SingularIssueView({
           <h3 className="text-xl font-bold text-gray-900">Issue Description</h3>
           <p className="leading-relaxed text-gray-700">{issue.description}</p>
         </div>
-        <div className="rounded-2xl border-2 border-dashed border-[#A5D0A5] bg-[#E8F0E8] p-8 text-center">
+        <div className="rounded-2xl border-2 border-dashed border-ui-frog-green bg-bg-light-green p-8 text-center">
           <h3 className="mb-2 text-xl font-bold text-gray-900">Generate Fix</h3>
           <p className="text-gray-600 italic">
             AI remediation suggestions are coming soon...

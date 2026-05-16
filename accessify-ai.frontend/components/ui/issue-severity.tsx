@@ -9,10 +9,10 @@ import {
 } from "./chart"
 
 const chartConfig = {
-  critical: { label: "Critical", color: "#EE6B6E" },
-  high: { label: "High", color: "#334155" },
-  medium: { label: "Medium", color: "#F4C553" },
-  low: { label: "Low", color: "#8FBC8F" },
+  critical: { label: "Critical", color: "var(--color-pie-lily-bush)" },
+  high: { label: "High", color: "var(--color-ui-grey-text)" },
+  medium: { label: "Medium", color: "var(--color-pie-amber)" },
+  low: { label: "Low", color: "var(--color-pie-olive)" },
 } satisfies ChartConfig
 
 export function IssueSeverityCard({
@@ -27,10 +27,10 @@ export function IssueSeverityCard({
   low: number
 }) {
   const chartData = [
-    { name: "critical", value: critical, fill: "#EE6B6E" },
-    { name: "high", value: high, fill: "#334155" },
-    { name: "medium", value: medium, fill: "#F4C553" },
-    { name: "low", value: low, fill: "#8FBC8F" },
+    { name: "critical", value: critical, fill: "var(--color-pie-lily-bush)" },
+    { name: "high", value: high, fill: "var(--color-ui-grey-text)" },
+    { name: "medium", value: medium, fill: "var(--color-pie-amber)" },
+    { name: "low", value: low, fill: "var(--color-pie-olive)" },
   ]
 
   return (
@@ -60,28 +60,28 @@ export function IssueSeverityCard({
         </ChartContainer>
         <div className="grid flex-1 grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-[#EE6B6E]" />
+            <span className="h-3 w-3 rounded-full bg-pie-lily-bush" />
             <div>
               <p className="font-semibold text-slate-900">Critical</p>
               <p className="text-xs text-slate-500">{critical} issues</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-slate-700" />
+            <span className="h-3 w-3 rounded-full bg-ui-grey-text" />
             <div>
               <p className="font-semibold text-slate-900">High</p>
               <p className="text-xs text-slate-500">{high} issues</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-[#F4C553]" />
+            <span className="h-3 w-3 rounded-full bg-pie-amber" />
             <div>
               <p className="font-semibold text-slate-900">Medium</p>
               <p className="text-xs text-slate-500">{medium} issues</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-[#8FBC8F]" />
+            <span className="h-3 w-3 rounded-full bg-pie-olive" />
             <div>
               <p className="font-semibold text-slate-900">Low</p>
               <p className="text-xs text-slate-500">{low} issues</p>
