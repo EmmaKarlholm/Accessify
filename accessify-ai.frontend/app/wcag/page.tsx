@@ -14,6 +14,10 @@ export default function Page() {
           <div className="relative min-h-160 w-full max-w-7xl rounded-xl bg-brand-primary p-10 shadow-sm">
             <div className="flex h-full flex-col gap-10">
               <div className="pt-12">
+                <p className="text-4xl font-extrabold tracking-tight mb-6">
+                  WCAG, and Why it Matters
+                </p>
+
                 <Link
                   className="absolute top-4 left-4 flex items-center gap-2 rounded-xl px-4 py-2 font-bold"
                   href="/"
