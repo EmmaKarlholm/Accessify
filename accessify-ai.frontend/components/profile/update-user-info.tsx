@@ -212,7 +212,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
         <Button
           disabled={isLoading}
           type="submit"
-          className="h-10 rounded-full bg-ui-moss-green px-6 py-1.25 font-semibold text-text-dark hover:bg-[rgb(125,170,125)]"
+          className="h-10 rounded-full bg-ui-moss-green px-6 py-1.25 font-semibold text-text-dark hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
         >
           {isLoading ? "Saving…" : "Save Changes"}
         </Button>

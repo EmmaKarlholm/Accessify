@@ -53,7 +53,7 @@ export function UserDropdown({
           <div className="px-3 pt-1 pb-3">
             <Button
               onClick={() => SignOutAction()}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-ui-moss-green px-6 transition-opacity hover:opacity-90"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-ui-moss-green px-6 transition-opacity hover:bg-btn-primary-hover hover:opacity-90 active:bg-btn-primary-pressed"
             >
               Sign Out
             </Button>

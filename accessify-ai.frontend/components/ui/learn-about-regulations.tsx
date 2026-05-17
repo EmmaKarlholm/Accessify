@@ -11,7 +11,7 @@ export function LearnAboutRegulationsCard() {
         <Link href={"/wcag"}>
           <Button
             variant="secondary"
-            className="w-64 justify-between rounded-full border-brand-accent bg-brand-primary text-brand-accent hover:to-btn-primary-hover"
+            className="w-64 justify-between rounded-full border-brand-accent bg-brand-primary text-brand-accent hover:to-btn-secondary-hover active:bg-btn-secondary-pressed"
           >
             Why WCAG Matters <Accessibility className="h-4 w-4" />
           </Button>

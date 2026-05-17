@@ -29,7 +29,7 @@ export function SingularIssueView({
       <Button
         variant="outline"
         onClick={onBack}
-        className="mb-6 rounded-full border-gray-300 bg-transparent hover:bg-gray-100"
+        className="mb-6 rounded-full border-brand-accent bg-brand-primary hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
       >
         <ArrowLeft className="mr-2 h-4 w-4" /> All Issues
       </Button>
@@ -72,7 +72,7 @@ export function SingularIssueView({
         <div className="flex items-center justify-between pt-4">
           <Button
             variant="outline"
-            className="rounded-full border-gray-300 bg-transparent"
+            className="rounded-full border-brand-accent bg-brand-primary hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
             onClick={onPrev}
             disabled={!hasPrev}
           >
@@ -80,7 +80,7 @@ export function SingularIssueView({
           </Button>
           <Button
             variant="outline"
-            className="rounded-full border-gray-300 bg-transparent"
+            className="rounded-full border-brand-accent bg-brand-primary hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
             onClick={onNext}
             disabled={!hasNext}
           >

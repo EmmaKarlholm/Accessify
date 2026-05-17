@@ -105,14 +105,14 @@ export default function WebsiteCard({
         <div className="flex h-48 w-full flex-col items-center justify-center gap-3 pt-12">
           <Button
             variant="outline"
-            className="w-48 gap-2 rounded-full bg-brand-accent text-ui-white"
+            className="w-48 gap-2 rounded-full bg-brand-accent text-ui-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
             onClick={() => setCardState("changeNameClicked")}
           >
             Change name <Pen />
           </Button>
           <Button
             variant="outline"
-            className="w-48 gap-2 rounded-full bg-brand-accent text-ui-white"
+            className="w-48 gap-2 rounded-full bg-brand-accent text-ui-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
             onClick={() => {
               setCardState("deleteSiteClicked")
             }}
@@ -138,14 +138,14 @@ export default function WebsiteCard({
           />
           <div className="flex gap-2">
             <Button
-              className="rounded-full bg-ui-moss-green px-6"
+              className="rounded-full bg-ui-moss-green px-6 hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
               onClick={handleTitleUpdate}
             >
               Save
             </Button>
             <Button
               variant="outline"
-              className="rounded-full bg-brand-primary px-6"
+              className="rounded-full bg-brand-primary px-6 hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
               onClick={handleTitleCancel}
             >
               Cancel
@@ -183,14 +183,14 @@ export default function WebsiteCard({
             <div className="mt-6 flex gap-2">
               <Button
                 variant="destructive"
-                className="rounded-full bg-ui-error px-6 text-ui-white"
+                className="rounded-full bg-ui-error px-6 text-ui-white hover:bg-btn-cancel-hover active:bg-btn-cancel-pressed"
                 onClick={handleDelete}
               >
                 Delete
               </Button>
               <Button
                 variant="outline"
-                className="rounded-full bg-brand-primary px-6"
+                className="rounded-full bg-brand-primary px-6 hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
                 onClick={() => setCardState("defaultState")}
               >
                 Cancel
@@ -262,7 +262,7 @@ export default function WebsiteCard({
 
         {/* -= Render of the card's Footer =- */}
         <CardFooter className="mt-auto justify-end rounded-b-[inherit] bg-transparent">
-          <Button className="w-40 rounded-2xl bg-ui-moss-green">
+          <Button className="w-40 rounded-2xl bg-ui-moss-green hover:bg-btn-primary-hover active:bg-btn-primary-pressed">
             <Link href={`/accessibility-dashboard/${guid}`}>
               View Dashboard
             </Link>
