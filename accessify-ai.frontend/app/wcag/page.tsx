@@ -1,7 +1,7 @@
 import Image from "next/image"
 import MainFooter from "@/components/ui/main-footer"
 import MainHeader from "@/components/ui/main-header"
-import kermitPhone2 from "@/public/images/brand/kermit_phone_2.png"
+import kermitPhone2 from "@/public/images/brand/doubled_glasses_kermit.png"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 
@@ -50,8 +50,17 @@ export default function Page() {
                     </p>
                   </div>
 
-                  <div className="sm:pr-6">
-                    <p className="text-3xl font-extrabold tracking-tight sm:text-center">
+                  <div className="flex justify-center sm:order-3 sm:col-span-2">
+                    <Image
+                      src={kermitPhone2}
+                      alt="Accessify"
+                      className="h-auto w-full max-w-80 object-contain"
+                      priority
+                    />
+                  </div>
+
+                  <div className="sm:order-2 sm:pr-6">
+                    <p className="text-3xl font-extrabold tracking-tight">
                       and why does it matter?
                     </p>
 
@@ -86,14 +95,6 @@ export default function Page() {
                 </div>
               </div>
 
-              <div className="flex justify-center">
-                <Image
-                  src={kermitPhone2}
-                  alt="Accessify"
-                  className="h-auto w-full max-w-80 object-contain"
-                  priority
-                />
-              </div>
             </div>
           </div>
         </div>
