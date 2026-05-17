@@ -204,7 +204,7 @@ export default function WebsiteCard({
           <Button
             variant="ghost"
             size="icon"
-            className="h-10 w-10 rounded-full border border-brand-accent bg-brand-primary hover:bg-[rgb(202,250,180)] data-[state=open]:bg-[rgb(202,250,180)]"
+            className="data-[state=open]:bg-btn-secondary-pressed-pressed h-10 w-10 rounded-full border border-brand-accent bg-brand-primary hover:to-btn-secondary-hover"
             onClick={() =>
               setCardState(prev =>
                 prev === "dropdownClicked" ? "defaultState" : "dropdownClicked"

@@ -13,18 +13,12 @@ type ChartCircleProps = {
 
 const setColour = (value: number) => {
   if (value >= 95) {
-    return "rgb(86, 165, 89)"
+    return "var(--color-score-sage)"
   }
-  if (value >= 80) {
-    return "rgb(167, 228, 12)"
+  if (value >= 75) {
+    return "var(--color-score-gold-lichen)"
   }
-  if (value >= 65) {
-    return "rgb(228, 203, 12)"
-  }
-  if (value >= 50) {
-    return "rgb(230, 116, 39)"
-  }
-  return "rgb(154, 45, 45)"
+  return "var(--color-score-lily-bush)"
 }
 
 const sizeConfig = {
@@ -39,7 +33,7 @@ const sizeConfig = {
   },
   large: {
     canvasSize: 144,
-    containerSize: "h-36 w-36",
+    containerSize: "h-56 w-56",
     textSize: "text-2xl",
     backgroundInnerRadius: "80%",
     backgroundOuterRadius: "100%",
@@ -54,7 +48,6 @@ export function ChartCircle({
   displayLabel = false,
   className,
 }: ChartCircleProps) {
-  const data = [{ value: percent }]
   const color = setColour(percent)
   const {
     canvasSize,
@@ -71,7 +64,7 @@ export function ChartCircle({
   } satisfies ChartConfig
 
   const backgroundColour = {
-    bg: { color: "rgb(229, 231, 235)" },
+    bg: { color: "var(--color-score-grey)" },
   } satisfies ChartConfig
 
   return (
@@ -110,7 +103,7 @@ export function ChartCircle({
           <RadialBarChart
             width={canvasSize}
             height={canvasSize}
-            data={data}
+            data={[{ value: 100 }]}
             startAngle={90}
             endAngle={90 - (percent / 100) * 360}
             innerRadius={foregroundInnerRadius}
@@ -129,7 +122,10 @@ export function ChartCircle({
 
         {/* -= Percentage / Score Label =- */}
         <span
-          className={cn("absolute inset-0 flex items-center justify-center font-bold", textSize)}
+          className={cn(
+            "absolute inset-0 flex items-center justify-center font-bold",
+            textSize
+          )}
         >
           {percent}
           {size === "large" ? "%" : ""}
