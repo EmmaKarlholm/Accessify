@@ -25,7 +25,7 @@ export default function Page() {
                 <Input
                   type="url"
                   placeholder="Your website URL here"
-                  className="border-text-dar h-12 flex-1 rounded-none bg-ui-white px-4 text-sm shadow-[inset_1px_1px_2px_rgba(0,0,0,0.1)] outline-none"
+                  className="border-text-dar h-12 flex-1 rounded-none bg-ui-white px-4 text-sm outline-none"
                 />
                 <Button className="h-10 rounded-full bg-brand-accent px-6 text-lg whitespace-nowrap text-ui-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed">
                   Accessify!
