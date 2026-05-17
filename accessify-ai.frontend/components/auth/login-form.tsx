@@ -67,10 +67,9 @@ export function LoginForm({
   return (
     <form id="form-login" onSubmit={form.handleSubmit(onSubmit)}>
       <DialogHeader className="text-center">
-        <DialogTitle className="text-3xl">Login</DialogTitle>
-        <DialogDescription>
-          Enter your username and password to login.
-        </DialogDescription>
+        <DialogTitle className="text-3xl font-bold">
+          Sign in to Accessify
+        </DialogTitle>
       </DialogHeader>
       <FieldGroup className="mt-10">
         <Controller
@@ -110,15 +109,7 @@ export function LoginForm({
             </Field>
           )}
         />
-        <div className="flex flex-col gap-1">
-          <Button
-            type="button"
-            onClick={switchToForgotPasswordAction}
-            variant="link"
-            className="m-0 cursor-pointer self-start p-0 underline"
-          >
-            Forgot Password?
-          </Button>
+        <div className="flex w-full items-center justify-between">
           <Controller
             name="keepSignedIn"
             control={form.control}
@@ -133,13 +124,21 @@ export function LoginForm({
               </div>
             )}
           />
+          <Button
+            type="button"
+            onClick={switchToForgotPasswordAction}
+            variant="link"
+            className="m-0 cursor-pointer self-start p-0 text-text-black underline"
+          >
+            Forgot Password?
+          </Button>
         </div>
         <Button
           disabled={isLoading}
           type="submit"
           form="form-login"
           size="lg"
-          className="mx-auto mt-5 rounded-3xl px-4 py-5 text-xl"
+          className="mx-auto mt-5 rounded-3xl bg-ui-moss-green px-6 py-5 text-xl hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
         >
           Sign In
         </Button>
@@ -150,7 +149,7 @@ export function LoginForm({
           type="button"
           onClick={switchToRegisterAction}
           variant="link"
-          className="cursor-pointer underline"
+          className="cursor-pointer text-text-black underline"
         >
           Register an Account
         </Button>
