@@ -108,14 +108,19 @@ export default async function AccessibilityDashboardPage({
         scanDateTime={scanDateTime}
       />
 
-      <div className="grid gap-6 md:grid-cols-2 md:gap-4">
+      <div
+        className="grid gap-6 md:gap-4"
+        style={{ gridTemplateColumns: "1.75fr 1fr" }}
+      >
         <WebsiteScoreCard
           amountPassedPercent={Number(amountPassedPercent)}
           siteId={siteId}
         />
 
         <LearnAboutRegulationsCard />
+      </div>
 
+      <div className="grid gap-6 md:grid-cols-2 md:gap-4">
         <IssueSeverityCard
           critical={severityCounts.critical}
           high={severityCounts.high}
