@@ -28,8 +28,8 @@ const sizeConfig = {
     textSize: "text-sm",
     backgroundInnerRadius: "65%",
     backgroundOuterRadius: "90%",
-    foregroundInnerRadius: "70%",
-    foregroundOuterRadius: "100%",
+    foregroundInnerRadius: "65%",
+    foregroundOuterRadius: "90%",
   },
   large: {
     canvasSize: 144,
@@ -37,7 +37,7 @@ const sizeConfig = {
     textSize: "text-2xl",
     backgroundInnerRadius: "80%",
     backgroundOuterRadius: "100%",
-    foregroundInnerRadius: "70%",
+    foregroundInnerRadius: "75%",
     foregroundOuterRadius: "100%",
   },
 }
@@ -113,7 +113,7 @@ export function ChartCircle({
             <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
             <RadialBar
               dataKey="value"
-              cornerRadius={4}
+              cornerRadius={12}
               fill="var(--color-percent)"
               isAnimationActive={false}
             />
