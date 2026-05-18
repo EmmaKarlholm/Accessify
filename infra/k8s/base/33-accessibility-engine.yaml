@@ -33,7 +33,7 @@ spec:
                   name: app-secrets
                   key: rabbitmq-password
             - name: ConnectionStrings__accessibility-engine-db
-              value: "Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+              value: "Host=postgres;Port=5432;Database=accessibility-engine-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
             - name: ConnectionStrings__messageBroker
               value: "amqp://guest:$(RABBITMQ_PASSWORD)@rabbitmq:5672"
             - name: Browserless__Endpoint
