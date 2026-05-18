@@ -6,6 +6,8 @@ using accessify_ai.Server.Domain.Entities;
 using accessify_ai.AccessibilityEngine.Domain.DTOs;
 using accessify_ai.AccessibilityEngine.Domain.Commands.ScannerCommands;
 using System.Security.Claims;
+using Microsoft.Extensions.Caching.Hybrid;
+using JasperFx.Core;
 
 namespace accessify_ai.Server.Presentation.Scanners
 {
@@ -59,10 +61,17 @@ namespace accessify_ai.Server.Presentation.Scanners
                 (
                     Guid scanId,
                     IMessageBus bus,
+                    HybridCache cache,
                     CancellationToken ct
                 ) =>
                 {
-                    var result = await bus.InvokeAsync<ScanResponseDto>(new GetScanCommand(scanId), ct);
+                    var cacheKey = $"scan-{scanId}";
+
+                    var result = await cache.GetOrCreateAsync(
+                        cacheKey,
+                        async cancel => await bus.InvokeAsync<ScanResponseDto>(new GetScanCommand(scanId), cancel),
+                        cancellationToken: ct
+                    );
 
                     return result is null
                         ? TypedResults.NotFound()
