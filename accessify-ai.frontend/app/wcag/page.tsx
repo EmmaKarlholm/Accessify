@@ -65,7 +65,7 @@ export default function Page() {
 
                   <div className="sm:order-2 sm:pr-6">
                     <p className="text-3xl font-extrabold tracking-tight">
-                      and why does it matter?
+                      Why does it matter?
                     </p>
 
                     <p className="mt-6 text-base sm:text-lg">
