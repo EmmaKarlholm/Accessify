@@ -53,7 +53,7 @@ async function fetchScanProgress(
     })
 
     if (!response.ok) {
-      throw new Error("Failed to fetch scan data")
+      throw new Error(`Failed to fetch scan data: ${response.statusText}`)
     }
 
     const scanProgress: ScanIdResponseDto = await response.json()
@@ -74,6 +74,17 @@ export default async function AccessibilityDashboardPage({
   const cookieName = "accessify_auth"
   const cookieStore = await cookies()
   const userCookies = cookieStore.get(cookieName)?.value
+  let userId = ""
+
+  try {
+    const rawUserData = cookieStore.get("userData")?.value
+    if (rawUserData) {
+      const parsedUserData = JSON.parse(decodeURIComponent(rawUserData))
+      userId = parsedUserData?.id || ""
+    }
+  } catch {
+    userId = ""
+  }
 
   // Fetch scan progress to check if the scan is still in progress
   const scanProgress = await fetchScanProgress(siteId, userCookies)
@@ -81,12 +92,7 @@ export default async function AccessibilityDashboardPage({
   if (scanProgress) {
     const isScanInProgress = !scanProgress.isCompleted
     if (isScanInProgress) {
-      return (
-        <LoadingContainer
-          scanId={scanProgress.scanId}
-          userId={userCookies || ""}
-        />
-      )
+      return <LoadingContainer userId={userId} scanId={scanProgress.scanId} />
     }
   }
 
