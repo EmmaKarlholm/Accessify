@@ -147,7 +147,7 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
                 type="submit"
                 autoFocus
                 size="lg"
-                className="hover:bg-accent-shade-100 rounded-full bg-accent px-8 text-accent-foreground"
+                className="hover:bg-btn-primary-hover active:bg-btn-primary-pressed rounded-full bg-ui-moss-green px-8 text-accent-foreground"
               >
                 Sign in
               </Button>
@@ -156,8 +156,8 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
         ) : (
           <form id="form-reset-password" onSubmit={form.handleSubmit(onSubmit)}>
             <DialogHeader>
-              <DialogTitle className="text-center text-3xl">
-                Create New Password
+              <DialogTitle className="text-center text-3xl font-bold">
+                Create new password
               </DialogTitle>
             </DialogHeader>
             <FieldGroup className="mt-10">
@@ -219,9 +219,9 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
                 disabled={isLoading}
                 type="submit"
                 size="lg"
-                className="mx-auto mt-5 rounded-3xl px-4 py-5 text-xl"
+                className="mx-auto mt-5 rounded-3xl px-6 py-1.25 text-lg bg-ui-moss-green hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
               >
-                Confirm New Password
+                Confirm new password
               </Button>
             </FieldGroup>
           </form>
