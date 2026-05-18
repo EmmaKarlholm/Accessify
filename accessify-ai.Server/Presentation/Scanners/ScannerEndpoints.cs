@@ -85,22 +85,30 @@ namespace accessify_ai.Server.Presentation.Scanners
                     [AsParameters] GetScanRequest req,
                     ClaimsPrincipal user,
                     IMessageBus bus,
+                    HybridCache cache,
                     CancellationToken ct
                 ) =>
                 {
                     var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
                         ?? throw new InvalidOperationException("User ID claim not found");
 
-                    var result = await bus.InvokeAsync<List<ScanUserResponseDto>>(
-                        new GetMyScanCommand(
-                            userId,
-                            req.ScanIds,
-                            req.WebsiteBaseUrls,
-                            req.UserWebsiteIds,
-                            req.From,
-                            req.To,
-                            req.Limit
-                        ), ct);
+                    var scanIdsCombined = req.ScanIds is not null ? string.Join(",", req.ScanIds) : "all";
+                    var cacheKey = $"user-{userId}-scans-{scanIdsCombined}-limit-{req.Limit}";
+
+                    var result = await cache.GetOrCreateAsync(
+                        cacheKey,
+                        async cancel => await bus.InvokeAsync<List<ScanUserResponseDto>>(
+                            new GetMyScanCommand(
+                                userId,
+                                req.ScanIds,
+                                req.WebsiteBaseUrls,
+                                req.UserWebsiteIds,
+                                req.From,
+                                req.To,
+                                req.Limit
+                            ), cancel),
+                        cancellationToken: ct
+                    );
 
                     return result is null || result.Count == 0
                         ? TypedResults.NotFound()
