@@ -19,7 +19,7 @@ type SettingsClientProps = {
 
 export default function SettingsClient({
   prefilledData,
-  memberSince = "GET THIS FROM BACKEND", // TODO: hook this up from backend, or just remove the default value to hide it from the site
+  memberSince, // TODO: hook this up from backend, all insertion and styling etc has already been made, just insert the date
   pageState,
 }: SettingsClientProps) {
   if (pageState === "deletePage") {
