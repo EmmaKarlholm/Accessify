@@ -159,13 +159,13 @@ def main() -> int:
         "APP_HOST": env["APP_HOST"],
     }
 
-    section("Upserting GitLab registry pull secret (CI-ephemeral, do not seal)")
+    section("Upserting GitLab registry pull secret (deploy-token-backed, long-lived)")
     pull_secret_yaml = run(
         [
             "kubectl", "create", "secret", "docker-registry", "gitlab-registry",
             f"--docker-server={env['CI_REGISTRY']}",
-            f"--docker-username={env['CI_REGISTRY_USER']}",
-            f"--docker-password={env['CI_REGISTRY_PASSWORD']}",
+            f"--docker-username={env['REGISTRY_PULL_USER']}",
+            f"--docker-password={env['REGISTRY_PULL_TOKEN']}",
             "--dry-run=client", "-o", "yaml",
         ],
         capture=True,
