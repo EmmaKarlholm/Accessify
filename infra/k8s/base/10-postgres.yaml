@@ -1,4 +1,18 @@
 apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  labels:
+    app: postgres
+    component: infra
+data:
+  01-create-databases.sql: |
+    CREATE DATABASE "server-db";
+    CREATE DATABASE "crawler-db";
+    CREATE DATABASE "accessibility-engine-db";
+---
+
+apiVersion: v1
 kind: Service
 metadata:
   name: postgres
