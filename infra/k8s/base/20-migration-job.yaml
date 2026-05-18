@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migration
+  labels:
+    app: migration
+    component: infra
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app: migration
+    spec:
+      restartPolicy: OnFailure
+      imagePullSecrets:
+        - name: gitlab-registry
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres:16-alpine
+          command:
+            - sh
+            - -c
+            - |
+              until pg_isready -h postgres -U postgres; do
+                echo "waiting for postgres..."
+                sleep 2
+              done
+      containers:
+        - name: migration
+          image: ${CI_REGISTRY_IMAGE}/migration:${IMAGE_TAG}
+          imagePullPolicy: Always
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: postgres-password
+            - name: ConnectionStrings__server-db
+              value: "Host=postgres;Port=5432;Database=server-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+            - name: ConnectionStrings__crawler-db
+              value: "Host=postgres;Port=5432;Database=crawler-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+            - name: ConnectionStrings__accessibility-engine-db
+              value: "Host=postgres;Port=5432;Database=accessibility-engine-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
