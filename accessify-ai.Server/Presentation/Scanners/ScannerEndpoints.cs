@@ -122,12 +122,20 @@ namespace accessify_ai.Server.Presentation.Scanners
                     Guid userWebsiteId,
                     ClaimsPrincipal user,
                     IMessageBus bus,
+                    HybridCache cache,
                     CancellationToken ct
                 ) =>
                 {
                     var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
                         ?? throw new InvalidOperationException("User ID claim not found");
-                    var result = await bus.InvokeAsync<ScanIdResponseDto>(new GetScanIdCommand(userWebsiteId, userId), ct);
+
+                    var cacheKey = $"user-{userId}-website-{userWebsiteId}-scanid";
+
+                    var result = await cache.GetOrCreateAsync(
+                        cacheKey,
+                        async cancel => await bus.InvokeAsync<ScanIdResponseDto>(new GetScanIdCommand(userWebsiteId, userId), cancel),
+                        cancellationToken: ct
+                    );
 
                     return result is null
                         ? TypedResults.NotFound()
