@@ -38,11 +38,11 @@ spec:
                   name: app-secrets
                   key: postgres-password
             - name: ConnectionStrings__server-db
-              value: "Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+              value: "Host=postgres;Port=5432;Database=server-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
             - name: ConnectionStrings__crawler-db
-              value: "Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+              value: "Host=postgres;Port=5432;Database=crawler-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
             - name: ConnectionStrings__accessibility-engine-db
-              value: "Host=postgres;Port=5432;Database=accessify-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+              value: "Host=postgres;Port=5432;Database=accessibility-engine-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
           resources:
             requests:
               cpu: 100m
