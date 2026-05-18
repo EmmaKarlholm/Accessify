@@ -19,6 +19,7 @@ import { DialogHeader, DialogTitle } from "../ui/dialog"
 import { CreateUserRequest } from "@/lib/api/generated/models"
 import { registrationAction } from "@/app/actions/auth"
 import { toast } from "sonner"
+import { TosAndGdprModal } from "../ui/tos-gdpr-modal"
 
 const formSchema = z
   .object({
@@ -32,11 +33,11 @@ const formSchema = z
       .email("Input must be an email")
       .min(1, "You need to fill in an email"),
 
-    checkbox: z.boolean().refine((value) => value === true, {
+    checkbox: z.boolean().refine(value => value === true, {
       error: "You must accept the Terms of Service",
     }),
   })
-  .refine((data) => data.password === data.confirmPassword, {
+  .refine(data => data.password === data.confirmPassword, {
     error: "Passwords do not match.",
     path: ["confirmPassword"],
   })
@@ -50,6 +51,7 @@ export function RegistrationForm({
 }: RegistrationFormProps) {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
+  const [tosOpen, setTosOpen] = useState(false)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -78,7 +80,7 @@ export function RegistrationForm({
     const result = await registrationAction(newUser)
 
     if (!result.success) {
-      result.identityErrors?.map((error) => {
+      result.identityErrors?.map(error => {
         toast.error(`Error: ${error.code}`, { description: error.description })
       })
       setIsLoading(false)
@@ -211,15 +213,23 @@ export function RegistrationForm({
                 onCheckedChange={field.onChange}
               />
               <label htmlFor="form-register-tos">
-                {/*TODO: LINK THIS TO TOS PAGE*/}I accept Accessify{" "}
-                <span className="text-decoration-line: underline">
-                  Terms of Service*
+                <span className="text-text-black">
+                  I accept Accessify{" "}
+                  <Button
+                    type="button"
+                    variant="link"
+                    onClick={() => setTosOpen(true)}
+                    className="h-auto cursor-pointer p-0 text-text-black underline"
+                  >
+                    Terms of Service*
+                  </Button>
                 </span>
               </label>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </div>
           )}
         />
+        <TosAndGdprModal open={tosOpen} onOpenChange={setTosOpen} />
       </FieldGroup>
       <div className="mt-12 flex flex-col justify-center">
         <Button
