@@ -175,7 +175,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
                     {tooltip && (
                       <span className="group relative inline-flex items-center">
                         <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-white" />
-                        <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-slate-900 p-3 text-center text-xs font-normal text-white group-hover:visible">
+                        <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-text-black p-3 text-center text-xs font-normal text-white group-hover:visible">
                           {tooltip}
                         </span>
                       </span>
@@ -212,7 +212,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
         <Button
           disabled={isLoading}
           type="submit"
-          className="h-10 rounded-full bg-ui-moss-green px-6 py-1.25 font-semibold text-text-dark hover:bg-[rgb(125,170,125)]"
+          className="h-10 rounded-full bg-ui-moss-green px-6 py-1.25 font-semibold text-text-dark hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
         >
           {isLoading ? "Saving…" : "Save Changes"}
         </Button>

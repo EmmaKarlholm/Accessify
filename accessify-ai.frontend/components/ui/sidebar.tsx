@@ -51,7 +51,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                     }}
                     className={cn(
                       "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
-                      "bg-ui-soft-reed text-ui-grey-text hover:bg-[#E8ECE8] hover:text-slate-900"
+                      "bg-ui-soft-reed text-ui-grey-text hover:to-btn-secondary-hover hover:text-slate-900"
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -75,7 +75,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                     "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
                     isActive
                       ? "bg-ui-frog-green"
-                      : "bg-ui-soft-reed text-ui-grey-text hover:bg-[#E8ECE8] hover:text-slate-900"
+                      : "bg-ui-soft-reed text-ui-grey-text hover:to-btn-secondary-hover hover:text-slate-900"
                   )}
                 >
                   <div className="flex items-center gap-3">
@@ -113,7 +113,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                               "flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors",
                               isChildActive
                                 ? "bg-ui-frog-green"
-                                : "bg-ui-soft-reed text-ui-grey-text hover:bg-[#E8ECE8] hover:text-slate-900"
+                                : "bg-ui-soft-reed text-ui-grey-text hover:to-btn-secondary-hover hover:text-slate-900"
                             )}
                           >
                             <div className="flex items-center gap-3">

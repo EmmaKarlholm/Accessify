@@ -64,10 +64,10 @@
     return (
       <form id="form-delete-account" onSubmit={form.handleSubmit(onSubmit)}>
         <DialogHeader>
-          <DialogTitle className="text-center text-2xl text-red-600">
+          <DialogTitle className="text-center text-2xl text-ui-error">
             Delete Account
           </DialogTitle>
-          <p className="mt-2 px-4 text-center text-sm text-gray-500">
+          <p className="mt-2 px-4 text-center text-sm text-text-black">
             This action will permanently delete your personal data. Confirm your
             password to receive a deletion link.
           </p>
@@ -89,7 +89,9 @@
                   autoComplete="off"
                   className="py-6 text-lg"
                 />
-                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
               </Field>
             )}
           />
@@ -111,7 +113,9 @@
                   autoComplete="off"
                   className="py-6 text-lg"
                 />
-                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
               </Field>
             )}
           />
@@ -132,7 +136,7 @@
           <div className="mt-5 text-center">
             <Button
               variant="link"
-              className="cursor-pointer text-gray-500 underline"
+              className="cursor-pointer text-brand-accent underline"
               onClick={e => {
                 e.preventDefault()
                 closeModalAction()

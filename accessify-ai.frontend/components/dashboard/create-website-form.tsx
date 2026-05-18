@@ -72,12 +72,12 @@ export function CreateWebsiteForm({
       <form id="form-create-website" onSubmit={form.handleSubmit(onSubmit)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-center text-3xl">
-              Add Website
+            <DialogTitle className="text-center text-2xl font-bold">
+              Add a website to Accessify
             </DialogTitle>
             <DialogDescription className="text-center">
-              Enter the title and URL of the website you wish to add for future
-              scans.
+              <span className="font-bold">Accessify</span> allows you to add up
+              to 50 websites.
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
@@ -133,9 +133,9 @@ export function CreateWebsiteForm({
                 disabled={isLoading}
                 type="submit"
                 form="form-create-website"
-                className="w-full"
+                className="rounded-2xl bg-ui-moss-green px-6 hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
               >
-                {isLoading ? "Working on it..." : "Add to Dashboard"}
+                {isLoading ? "Working on it..." : "Add website"}
               </Button>
             </Field>
           </DialogFooter>

@@ -94,7 +94,7 @@ export function RegistrationForm({
   return (
     <form id="form-register" onSubmit={form.handleSubmit(onSubmit)}>
       <DialogHeader>
-        <DialogTitle className="text-center text-2xl">
+        <DialogTitle className="text-center text-2xl font-bold">
           Create an Accessify account
         </DialogTitle>
       </DialogHeader>
@@ -224,7 +224,7 @@ export function RegistrationForm({
       <div className="mt-12 flex flex-col justify-center">
         <Button
           disabled={isLoading}
-          className="mx-auto mt-5 rounded-3xl px-4 py-5 text-xl"
+          className="mx-auto mt-5 rounded-3xl bg-ui-moss-green px-6 py-5 text-xl hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
           type="submit"
           size="lg"
           form="form-register"
@@ -235,7 +235,7 @@ export function RegistrationForm({
           <p>Already a user?</p>
           <Button
             variant="link"
-            className="cursor-pointer underline"
+            className="cursor-pointer text-text-black underline"
             onClick={() => {
               switchToLoginAction()
             }}
