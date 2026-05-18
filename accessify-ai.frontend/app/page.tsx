@@ -1,15 +1,15 @@
-import React from "react"
 import SignedOutHeroHeader from "@/components/ui/signed-out-hero-header"
 import MainFooter from "@/components/ui/main-footer"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import DataFlowExplanation from "@/components/ui/data-flow-explanation"
 
 export default function Page() {
   return (
     <div className="flex min-h-svh flex-col">
       <SignedOutHeroHeader />
-      <div className="flex flex-1 flex-col gap-8 bg-gradient-radiant p-10">
-        <div className="flex flex-1 flex-row items-start justify-center">
+      <div className="flex flex-1 flex-col gap-16 bg-gradient-radiant p-10 pb-20">
+        <div className="flex flex-row items-start justify-center">
           <div className="w-full max-w-2xl rounded-xl bg-brand-primary p-6 text-center shadow-sm">
             <p className="text-2xl font-extrabold tracking-tight text-text-black">
               Ready to hop into compliance?
@@ -34,6 +34,7 @@ export default function Page() {
             </div>
           </div>
         </div>
+        <DataFlowExplanation />
       </div>
       <MainFooter />
     </div>
