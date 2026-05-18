@@ -200,10 +200,13 @@ def main() -> int:
     apply_file(MIGRATION_MANIFEST, namespace, subst_vars)
 
     section("Waiting for migration job to complete")
-    kubectl(
-        "wait", "--for=condition=complete", "job/migration",
-        "-n", namespace, "--timeout=600s",
+    import shlex
+    wait_cmd = (
+        f"kubectl wait --for=condition=complete job/migration -n {namespace} --timeout=600s & "
+        f"kubectl wait --for=condition=failed   job/migration -n {namespace} --timeout=600s && exit 1 & "
+        f"wait -n; code=$?; kill $(jobs -p) 2>/dev/null; exit $code"
     )
+    subprocess.run(["bash", "-c", wait_cmd], check=True)
 
     section("Applying application deployments")
     for f in APP_MANIFESTS:
