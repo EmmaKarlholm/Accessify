@@ -2,6 +2,11 @@ import MainFooter from "@/components/ui/main-footer"
 import MainHeader from "@/components/ui/main-header"
 import { ProfileSidebarNav } from "@/components/profile/profile-sidebar-nav"
 import { cookies } from "next/headers"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Profile",
+}
 
 export default async function ProfileLayout({
   children,

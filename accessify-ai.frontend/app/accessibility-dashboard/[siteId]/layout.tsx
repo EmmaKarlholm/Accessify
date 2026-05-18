@@ -4,6 +4,11 @@ import MainFooter from "@/components/ui/main-footer"
 import { cookies } from "next/headers"
 import { DashboardSidebar } from "@/components/ui/accessibility-dashboard-sidebar"
 import { RealtimeProvider } from "@/services/realtime-context"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Accessibility Dashboard",
+}
 
 export default async function DashboardLayout({
   children,
