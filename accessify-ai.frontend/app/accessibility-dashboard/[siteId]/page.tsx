@@ -130,13 +130,24 @@ export default async function AccessibilityDashboardPage({
       0
     ) ?? 0
 
-  const amountPassedPercent = (
-    (passesCount / (violationCount + passesCount)) *
-    100
-  ).toFixed(1)
+  const totalCount = violationCount + passesCount
+  const amountPassedPercent = totalCount
+    ? ((passesCount / totalCount) * 100).toFixed(1)
+    : "0.0"
 
-  const baseUrl = scanData[0].baseUrl!
-  const scanDateTime = scanData[0].scanDateTime!
+  let baseUrl = scanData?.[0]?.baseUrl ?? ""
+  if (!baseUrl) {
+    try {
+      const websites = await fetchWebsites()
+      baseUrl =
+        websites.find(website => website.siteId === siteId)?.baseUrl ??
+        "Unknown website"
+    } catch {
+      baseUrl = "Unknown website"
+    }
+  }
+
+  const scanDateTime = scanData?.[0]?.scanDateTime ?? ""
 
   const severityCounts = {
     critical: 0,
@@ -187,6 +198,7 @@ export default async function AccessibilityDashboardPage({
         baseUrl={baseUrl}
         siteId={siteId}
         scanDateTime={scanDateTime}
+        rescanErrorMessage={rescanErrorMessage}
       />
 
       <div
