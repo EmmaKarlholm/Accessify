@@ -4,6 +4,11 @@ import MainHeader from "@/components/ui/main-header"
 import kermitPhone2 from "@/public/images/brand/doubled_glasses_kermit.png"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "WCAG",
+}
 
 export default function Page() {
   return (

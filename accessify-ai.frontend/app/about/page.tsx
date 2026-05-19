@@ -5,6 +5,11 @@ import kermit from "@/public/images/brand/kermit.png"
 import kermitPhone from "@/public/images/brand/kermit_phone.png"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "About",
+}
 
 export default function Page() {
   return (
