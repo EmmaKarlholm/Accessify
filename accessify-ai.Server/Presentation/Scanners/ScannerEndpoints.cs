@@ -1,5 +1,6 @@
 using accessify_ai.Server.Domain.Commands.ScannerCommands;
 using accessify_ai.Server.Domain.DTOs.ScannerDtos;
+using accessify_ai.Server.Domain.Exceptions;
 using Wolverine;
 using Microsoft.AspNetCore.Http.HttpResults;
 using accessify_ai.Server.Domain.Entities;
@@ -19,7 +20,7 @@ namespace accessify_ai.Server.Presentation.Scanners
 
             group.MapPost(
                 "/",
-            async Task<Results<Ok<PolishedScanResult>, Accepted>>
+            async Task<Results<Ok<PolishedScanResult>, Accepted, JsonHttpResult<ScanErrorResponse>>>
             (
                 StartScanRequest req,
                 ClaimsPrincipal user,
@@ -30,12 +31,22 @@ namespace accessify_ai.Server.Presentation.Scanners
                 var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
                     ?? throw new InvalidOperationException("User ID claim not found");
                 var cmd = new StartScanCommand(userId, req.UserWebsiteId);
-                var result = await bus.InvokeAsync<PolishedScanResult?>(cmd, ct);
+                try
+                {
+                    var result = await bus.InvokeAsync<PolishedScanResult?>(cmd, ct);
 
-                if (result is not null)
-                    return TypedResults.Ok(result);
+                    if (result is not null)
+                        return TypedResults.Ok(result);
 
-                return TypedResults.Accepted("Scanning job started");
+                    return TypedResults.Accepted("Scanning job started");
+                }
+                catch (TargetUnreachableException ex)
+                {
+                    return TypedResults.Json(
+                        new ScanErrorResponse("TARGET_UNREACHABLE", ex.Message),
+                        statusCode: StatusCodes.Status503ServiceUnavailable
+                    );
+                }
             }).RequireAuthorization();
 
             group.MapPost(
