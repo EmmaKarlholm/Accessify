@@ -1,27 +1,32 @@
 import { SignOutAction } from "@/app/actions/sign-out"
 import { SidebarItem } from "@/components/ui/sidebar"
 import {
+  FileSpreadsheet,
+  AppWindow,
+  PieChart,
+  SettingsIcon,
   CircleX,
-  ClipboardCheck,
-  LayoutDashboard,
   LogOut,
-  MonitorCheck,
   Settings,
-  UserRound,
 } from "lucide-react"
 
 export const accessibilityDashboardSidebarItems = (
   siteId: string
 ): SidebarItem[] => [
   {
-    name: "Overview",
+    name: "My Websites",
+    href: "/dashboard",
+    icon: AppWindow,
+  },
+  {
+    name: "Scan Overview",
     href: `/accessibility-dashboard/${siteId}`,
-    icon: LayoutDashboard,
+    icon: PieChart,
   },
   {
     name: "Issue Review",
     href: `/accessibility-dashboard/${siteId}/issue-review`,
-    icon: ClipboardCheck,
+    icon: FileSpreadsheet,
   },
 ]
 
@@ -29,12 +34,12 @@ export const mainSidebarItems: SidebarItem[] = [
   {
     name: "My Websites",
     href: "/dashboard",
-    icon: MonitorCheck,
+    icon: AppWindow,
   },
   {
     name: "Profile",
     href: "/profile",
-    icon: UserRound,
+    icon: SettingsIcon,
     children: [
       {
         name: "Account Settings",
