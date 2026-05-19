@@ -77,17 +77,22 @@ namespace accessify_ai.Server.Presentation.Websites
             group.MapGet("/", async Task<Results<UnauthorizedHttpResult, Ok<List<GetWebsitesResponse>>>> (
                 IMessageBus bus,
                 ClaimsPrincipal loggedInUser,
+                HybridCache cache,
                 CancellationToken ct
             ) =>
             {
                 var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (currentUserId is null) return TypedResults.Unauthorized();
 
-                if (currentUserId is null)
-                    return TypedResults.Unauthorized();
+                var cacheKey = $"user-{currentUserId}-websites-list";
+                var tags = new[] { $"user-{currentUserId}-websites-tag" };
 
-                var cmd = new GetWebsitesCommand(currentUserId);
-
-                var result = await bus.InvokeAsync<List<GetWebsitesResponse>>(cmd, ct);
+                var result = await cache.GetOrCreateAsync(
+                    cacheKey,
+                    async cancel => await bus.InvokeAsync<List<GetWebsitesResponse>>(new GetWebsitesCommand(currentUserId), cancel),
+                    tags: tags,
+                    cancellationToken: ct
+                );
 
                 return TypedResults.Ok(result);
             });
@@ -105,6 +110,7 @@ namespace accessify_ai.Server.Presentation.Websites
                 ClaimsPrincipal loggedInUser,
                 IMessageBus bus,
                 IValidator<UpdateUserWebsiteTitleCommand> validator,
+                HybridCache cache,
                 CancellationToken ct
             ) =>
             {
@@ -136,6 +142,7 @@ namespace accessify_ai.Server.Presentation.Websites
                     return TypedResults.BadRequest(result);
                 }
 
+                await cache.RemoveByTagAsync($"user-{currentUserId}-websites-tag", ct);
 
                 return TypedResults.Ok(result);
             });
@@ -151,6 +158,7 @@ namespace accessify_ai.Server.Presentation.Websites
                 ClaimsPrincipal loggedInUser,
                 IMessageBus bus,
                 IValidator<DeleteUserWebsiteCommand> validator,
+                HybridCache cache,
                 CancellationToken ct
             ) =>
             {
@@ -177,6 +185,7 @@ namespace accessify_ai.Server.Presentation.Websites
                     return TypedResults.NotFound();
                 }
 
+                await cache.RemoveByTagAsync($"user-{currentUserId}-websites-tag", ct);
 
                 return TypedResults.Ok("Website successfully deleted.");
             });
@@ -187,12 +196,22 @@ namespace accessify_ai.Server.Presentation.Websites
                 (
                     ClaimsPrincipal user,
                     IMessageBus bus,
+                    HybridCache cache,
                     CancellationToken ct
                 ) =>
                 {
                     var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
                         ?? throw new InvalidOperationException("User ID claim not found");
-                    var result = await bus.InvokeAsync<List<GetUserWebsiteSummaryResponse>>(new GetUserWebsiteSummaryCommand(userId), ct);
+
+                    var cacheKey = $"user-{userId}-websites-summary";
+                    var tags = new[] { $"user-{userId}-websites-tag" };
+
+                    var result = await cache.GetOrCreateAsync(
+                        cacheKey,
+                        async cancel => await bus.InvokeAsync<List<GetUserWebsiteSummaryResponse>>(new GetUserWebsiteSummaryCommand(userId), cancel),
+                        tags: tags,
+                        cancellationToken: ct
+                    );
 
                     return result is null
                         ? TypedResults.NotFound()
