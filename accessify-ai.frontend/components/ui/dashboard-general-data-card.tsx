@@ -5,11 +5,13 @@ export function GeneralDataCard({
   baseUrl,
   siteId,
   scanDateTime,
+  rescanErrorMessage,
 }: {
   violationCount: number
   baseUrl: string
   siteId: string
   scanDateTime: string
+  rescanErrorMessage?: string | null
 }) {
   return (
     <div className="bg-ui-soft-reed p-6 shadow-sm">
@@ -42,7 +44,10 @@ export function GeneralDataCard({
           </p>
         </div>
         <div className="flex-col items-end gap-2 md:flex">
-          <RescanButton siteId={siteId} />
+          <RescanButton
+            siteId={siteId}
+            initialErrorMessage={rescanErrorMessage}
+          />
         </div>
       </div>
     </div>
