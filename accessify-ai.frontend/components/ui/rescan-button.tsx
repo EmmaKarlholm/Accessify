@@ -26,7 +26,7 @@ export function RescanButton({
           <span>{errorMessage}</span>
           <button
             type="button"
-            className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-bold tracking-wide uppercase hover:bg-ui-error/10"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-bold uppercase tracking-wide hover:bg-ui-error/10"
             onClick={() => setErrorMessage(null)}
             aria-label="Dismiss scan error"
           >
