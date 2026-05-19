@@ -60,6 +60,22 @@ builder.UseWolverine(opts =>
 
     opts.Policies.OnException<NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
+
+    opts.Policies.OnException<HttpRequestException>()
+        .RetryWithCooldown(
+            1.Seconds(),
+            2.Seconds(),
+            5.Seconds(),
+            10.Seconds(),
+            15.Seconds()
+        ).Then.MoveToErrorQueue();
+
+    opts.Policies.OnException<TaskCanceledException>()
+        .RetryWithCooldown(
+            1.Seconds(),
+            2.Seconds(),
+            5.Seconds()
+        ).Then.MoveToErrorQueue();
 });
 
 var host = builder.Build();

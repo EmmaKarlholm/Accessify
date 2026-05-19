@@ -5,11 +5,11 @@ import Image from "next/image"
 import React from "react"
 
 const steps = [
-  { cellindex: 0, label: "0%" },
-  { cellindex: 1, label: "25%" },
-  { cellindex: 2, label: "50%" },
-  { cellindex: 3, label: "75%" },
-  { cellindex: 4, label: "100%" },
+  { cellindex: 0, label: "Scanning Website..." },
+  { cellindex: 1, label: "Analyzing Code..." },
+  { cellindex: 2, label: "Verifying Compliance..." },
+  { cellindex: 3, label: "Comparing Contrast..." },
+  { cellindex: 4, label: "Creating Summary..." },
 ]
 
 export default function LoadingAnimation({
