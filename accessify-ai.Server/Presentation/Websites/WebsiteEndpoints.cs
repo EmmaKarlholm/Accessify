@@ -2,7 +2,9 @@ using System.Security.Claims;
 using accessify_ai.Server.Domain.Commands.WebsiteCommands;
 using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
 using FluentValidation;
+using JasperFx.Core;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.Extensions.Caching.Hybrid;
 using Wolverine;
 
 namespace accessify_ai.Server.Presentation.Websites
@@ -23,6 +25,7 @@ namespace accessify_ai.Server.Presentation.Websites
                         IMessageBus bus,
                         IValidator<CreateWebsiteCommand> validator,
                         ClaimsPrincipal loggedInUser,
+                        HybridCache cache,
                         CancellationToken ct
                     ) =>
                 {
@@ -61,6 +64,8 @@ namespace accessify_ai.Server.Presentation.Websites
                     {
                         return TypedResults.Conflict("Website response was unknown.");
                     }
+
+                    await cache.RemoveByTagAsync($"user-{currentUserId}-websites-tag", ct);
 
                     return TypedResults.Created(
                         $"/api/users/websites/{result.Website.siteId}",
