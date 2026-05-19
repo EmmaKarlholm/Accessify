@@ -34,7 +34,12 @@ export default async function IssueReviewPage({
     }
   )
 
-  const scanData: ScanUserResponseDto[] = await response.json()
+  let scanData: ScanUserResponseDto[] = []
+
+  if (response.ok) {
+    scanData = await response.json()
+  }
+
   const axeResults = scanData[0]?.axeResults || []
   const flatViolations: AxeViolationDto[] =
     axeResults?.flatMap(result => result.violations || []) || []
