@@ -82,24 +82,27 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
   } catch {
     return {
       success: false,
-      type: "GENERAL",
+      type: "SCAN_START_FAILED",
       message: "Website added, but scan could not be started.",
+      siteId: data.siteId,
     }
   }
 
   if (scanResponse.status === 503) {
     return {
       success: false,
-      type: "GENERAL",
+      type: "SCAN_START_FAILED",
       message: "Target website could not be reached.",
+      siteId: data.siteId,
     }
   }
 
   if (!scanResponse.ok && scanResponse.status !== 202) {
     return {
       success: false,
-      type: "GENERAL",
+      type: "SCAN_START_FAILED",
       message: "Website added, but scan could not be started.",
+      siteId: data.siteId,
     }
   }
 
