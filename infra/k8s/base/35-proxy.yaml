@@ -3,33 +3,38 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: proxy
+  name: proxy-${INSTANCE}
   labels:
     app: proxy
     component: edge
+    instance: ${INSTANCE}
 spec:
   ports:
     - port: 80
       targetPort: 8080
   selector:
     app: proxy
+    instance: ${INSTANCE}
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: proxy
+  name: proxy-${INSTANCE}
   labels:
     app: proxy
     component: edge
+    instance: ${INSTANCE}
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: proxy
+      instance: ${INSTANCE}
   template:
     metadata:
       labels:
         app: proxy
+        instance: ${INSTANCE}
     spec:
       imagePullSecrets:
         - name: gitlab-registry
@@ -44,14 +49,12 @@ spec:
               value: Production
             - name: ASPNETCORE_URLS
               value: http://+:8080
-            # Service discovery overrides – matchar K8s service-namnen.
-            # YARP/.NET ServiceDiscovery använder dessa istället för appsettings.json.
             - name: services__frontend__http__0
-              value: http://frontend:80
+              value: http://frontend-${INSTANCE}:80
             - name: services__server__http__0
-              value: http://server:80
+              value: http://server-${INSTANCE}:80
             - name: services__real-time__http__0
-              value: http://real-time:80
+              value: http://real-time-${INSTANCE}:80
             - name: AllowedOrigins__0
               value: https://${APP_HOST}
           resources:

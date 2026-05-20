@@ -1,10 +1,11 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: accessify-ingress
+  name: accessify-ingress-${INSTANCE}
   labels:
     app: proxy
     component: edge
+    instance: ${INSTANCE}
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
 spec:
@@ -17,6 +18,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: proxy
+                name: proxy-${INSTANCE}
                 port:
                   number: 80

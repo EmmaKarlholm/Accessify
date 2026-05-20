@@ -1,19 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: crawler
+  name: crawler-${INSTANCE}
   labels:
     app: crawler
     component: worker
+    instance: ${INSTANCE}
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: crawler
+      instance: ${INSTANCE}
   template:
     metadata:
       labels:
         app: crawler
+        instance: ${INSTANCE}
     spec:
       imagePullSecrets:
         - name: gitlab-registry

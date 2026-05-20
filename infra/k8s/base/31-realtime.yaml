@@ -1,33 +1,38 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: real-time
+  name: real-time-${INSTANCE}
   labels:
     app: real-time
     component: backend
+    instance: ${INSTANCE}
 spec:
   ports:
     - port: 80
       targetPort: 5001
   selector:
     app: real-time
+    instance: ${INSTANCE}
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: real-time
+  name: real-time-${INSTANCE}
   labels:
     app: real-time
     component: backend
+    instance: ${INSTANCE}
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: real-time
+      instance: ${INSTANCE}
   template:
     metadata:
       labels:
         app: real-time
+        instance: ${INSTANCE}
     spec:
       imagePullSecrets:
         - name: gitlab-registry

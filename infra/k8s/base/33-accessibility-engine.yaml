@@ -1,19 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: accessibility-engine
+  name: accessibility-engine-${INSTANCE}
   labels:
     app: accessibility-engine
     component: worker
+    instance: ${INSTANCE}
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: accessibility-engine
+      instance: ${INSTANCE}
   template:
     metadata:
       labels:
         app: accessibility-engine
+        instance: ${INSTANCE}
     spec:
       imagePullSecrets:
         - name: gitlab-registry

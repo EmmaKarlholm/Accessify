@@ -9,13 +9,20 @@ import sys
 import tempfile
 from pathlib import Path
 
-REQUIRED_ENV = ["KUBECONFIG_B64", "KUBE_NAMESPACE"]
+REQUIRED_ENV = ["KUBECONFIG_B64", "KUBE_NAMESPACE", "INSTANCE"]
 
-APP_DEPLOYMENTS = ["server", "real-time", "crawler", "accessibility-engine", "frontend", "proxy"]
-APP_SERVICES = ["server", "real-time", "crawler", "accessibility-engine", "frontend", "proxy"]
+# Base names. Each branch's resources are suffixed with -${INSTANCE}.
+APP_DEPLOYMENT_BASES = [
+    "server", "real-time", "crawler",
+    "accessibility-engine", "frontend", "proxy",
+]
+# Only services that exist (workers have no Service).
+APP_SERVICE_BASES = ["server", "real-time", "frontend", "proxy"]
+
 
 def section(title: str) -> None:
     print(f"\n── {title} ──", flush=True)
+
 
 def require_env() -> dict[str, str]:
     missing = [v for v in REQUIRED_ENV if not os.environ.get(v)]
@@ -48,23 +55,25 @@ def write_kubeconfig(b64: str) -> Path:
 def main() -> int:
     env = require_env()
     namespace = env["KUBE_NAMESPACE"]
+    instance = env["INSTANCE"]
 
     section("Setting up kubeconfig")
     kubeconfig_path = write_kubeconfig(env["KUBECONFIG_B64"])
     os.environ["KUBECONFIG"] = str(kubeconfig_path)
 
-    section(f"Removing app deployments + services in {namespace}")
-    for d in APP_DEPLOYMENTS:
-        kubectl("delete", "deployment", d, "-n", namespace, "--ignore-not-found")
-    for s in APP_SERVICES:
-        kubectl("delete", "service", s, "-n", namespace, "--ignore-not-found")
+    section(f"Removing app deployments + services for instance '{instance}' in {namespace}")
+    for d in APP_DEPLOYMENT_BASES:
+        kubectl("delete", "deployment", f"{d}-{instance}", "-n", namespace, "--ignore-not-found")
+    for s in APP_SERVICE_BASES:
+        kubectl("delete", "service", f"{s}-{instance}", "-n", namespace, "--ignore-not-found")
 
     section("Removing migration job and ingress")
-    kubectl("delete", "job", "migration", "-n", namespace, "--ignore-not-found")
-    kubectl("delete", "ingress", "accessify-ingress", "-n", namespace, "--ignore-not-found")
+    kubectl("delete", "job", f"migration-{instance}", "-n", namespace, "--ignore-not-found")
+    kubectl("delete", "ingress", f"accessify-ingress-{instance}", "-n", namespace, "--ignore-not-found")
 
     section("Done")
-    print("  Infra (postgres/rabbitmq/redis/browserless) lämnas kvar.")
+    print(f"  Instance '{instance}' app-tier rensad.")
+    print("  Shared infra (postgres/rabbitmq/redis/browserless) lämnas kvar.")
     return 0
 
 

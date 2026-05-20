@@ -21,12 +21,13 @@ REQUIRED_ENV = [
     "KUBE_NAMESPACE",
     "IMAGE_TAG",
     "APP_HOST",
+    "INSTANCE",
 ]
 
 
 SEALED_SECRET_MANIFEST = "infra/k8s/base/00-app-secrets.sealed.yaml"
 
-# Files in execution order. Infra first (persists), then migration, then apps, then ingress.
+# Files in execution order. Infra first (persists, not per-instance), then migration,
 INFRA_MANIFESTS = [
     "infra/k8s/base/10-postgres.yaml",
     "infra/k8s/base/11-rabbitmq.yaml",
@@ -47,7 +48,8 @@ APP_MANIFESTS = [
 
 INGRESS_MANIFEST = "infra/k8s/base/40-ingress.yaml"
 
-APP_DEPLOYMENTS = [
+# Base names of app deployments. Suffix with INSTANCE at runtime.
+APP_DEPLOYMENT_BASES = [
     "server", "real-time", "crawler",
     "accessibility-engine", "frontend", "proxy",
 ]
@@ -153,11 +155,19 @@ def main() -> int:
     kubectl("auth", "can-i", "create", "deployments", "-n", env["KUBE_NAMESPACE"])
 
     namespace = env["KUBE_NAMESPACE"]
+    instance = env["INSTANCE"]
     subst_vars = {
         "CI_REGISTRY_IMAGE": env["CI_REGISTRY_IMAGE"],
         "IMAGE_TAG": env["IMAGE_TAG"],
         "APP_HOST": env["APP_HOST"],
+        "INSTANCE": instance,
     }
+
+    app_deployments = [f"{d}-{instance}" for d in APP_DEPLOYMENT_BASES]
+    migration_job_name = f"migration-{instance}"
+
+    print(f"  INSTANCE → {instance}")
+    print(f"  APP_HOST → {env['APP_HOST']}")
 
     section("Upserting GitLab registry pull secret (deploy-token-backed, long-lived)")
     pull_secret_yaml = run(
@@ -172,7 +182,7 @@ def main() -> int:
     )
     kubectl("apply", "-n", namespace, "-f", "-", input_text=pull_secret_yaml)
 
-    section("Applying SealedSecret (controller decrypts → app-secrets)")
+    section("Applying SealedSecret (controller decrypts → app-secrets, shared across instances)")
     apply_file(SEALED_SECRET_MANIFEST, namespace)
 
     section("Waiting for app-secrets to materialize (controller unsealing)")
@@ -181,7 +191,7 @@ def main() -> int:
         "sealedsecret/app-secrets", "-n", namespace, "--timeout=200s",
     )
 
-    section("Applying infra manifests (persistent across deploys)")
+    section("Applying shared infra manifests (postgres/rabbitmq/redis/browserless — persistent across deploys, shared across instances)")
     for f in INFRA_MANIFESTS:
         print(f"  → {f}")
         apply_file(f, namespace)
@@ -192,9 +202,9 @@ def main() -> int:
         "-l", "app=postgres", "-n", namespace, "--timeout=180s",
     )
 
-    section("Running EF Core migrations (as Job)")
+    section(f"Running EF Core migrations (as Job {migration_job_name})")
     kubectl(
-        "delete", "job", "migration",
+        "delete", "job", migration_job_name,
         "-n", namespace, "--ignore-not-found",
     )
     apply_file(MIGRATION_MANIFEST, namespace, subst_vars)
@@ -202,26 +212,26 @@ def main() -> int:
     section("Waiting for migration job to complete")
     import shlex
     wait_cmd = (
-        f"kubectl wait --for=condition=complete job/migration -n {namespace} --timeout=600s & "
-        f"kubectl wait --for=condition=failed   job/migration -n {namespace} --timeout=600s && exit 1 & "
+        f"kubectl wait --for=condition=complete job/{migration_job_name} -n {namespace} --timeout=600s & "
+        f"kubectl wait --for=condition=failed   job/{migration_job_name} -n {namespace} --timeout=600s && exit 1 & "
         f"wait -n; code=$?; kill $(jobs -p) 2>/dev/null; exit $code"
     )
     subprocess.run(["bash", "-c", wait_cmd], check=True)
 
-    section("Applying application deployments")
+    section(f"Applying per-instance application deployments (suffix: -{instance})")
     for f in APP_MANIFESTS:
         print(f"  → {f}")
         apply_file(f, namespace, subst_vars)
 
-    section("Applying ingress")
+    section("Applying per-instance ingress")
     apply_file(INGRESS_MANIFEST, namespace, subst_vars)
 
     section("Rolling restart so new image tag is applied (if same tag already exists)")
-    for d in APP_DEPLOYMENTS:
+    for d in app_deployments:
         kubectl("rollout", "restart", "deployment", d, "-n", namespace)
 
     section("Waiting for rollouts")
-    for d in APP_DEPLOYMENTS:
+    for d in app_deployments:
         kubectl(
             "rollout", "status", "deployment", d,
             "-n", namespace, "--timeout=180s",
