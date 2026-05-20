@@ -14,12 +14,16 @@ deploy app:
   image: ${CI_REGISTRY_IMAGE}/utils:latest
   environment:
     name: $CI_COMMIT_REF_SLUG
-    url: https://${CI_ENVIRONMENT_SLUG}-accessify.cc.k3s.chas-lab.dev
+    url: https://$APP_HOST
     on_stop: stop review
   variables:
     IMAGE_TAG: "$CI_COMMIT_SHA"
-    INSTANCE: "${CI_ENVIRONMENT_SLUG}"
-    APP_HOST: "${CI_ENVIRONMENT_SLUG}-accessify.cc.k3s.chas-lab.dev"
+  before_script:
+    - SLUG="${CI_COMMIT_REF_SLUG:0:24}"
+    - SLUG="${SLUG%-}"
+    - export APP_HOST="${SLUG}-accessify.cc.k3s.chas-lab.dev"
+    - export INSTANCE="$SLUG"
+    - echo "Deploy URL → https://$APP_HOST"
   script:
     - python3 infra/k8s/scripts/deploy-k8s.py
   rules:
@@ -30,10 +34,12 @@ stop review:
   stage: cleanup
   image: ${CI_REGISTRY_IMAGE}/utils:latest
   environment:
-    name: review/$CI_COMMIT_REF_SLUG
+    name: $CI_COMMIT_REF_SLUG
     action: stop
-  variables:
-    INSTANCE: "${CI_ENVIRONMENT_SLUG}"
+  before_script:
+    - SLUG="${CI_COMMIT_REF_SLUG:0:24}"
+    - SLUG="${SLUG%-}"
+    - export INSTANCE="$SLUG"
   script:
     - python3 infra/k8s/scripts/delete-stack.py
   rules:
