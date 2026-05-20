@@ -161,6 +161,8 @@ builder.Services.AddScoped<IScanRepository, ScanRepository>();
 
 builder.Services.AddSingleton<IEmailService, EmailService>();
 
+builder.Services.AddHybridCache();
+
 var app = builder.Build();
 
 app.UseAuthentication();
