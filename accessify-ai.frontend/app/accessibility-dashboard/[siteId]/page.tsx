@@ -10,6 +10,7 @@ import { IssueTypesCard } from "@/components/ui/issue-types"
 import { GeneralDataCard } from "@/components/ui/dashboard-general-data-card"
 import LoadingContainer from "@/components/loading/loading-container"
 import { Metadata } from "next"
+import { fetchWebsites } from "@/app/actions/get-websites"
 
 export const metadata: Metadata = {
   title: "Scan overview",
