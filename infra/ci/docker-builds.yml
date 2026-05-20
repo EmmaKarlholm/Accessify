@@ -135,3 +135,4 @@ trivy images:
           ${CI_REGISTRY_IMAGE}/${IMG}:${CI_COMMIT_SHA} || true
       done
   allow_failure: true
+
