@@ -9,9 +9,10 @@ import { GetUserWebsiteSummaryResponse } from "@/lib/api/generated/models/getUse
 
 type WebsitesContainerProps = {
   websites: GetUserWebsiteSummaryResponse[]
+  userId: string | null
 }
 
-export function WebsitesContainer({ websites }: WebsitesContainerProps) {
+export function WebsitesContainer({ websites, userId }: WebsitesContainerProps) {
   const [query, setQuery] = useState("")
 
   const filteredWebsites = websites.filter(
@@ -52,6 +53,7 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
               baseUrl={website.baseUrl}
               accessibilityScore={website.accessibilityScore}
               scanDateTime={website.lastestScanDateTime}
+              userId={userId}
               imageUrl={`https://api.microlink.io/?url=${encodeURIComponent(website.baseUrl)}&screenshot=true&meta=false&embed=screenshot.url`}
             />
           ))}

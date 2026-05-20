@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { useState, KeyboardEvent } from "react"
+import { useEffect, useState, KeyboardEvent } from "react"
 import { toast } from "sonner"
 import { ChartCircle } from "@/components/ui/chart-circle"
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card"
@@ -12,6 +12,7 @@ import Link from "next/link"
 import { CalendarWithClockIcon } from "@/components/ui/calendar-with-clock-icon"
 import { deleteWebsite } from "@/app/actions/delete-userwebsite"
 import { updateWebsiteTitle } from "@/app/actions/update-userwebsite-title"
+import { useRealtime } from "@/services/realtime-context"
 import { Pen, Trash2 } from "lucide-react"
 
 type CardState =
@@ -19,14 +20,19 @@ type CardState =
   | "dropdownClicked"
   | "changeNameClicked"
   | "deleteSiteClicked"
+  | "scanningState"
+  | "completeScanState"
 
 type WebsiteCardProps = {
   title: string
   baseUrl: string
   imageUrl?: string | null
   guid: string
+  userId: string | null
   accessibilityScore: number | string
   scanDateTime: string
+  startingScanProgress?: number
+  initialCardState?: CardState
   onUpdateTitle?: () => void
   onDelete?: () => void
 }
@@ -36,15 +42,63 @@ export default function WebsiteCard({
   baseUrl,
   imageUrl,
   guid,
+  userId,
   accessibilityScore,
   scanDateTime,
+  startingScanProgress = 64,
+  initialCardState = "defaultState",
   onUpdateTitle,
   onDelete,
 }: WebsiteCardProps) {
   const router = useRouter()
-  const [cardState, setCardState] = useState<CardState>("defaultState")
+  const [cardState, setCardState] = useState<CardState>(initialCardState)
   const [currentTitle, setCurrentTitle] = useState(title)
   const [titleInputField, setTitleInputField] = useState(title)
+  const [scanProgress, setScanProgress] = useState<number>(startingScanProgress)
+  const realtime = useRealtime()
+  const scanCompleteToRedrawDelay = 3000
+
+  // -= SignalR connection =-
+  useEffect(() => {
+    if (!userId) {
+      return
+    }
+
+    let unsubscribe: () => void = () => {}
+
+    const run = async () => {
+      await realtime.connect(userId)
+      unsubscribe = realtime.onMessage(msg => {
+        if (msg.type === "scan-progress" && msg.subjectId === guid) {
+          const progressPercent = Math.round((msg.progress ?? 0) * 100)
+          setScanProgress(progressPercent)
+          setCardState("scanningState")
+
+          if (progressPercent >= 100) {
+            setCardState("completeScanState")
+          }
+        }
+      })
+    }
+
+    run()
+
+    return () => {
+      unsubscribe()
+      realtime.disconnect()
+    }
+  }, [userId, guid, realtime])
+
+  // The reaction when a scan finishes
+  useEffect(() => {
+    if (cardState === "completeScanState") {
+      toast.success(`${currentTitle} finished scanning.`)
+      const countdown = setTimeout(() => {
+        setCardState("defaultState")
+      }, scanCompleteToRedrawDelay)
+      return () => clearTimeout(countdown)
+    }
+  }, [cardState, currentTitle, scanCompleteToRedrawDelay])
 
   // Title handling
   const handleTitleUpdate = async () => {
@@ -94,6 +148,57 @@ export default function WebsiteCard({
       router.refresh()
       onDelete?.()
     }
+  }
+
+  // -= Scanning states =-
+  // ---------------------
+  if (cardState === "scanningState" || cardState === "completeScanState") {
+    const justFinished = cardState === "completeScanState"
+    let progressVariable
+    let statusTextVariable
+    if (justFinished) {
+      progressVariable = 100
+      statusTextVariable = "Scan Complete!"
+    } else {
+      progressVariable = scanProgress
+      statusTextVariable = "Scanning website"
+    }
+    const progress = progressVariable
+    const statusText = statusTextVariable
+
+    return (
+      <Card className="group relative flex h-115.25 w-68 flex-col rounded-xl pt-0">
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
+          <div className="space-y-1">
+            <p
+              className={
+                justFinished ? "text-lg font-bold" : "text-sm font-bold"
+              }
+            >
+              {statusText}
+            </p>
+            <p className="text-sm text-black">{baseUrl}</p>
+          </div>
+
+          <div className="w-full">
+            <div className="h-3 w-full overflow-hidden rounded-full bg-gray-200">
+              <div
+                className="h-full rounded-full bg-brand-kermit-green"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <p className="mt-1 text-sm font-medium">{progress}%</p>
+          </div>
+
+          <Button
+            className="rounded-full bg-ui-moss-green px-8 hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
+            asChild
+          >
+            <Link href={`/accessibility-dashboard/${guid}`}>View</Link>
+          </Button>
+        </div>
+      </Card>
+    )
   }
 
   // -= Define TopHalf Contents =-
