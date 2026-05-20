@@ -13,6 +13,7 @@ import {
   requestAccountDeletionSchema,
   RequestAccountDeletionFormValues,
 } from "@/lib/schemas"
+import { Spinner } from "../ui/spinner"
 
 interface AccountDeletionFormProps {
   email: string
@@ -93,6 +94,7 @@ export function AccountDeletionForm({ email }: AccountDeletionFormProps) {
           className="rounded-full bg-ui-error px-4 font-semibold text-ui-white hover:bg-btn-cancel-hover active:bg-btn-cancel-pressed"
         >
           {isLoading ? "Sending…" : "Delete Account"}
+          {isLoading && <Spinner data-icon="inline-end" className="ml-2" />}
         </Button>
         <Button
           asChild
