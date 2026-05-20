@@ -82,75 +82,27 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
   } catch {
     return {
       success: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
       type: "SCAN_START_FAILED",
       message: "Website added, but scan could not be started.",
       siteId: data.siteId,
-=======
-      type: "GENERAL",
-      message: "Website added, but scan could not be started.",
->>>>>>> b380986 (redesigned the check, the check now happens before the next page evn rnders so you dont get stuck on a 0 issues found page)
-=======
-      type: "SCAN_START_FAILED",
-      message: "Website added, but scan could not be started.",
-      siteId: data.siteId,
->>>>>>> 67e1342 (changed error code type from general to whats acually happening, aka "failed to start")
-=======
-      type: "GENERAL",
-      message: "Website added, but scan could not be started.",
->>>>>>> 481b62b (redesigned the check, the check now happens before the next page evn rnders so you dont get stuck on a 0 issues found page)
     }
   }
 
   if (scanResponse.status === 503) {
     return {
       success: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
       type: "SCAN_START_FAILED",
       message: "Target website could not be reached.",
       siteId: data.siteId,
-=======
-      type: "GENERAL",
-      message: "Target website could not be reached.",
->>>>>>> b380986 (redesigned the check, the check now happens before the next page evn rnders so you dont get stuck on a 0 issues found page)
-=======
-      type: "SCAN_START_FAILED",
-      message: "Target website could not be reached.",
-      siteId: data.siteId,
->>>>>>> 67e1342 (changed error code type from general to whats acually happening, aka "failed to start")
-=======
-      type: "GENERAL",
-      message: "Target website could not be reached.",
->>>>>>> 481b62b (redesigned the check, the check now happens before the next page evn rnders so you dont get stuck on a 0 issues found page)
     }
   }
 
   if (!scanResponse.ok && scanResponse.status !== 202) {
     return {
       success: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
       type: "SCAN_START_FAILED",
       message: "Website added, but scan could not be started.",
       siteId: data.siteId,
-=======
-      type: "GENERAL",
-      message: "Website added, but scan could not be started.",
->>>>>>> b380986 (redesigned the check, the check now happens before the next page evn rnders so you dont get stuck on a 0 issues found page)
-=======
-      type: "SCAN_START_FAILED",
-      message: "Website added, but scan could not be started.",
-      siteId: data.siteId,
->>>>>>> 67e1342 (changed error code type from general to whats acually happening, aka "failed to start")
-=======
-      type: "GENERAL",
-      message: "Website added, but scan could not be started.",
->>>>>>> 481b62b (redesigned the check, the check now happens before the next page evn rnders so you dont get stuck on a 0 issues found page)
     }
   }
 
