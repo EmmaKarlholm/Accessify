@@ -14,6 +14,8 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NODE_TELEMETRY_DISABLED=1
+ARG APP_HOST
+ENV services__proxy__https__0=https://$APP_HOST
 RUN npm run build
 
 FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS runtime

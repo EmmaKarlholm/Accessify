@@ -13,7 +13,7 @@ deploy app:
   stage: deploy
   image: ${CI_REGISTRY_IMAGE}/utils:latest
   environment:
-    name: review/$CI_COMMIT_REF_SLUG
+    name: $CI_COMMIT_REF_SLUG
     url: https://${CI_ENVIRONMENT_SLUG}-accessify.cc.k3s.chas-lab.dev
     on_stop: stop review
   variables:
