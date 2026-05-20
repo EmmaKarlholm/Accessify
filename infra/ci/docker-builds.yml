@@ -21,7 +21,10 @@ stages:
       else
         export MOVING_TAG=$CI_COMMIT_REF_SLUG
       fi
-      echo "→ Building ${SERVICE_NAME} | sha=${CI_COMMIT_SHA} moving=${MOVING_TAG}"
+      SLUG="${CI_COMMIT_REF_SLUG:0:24}"
+      SLUG="${SLUG%-}"
+      export APP_HOST="${SLUG}-accessify.cc.k3s.chas-lab.dev"
+      echo "→ Building ${SERVICE_NAME} | sha=${CI_COMMIT_SHA} moving=${MOVING_TAG} app_host=${APP_HOST}"
   script:
     - >
       docker buildx build
@@ -31,6 +34,7 @@ stages:
       --cache-from ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:latest
       --cache-from ${CI_REGISTRY_IMAGE}/${SERVICE_NAME}:${MOVING_TAG}
       --build-arg BUILDKIT_INLINE_CACHE=1
+      --build-arg APP_HOST=${APP_HOST}
       --label "org.opencontainers.image.revision=${CI_COMMIT_SHA}"
       --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
       -f ${DOCKERFILE_PATH}
