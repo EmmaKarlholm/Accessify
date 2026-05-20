@@ -102,11 +102,21 @@ export default async function AccessibilityDashboardPage({
   }
 
   const scanData = await fetchScanData(siteId, userCookies)
+  const rescanErrorMessage: string | null = null
 
   if (!scanData || scanData.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center">
-        <p className="text-gray-500">No scan data available for this site.</p>
+      <div className="space-y-6 md:space-y-4">
+        <GeneralDataCard
+          violationCount={0}
+          baseUrl="Unknown website"
+          siteId={siteId}
+          scanDateTime=""
+          rescanErrorMessage={rescanErrorMessage}
+        />
+        <div className="flex h-64 items-center justify-center">
+          <p className="text-gray-500">No scan data available for this site.</p>
+        </div>
       </div>
     )
   }
