@@ -82,27 +82,42 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
   } catch {
     return {
       success: false,
+<<<<<<< HEAD
       type: "SCAN_START_FAILED",
       message: "Website added, but scan could not be started.",
       siteId: data.siteId,
+=======
+      type: "GENERAL",
+      message: "Website added, but scan could not be started.",
+>>>>>>> b380986 (redesigned the check, the check now happens before the next page evn rnders so you dont get stuck on a 0 issues found page)
     }
   }
 
   if (scanResponse.status === 503) {
     return {
       success: false,
+<<<<<<< HEAD
       type: "SCAN_START_FAILED",
       message: "Target website could not be reached.",
       siteId: data.siteId,
+=======
+      type: "GENERAL",
+      message: "Target website could not be reached.",
+>>>>>>> b380986 (redesigned the check, the check now happens before the next page evn rnders so you dont get stuck on a 0 issues found page)
     }
   }
 
   if (!scanResponse.ok && scanResponse.status !== 202) {
     return {
       success: false,
+<<<<<<< HEAD
       type: "SCAN_START_FAILED",
       message: "Website added, but scan could not be started.",
       siteId: data.siteId,
+=======
+      type: "GENERAL",
+      message: "Website added, but scan could not be started.",
+>>>>>>> b380986 (redesigned the check, the check now happens before the next page evn rnders so you dont get stuck on a 0 issues found page)
     }
   }
 
