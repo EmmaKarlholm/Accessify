@@ -90,8 +90,9 @@ export function AccountDeletionForm({ email }: AccountDeletionFormProps) {
       <div className="flex gap-3">
         <Button
           type="submit"
+          variant="destructive"
           disabled={isLoading}
-          className="rounded-full bg-ui-error px-4 font-semibold text-ui-white hover:bg-btn-cancel-hover active:bg-btn-cancel-pressed"
+          className="min-w-36 rounded-full font-semibold"
         >
           {isLoading ? "Sending…" : "Delete Account"}
           {isLoading && <Spinner data-icon="inline-end" className="ml-2" />}

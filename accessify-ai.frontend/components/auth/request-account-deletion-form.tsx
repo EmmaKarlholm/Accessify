@@ -122,13 +122,13 @@ export function RequestAccountDeletionForm({
         <Button
           disabled={isLoading}
           variant="destructive"
-          className="mx-auto mt-5 w-full rounded-3xl px-4 py-5 text-xl"
+          className="mx-auto mt-5 min-w-48 rounded-3xl py-5 text-xl"
           type="submit"
           size="lg"
           form="form-delete-account"
         >
           Send Deletion Link
-          {isLoading && <Spinner data-icon="inline-end" />}
+          {isLoading && <Spinner data-icon="inline-end" className="size-6" />}
         </Button>
 
         <div className="mt-5 text-center">
