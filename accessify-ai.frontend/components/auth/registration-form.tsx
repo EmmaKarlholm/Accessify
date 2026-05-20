@@ -20,6 +20,7 @@ import { CreateUserRequest } from "@/lib/api/generated/models"
 import { registrationAction } from "@/app/actions/auth"
 import { toast } from "sonner"
 import { TosAndGdprModal } from "../ui/tos-gdpr-modal"
+import { Spinner } from "../ui/spinner"
 
 const formSchema = z
   .object({
@@ -240,6 +241,7 @@ export function RegistrationForm({
           form="form-register"
         >
           Create Account
+          {isLoading && <Spinner data-icon="inline-end" />}
         </Button>
         <div className="mt-5 text-center">
           <p>Already a user?</p>

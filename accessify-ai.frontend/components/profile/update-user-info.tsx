@@ -25,6 +25,7 @@ import {
 import { PasswordChange } from "@/components/profile/password-change"
 import { InputToggleable } from "@/components/ui/input-toggleable"
 import { EditToggleButton } from "@/components/ui/edit-toggle-button"
+import { Spinner } from "../ui/spinner"
 
 interface UpdateUserInfoFormProps {
   prefilledData: { username: string; fullname: string; email: string }
@@ -215,6 +216,7 @@ export function UpdateUserInfoForm({ prefilledData }: UpdateUserInfoFormProps) {
           className="h-10 rounded-full bg-ui-moss-green px-6 py-1.25 font-semibold text-text-dark hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
         >
           {isLoading ? "Saving…" : "Save Changes"}
+          {isLoading && <Spinner data-icon="inline-end" />}
         </Button>
       </div>
     </form>

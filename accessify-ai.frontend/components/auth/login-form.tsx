@@ -16,6 +16,7 @@ import { Checkbox } from "../ui/checkbox"
 import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog"
 import { useRouter } from "next/navigation"
 import { loginAction } from "@/app/actions/auth"
+import { Spinner } from "../ui/spinner"
 
 const formSchema = z.object({
   username: z.string().min(1, "You need to fill in your username."),
@@ -141,6 +142,7 @@ export function LoginForm({
           className="mx-auto mt-5 rounded-3xl bg-ui-moss-green px-6 py-5 text-xl hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
         >
           Sign In
+          {isLoading && <Spinner data-icon="inline-end" />}
         </Button>
       </FieldGroup>
       <div className="mt-5 flex flex-col text-center">

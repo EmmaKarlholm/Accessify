@@ -24,6 +24,7 @@ import {
 
 import { CreateWebsiteAction } from "@/app/actions/website"
 import { CreateWebsiteFormValues, createWebsiteSchema } from "@/lib/schemas"
+import { Spinner } from "../ui/spinner"
 
 export function CreateWebsiteForm({
   open,
@@ -136,6 +137,7 @@ export function CreateWebsiteForm({
                 className="rounded-2xl bg-ui-moss-green px-6 hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
               >
                 {isLoading ? "Working on it..." : "Add website"}
+                {isLoading && <Spinner data-icon="inline-end" />}
               </Button>
             </Field>
           </DialogFooter>
