@@ -1,10 +1,11 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: migration
+  name: migration-${INSTANCE}
   labels:
     app: migration
     component: infra
+    instance: ${INSTANCE}
 spec:
   backoffLimit: 3
   ttlSecondsAfterFinished: 600
@@ -12,6 +13,7 @@ spec:
     metadata:
       labels:
         app: migration
+        instance: ${INSTANCE}
     spec:
       restartPolicy: OnFailure
       imagePullSecrets:

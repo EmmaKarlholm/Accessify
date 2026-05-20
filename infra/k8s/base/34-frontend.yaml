@@ -1,33 +1,38 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: frontend
+  name: frontend-${INSTANCE}
   labels:
     app: frontend
     component: frontend
+    instance: ${INSTANCE}
 spec:
   ports:
     - port: 80
       targetPort: 3000
   selector:
     app: frontend
+    instance: ${INSTANCE}
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: frontend
+  name: frontend-${INSTANCE}
   labels:
     app: frontend
     component: frontend
+    instance: ${INSTANCE}
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: frontend
+      instance: ${INSTANCE}
   template:
     metadata:
       labels:
         app: frontend
+        instance: ${INSTANCE}
     spec:
       imagePullSecrets:
         - name: gitlab-registry
@@ -43,7 +48,7 @@ spec:
             - name: PORT
               value: "3000"
             - name: NEXT_PUBLIC_API_URL
-              value: http://proxy:80
+              value: http://proxy-${INSTANCE}:80
           resources:
             requests:
               cpu: 50m
