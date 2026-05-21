@@ -91,7 +91,7 @@ export default function WebsiteCard({
       unsubscribe()
       realtime.disconnect()
     }
-  }, [userId, guid, realtime])
+  }, [userId, guid, realtime, scanId])
 
   // The reaction when a scan finishes
   useEffect(() => {
