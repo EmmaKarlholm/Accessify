@@ -13,4 +13,5 @@ export interface GetUserWebsiteSummaryResponse {
   accessibilityScore: number | string;
   lastestScanDateTime: string;
   stillScanning: boolean;
+  scanId: string;
 }

@@ -12,7 +12,10 @@ type WebsitesContainerProps = {
   userId: string | null
 }
 
-export function WebsitesContainer({ websites, userId }: WebsitesContainerProps) {
+export function WebsitesContainer({
+  websites,
+  userId,
+}: WebsitesContainerProps) {
   const [query, setQuery] = useState("")
 
   const filteredWebsites = websites.filter(
@@ -51,7 +54,11 @@ export function WebsitesContainer({ websites, userId }: WebsitesContainerProps) 
               guid={website.siteId}
               title={website.title}
               baseUrl={website.baseUrl}
-              initialCardState={website.stillScanning ? "scanningState" : "defaultState"}
+              initialCardState={
+                website.stillScanning && !website.accessibilityScore
+                  ? "scanningState"
+                  : "presentationState"
+              }
               accessibilityScore={website.accessibilityScore}
               scanDateTime={website.lastestScanDateTime}
               userId={userId}

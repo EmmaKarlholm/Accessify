@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { useEffect, useState, KeyboardEvent } from "react"
+import { useEffect, useState, useRef, KeyboardEvent } from "react"
 import { toast } from "sonner"
 import { ChartCircle } from "@/components/ui/chart-circle"
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card"
@@ -16,7 +16,7 @@ import { useRealtime } from "@/services/realtime-context"
 import { Pen, Trash2 } from "lucide-react"
 
 type CardState =
-  | "defaultState"
+  | "presentationState"
   | "dropdownClicked"
   | "changeNameClicked"
   | "deleteSiteClicked"
@@ -48,7 +48,7 @@ export default function WebsiteCard({
   scanDateTime,
   scanId,
   startingScanProgress = 0,
-  initialCardState = "defaultState",
+  initialCardState = "presentationState",
   onUpdateTitle,
   onDelete,
 }: WebsiteCardProps) {
@@ -58,9 +58,11 @@ export default function WebsiteCard({
   const [titleInputField, setTitleInputField] = useState(title)
   const [scanProgress, setScanProgress] = useState<number>(startingScanProgress)
   const realtime = useRealtime()
-  const scanCompleteToRedrawDelay = 3000
 
   // -= SignalR connection =-
+
+  const finishedScanToastShownReference = useRef(false)
+
   useEffect(() => {
     if (!userId) {
       return
@@ -71,15 +73,21 @@ export default function WebsiteCard({
     const run = async () => {
       await realtime.connect(userId)
       unsubscribe = realtime.onMessage(msg => {
-        console.log("SignalR message:", msg)
-        console.log("Card guid:", guid)
         if (msg.type === "scan-progress" && msg.subjectId === scanId) {
-          const progressPercent = Math.round((msg.progress ?? 0) * 100)
+          const progressPercent = Math.min(
+            99,
+            Math.round((msg.progress ?? 0) * 100)
+          )
           setScanProgress(progressPercent)
           setCardState("scanningState")
+        }
 
-          if (progressPercent >= 100) {
-            setCardState("completeScanState")
+        if (msg.type === "scan-completed" && msg.subjectId === scanId) {
+          setScanProgress(100)
+          setCardState("completeScanState")
+          if (!finishedScanToastShownReference.current) {
+            finishedScanToastShownReference.current = true
+            toast.success(`${currentTitle} finished scanning.`)
           }
         }
       })
@@ -91,23 +99,12 @@ export default function WebsiteCard({
       unsubscribe()
       realtime.disconnect()
     }
-  }, [userId, guid, realtime, scanId])
-
-  // The reaction when a scan finishes
-  useEffect(() => {
-    if (cardState === "completeScanState") {
-      toast.success(`${currentTitle} finished scanning.`)
-      const countdown = setTimeout(() => {
-        setCardState("defaultState")
-      }, scanCompleteToRedrawDelay)
-      return () => clearTimeout(countdown)
-    }
-  }, [cardState, currentTitle, scanCompleteToRedrawDelay])
+  }, [userId, guid, realtime, scanId, currentTitle])
 
   // Title handling
   const handleTitleUpdate = async () => {
     if (titleInputField === currentTitle) {
-      setCardState("defaultState")
+      setCardState("presentationState")
       return
     }
 
@@ -122,12 +119,12 @@ export default function WebsiteCard({
       onUpdateTitle?.()
     }
 
-    setCardState("defaultState")
+    setCardState("presentationState")
   }
 
   const handleTitleCancel = () => {
     setTitleInputField(currentTitle)
-    setCardState("defaultState")
+    setCardState("presentationState")
   }
 
   // Keyboard listening event
@@ -300,7 +297,7 @@ export default function WebsiteCard({
               <Button
                 variant="outline"
                 className="rounded-full bg-brand-primary px-6 hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
-                onClick={() => setCardState("defaultState")}
+                onClick={() => setCardState("presentationState")}
               >
                 Cancel
               </Button>
@@ -316,7 +313,9 @@ export default function WebsiteCard({
             className="data-[state=open]:bg-btn-secondary-pressed-pressed h-10 w-10 rounded-full border-2 border-brand-accent bg-brand-primary hover:to-btn-secondary-hover"
             onClick={() =>
               setCardState(prev =>
-                prev === "dropdownClicked" ? "defaultState" : "dropdownClicked"
+                prev === "dropdownClicked"
+                  ? "presentationState"
+                  : "dropdownClicked"
               )
             }
           >
