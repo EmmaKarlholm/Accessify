@@ -10,13 +10,14 @@ export default async function SignedOutHeroHeader() {
   return (
     <div className="w-full bg-gradient-hero-radiant">
       <header className="flex h-24 w-full items-center justify-between px-4 sm:px-18">
-        <Link href="/">
+        <Link className="flex items-center justify-center gap-3" href="/">
           <Image
-            src="/images/brand/logo.png"
+            src="/images/loading/frog.png"
             alt="Accessify Logotype"
-            width={187}
-            height={42}
+            width={65}
+            height={60}
           />
+          <p className="text-2xl font-bold">Accessify</p>
         </Link>
         <div className="flex items-center gap-3">
           <HeaderAuthButtons />
@@ -34,7 +35,7 @@ export default async function SignedOutHeroHeader() {
             priority
           />
           <div className="max-w-xl">
-            <p className="text-3xl font-extrabold tracking-tight text-text-dark sm:text-4xl">
+            <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">
               It&apos;s not easy being green.
               <br />
               Being compliant should be.

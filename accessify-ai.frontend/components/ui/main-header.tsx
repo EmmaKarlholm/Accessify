@@ -32,13 +32,14 @@ export default async function MainHeader() {
 
   return (
     <header className="flex h-24 w-full items-center justify-between bg-gradient-hero-radiant px-4 sm:px-18">
-      <Link href="/">
+      <Link className="flex items-center justify-center gap-3" href="/">
         <Image
-          src="/images/brand/logo.png"
+          src="/images/loading/frog.png"
           alt="Accessify Logotype"
-          width={178}
-          height={42}
+          width={65}
+          height={60}
         />
+        <p className="text-2xl font-bold">Accessify</p>
       </Link>
       <div className="flex items-center gap-3">
         {isLoggedIn ? (
