@@ -20,9 +20,9 @@ function /* are you stuck, */ StepCard /*?*/({
 }: StepCardProps) {
   return (
     <div className="flex flex-col items-center rounded-3xl bg-brand-primary p-8 text-center shadow-sm">
-      <Icon className="mb-4 h-8 w-8 text-text-dark" strokeWidth={1.5} />
-      <h3 className="mb-3 text-xl font-bold text-text-dark">{title}</h3>
-      <p className="leading-relaxed text-text-grey">{description}</p>
+      <Icon className="mb-4 h-8 w-8" strokeWidth={1.5} />
+      <h3 className="mb-3 text-xl font-bold">{title}</h3>
+      <p className="leading-relaxed">{description}</p>
     </div>
   )
 }
@@ -64,7 +64,7 @@ const stepsData: StepCardProps[] = [
 export default function DataFlowExplanation() {
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <h2 className="mb-10 text-center text-4xl font-extrabold text-text-dark">
+      <h2 className="mb-10 text-center text-4xl font-extrabold">
         How it works
       </h2>
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
