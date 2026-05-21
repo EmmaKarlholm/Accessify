@@ -51,9 +51,11 @@ export function WebsitesContainer({ websites, userId }: WebsitesContainerProps) 
               guid={website.siteId}
               title={website.title}
               baseUrl={website.baseUrl}
+              initialCardState={website.stillScanning ? "scanningState" : "defaultState"}
               accessibilityScore={website.accessibilityScore}
               scanDateTime={website.lastestScanDateTime}
               userId={userId}
+              scanId={website.scanId}
               imageUrl={`https://api.microlink.io/?url=${encodeURIComponent(website.baseUrl)}&screenshot=true&meta=false&embed=screenshot.url`}
             />
           ))}

@@ -31,6 +31,7 @@ type WebsiteCardProps = {
   userId: string | null
   accessibilityScore: number | string
   scanDateTime: string
+  scanId: string
   startingScanProgress?: number
   initialCardState?: CardState
   onUpdateTitle?: () => void
@@ -45,7 +46,8 @@ export default function WebsiteCard({
   userId,
   accessibilityScore,
   scanDateTime,
-  startingScanProgress = 64,
+  scanId,
+  startingScanProgress = 0,
   initialCardState = "defaultState",
   onUpdateTitle,
   onDelete,
@@ -69,7 +71,9 @@ export default function WebsiteCard({
     const run = async () => {
       await realtime.connect(userId)
       unsubscribe = realtime.onMessage(msg => {
-        if (msg.type === "scan-progress" && msg.subjectId === guid) {
+        console.log("SignalR message:", msg)
+        console.log("Card guid:", guid)
+        if (msg.type === "scan-progress" && msg.subjectId === scanId) {
           const progressPercent = Math.round((msg.progress ?? 0) * 100)
           setScanProgress(progressPercent)
           setCardState("scanningState")

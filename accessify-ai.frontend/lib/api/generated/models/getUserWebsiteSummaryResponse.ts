@@ -12,4 +12,5 @@ export interface GetUserWebsiteSummaryResponse {
   /** @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$ */
   accessibilityScore: number | string;
   lastestScanDateTime: string;
+  stillScanning: boolean;
 }
