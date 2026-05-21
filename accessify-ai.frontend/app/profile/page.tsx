@@ -3,7 +3,7 @@ import { cookies } from "next/headers"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "User Settings",
+  title: "User settings",
 }
 
 export default async function SettingsPage() {

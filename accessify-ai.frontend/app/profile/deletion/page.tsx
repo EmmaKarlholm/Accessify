@@ -3,7 +3,7 @@ import { cookies } from "next/headers"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "User settings",
+  title: "User settings | Accessify",
 }
 
 export default async function DeletionPage() {
