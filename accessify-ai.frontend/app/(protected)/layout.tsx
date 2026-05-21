@@ -1,5 +1,10 @@
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "%s | Accessify",
+}
 
 export default async function ProtectedLayout({
   children,

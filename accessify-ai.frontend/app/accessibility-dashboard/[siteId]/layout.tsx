@@ -7,7 +7,7 @@ import { RealtimeProvider } from "@/services/realtime-context"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Accessibility Dashboard",
+  title: "%s | Accessify",
 }
 
 export default async function DashboardLayout({

@@ -5,7 +5,7 @@ import { cookies } from "next/headers"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Dashboard",
+  title: "%s | Accessify",
 }
 
 export default async function DashboardLayout({

@@ -9,6 +9,11 @@ import { LearnAboutRegulationsCard } from "@/components/ui/learn-about-regulatio
 import { IssueTypesCard } from "@/components/ui/issue-types"
 import { GeneralDataCard } from "@/components/ui/dashboard-general-data-card"
 import LoadingContainer from "@/components/loading/loading-container"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Scan overview",
+}
 
 async function fetchScanData(siteId: string, userCookies: string | undefined) {
   const proxyUrl = process.env.PROXY_HTTPS

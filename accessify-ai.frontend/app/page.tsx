@@ -5,6 +5,11 @@ import { Input } from "@/components/ui/input"
 import DataFlowExplanation from "@/components/ui/data-flow-explanation"
 import { ResetPasswordForm } from "@/components/auth/reset-password-form"
 import { SigninModal } from "@/components/auth/signin-modal"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Make your website accessible",
+}
 
 //TODO: add theos new buttons he is creating for the global header here so it looks the same.
 export default async function Page({
