@@ -62,7 +62,7 @@ export default function WebsiteCard({
   // -= SignalR connection =-
 
   const finishedScanToastShownReference = useRef(false)
-
+  // TODO: Ensure the Scanning Website card isn't displayed after a page refresh when the scan has completed.
   useEffect(() => {
     if (!userId) {
       return
@@ -358,7 +358,6 @@ export default function WebsiteCard({
           </div>
 
           {/* -= Score display =-*/}
-          {/* TODO: Link the arbitrary number to real data */}
           <ChartCircle
             percent={Number(accessibilityScore)}
             size="small"
