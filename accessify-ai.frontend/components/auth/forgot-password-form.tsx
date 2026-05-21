@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input"
 import { DialogHeader, DialogTitle } from "../ui/dialog"
 import { forgotPasswordAction } from "@/app/actions/forgot-password"
 import { ArrowLeft } from "lucide-react"
+import { Spinner } from "../ui/spinner"
 
 const formSchema = z.object({
   email: z.email().min(1, "You need to fill in your email."),
@@ -102,9 +103,10 @@ export function ForgotPasswordForm({
           type="submit"
           form="form-forgot-password"
           size="lg"
-          className="mx-auto mt-5 rounded-3xl bg-ui-moss-green px-6 py-5 text-lg hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
+          className="mx-auto mt-5 min-w-48 rounded-3xl bg-ui-moss-green py-5 text-lg hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
         >
           Request New Password
+          {isLoading && <Spinner data-icon="inline-end" className="size-6" />}
         </Button>
         <div className="mt-5 flex flex-col text-center">
           <p>New user?</p>

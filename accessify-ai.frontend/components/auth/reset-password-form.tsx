@@ -17,6 +17,7 @@ import { getResetPasswordEmail } from "@/app/actions/get-email-from-token"
 import { resetPasswordAction } from "@/app/actions/reset-password"
 import { ResetPasswordRequest } from "@/lib/api/generated/models"
 import { useRouter } from "next/navigation"
+import { Spinner } from "../ui/spinner"
 
 const formSchema = z
   .object({
@@ -147,7 +148,7 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
                 type="submit"
                 autoFocus
                 size="lg"
-                className="hover:bg-btn-primary-hover active:bg-btn-primary-pressed rounded-full bg-ui-moss-green px-8 text-accent-foreground"
+                className="rounded-full bg-ui-moss-green px-8 text-accent-foreground hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
               >
                 Sign in
               </Button>
@@ -161,7 +162,7 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
               </DialogTitle>
             </DialogHeader>
             <FieldGroup className="mt-10">
-              <p className="text-center -translate-y-2 text-sm">
+              <p className="-translate-y-2 text-center text-sm">
                 {email ? (
                   <>Please enter a new password associated with {email}</>
                 ) : (
@@ -219,9 +220,12 @@ export function ResetPasswordForm({ token, userId }: UrlParams) {
                 disabled={isLoading}
                 type="submit"
                 size="lg"
-                className="mx-auto mt-5 rounded-3xl px-6 py-1.25 text-lg bg-ui-moss-green hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
+                className="mx-auto mt-5 min-w-48 rounded-3xl bg-ui-moss-green py-1.25 text-lg hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
               >
                 Confirm new password
+                {isLoading && (
+                  <Spinner data-icon="inline-end" className="size-6" />
+                )}
               </Button>
             </FieldGroup>
           </form>
