@@ -1,5 +1,3 @@
-"use server"
-
 import React from "react"
 import { fetchWebsites } from "@/app/actions/get-websites"
 import { WebsitesContainer } from "@/components/dashboard/websites-container"
