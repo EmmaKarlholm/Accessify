@@ -21,8 +21,8 @@ function /* are you stuck, */ StepCard /*?*/({
   return (
     <div className="flex flex-col items-center rounded-3xl bg-brand-primary p-8 text-center shadow-sm">
       <Icon className="mb-4 h-8 w-8" strokeWidth={1.5} />
-      <h3 className="mb-3 text-xl font-bold">{title}</h3>
-      <p className="leading-relaxed">{description}</p>
+      <h3 className="mb-3 text-lg font-bold">{title}</h3>
+      <p className="text-md leading-relaxed">{description}</p>
     </div>
   )
 }
@@ -38,7 +38,7 @@ const stepsData: StepCardProps[] = [
     icon: FileSearch,
     title: "2. We scan it",
     description:
-      "Our engines crawl and scan every page, checking against EU WCAG 2.1 rules, delivering you each existing violation with understandable description",
+      "Our AI crawls every page, checking against EU WCAG 2.1 rules. You will get an overview of the result.",
   },
   // This module is commented out due to us not having implemented AI fixes yet.
   // However, I still designed it due to it being in FIGMA design.
@@ -63,8 +63,8 @@ const stepsData: StepCardProps[] = [
 
 export default function DataFlowExplanation() {
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      <h2 className="mb-10 text-center text-4xl font-extrabold">
+    <div className="mx-auto w-full max-w-3xl">
+      <h2 className="mb-10 text-center text-3xl font-extrabold">
         How it works
       </h2>
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
