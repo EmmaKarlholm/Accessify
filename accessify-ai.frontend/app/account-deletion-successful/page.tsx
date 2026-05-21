@@ -1,5 +1,10 @@
 import React from "react"
 import DeletionSuccessContainer from "@/components/auth/DeletionSuccessContainer"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Account deletion successful",
+}
 
 export default function AccountDeletionSuccessfulPage() {
   return (

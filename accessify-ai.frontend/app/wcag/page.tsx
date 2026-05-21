@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "WCAG",
+  title: "About WCAG",
 }
 
 export default function Page() {
@@ -19,7 +19,7 @@ export default function Page() {
           <div className="relative min-h-160 w-full max-w-7xl rounded-xl bg-brand-primary p-10 shadow-sm">
             <div className="flex h-full flex-col gap-10">
               <div className="pt-12">
-                <p className="text-4xl font-extrabold tracking-tight mb-6 text-foreground dark:text-background">
+                <p className="mb-6 text-4xl font-extrabold tracking-tight text-foreground dark:text-background">
                   WCAG, and Why it Matters
                 </p>
 
@@ -37,7 +37,7 @@ export default function Page() {
                       What is WCAG
                     </p>
 
-                    <p className="mt-6 text-base sm:text-lg text-foreground dark:text-background">
+                    <p className="mt-6 text-base text-foreground sm:text-lg dark:text-background">
                       The World Wide Web Consortium created the Web Content
                       Accessibility Guidelines (WCAG) to help make websites
                       accessible to everyone, including people with
@@ -47,13 +47,15 @@ export default function Page() {
                       motor, and cognitive impairments. These guidelines help
                       ensure that websites{" "}
                     </p>
-                    <ul className="mt-4 list-disc space-y-1 pl-6 text-base sm:text-lg text-foreground dark:text-background">
+                    <ul className="mt-4 list-disc space-y-1 pl-6 text-base text-foreground sm:text-lg dark:text-background">
                       <li>Easy to see and read</li>
-                      <li>Easy to navigate using a keyboard or screen reader</li>
+                      <li>
+                        Easy to navigate using a keyboard or screen reader
+                      </li>
                       <li>Understandable and user-friendly</li>
                       <li>Compatible with assistive technologies</li>
                     </ul>
-                    <p className="mt-4 text-base sm:text-lg text-foreground dark:text-background">
+                    <p className="mt-4 text-base text-foreground sm:text-lg dark:text-background">
                       WCAG is built around four main principles: websites should
                       be Perceivable, Operable, Understandable, and Robust.
                     </p>
@@ -73,7 +75,7 @@ export default function Page() {
                       Why does it matter?
                     </p>
 
-                    <p className="mt-6 text-base sm:text-lg text-foreground dark:text-background">
+                    <p className="mt-6 text-base text-foreground sm:text-lg dark:text-background">
                       Accessibility is not only about following laws — it is
                       about creating inclusive digital experiences for everyone.
                       Millions of people rely on accessible websites in their
@@ -84,7 +86,7 @@ export default function Page() {
                       <br />
                       Following WCAG helps businesses:
                     </p>
-                    <ul className="mt-4 list-disc space-y-1 pl-6 text-base sm:text-lg text-foreground dark:text-background">
+                    <ul className="mt-4 list-disc space-y-1 pl-6 text-base text-foreground sm:text-lg dark:text-background">
                       <li>
                         Comply with accessibility laws such as the European
                         Accessibility Act EAA
@@ -94,7 +96,7 @@ export default function Page() {
                       <li>Reach a wider audience</li>
                       <li>Build trust and strengthen their brand reputation</li>
                     </ul>
-                    <p className="mt-4 text-base sm:text-lg text-foreground dark:text-background">
+                    <p className="mt-4 text-base text-foreground sm:text-lg dark:text-background">
                       Accessibility improvements often benefit everyone — not
                       just users with disabilities. Clear navigation, readable
                       content, and well-structured websites create a better
@@ -103,7 +105,6 @@ export default function Page() {
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </div>

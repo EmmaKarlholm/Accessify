@@ -1,5 +1,10 @@
 import SettingsClient from "@/components/profile/settings-client"
 import { cookies } from "next/headers"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "User Settings",
+}
 
 export default async function SettingsPage() {
   const cookieStore = await cookies()

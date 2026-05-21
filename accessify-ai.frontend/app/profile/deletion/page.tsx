@@ -1,5 +1,10 @@
 import SettingsClient from "@/components/profile/settings-client"
 import { cookies } from "next/headers"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "User settings",
+}
 
 export default async function DeletionPage() {
   const cookieStore = await cookies()
