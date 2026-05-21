@@ -4,7 +4,7 @@ import {
   ScanUserResponseDto,
   AxeViolationDto,
 } from "@/lib/api/generated/models"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { DataTable } from "@/components/ui/data-table"
 import { IssuesAccordion } from "@/components/ui/issues-accordion"
@@ -27,6 +27,16 @@ export function IssueTabs({
   const [selectedIssueDesc, setSelectedIssueDesc] = useState<string | null>(
     null
   )
+
+  useEffect(() => {
+    if (selectedIssueDesc) {
+      document.title = `Fix: ${selectedIssueDesc} | Accessify`
+    } else if (activeTab === "all-issues") {
+      document.title = "All Issues | Accessify"
+    } else if (activeTab === "issues-by-page") {
+      document.title = "Issues by Page | Accessify"
+    }
+  }, [activeTab, selectedIssueDesc])
 
   const selectedIssue = aggregatedViolations.find(
     v => v.description === selectedIssueDesc
