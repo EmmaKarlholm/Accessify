@@ -1,4 +1,4 @@
-type ContentEntry = {
+export type ContentEntry = {
   type: "paragraph" | "heading" | "unordered-list-item"
   text: string
 }
@@ -31,12 +31,12 @@ export function IssueDescriptionDisplay({
         if (Array.isArray(entry)) {
           return (
             <ul key={index} className="list-disc space-y-1 pl-6">
-              {entry.map((li, listIndex) => (
+              {entry.map((listItem, listIndex) => (
                 <li
                   key={listIndex}
                   className="font-mono text-sm text-text-black"
                 >
-                  {li.text}
+                  {listItem.text}
                 </li>
               ))}
             </ul>
