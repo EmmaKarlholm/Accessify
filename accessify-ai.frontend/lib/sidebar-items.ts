@@ -25,8 +25,18 @@ export const accessibilityDashboardSidebarItems = (
   },
   {
     name: "Issue Review",
-    href: `/accessibility-dashboard/${siteId}/issue-review`,
+    href: `/accessibility-dashboard/${siteId}/issue-review?tab=all-issues`,
     icon: FileSpreadsheet,
+    children: [
+      {
+        name: "All Issues",
+        href: `/accessibility-dashboard/${siteId}/issue-review?tab=all-issues`,
+      },
+      {
+        name: "Issues by Page",
+        href: `/accessibility-dashboard/${siteId}/issue-review?tab=issues-by-page`,
+      },
+    ],
   },
 ]
 

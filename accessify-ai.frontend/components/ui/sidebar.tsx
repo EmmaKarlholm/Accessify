@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { cn } from "@/lib/utils"
-import { usePathname } from "next/navigation"
+import { usePathname, useSearchParams } from "next/navigation"
 import Image from "next/image"
 export interface SidebarChildItem {
   name: string
@@ -27,6 +27,7 @@ interface SidebarProps {
 
 export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   return (
     <div className="h-full">
       <h2 className="mb-6 text-xl font-bold">Hello, {userName}</h2>
@@ -35,9 +36,8 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
         <ul className="space-y-2">
           {items.map((item, index) => {
             const isActive = item.children?.length
-              ? pathname.startsWith(item.href ?? "")
-              : pathname === item.href
-
+              ? pathname.startsWith((item.href ?? "").split("?")[0])
+              : pathname === (item.href ?? "").split("?")[0]
             if (item.action) {
               return (
                 <li key={index}>
@@ -91,7 +91,14 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                 {item.children && item.children.length > 0 && isActive && (
                   <ul className="mt-1 space-y-1 pl-4">
                     {item.children.map((child, childIndex) => {
-                      const isChildActive = pathname === child.href
+                      // const isChildActive = pathname === child.href
+                      const isChildActive = child.href.includes("?")
+                        ? pathname === child.href.split("?")[0] &&
+                          searchParams.get(
+                            child.href.split("?")[1].split("=")[0]
+                          ) === child.href.split("?")[1].split("=")[1]
+                        : pathname === child.href
+
                       return (
                         <li key={childIndex}>
                           <Link
