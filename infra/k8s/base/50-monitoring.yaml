@@ -1,3 +1,4 @@
+
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
@@ -5,14 +6,14 @@ metadata:
   labels:
     app: server
     instance: ${INSTANCE}
-    release: monitoring        
+    release: monitoring
 spec:
   selector:
     matchLabels:
       app: server
-      instance: ${INSTANCE}     
+      instance: ${INSTANCE}
   endpoints:
-    - port: http                
+    - port: http
       path: /metrics
       interval: 30s
       scrapeTimeout: 10s
@@ -53,7 +54,7 @@ spec:
           annotations:
             summary: "accessify-server (${INSTANCE}) 5xx rate above 5% for 5m"
             description: "More than 5% of requests to accessify-server are returning 5xx for the last 5 minutes."
- 
+
         - alert: AccessifyServerNoTraffic
           expr: |
             sum(rate(http_server_request_duration_seconds_count{
@@ -70,7 +71,7 @@ spec:
           annotations:
             summary: "accessify-server (${INSTANCE}) has received no traffic for 15m"
             description: "No HTTP requests have been processed in the last 15 minutes. Check ingress and pod health."
- 
+
         - alert: AccessifyServerHighLatencyP95
           expr: |
             histogram_quantile(0.95,
@@ -95,40 +96,18 @@ kind: ConfigMap
 metadata:
   name: accessify-server-dashboard-${INSTANCE}
   labels:
-    grafana_dashboard: "1" 
+    grafana_dashboard: "1"
     app: server
     instance: ${INSTANCE}
 data:
   accessify-server.json: |
     {
-      "title": "Accessify AI – Server (${INSTANCE})",
-      "uid": "accessify-server-${INSTANCE}",
+      "title": "Accessify AI – Server (doe25-group-12 / ${INSTANCE})",
+      "uid": "accessify-server-doe25-group-12-${INSTANCE}",
       "schemaVersion": 39,
       "time": { "from": "now-1h", "to": "now" },
       "refresh": "30s",
-      "tags": ["chas-academy", "doe25", "accessify-ai"],
-      "templating": {
-        "list": [
-          {
-            "name": "namespace",
-            "type": "query",
-            "datasource": { "type": "prometheus", "uid": "prometheus" },
-            "query": "label_values(http_server_request_duration_seconds_count, namespace)",
-            "current": { "text": "doe25-group-12", "value": "doe25-group-12" },
-            "refresh": 1,
-            "includeAll": false
-          },
-          {
-            "name": "instance",
-            "type": "query",
-            "datasource": { "type": "prometheus", "uid": "prometheus" },
-            "query": "label_values(http_server_request_duration_seconds_count{namespace=\"$namespace\",app=\"server\"}, instance)",
-            "current": { "text": "${INSTANCE}", "value": "${INSTANCE}" },
-            "refresh": 1,
-            "includeAll": false
-          }
-        ]
-      },
+      "tags": ["chas-academy", "doe25", "doe25-group-12", "accessify-ai"],
       "panels": [
         {
           "id": 1,
@@ -138,7 +117,7 @@ data:
           "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
           "targets": [
             {
-              "expr": "sum by (http_route) (rate(http_server_request_duration_seconds_count{namespace=\"$namespace\",app=\"server\",instance=\"$instance\",http_route!=\"/metrics\"}[1m]))",
+              "expr": "sum by (http_route) (rate(http_server_request_duration_seconds_count{namespace=\"doe25-group-12\",app=\"server\",instance=\"${INSTANCE}\",http_route!=\"/metrics\"}[1m]))",
               "legendFormat": "{{http_route}}",
               "refId": "A"
             }
@@ -153,7 +132,7 @@ data:
           "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
           "targets": [
             {
-              "expr": "sum(rate(http_server_request_duration_seconds_count{namespace=\"$namespace\",app=\"server\",instance=\"$instance\",http_response_status_code=~\"5..\",http_route!=\"/metrics\"}[5m])) / clamp_min(sum(rate(http_server_request_duration_seconds_count{namespace=\"$namespace\",app=\"server\",instance=\"$instance\",http_route!=\"/metrics\"}[5m])), 1)",
+              "expr": "sum(rate(http_server_request_duration_seconds_count{namespace=\"doe25-group-12\",app=\"server\",instance=\"${INSTANCE}\",http_response_status_code=~\"5..\",http_route!=\"/metrics\"}[5m])) / clamp_min(sum(rate(http_server_request_duration_seconds_count{namespace=\"doe25-group-12\",app=\"server\",instance=\"${INSTANCE}\",http_route!=\"/metrics\"}[5m])), 1)",
               "legendFormat": "5xx ratio",
               "refId": "A"
             }
@@ -168,7 +147,7 @@ data:
           "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
           "targets": [
             {
-              "expr": "histogram_quantile(0.95, sum by (http_route, le) (rate(http_server_request_duration_seconds_bucket{namespace=\"$namespace\",app=\"server\",instance=\"$instance\",http_route!=\"/metrics\"}[5m])))",
+              "expr": "histogram_quantile(0.95, sum by (http_route, le) (rate(http_server_request_duration_seconds_bucket{namespace=\"doe25-group-12\",app=\"server\",instance=\"${INSTANCE}\",http_route!=\"/metrics\"}[5m])))",
               "legendFormat": "{{http_route}}",
               "refId": "A"
             }
@@ -183,7 +162,7 @@ data:
           "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
           "targets": [
             {
-              "expr": "sum by (http_response_status_code) (increase(http_server_request_duration_seconds_count{namespace=\"$namespace\",app=\"server\",instance=\"$instance\",http_route!=\"/metrics\"}[5m]))",
+              "expr": "sum by (http_response_status_code) (increase(http_server_request_duration_seconds_count{namespace=\"doe25-group-12\",app=\"server\",instance=\"${INSTANCE}\",http_route!=\"/metrics\"}[5m]))",
               "legendFormat": "{{http_response_status_code}}",
               "refId": "A"
             }
@@ -192,12 +171,12 @@ data:
         {
           "id": 5,
           "type": "timeseries",
-          "title": "Process / runtime: working set (bytes)",
+          "title": ".NET GC heap size (bytes) by pod",
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
           "targets": [
             {
-              "expr": "sum by (pod) (process_runtime_dotnet_gc_heap_size_bytes{namespace=\"$namespace\",app=\"server\",instance=\"$instance\"})",
+              "expr": "sum by (pod) (process_runtime_dotnet_gc_heap_size_bytes{namespace=\"doe25-group-12\",app=\"server\",instance=\"${INSTANCE}\"})",
               "legendFormat": "{{pod}}",
               "refId": "A"
             }
@@ -212,7 +191,7 @@ data:
           "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
           "targets": [
             {
-              "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"$namespace\",pod=~\"server-$instance.*\",container!=\"\",container!=\"POD\"}[2m]))",
+              "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"doe25-group-12\",pod=~\"server-${INSTANCE}.*\",container!=\"\",container!=\"POD\"}[2m]))",
               "legendFormat": "{{pod}}",
               "refId": "A"
             }
@@ -221,4 +200,3 @@ data:
         }
       ]
     }
- 
