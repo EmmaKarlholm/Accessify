@@ -21,11 +21,11 @@ export default async function DashboardLayout({
   } catch {}
 
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-radiant">
+    <div className="flex min-h-screen flex-col">
       <MainHeader />
 
       <div className="flex flex-1 flex-col gap-4 p-4 md:flex-row md:gap-6 md:p-6">
-        <aside className="hidden h-fit w-56 shrink-0 rounded-2xl bg-bg-white p-4 md:block">
+        <aside className="hidden h-fit w-56 shrink-0 rounded-2xl bg-sidebar p-4 md:block">
           <ProfileSidebarNav userName={userName} />
         </aside>
 

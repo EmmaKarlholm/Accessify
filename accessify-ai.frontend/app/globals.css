@@ -104,7 +104,7 @@
   --foreground: var(--text-black);
 
   /* Cards & Popovers */
-  --card: var(--ui-white);
+  --card: var(--bg-white);
   --card-foreground: var(--text-black);
   --popover: var(--ui-white);
   --popover-foreground: var(--text-black);
@@ -142,7 +142,7 @@
   --sidebar: var(--ui-white);
   --sidebar-foreground: var(--text-black);
   --sidebar-primary: var(--brand-primary);
-  --sidebar-primary-foreground: var(--text-black);
+  --sidebar-primary-foreground: var(--text-grey);
   --sidebar-accent: var(--ui-soft-reed);
   --sidebar-accent-foreground: var(--text-black);
   --sidebar-border: var(--ui-disable);
