@@ -1,5 +1,7 @@
 "use client"
 
+import { useSearchParams } from "next/navigation"
+import { useRouter } from "next/navigation"
 import {
   ScanUserResponseDto,
   AxeViolationDto,
@@ -23,7 +25,9 @@ export function IssueTabs({
   aggregatedViolations: AggregatedViolation[]
   axeResults: AxeResult[]
 }) {
-  const [activeTab, setActiveTab] = useState("all-issues")
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const activeTab = searchParams.get("tab") ?? "all-issues"
   const [selectedIssueDesc, setSelectedIssueDesc] = useState<string | null>(
     null
   )
@@ -76,7 +80,7 @@ export function IssueTabs({
   }
 
   return (
-    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+    <Tabs value={activeTab} onValueChange={tab => router.push(`?tab=${tab}`)} className="w-full">
       <TabsList className="flex h-auto w-full justify-start space-x-2 bg-transparent p-0">
         <TabsTrigger
           value="all-issues"
