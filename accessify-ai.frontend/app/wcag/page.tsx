@@ -1,7 +1,7 @@
 import Image from "next/image"
 import MainFooter from "@/components/ui/main-footer"
 import MainHeader from "@/components/ui/main-header"
-import kermitPhone2 from "@/public/images/brand/doubled_glasses_kermit.png"
+import Frogz2 from "@/public/images/brand/frogz2.png"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Metadata } from "next"
@@ -63,10 +63,10 @@ export default function Page() {
 
                   <div className="flex justify-center sm:order-3 sm:col-span-2">
                     <Image
-                      src={kermitPhone2}
+                      src={Frogz2}
                       alt="Accessify"
-                      className="h-auto w-full max-w-80 object-contain"
-                      priority
+                      width={614}
+                      height={168}
                     />
                   </div>
 
