@@ -9,32 +9,63 @@ variables:
   KUBE_NAMESPACE: "doe25-group-12"
 
 
-deploy app:
+.deploy template:
   stage: deploy
   image: ${CI_REGISTRY_IMAGE}/utils:latest
-  environment:
-    name: $CI_COMMIT_REF_SLUG
-    url: https://$APP_HOST
-    on_stop: stop review
   variables:
     IMAGE_TAG: "$CI_COMMIT_SHA"
+  script:
+    -python3 infra/k8s/scripts/deploy-k8s.py
+
+deploy prod:
+  extends: .deploy template
+  environment:
+    name: production
+    url: https://$APP_HOST
+  before_script:
+      - export APP_HOST="accessify.cc.k3s.chas-lab.dev"
+      - export INSTANCE="prod"
+      - echo "Deploy URL → https://$APP_HOST"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+
+deploy staging:
+  extends: .deploy template
+  environment:
+    name: dev
+    url: https://$APP_HOST
+  before_script:
+    - export APP_HOST="dev-accessify.cc.k3s.chas-lab.dev"
+    - export INSTANCE="dev"
+    - echo "Deploy URL → https://$APP_HOST"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+
+
+# Review apps per MR
+deploy review:
+  extends: .deploy template
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    url: https://$APP_HOST
+    on_stop: stop review
+    auto_stop_in: 1 week
   before_script:
     - SLUG="${CI_COMMIT_REF_SLUG:0:24}"
     - SLUG="${SLUG%-}"
     - export APP_HOST="${SLUG}-accessify.cc.k3s.chas-lab.dev"
     - export INSTANCE="$SLUG"
     - echo "Deploy URL → https://$APP_HOST"
-  script:
-    - python3 infra/k8s/scripts/deploy-k8s.py
   rules:
-    - if: $CI_MERGE_REQUEST_IID
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_MERGE_REQUEST_ID
+
 
 stop review:
   stage: cleanup
   image: ${CI_REGISTRY_IMAGE}/utils:latest
   environment:
-    name: $CI_COMMIT_REF_SLUG
+    name: review/$CI_COMMIT_REF_SLUG
     action: stop
   before_script:
     - SLUG="${CI_COMMIT_REF_SLUG:0:24}"
