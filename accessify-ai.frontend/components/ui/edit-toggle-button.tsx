@@ -19,7 +19,7 @@ export function EditToggleButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors",
+        "flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors",
         "bg-ui-moss-green hover:bg-btn-primary-hover active:bg-btn-primary-pressed",
         isPassword && unlocked && "ring-2"
       )}
