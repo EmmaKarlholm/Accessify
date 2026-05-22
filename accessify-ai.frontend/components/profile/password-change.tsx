@@ -34,8 +34,8 @@ export function PasswordChange({ form }: PasswordChangeProps) {
           <span className="flex items-center gap-1.5">
             Password
             <span className="group relative inline-flex items-center">
-              <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-white" />
-              <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-text-black p-3 text-center text-xs font-normal text-white group-hover:visible">
+              <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-brand-accent-foreground" />
+              <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-black p-3 text-center text-xs font-normal text-white group-hover:visible">
                 {passwordTooltip}
               </span>
             </span>
@@ -98,8 +98,8 @@ export function PasswordChange({ form }: PasswordChangeProps) {
               <span className="flex items-center gap-1.5">
                 New Password
                 <span className="group relative inline-flex items-center">
-                  <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-white" />
-                  <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-text-black p-3 text-center text-xs font-normal text-white group-hover:visible">
+                  <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-brand-accent-foreground" />
+                  <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-black p-3 text-center text-xs font-normal text-white group-hover:visible">
                     {passwordTooltip}
                   </span>
                 </span>
@@ -134,8 +134,8 @@ export function PasswordChange({ form }: PasswordChangeProps) {
                 <span className="flex items-center gap-1.5">
                   Confirm New Password
                   <span className="group relative inline-flex items-center">
-                    <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-white" />
-                    <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-text-black p-3 text-center text-xs font-normal text-white group-hover:visible">
+                    <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-brand-accent-foreground" />
+                    <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-black p-3 text-center text-xs font-normal text-white group-hover:visible">
                       {passwordTooltip}
                     </span>
                   </span>

@@ -1,11 +1,5 @@
 import React from "react"
-import {
-  Link2,
-  FileSearch,
-  // Wrench,
-  ShieldCheck,
-  LucideIcon,
-} from "lucide-react"
+import { Link2, FileSearch, ShieldCheck, LucideIcon } from "lucide-react"
 
 interface StepCardProps {
   icon: LucideIcon
@@ -13,16 +7,14 @@ interface StepCardProps {
   description: React.ReactNode
 }
 
-function /* are you stuck, */ StepCard /*?*/({
-  icon: Icon,
-  title,
-  description,
-}: StepCardProps) {
+function StepCard({ icon: Icon, title, description }: StepCardProps) {
   return (
-    <div className="flex flex-col items-center rounded-3xl bg-brand-primary p-8 text-center shadow-sm">
-      <Icon className="mb-4 h-8 w-8 text-text-dark" strokeWidth={1.5} />
-      <h3 className="mb-3 text-xl font-bold text-text-dark">{title}</h3>
-      <p className="leading-relaxed text-text-grey">{description}</p>
+    <div className="flex h-full flex-col items-center text-center md:rounded-3xl md:bg-brand-primary md:p-8 md:shadow-sm">
+      <Icon className="mb-2 h-6 w-6 md:mb-4 md:h-8 md:w-8" strokeWidth={1.5} />
+      <h3 className="mb-2 text-sm font-bold md:mb-3 md:text-xl">{title}</h3>
+      <p className="text-xs leading-relaxed text-muted-foreground md:text-base">
+        {description}
+      </p>
     </div>
   )
 }
@@ -38,22 +30,8 @@ const stepsData: StepCardProps[] = [
     icon: FileSearch,
     title: "2. We scan it",
     description:
-      "Our engines crawl and scan every page, checking against EU WCAG 2.1 rules, delivering you each existing violation with understandable description",
+      "Our engines crawl and scan every page, checking against EU WCAG 2.1 rules.",
   },
-  // This module is commented out due to us not having implemented AI fixes yet.
-  // However, I still designed it due to it being in FIGMA design.
-  //
-  //   {
-  // //     icon: Wrench,
-  // //     title: "3. Get the fixes",
-  // //     description: (
-  // //       <>
-  // //         Go to <span className="font-semibold">Issue Review</span>. Read and
-  // //         review each issue, then <span className="font-semibold">generate</span>{" "}
-  // //         fixes! You receive ready-to-paste corrected code.
-  // //       </>
-  // //     ),
-  // //   },
   {
     icon: ShieldCheck,
     title: "3. Stay compliant",
@@ -63,11 +41,11 @@ const stepsData: StepCardProps[] = [
 
 export default function DataFlowExplanation() {
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      <h2 className="mb-10 text-center text-4xl font-extrabold text-text-dark">
+    <div className="mx-auto w-full max-w-3xl max-md:rounded-3xl max-md:bg-brand-primary max-md:px-4 max-md:py-8 max-md:shadow-sm">
+      <h2 className="mb-6 text-center text-2xl font-extrabold md:mb-10 md:text-4xl">
         How it works
       </h2>
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+      <div className="grid grid-cols-3 gap-3 md:gap-8">
         {stepsData.map((step, index) => (
           <StepCard
             key={index}

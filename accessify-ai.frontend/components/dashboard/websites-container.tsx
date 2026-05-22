@@ -29,7 +29,7 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
           <div className="relative w-64">
             <Input
               placeholder="Search websites"
-              className="h-10 rounded-full bg-ui-white px-6 pr-9 text-sm"
+              className="h-10 rounded-full bg-white px-6 pr-9 text-sm"
               value={query}
               onChange={e => setQuery(e.target.value)}
             />

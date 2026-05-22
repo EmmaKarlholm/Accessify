@@ -29,9 +29,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
   const pathname = usePathname()
   return (
     <div className="h-full">
-      <h2 className="mb-6 text-xl font-bold text-slate-800">
-        Hello, {userName}
-      </h2>
+      <h2 className="mb-6 text-xl font-bold">Hello, {userName}</h2>
 
       <nav className="space-y-1">
         <ul className="space-y-2">
@@ -51,15 +49,11 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                     }}
                     className={cn(
                       "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
-                      "bg-ui-soft-reed text-ui-grey-text hover:to-btn-secondary-hover hover:text-slate-900"
+                      "bg-sidebar-accent text-sidebar-primary-foreground hover:text-sidebar-foreground dark:bg-[#686E63]"
                     )}
                   >
                     <div className="flex items-center gap-3">
-                      {item.icon && (
-                        <item.icon
-                          className={cn("h-5 w-5", "text-text-grey")}
-                        />
-                      )}
+                      {item.icon && <item.icon className={cn("h-5 w-5", "")} />}
                       <span>{item.name}</span>
                     </div>
                   </Link>
@@ -74,19 +68,12 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                   className={cn(
                     "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
                     isActive
-                      ? "bg-ui-frog-green"
-                      : "bg-ui-soft-reed text-ui-grey-text hover:to-btn-secondary-hover hover:text-slate-900"
+                      ? "bg-ui-frog-green text-sidebar-foreground dark:bg-brand-kermit-green"
+                      : "bg-sidebar-accent text-sidebar-primary-foreground hover:text-sidebar-foreground dark:bg-[#686E63]"
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    {item.icon && (
-                      <item.icon
-                        className={cn(
-                          "h-5 w-5",
-                          isActive ? "text-text-black" : "text-text-grey"
-                        )}
-                      />
-                    )}
+                    {item.icon && <item.icon className={cn("h-5 w-5")} />}
                     <span>{item.name}</span>
                   </div>
 
@@ -112,20 +99,13 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                             className={cn(
                               "flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors",
                               isChildActive
-                                ? "bg-ui-frog-green"
-                                : "bg-ui-soft-reed text-ui-grey-text hover:to-btn-secondary-hover hover:text-slate-900"
+                                ? "bg-ui-frog-green text-sidebar-foreground dark:bg-brand-kermit-green"
+                                : "bg-sidebar-accent text-sidebar-primary-foreground hover:text-sidebar-foreground dark:bg-[#686E63]"
                             )}
                           >
                             <div className="flex items-center gap-3">
                               {child.icon && (
-                                <child.icon
-                                  className={cn(
-                                    "h-5 w-5",
-                                    isChildActive
-                                      ? "text-text-black"
-                                      : "text-text-grey"
-                                  )}
-                                />
+                                <child.icon className={cn("h-5 w-5")} />
                               )}
                               {child.name}
                             </div>

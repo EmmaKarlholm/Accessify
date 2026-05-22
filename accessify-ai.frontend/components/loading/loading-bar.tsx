@@ -1,7 +1,5 @@
 "use client"
 
-import { useRealtime } from "@/services/realtime-context"
-import Image from "next/image"
 import React from "react"
 
 const steps = [
@@ -44,7 +42,7 @@ export default function LoadingAnimation({
                     alt="frog"
                   />
                   {stepInfo && (
-                    <span className="absolute -bottom-4 text-xs font-semibold whitespace-nowrap text-black">
+                    <span className="absolute -bottom-4 text-xs font-semibold whitespace-nowrap">
                       {stepInfo.label}
                     </span>
                   )}
