@@ -15,7 +15,7 @@ variables:
   variables:
     IMAGE_TAG: "$CI_COMMIT_SHA"
   script:
-    -python3 infra/k8s/scripts/deploy-k8s.py
+    - python3 infra/k8s/scripts/deploy-k8s.py
 
 deploy prod:
   extends: .deploy template
