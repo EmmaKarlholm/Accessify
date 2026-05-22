@@ -6,7 +6,7 @@ namespace accessify_ai.Server.Domain.Events
     public record RealtimeMessage(
         string UserId,
         string Type,
-        string? SubjectId,
+        Guid? SubjectId,
         string Message,
         double? Progress,
         DateTimeOffset Timestamp
