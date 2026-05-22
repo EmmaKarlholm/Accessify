@@ -49,7 +49,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                     }}
                     className={cn(
                       "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
-                      "bg-sidebar-accent text-sidebar-primary-foreground hover:text-sidebar-foreground"
+                      "bg-sidebar-accent text-sidebar-primary-foreground hover:text-sidebar-foreground dark:bg-[#686E63]"
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -68,8 +68,8 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                   className={cn(
                     "group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
                     isActive
-                      ? "bg-ui-frog-green text-sidebar-foreground"
-                      : "bg-sidebar-accent text-sidebar-primary-foreground hover:text-sidebar-foreground"
+                      ? "bg-ui-frog-green text-sidebar-foreground dark:bg-brand-kermit-green"
+                      : "bg-sidebar-accent text-sidebar-primary-foreground hover:text-sidebar-foreground dark:bg-[#686E63]"
                   )}
                 >
                   <div className="flex items-center gap-3">
@@ -99,8 +99,8 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                             className={cn(
                               "flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors",
                               isChildActive
-                                ? "bg-ui-frog-green text-sidebar-foreground"
-                                : "bg-sidebar-accent text-sidebar-primary-foreground hover:text-sidebar-foreground"
+                                ? "bg-ui-frog-green text-sidebar-foreground dark:bg-brand-kermit-green"
+                                : "bg-sidebar-accent text-sidebar-primary-foreground hover:text-sidebar-foreground dark:bg-[#686E63]"
                             )}
                           >
                             <div className="flex items-center gap-3">
