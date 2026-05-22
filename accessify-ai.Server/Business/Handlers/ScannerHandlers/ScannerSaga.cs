@@ -75,7 +75,7 @@ namespace accessify_ai.Server.Business.Handlers
             messages.Add(new RealtimeMessage(
                     cmd.UserId,
                     "scan-progress",
-                    cmd.ScanId.ToString(),
+                    cmd.ScanId,
                     "Scan Progress",
                     progressPercentage,
                     DateTimeOffset.UtcNow
@@ -88,7 +88,7 @@ namespace accessify_ai.Server.Business.Handlers
                 messages.Add(new RealtimeMessage(
                     cmd.UserId,
                     "scan-completed",
-                    cmd.ScanId.ToString(),
+                    cmd.ScanId,
                     "Scan Completed",
                     1,
                     DateTimeOffset.UtcNow
@@ -133,7 +133,7 @@ namespace accessify_ai.Server.Business.Handlers
                 messages.Add(new RealtimeMessage(
                     cmd.UserId,
                     "scan-completed",
-                    cmd.ScanId.ToString(),
+                    cmd.ScanId,
                     "Scan Completed",
                     1,
                     DateTimeOffset.UtcNow

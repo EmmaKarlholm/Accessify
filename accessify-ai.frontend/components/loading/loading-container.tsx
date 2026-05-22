@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation"
 
 // Get data from SignalR and pass it to the loading animation component
 
-// scan-progress
 export default function LoadingContainer({
   userId,
   scanId,
@@ -24,9 +23,13 @@ export default function LoadingContainer({
   const router = useRouter()
 
   React.useEffect(() => {
-    let unsubscribe: () => void = () => {}
+    let unsubscribe: (() => void) | null = null
+    let isMounted = true
+
     const run = async () => {
       await realtime.connect(userId)
+      if (!isMounted) return
+
       unsubscribe = realtime.onMessage(msg => {
         if (
           msg.progress !== null &&
@@ -37,9 +40,12 @@ export default function LoadingContainer({
           setProgress(msg.progress)
         } else if (msg.type === "scan-completed" && msg.subjectId === scanId) {
           setProgress(1)
-          unsubscribe()
+          if (unsubscribe) unsubscribe()
           realtime.disconnect()
-          router.refresh()
+          // Wait for database to update before refreshing
+          setTimeout(() => {
+            router.refresh()
+          }, 1500)
         }
       })
     }
@@ -47,7 +53,8 @@ export default function LoadingContainer({
     run()
 
     return () => {
-      unsubscribe()
+      isMounted = false
+      if (unsubscribe) unsubscribe()
       realtime.disconnect()
     }
   }, [realtime, userId, scanId, router])
