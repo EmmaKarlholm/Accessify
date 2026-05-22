@@ -50,7 +50,7 @@ namespace accessify_ai.Server.Business.Handlers
                 cmd.WebsiteId,
                 cmd.UserId,
                 1,
-                newPages.Count
+                targetUrls.Count
             ));
 
             messages.Add(new ScanProgressCommand(
@@ -59,21 +59,21 @@ namespace accessify_ai.Server.Business.Handlers
                 cmd.ScanId,
                 cmd.UserId,
                 0,
-                newPages.Count
+                targetUrls.Count
             ));
 
             logger.LogInformation("Added {NewPagesCount} new pages for website ID {WebsiteId} from URL {BaseUrl}", newPages.Count, cmd.WebsiteId, cmd.CrawlTargetUrl);
 
-            foreach (var page in newPages)
+            foreach (var url in targetUrls)
             {
-                logger.LogInformation("Discovered new page with ID {PageId} for website ID {WebsiteId}: {BaseUrl}", page.Id, cmd.WebsiteId, page.BaseUrl);
+                logger.LogInformation("Discovered page for website ID {WebsiteId}: {BaseUrl}", cmd.WebsiteId, url);
                 // Publish event for each discovered page to update UI and trigger scanning of the new page
                 messages.Add(new PageDiscoveredEvent(
                     cmd.JobId,
                     cmd.ScanId,
                     cmd.PolishedScanResultId,
                     cmd.UserId,
-                    page.BaseUrl
+                    url
                 ));
             }
 

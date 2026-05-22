@@ -16,6 +16,7 @@ namespace accessify_ai.Server.Business.Handlers
         public int TotalPages { get; set; }
         public bool CompletionCheckScheduled { get; set; }
         public DateTimeOffset LastProgressAt { get; set; }
+        public bool IsCrawlCompleted { get; set; }
         public static (ScannerSaga, PageDiscoveredEvent, StartCrawlSagaCommand) Start(StartScannerSagaCommand cmd)
         {
             var state = new ScannerSaga
@@ -81,7 +82,7 @@ namespace accessify_ai.Server.Business.Handlers
                     DateTimeOffset.UtcNow
                 ));
 
-            if (PendingTasks == 0)
+            if (PendingTasks == 0 && IsCrawlCompleted)
             {
                 logger.LogInformation("Scan completed for Job ID {JobId}. Total Pages: {PagesFinished}, Total Links: {LinksDiscovered}", Id, PagesFinished, TotalPages);
 
@@ -109,6 +110,37 @@ namespace accessify_ai.Server.Business.Handlers
 
         public OutgoingMessages Handle
         (
+            CrawlCompletedCommand cmd,
+            ILogger<ScannerSaga> logger
+        )
+        {
+            var messages = new OutgoingMessages();
+
+            logger.LogInformation("ScannerSaga {JobId} received CrawlCompletedCommand", Id);
+            IsCrawlCompleted = true;
+
+            if (PendingTasks == 0)
+            {
+                logger.LogInformation("Scan completed (Crawl finished and 0 pending) for Job ID {JobId}. Total Pages: {PagesFinished}", Id, PagesFinished);
+
+                messages.Add(new RealtimeMessage(
+                    cmd.UserId,
+                    "scan-completed",
+                    cmd.ScanId,
+                    "Scan Completed",
+                    1,
+                    DateTimeOffset.UtcNow
+                ));
+
+                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId));
+                MarkCompleted();
+            }
+
+            return messages;
+        }
+
+        public OutgoingMessages Handle
+        (
             VerifyScanCompletionCommand cmd,
             ILogger<ScannerSaga> logger
         )
@@ -116,7 +148,7 @@ namespace accessify_ai.Server.Business.Handlers
             var messages = new OutgoingMessages();
             CompletionCheckScheduled = false;
 
-            if (PendingTasks == 0)
+            if (PendingTasks == 0 && IsCrawlCompleted)
             {
                 // Already completed normally
                 return messages;
