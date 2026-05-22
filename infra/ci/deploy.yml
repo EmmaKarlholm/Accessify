@@ -1,5 +1,10 @@
 # Deploy & Cleanup
 # Triggered by parent after Docker builds pass.
+#
+# Environments:
+#   - main branch  -> production  (accessify.cc.k3s.chas-lab.dev)
+#   - dev branch   -> staging     (staging-accessify.cc.k3s.chas-lab.dev)
+#   - MR branches  -> review apps (per-MR, auto-stopped)
 
 stages:
   - deploy
@@ -8,7 +13,7 @@ stages:
 variables:
   KUBE_NAMESPACE: "doe25-group-12"
 
-
+# Shared template (hidden job, only used via extends)
 .deploy template:
   stage: deploy
   image: ${CI_REGISTRY_IMAGE}/utils:latest
@@ -17,33 +22,33 @@ variables:
   script:
     - python3 infra/k8s/scripts/deploy-k8s.py
 
+# Production (main branch)
 deploy prod:
   extends: .deploy template
   environment:
     name: production
     url: https://$APP_HOST
   before_script:
-      - export APP_HOST="accessify.cc.k3s.chas-lab.dev"
-      - export INSTANCE="prod"
-      - echo "Deploy URL → https://$APP_HOST"
+    - export APP_HOST="accessify.cc.k3s.chas-lab.dev"
+    - export INSTANCE="prod"
+    - echo "Deploy URL -> https://$APP_HOST"
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
 
-
+# Staging (dev branch)
 deploy staging:
   extends: .deploy template
   environment:
-    name: dev
+    name: staging
     url: https://$APP_HOST
   before_script:
-    - export APP_HOST="dev-accessify.cc.k3s.chas-lab.dev"
-    - export INSTANCE="dev"
-    - echo "Deploy URL → https://$APP_HOST"
+    - export APP_HOST="staging-accessify.cc.k3s.chas-lab.dev"
+    - export INSTANCE="staging"
+    - echo "Deploy URL -> https://$APP_HOST"
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
 
-
-# Review apps per MR
+# Review apps (per-MR)
 deploy review:
   extends: .deploy template
   environment:
@@ -56,10 +61,9 @@ deploy review:
     - SLUG="${SLUG%-}"
     - export APP_HOST="${SLUG}-accessify.cc.k3s.chas-lab.dev"
     - export INSTANCE="$SLUG"
-    - echo "Deploy URL → https://$APP_HOST"
+    - echo "Deploy URL -> https://$APP_HOST"
   rules:
-    - if: $CI_MERGE_REQUEST_ID
-
+    - if: $CI_MERGE_REQUEST_IID
 
 stop review:
   stage: cleanup
