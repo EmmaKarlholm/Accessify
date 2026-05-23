@@ -48,6 +48,7 @@ namespace accessify_ai.Server.Business.Handlers
             messages.Add(new LinksDiscoveredCommand(
                 cmd.JobId,
                 cmd.WebsiteId,
+                cmd.ScanId,
                 cmd.UserId,
                 1,
                 targetUrls.Count

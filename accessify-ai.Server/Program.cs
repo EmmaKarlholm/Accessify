@@ -151,7 +151,7 @@ builder.Host.UseWolverine(opts =>
             50.Milliseconds(), 100.Milliseconds(), 250.Milliseconds(),
             500.Milliseconds(), 1.Seconds(), 2.Seconds(),
             5.Seconds(), 5.Seconds(), 5.Seconds(), 5.Seconds()
-        );
+        ).Then.Requeue();
 
 });
 

@@ -84,14 +84,6 @@ namespace accessify_ai.Server.Business.Handlers
             await websiteRepository.AddUserWebsite(userWebsite, ct);
             logger.LogInformation("Created new website for user ID {UserId}: {BaseUrl}", cmd.UserId, userWebsite.Website.BaseUrl);
 
-            // Start new crawl/scan or return existing scan result
-
-            await bus.SendAsync(new StartScanCommand
-            (
-                cmd.UserId,
-                userWebsite.Id
-            ));
-
             var result = new CreateWebsiteResult(
                 new CreateWebsiteResponse(
                     userWebsite.Title,

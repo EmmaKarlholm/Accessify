@@ -135,6 +135,15 @@ namespace accessify_ai.Server.Business.Handlers
                 messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId));
                 MarkCompleted();
             }
+            else
+            {
+                // Force schedule a completion check in case we stop recieving progress updates
+                logger.LogInformation(
+                    "Crawl completed for Job ID {JobId} but {PendingTasks} scan tasks still pending. Scheduling verification.",
+                    Id, PendingTasks);
+                CompletionCheckScheduled = true;
+                messages.Add(new VerifyScanCompletionCommand(Id, cmd.UserId, cmd.WebsiteId, cmd.ScanId));
+            }
 
             return messages;
         }
@@ -156,7 +165,7 @@ namespace accessify_ai.Server.Business.Handlers
 
             var staleDuration = DateTimeOffset.UtcNow - LastProgressAt;
             // Force completion so we dont wait indefinitely if we suddenly stop receiving progress updates
-            if (staleDuration > TimeSpan.FromMinutes(5))
+            if (staleDuration > TimeSpan.FromMinutes(2))
             {
                 logger.LogWarning(
                     "Scan saga {JobId} stale for {Duration}. Forcing completion with {PagesFinished}/{TotalPages} pages.",
