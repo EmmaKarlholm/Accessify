@@ -1,7 +1,7 @@
 "use client"
 
 import { WebsiteActionsContainer } from "./website-form-container"
-import WebsiteCard from "./website-card"
+import WebsiteCard from "./website-card/website-card"
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
 import { useState } from "react"

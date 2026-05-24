@@ -1,19 +1,21 @@
 "use client"
 
-import Image from "next/image"
-import { useRouter } from "next/navigation"
 import { useEffect, useState, useRef, KeyboardEvent } from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { ChartCircle } from "@/components/ui/chart-circle"
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card"
-import { Button } from "../ui/button"
-import { Input } from "../ui/input"
-import Link from "next/link"
+import { Button } from "@/components/ui/button"
 import { CalendarWithClockIcon } from "@/components/ui/calendar-with-clock-icon"
+import { useRealtime } from "@/services/realtime-context"
 import { deleteWebsite } from "@/app/actions/delete-userwebsite"
 import { updateWebsiteTitle } from "@/app/actions/update-userwebsite-title"
-import { useRealtime } from "@/services/realtime-context"
-import { Pen, Trash2 } from "lucide-react"
+import { WebsiteCardDelete } from "./website-card-delete"
+import { WebsiteCardDropdown } from "./website-card-dropdown"
+import { WebsiteCardRename } from "./website-card-rename"
+import { WebsiteCardScanning } from "./website-card-scanning"
 
 type CardState =
   | "presentationState"
@@ -61,8 +63,7 @@ export default function WebsiteCard({
 
   // -= SignalR connection =-
 
-  const finishedScanToastShownReference = useRef(false)
-  // TODO: Ensure the Scanning Website card isn't displayed after a page refresh when the scan has completed.
+  const finishedScanToastShownReference = useRef(false) // this is here to ensure the toast doesn't pop twice for some reason
   useEffect(() => {
     if (!userId) {
       return
@@ -154,51 +155,13 @@ export default function WebsiteCard({
   // -= Scanning states =-
   // ---------------------
   if (cardState === "scanningState" || cardState === "completeScanState") {
-    const justFinished = cardState === "completeScanState"
-    let progressVariable
-    let statusTextVariable
-    if (justFinished) {
-      progressVariable = 100
-      statusTextVariable = "Scan Complete!"
-    } else {
-      progressVariable = scanProgress
-      statusTextVariable = "Scanning website"
-    }
-    const progress = progressVariable
-    const statusText = statusTextVariable
-
     return (
-      <Card className="group relative flex h-115.25 w-68 flex-col rounded-xl pt-0">
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-          <div className="space-y-1">
-            <p
-              className={
-                justFinished ? "text-lg font-bold" : "text-sm font-bold"
-              }
-            >
-              {statusText}
-            </p>
-            <p className="text-sm text-black">{baseUrl}</p>
-          </div>
-
-          <div className="w-full">
-            <div className="h-3 w-full overflow-hidden rounded-full bg-gray-200">
-              <div
-                className="h-full rounded-full bg-brand-kermit-green"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-            <p className="mt-1 text-sm font-medium">{progress}%</p>
-          </div>
-
-          <Button
-            className="rounded-full bg-ui-moss-green px-8 hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
-            asChild
-          >
-            <Link href={`/accessibility-dashboard/${guid}`}>View</Link>
-          </Button>
-        </div>
-      </Card>
+      <WebsiteCardScanning
+        cardState={cardState}
+        baseUrl={baseUrl}
+        guid={guid}
+        scanProgress={scanProgress}
+      />
     )
   }
 
@@ -208,56 +171,23 @@ export default function WebsiteCard({
     // DropdownClicked mode
     if (cardState === "dropdownClicked") {
       return (
-        <div className="flex h-48 w-full flex-col items-center justify-center gap-3 pt-12">
-          <Button
-            variant="outline"
-            className="w-48 gap-2 rounded-full bg-brand-accent text-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
-            onClick={() => setCardState("changeNameClicked")}
-          >
-            Change name <Pen />
-          </Button>
-          <Button
-            variant="outline"
-            className="w-48 gap-2 rounded-full bg-brand-accent text-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
-            onClick={() => {
-              setCardState("deleteSiteClicked")
-            }}
-          >
-            Remove Website <Trash2 />
-          </Button>
-        </div>
+        <WebsiteCardDropdown
+          onChangeName={() => setCardState("changeNameClicked")}
+          onDelete={() => setCardState("deleteSiteClicked")}
+        />
       )
     }
 
     // changeNameClicked mode
     if (cardState === "changeNameClicked") {
       return (
-        <div className="flex h-48 w-full flex-col items-center justify-center gap-4 px-6 pt-12">
-          <p className="text-base font-semibold">Edit Name</p>
-          <Input
-            autoFocus
-            value={titleInputField}
-            onChange={t => setTitleInputField(t.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Website name"
-            className="rounded-full text-center"
-          />
-          <div className="flex gap-2">
-            <Button
-              className="rounded-full bg-ui-moss-green px-6 hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
-              onClick={handleTitleUpdate}
-            >
-              Save
-            </Button>
-            <Button
-              variant="outline"
-              className="rounded-full bg-brand-primary px-6 hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
-              onClick={handleTitleCancel}
-            >
-              Cancel
-            </Button>
-          </div>
-        </div>
+        <WebsiteCardRename
+          titleInputField={titleInputField}
+          onTitleChange={t => setTitleInputField(t)}
+          onSave={handleTitleUpdate}
+          onCancel={handleTitleCancel}
+          onKeyDown={handleKeyDown}
+        />
       )
     }
 
@@ -273,36 +203,16 @@ export default function WebsiteCard({
       </div>
     )
   }
-
   return (
     <>
+      {/* -= Delete User Website confirmation overlay =- */}
       <Card className="group relative flex min-h-68 w-68 flex-col rounded-xl bg-card pt-0">
-        {/* -= Delete User Website confirmation overlay =- */}
         {cardState === "deleteSiteClicked" && (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-xl bg-card px-6 text-center">
-            <p className="text-lg font-bold">Remove {currentTitle}?</p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              This action will delete all data <strong>Accessify</strong> has
-              stored about your website, as well as any code generated. Are you
-              sure?
-            </p>
-            <div className="mt-6 flex gap-2">
-              <Button
-                variant="destructive"
-                className="rounded-full bg-ui-error px-6 text-white hover:bg-btn-cancel-hover active:bg-btn-cancel-pressed"
-                onClick={handleDelete}
-              >
-                Delete
-              </Button>
-              <Button
-                variant="outline"
-                className="rounded-full bg-brand-primary px-6 hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
-                onClick={() => setCardState("presentationState")}
-              >
-                Cancel
-              </Button>
-            </div>
-          </div>
+          <WebsiteCardDelete
+            currentTitle={currentTitle}
+            onConfirm={handleDelete}
+            onCancel={() => setCardState("presentationState")}
+          />
         )}
 
         {/* -= Dropdown Button =- */}
