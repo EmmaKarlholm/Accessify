@@ -95,8 +95,7 @@ namespace accessify_ai.Server.Business.Handlers
                     DateTimeOffset.UtcNow
                 ));
 
-                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId));
-                messages.Add(new EvictUserWebsiteSummaryCacheCommand(cmd.UserId));
+                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId, cmd.UserId));
                 MarkCompleted();
             }
             else if (!CompletionCheckScheduled)
@@ -141,8 +140,7 @@ namespace accessify_ai.Server.Business.Handlers
                     DateTimeOffset.UtcNow
                 ));
 
-                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId));
-                messages.Add(new EvictUserWebsiteSummaryCacheCommand(cmd.UserId));
+                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId, cmd.UserId));
                 MarkCompleted();
             }
             else
