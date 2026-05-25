@@ -6,6 +6,8 @@ using Wolverine.RabbitMQ;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddServiceDefaults();
+
 builder.Services.AddOpenApi();
 
 builder.Services.AddSingleton<IUserIdProvider, QueryStringUserIdProvider>();

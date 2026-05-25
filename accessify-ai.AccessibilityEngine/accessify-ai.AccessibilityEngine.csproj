@@ -19,4 +19,8 @@
     <PackageReference Include="WolverineFx.Postgresql" Version="5.33.0" />
     <PackageReference Include="WolverineFx.RabbitMQ" Version="5.33.0" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\accessify-ai.ServiceDefaults\accessify-ai.ServiceDefaults.csproj" />
+  </ItemGroup>
 </Project>
