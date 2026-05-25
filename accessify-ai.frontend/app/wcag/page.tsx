@@ -14,17 +14,25 @@ export default function Page() {
   return (
     <div className="flex min-h-svh flex-col">
       <MainHeader />
-      <main id="main-content" className="flex flex-1 flex-col gap-8 p-10">
+      <main
+        id="main-content"
+        aria-labelledby="wcag-page-title"
+        className="flex flex-1 flex-col gap-8 p-10"
+      >
         <div className="flex flex-1 flex-row items-start justify-center">
           <div className="relative min-h-160 w-full max-w-7xl rounded-xl bg-brand-primary p-10 shadow-sm">
             <div className="flex h-full flex-col gap-10">
               <div className="pt-12">
-                <p className="mb-6 text-4xl font-extrabold tracking-tight text-foreground">
+                <h1
+                  id="wcag-page-title"
+                  className="mb-6 text-4xl font-extrabold tracking-tight text-foreground"
+                >
                   WCAG, and Why it Matters
-                </p>
+                </h1>
 
                 <Link
                   className="absolute top-4 left-4 flex items-center gap-2 rounded-xl px-4 py-2 font-bold text-foreground"
+                  aria-label="Go back to the home page"
                   href="/"
                 >
                   <ArrowLeft />
@@ -33,9 +41,9 @@ export default function Page() {
 
                 <div className="grid gap-10 sm:grid-cols-2 sm:items-start">
                   <div className="max-w-2xl text-left">
-                    <p className="text-3xl font-extrabold tracking-tight text-foreground">
+                    <h2 className="text-3xl font-extrabold tracking-tight text-foreground">
                       What is WCAG
-                    </p>
+                    </h2>
 
                     <p className="mt-6 text-base text-foreground sm:text-lg">
                       The World Wide Web Consortium created the Web Content
@@ -64,16 +72,16 @@ export default function Page() {
                   <div className="flex justify-center sm:order-3 sm:col-span-2">
                     <Image
                       src={Frogz2}
-                      alt="Accessify"
+                      alt="Accessify branding illustration"
                       width={614}
                       height={168}
                     />
                   </div>
 
                   <div className="sm:order-2 sm:pr-6">
-                    <p className="text-3xl font-extrabold tracking-tight text-foreground">
+                    <h2 className="text-3xl font-extrabold tracking-tight text-foreground">
                       Why does it matter?
-                    </p>
+                    </h2>
 
                     <p className="mt-6 text-base text-foreground sm:text-lg">
                       Accessibility is not only about following laws — it is
