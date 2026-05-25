@@ -3,6 +3,7 @@ import { fetchWebsites } from "@/app/actions/get-websites"
 import { WebsitesContainer } from "@/components/dashboard/websites-container"
 import { GetUserWebsiteSummaryResponse } from "@/lib/api/generated/models/getUserWebsiteSummaryResponse"
 import { Metadata } from "next"
+import { cookies } from "next/headers"
 
 export const metadata: Metadata = {
   title: "My websites",
@@ -16,9 +17,19 @@ export default async function Page() {
     websites = []
   }
 
+  const cookieStore = await cookies()
+  let userId: string | null = null
+  try {
+    const raw = cookieStore.get("userData")?.value
+    if (raw) {
+      const parsed = JSON.parse(decodeURIComponent(raw))
+      userId = parsed.id ?? null
+    }
+  } catch {}
+
   return (
     <>
-      <WebsitesContainer websites={websites} />
+      <WebsitesContainer websites={websites} userId={userId} />
     </>
   )
 }

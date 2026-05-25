@@ -4,6 +4,7 @@ using accessify_ai.Server.Domain.DTOs;
 using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
 using accessify_ai.Server.Domain.Entities;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using Microsoft.Extensions.Caching.Hybrid;
 using Wolverine;
 using Wolverine.Attributes;
 
@@ -23,7 +24,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
         /// <returns></returns>
         /// <exception cref="InvalidOperationException"></exception>
         [Transactional]
-        public async Task<(GetWebsitesResponse?, PolishedScanResultCommand?)> HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, IWebsiteRepository _websiteRepository, IMessageBus bus, ILogger<ScanWebsiteHandler> logger, CancellationToken ct)
+        public async Task<(GetWebsitesResponse?, PolishedScanResultCommand?)> HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, IWebsiteRepository _websiteRepository, IMessageBus bus, HybridCache cache, ILogger<ScanWebsiteHandler> logger, CancellationToken ct)
         {
             // TODO: Future improvement: Move crawl rules and max depth to config file or something
             const int maxCrawlDepth = 5;
@@ -79,6 +80,9 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                 // Share id so its easier to correlate messages
                 var sharedJobId = Guid.NewGuid();
 
+                // Clear the cache since the website summary will now show a scan in progress
+                await cache.RemoveByTagAsync($"user-{cmd.UserId}-websites-tag", ct);
+
                 // Start scan for base url
                 var startScannerSagaCommand = new StartScannerSagaCommand(
                     sharedJobId,
@@ -132,6 +136,8 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                 await _scanRepository.CreateScan(scan);
 
                 _scanRepository.InsertPolishedScanResult(lastScanResult, scan);
+
+                await cache.RemoveByTagAsync($"user-{cmd.UserId}-websites-tag", ct);
 
                 // Return last scan and crawl result if crawl is running or cooldown is active
                 return (new GetWebsitesResponse(

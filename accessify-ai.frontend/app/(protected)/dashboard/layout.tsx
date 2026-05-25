@@ -3,6 +3,7 @@ import MainFooter from "@/components/ui/main-footer"
 import MainHeader from "@/components/ui/main-header"
 import { cookies } from "next/headers"
 import { Metadata } from "next"
+import { RealtimeProvider } from "@/services/realtime-context"
 
 export const metadata: Metadata = {
   title: "%s | Accessify",
@@ -30,7 +31,9 @@ export default async function DashboardLayout({
         </aside>
 
         <main className="flex-1 rounded-2xl bg-brand-primary p-4 md:p-6">
-          {children}
+          <RealtimeProvider>
+            {children}
+          </RealtimeProvider>
         </main>
       </div>
 

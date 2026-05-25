@@ -1,5 +1,6 @@
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using Microsoft.Extensions.Caching.Hybrid;
 using Wolverine.Attributes;
 
 namespace accessify_ai.Server.Business.Handlers
@@ -12,6 +13,7 @@ namespace accessify_ai.Server.Business.Handlers
             FinalizeScanJobCommand cmd,
             IWebsiteRepository websiteRepository,
             IScanRepository scanRepository,
+            HybridCache cache,
             ILogger<FinalizeScanJobHandler> logger,
             CancellationToken ct
         )
@@ -30,6 +32,8 @@ namespace accessify_ai.Server.Business.Handlers
             }
 
             await scanRepository.MarkScanAsCompleted(cmd.ScanId, ct);
+
+            await cache.RemoveByTagAsync($"user-{cmd.UserId}-websites-tag", ct);
         }
     }
 }

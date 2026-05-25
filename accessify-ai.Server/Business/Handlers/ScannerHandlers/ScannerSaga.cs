@@ -1,6 +1,7 @@
 using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Commands.ScannerCommands;
+using accessify_ai.Server.Domain.Commands.WebsiteCommands;
 using accessify_ai.Server.Domain.Events;
 using JasperFx;
 using Wolverine;
@@ -95,7 +96,7 @@ namespace accessify_ai.Server.Business.Handlers
                     DateTimeOffset.UtcNow
                 ));
 
-                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId));
+                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId, cmd.UserId));
                 MarkCompleted();
             }
             else if (!CompletionCheckScheduled)
@@ -180,7 +181,7 @@ namespace accessify_ai.Server.Business.Handlers
                     DateTimeOffset.UtcNow
                 ));
 
-                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId));
+                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId, cmd.UserId));
                 MarkCompleted();
             }
             else

@@ -31,7 +31,9 @@ namespace accessify_ai.Server.Business.Handlers
                         uw.Website.BaseUrl,
                         uw.Id,
                         accessibilityScore,
-                        scan.ScanDateTime
+                        scan.ScanDateTime,
+                        !scan.IsCompleted,
+                        scan.Id
                     );
                 }).ToList();
 
