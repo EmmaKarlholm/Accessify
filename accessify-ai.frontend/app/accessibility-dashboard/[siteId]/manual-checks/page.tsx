@@ -4,5 +4,5 @@ export default async function ManualChecksPage({
   params: Promise<{ siteId: string }>
 }) {
   const { siteId } = await params
-  return <></>
+  return <main id="main-content"></main>
 }

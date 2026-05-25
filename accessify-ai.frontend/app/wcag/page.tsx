@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <div className="flex min-h-svh flex-col">
       <MainHeader />
-      <div className="flex flex-1 flex-col gap-8 p-10">
+      <main id="main-content" className="flex flex-1 flex-col gap-8 p-10">
         <div className="flex flex-1 flex-row items-start justify-center">
           <div className="relative min-h-160 w-full max-w-7xl rounded-xl bg-brand-primary p-10 shadow-sm">
             <div className="flex h-full flex-col gap-10">
@@ -108,7 +108,7 @@ export default function Page() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
       <MainFooter />
     </div>
   )
