@@ -33,6 +33,12 @@ export default async function MainHeader() {
 
   return (
     <header className="flex h-18.5 w-full items-center justify-between bg-gradient-hero-radiant px-4 py-4 sm:px-16">
+      <a
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-primary focus:px-4 focus:py-2 focus:font-bold focus:text-foreground"
+        href="#main-content"
+      >
+        Skip to main content
+      </a>
       <Link className="flex items-center justify-center gap-2" href="/">
         <Image
           src="/images/loading/frog.png"
@@ -55,7 +61,12 @@ export default async function MainHeader() {
         </div>
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden">
+            <Button
+              aria-label="Open navigation menu"
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+            >
               <Menu width={10} height={14} />
             </Button>
           </SheetTrigger>
