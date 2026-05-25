@@ -17,6 +17,11 @@ var serverDb = postgresServer.AddDatabase("server-db");
 var crawlerDb = postgresServer.AddDatabase("crawler-db");
 var accessibilityEngineDb = postgresServer.AddDatabase("accessibility-engine-db");
 
+var prometheus = builder.AddContainer("prometheus", "prom/prometheus:latest")
+    .WithBindMount("../accessify-ai.AppHost/prometheus.yml", "/etc/prometheus/prometheus.yml")
+    .WithArgs("--config.file=/etc/prometheus/prometheus.yml", "--web.enable-otlp-receiver")
+    .WithHttpEndpoint(targetPort: 9090, name: "http");
+
 var rabbitmq = builder
     .AddRabbitMQ("messageBroker")
     .WithContainerName("messageBrokerContainer")
@@ -46,18 +51,21 @@ var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WithExternalHttpEndpoints()
     .WithReference(serverDb)
     .WithReference(rabbitmq)
+    .WithEnvironment("PROMETHEUS_OTLP_ENDPOINT", prometheus.GetEndpoint("http"))
     .WaitFor(cache)
     .WaitFor(serverMigrator)
     .WaitFor(rabbitmq);
 
 var realTime = builder.AddProject<Projects.accessify_ai_RealTime>("real-time")
     .WithReference(rabbitmq)
+    .WithEnvironment("PROMETHEUS_OTLP_ENDPOINT", prometheus.GetEndpoint("http"))
     .WaitFor(rabbitmq);
 
 var crawler = builder.AddProject<Projects.accessify_ai_Crawler>("crawler")
     .WithReference(crawlerDb)
     .WithReference(rabbitmq)
     .WithReference(cache)
+    .WithEnvironment("PROMETHEUS_OTLP_ENDPOINT", prometheus.GetEndpoint("http"))
     .WaitFor(crawlerMigrator)
     .WaitFor(rabbitmq)
     .WaitFor(cache);
@@ -74,6 +82,7 @@ var accessibilityEngine = builder.AddProject<Projects.accessify_ai_Accessibility
     .WithReference(rabbitmq)
     .WithEnvironment("Browserless__Endpoint", playwright.GetEndpoint("ws"))
     .WithEnvironment("Browserless__Token", "accessify-token")
+    .WithEnvironment("PROMETHEUS_OTLP_ENDPOINT", prometheus.GetEndpoint("http"))
     .WaitFor(accessibilityMigrator)
     .WaitFor(rabbitmq)
     .WaitFor(playwright);

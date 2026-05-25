@@ -28,6 +28,7 @@ using Humanizer;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
+
 builder.AddRedisClientBuilder("cache")
     .WithOutputCache();
 
