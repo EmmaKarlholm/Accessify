@@ -36,14 +36,14 @@ deploy prod:
     - if: $CI_COMMIT_BRANCH == "main"
 
 # Staging (dev branch)
-deploy staging:
+deploy dev:
   extends: .deploy template
   environment:
-    name: staging
+    name: dev
     url: https://$APP_HOST
   before_script:
-    - export APP_HOST="staging-accessify.cc.k3s.chas-lab.dev"
-    - export INSTANCE="staging"
+    - export APP_HOST="dev-accessify.cc.k3s.chas-lab.dev"
+    - export INSTANCE="dev"
     - echo "Deploy URL -> https://$APP_HOST"
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
