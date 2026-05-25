@@ -210,13 +210,9 @@ def main() -> int:
     apply_file(MIGRATION_MANIFEST, namespace, subst_vars)
 
     section("Waiting for migration job to complete")
-    import shlex
-    wait_cmd = (
-        f"kubectl wait --for=condition=complete job/{migration_job_name} -n {namespace} --timeout=600s & "
-        f"kubectl wait --for=condition=failed   job/{migration_job_name} -n {namespace} --timeout=600s && exit 1 & "
-        f"wait -n; code=$?; kill $(jobs -p) 2>/dev/null; exit $code"
-    )
-    subprocess.run(["bash", "-c", wait_cmd], check=True)
+
+    kubectl("wait", "--for=condition=complete", f"job/{migration_job_name}",
+        "-n", namespace, "--timeout=600s")
 
     section(f"Applying per-instance application deployments (suffix: -{instance})")
     for f in APP_MANIFESTS:
