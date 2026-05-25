@@ -15,9 +15,11 @@ export default async function DeletionPage() {
   } catch {}
 
   return (
-    <SettingsClient
-      prefilledData={{ username: "", fullname: "", email }}
-      pageState="deletePage"
-    />
+    <main id="main-content">
+      <SettingsClient
+        prefilledData={{ username: "", fullname: "", email }}
+        pageState="deletePage"
+      />
+    </main>
   )
 }

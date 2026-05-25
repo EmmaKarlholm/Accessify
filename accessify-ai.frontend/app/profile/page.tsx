@@ -27,10 +27,12 @@ export default async function SettingsPage() {
   }
 
   return (
-    <SettingsClient
-      prefilledData={prefilledData}
-      memberSince={memberSince}
-      pageState="settingsPage"
-    />
+    <main id="main-content">
+      <SettingsClient
+        prefilledData={prefilledData}
+        memberSince={memberSince}
+        pageState="settingsPage"
+      />
+    </main>
   )
 }

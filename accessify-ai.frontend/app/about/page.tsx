@@ -13,7 +13,10 @@ export default function Page() {
   return (
     <div className="flex min-h-svh flex-col">
       <MainHeader />
-      <main className="flex flex-1 flex-col bg-gradient-radiant p-10">
+      <main
+        id="main-content"
+        className="flex flex-1 flex-col bg-gradient-radiant p-10"
+      >
         <div className="flex flex-1 flex-col items-center justify-center">
           <div className="w-full max-w-6xl rounded-xl bg-brand-primary p-10 shadow-sm">
             <Link
