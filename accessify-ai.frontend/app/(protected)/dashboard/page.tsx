@@ -28,8 +28,8 @@ export default async function Page() {
   } catch {}
 
   return (
-    <>
+    <main id="main-content">
       <WebsitesContainer websites={websites} userId={userId} />
-    </>
+    </main>
   )
 }

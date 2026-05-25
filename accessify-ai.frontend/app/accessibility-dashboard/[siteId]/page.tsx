@@ -181,7 +181,7 @@ export default async function AccessibilityDashboardPage({
     .map(([id, count]) => ({ id, count }))
 
   return (
-    <div className="space-y-6 md:space-y-4">
+    <main id="main-content" className="space-y-6 md:space-y-4">
       <GeneralDataCard
         violationCount={violationCount}
         baseUrl={baseUrl}
@@ -211,6 +211,6 @@ export default async function AccessibilityDashboardPage({
 
         <IssueTypesCard issueTypes={topThreeIssueTypes} />
       </div>
-    </div>
+    </main>
   )
 }
