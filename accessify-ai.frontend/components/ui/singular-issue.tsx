@@ -1,13 +1,8 @@
 "use client"
 
+import { useState } from "react"
 import { AggregatedViolation } from "@/app/accessibility-dashboard/[siteId]/issue-review/columns"
 import { getSeverityClass } from "@/lib/utils"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, ArrowRight, ExternalLink, Link2, Tag } from "lucide-react"
 import {
@@ -35,6 +30,7 @@ export function SingularIssueView({
   hasPrev,
   hasNext,
 }: SingularIssueProps) {
+  const [showMore, setShowMore] = useState(false)
   const issueReference = issueReferences.find(r => r.axeCoreRuleID === issue.id)
   const maxUrlsBeforeCollapse = 3
 
@@ -69,91 +65,94 @@ export function SingularIssueView({
         </div>
       </div>
 
-      <div className="space-y-8 rounded-3xl bg-ui-soft-reed p-8 shadow-sm">
+      <div className="space-y-4">
         {/* -= Header =- */}
-        <div className="flex items-start justify-between border-b border-gray-200 pb-6">
+        <div className="flex items-start justify-between rounded-2xl bg-ui-soft-reed p-6 text-text-black">
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold text-gray-900 capitalize">
+            <h2 className="text-2xl font-bold capitalize">
               {issueReference?.headline || issue.help || "Accessibility Issue"}
             </h2>
-            <div className="flex flex-col space-y-3 text-gray-600">
+            <div className="flex flex-col space-y-3">
               <div className="flex items-center">
                 <Tag className="mr-2 h-4 w-4" />
-                <span className="capitalize">
+                <span className="text-text-grey capitalize">
                   {issueReference?.category || issue.id}
                 </span>
               </div>
-              <div className="w-full space-y-2 overflow-y-auto pr-4">
-                {affectedUrls.slice(0, maxUrlsBeforeCollapse).map((url, i) => (
-                  <div key={i} className="flex items-start">
-                    <Link2 className="mt-1 mr-2 h-4 w-4 shrink-0 text-text-grey" />
-                    <span className="break-all">{url}</span>
-                  </div>
-                ))}
-              </div>
-              {affectedUrls.length > maxUrlsBeforeCollapse && (
-                <Accordion type="single" collapsible>
-                  <AccordionItem value="urls" className="border-none">
-                    <AccordionTrigger className="py-1 text-sm text-gray-600 hover:no-underline">
-                      Found on {affectedUrls.length - maxUrlsBeforeCollapse}{" "}
-                      more pages
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <div className="w-full space-y-2 overflow-y-auto pr-4">
-                        {affectedUrls
-                          .slice(maxUrlsBeforeCollapse)
-                          .map((url, i) => (
-                            <div key={i} className="flex items-start">
-                              <Link2 className="mt-1 mr-2 h-4 w-4 shrink-0 text-text-grey" />
-                              <span className="break-all">{url}</span>
-                            </div>
-                          ))}
+              <div className="w-full space-y-2 text-text-grey">
+                {affectedUrls
+                  .slice(0, maxUrlsBeforeCollapse)
+                  .map((url, index) => (
+                    <div key={index} className="flex items-start">
+                      <Link2 className="mt-1 mr-2 h-4 w-4 shrink-0" />
+                      <span className="break-all">{url}</span>
+                    </div>
+                  ))}
+
+                {showMore &&
+                  affectedUrls
+                    .slice(maxUrlsBeforeCollapse)
+                    .map((url, index) => (
+                      <div key={index} className="flex items-start">
+                        <Link2 className="mt-1 mr-2 h-4 w-4 shrink-0" />
+                        <span className="break-all">{url}</span>
                       </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-              )}
+                    ))}
+
+                {affectedUrls.length > maxUrlsBeforeCollapse && (
+                  <button
+                    onClick={() => setShowMore((prev: boolean) => !prev)}
+                    className="text-sm font-semibold text-text-black"
+                  >
+                    {showMore
+                      ? "Collapse"
+                      : `Show ${affectedUrls.length - maxUrlsBeforeCollapse} more`}
+                  </button>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-        <div className={`${getSeverityClass(issue.impact)}`}>
-          {issue.impact}
-        </div>
-      </div>
-
-      {/* -= Issue Description =- */}
-      <div className="space-y-4 border-b border-gray-200 pb-6">
-        <h3 className="text-xl font-bold text-gray-900">Issue Description</h3>
-        {issueReference?.ourDescription ? (
-          <IssueDescriptionDisplay
-            entries={issueReference.ourDescription as ContentEntry[]}
-          />
-        ) : (
-          <p className="leading-relaxed text-gray-700">{issue.description}</p>
-        )}
-        {issue.helpUrl && (
-          <div className="flex justify-end">
-            <a href={issue.helpUrl} target="_blank" rel="noopener noreferrer">
-              <Button className="rounded-full bg-ui-moss-green hover:bg-btn-primary-hover active:bg-btn-primary-pressed">
-                Read More <ExternalLink className="ml-2 h-4 w-4" />
-              </Button>
-            </a>
+          <div className={`${getSeverityClass(issue.impact)}`}>
+            {issue.impact}
           </div>
-        )}
-      </div>
+        </div>
 
-      {/* -= How to Fix =- */}
-      <div className="space-y-4">
-        <h3 className="text-xl font-bold text-gray-900">How to Fix It</h3>
-        {issueReference?.howToFix ? (
-          <IssueDescriptionDisplay
-            entries={issueReference.howToFix as ContentEntry[]}
-          />
-        ) : (
-          <p className="text-gray-600 italic">
-            No further fix information available for this issue.
-          </p>
-        )}
+        {/* -= Issue Description =- */}
+        <div className="space-y-4 rounded-2xl bg-ui-soft-reed p-6 text-text-grey">
+          <h3 className="text-xl font-bold text-text-black">
+            Issue Description
+          </h3>
+          {issueReference?.ourDescription ? (
+            <IssueDescriptionDisplay
+              entries={issueReference.ourDescription as ContentEntry[]}
+            />
+          ) : (
+            <p className="leading-relaxed">{issue.description}</p>
+          )}
+          {issue.helpUrl && (
+            <div className="flex justify-end">
+              <a href={issue.helpUrl} target="_blank" rel="noopener noreferrer">
+                <Button className="rounded-full bg-ui-moss-green hover:bg-btn-primary-hover active:bg-btn-primary-pressed">
+                  Read More <ExternalLink className="ml-2 h-4 w-4" />
+                </Button>
+              </a>
+            </div>
+          )}
+        </div>
+
+        {/* -= How to Fix =- */}
+        <div className="space-y-4 rounded-2xl bg-ui-soft-reed p-6 text-text-grey">
+          <h3 className="text-xl font-bold text-text-black">How to Fix It</h3>
+          {issueReference?.howToFix ? (
+            <IssueDescriptionDisplay
+              entries={issueReference.howToFix as ContentEntry[]}
+            />
+          ) : (
+            <p className="italic">
+              No further fix information available for this issue.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   )

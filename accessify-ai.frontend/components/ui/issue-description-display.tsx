@@ -34,7 +34,7 @@ export function IssueDescriptionDisplay({
               {entry.map((listItem, listIndex) => (
                 <li
                   key={listIndex}
-                  className="font-mono text-sm text-text-black"
+                  className="font-mono text-sm"
                 >
                   {listItem.text}
                 </li>
@@ -45,14 +45,14 @@ export function IssueDescriptionDisplay({
 
         if (entry.type === "heading") {
           return (
-            <h4 key={index} className="font-bold text-text-black">
+            <h4 key={index} className="font-bold">
               {entry.text}
             </h4>
           )
         }
 
         return (
-          <p key={index} className="leading-relaxed text-text-black">
+          <p key={index} className="leading-relaxed">
             {entry.text}
           </p>
         )
