@@ -155,7 +155,7 @@ namespace accessify_ai.Server.Presentation.Users
                 return TypedResults.Accepted("If an account with that email exists, a password reset link has been sent.");
             });
 
-            group.MapPost("/reset-password", async Task<Results<ValidationProblem, BadRequest<string>, Ok<string>>> (ResetPasswordRequest req, IMessageBus bus, IValidator<ResetPasswordRequest> validator, CancellationToken ct) =>
+            group.MapPost("/reset-password", async Task<Results<ValidationProblem, BadRequest<string>, Ok<ResetPasswordResult>>> (ResetPasswordRequest req, IMessageBus bus, IValidator<ResetPasswordRequest> validator, CancellationToken ct) =>
             {
                 var validationResult = await validator.ValidateAsync(req, ct);
 
@@ -171,21 +171,39 @@ namespace accessify_ai.Server.Presentation.Users
                     req.PasswordResetToken
                 );
 
-                var result = await bus.InvokeAsync<bool>(resetPassword, ct);
+                var result = await bus.InvokeAsync<ResetPasswordResult>(resetPassword, ct);
 
-                if (!result)
+                if (!result.WasSuccessful)
                 {
-                    return TypedResults.BadRequest("Password reset failed. Please ensure the token is correct and try again.");
+                    return TypedResults.BadRequest("You have already used this password reset link before. Please request a new one.");
                 }
 
-                return TypedResults.Ok("Password reset successfully.");
+                return TypedResults.Ok(result);
             });
+
+            group.MapGet("/reset-password/email", async Task<Results<Ok<ResetPasswordEmailResult>, BadRequest<string>>>
+            (
+                [AsParameters] ResetPasswordEmailRequest req,
+                IMessageBus bus,
+                CancellationToken ct
+            ) =>
+            {
+                var cmd = new ResetPasswordEmailCommand(req.UserId, req.Token);
+                var result = await bus.InvokeAsync<ResetPasswordEmailResult>(cmd, ct);
+
+                if (!result.WasSuccessful)
+                    return TypedResults.BadRequest("Invalid or expired reset link.");
+
+                return TypedResults.Ok(result);
+            });
+
             group.MapPatch("/email", async Task<Results<Ok<UpdateUserResponse>, UnauthorizedHttpResult, ValidationProblem, BadRequest<UpdateUserResponse>>>
             (
                 UpdateUserEmailRequest req,
                 ClaimsPrincipal loggedInUser,
                 IMessageBus bus,
-                CancellationToken ct) =>
+                CancellationToken ct
+            ) =>
             {
                 var currentUserId = loggedInUser.FindFirstValue(ClaimTypes.NameIdentifier);
 

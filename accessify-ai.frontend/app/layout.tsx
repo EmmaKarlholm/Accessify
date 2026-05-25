@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Inter, Playfair_Display } from "next/font/google"
+import { Geist_Mono, Inter, Playfair_Display } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -6,6 +6,14 @@ import { cn } from "@/lib/utils"
 import { Toaster } from "sonner"
 import { RealtimeProgress } from "@/components/dashboard/realtime-progress"
 import { RealtimeWrapper } from "@/components/realtime-wrapper"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: {
+    template: "%s | Accessify",
+    default: "Accessify",
+  },
+}
 
 const playfairDisplayHeading = Playfair_Display({
   subsets: ["latin"],

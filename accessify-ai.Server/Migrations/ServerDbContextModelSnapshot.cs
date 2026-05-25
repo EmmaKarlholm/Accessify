@@ -284,6 +284,12 @@ namespace accessifyai.Server.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("CompletionCheckScheduled")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset>("LastProgressAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int>("PagesFinished")
                         .HasColumnType("integer");
 
@@ -334,6 +340,9 @@ namespace accessifyai.Server.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("boolean");
 
                     b.Property<Guid>("PolishedScanResultId")
                         .HasColumnType("uuid");

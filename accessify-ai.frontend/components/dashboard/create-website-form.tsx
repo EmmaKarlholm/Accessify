@@ -24,6 +24,7 @@ import {
 
 import { CreateWebsiteAction } from "@/app/actions/website"
 import { CreateWebsiteFormValues, createWebsiteSchema } from "@/lib/schemas"
+import { Spinner } from "../ui/spinner"
 
 export function CreateWebsiteForm({
   open,
@@ -72,12 +73,12 @@ export function CreateWebsiteForm({
       <form id="form-create-website" onSubmit={form.handleSubmit(onSubmit)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-center text-3xl">
-              Add Website
+            <DialogTitle className="text-center text-2xl font-bold">
+              Add a website to Accessify
             </DialogTitle>
             <DialogDescription className="text-center">
-              Enter the title and URL of the website you wish to add for future
-              scans.
+              <span className="font-bold">Accessify</span> allows you to add up
+              to 50 websites.
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
@@ -133,9 +134,12 @@ export function CreateWebsiteForm({
                 disabled={isLoading}
                 type="submit"
                 form="form-create-website"
-                className="w-full"
+                className="min-w-48 rounded-2xl bg-ui-moss-green hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
               >
-                {isLoading ? "Working on it..." : "Add to Dashboard"}
+                {isLoading ? "Working on it..." : "Add website"}
+                {isLoading && (
+                  <Spinner data-icon="inline-end" className="size-6" />
+                )}
               </Button>
             </Field>
           </DialogFooter>

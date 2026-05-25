@@ -19,14 +19,14 @@ export function HeaderAuthButtons() {
       <>
         <Button
           onClick={() => openWith("login")}
-          className="h-10 rounded-full bg-ui-moss-green px-6 text-lg text-text-dark"
+          className="h-10 rounded-full bg-brand-accent px-6 text-lg text-ui-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed md:bg-ui-moss-green md:text-text-dark md:hover:bg-btn-primary-hover md:active:bg-btn-primary-pressed"
         >
           Sign In
         </Button>
 
         <Button
           onClick={() => openWith("register")}
-          className="h-10 rounded-full bg-brand-accent px-6 text-lg text-ui-white"
+          className="hidden h-10 rounded-full bg-brand-accent px-6 text-lg text-ui-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed md:inline-flex"
         >
           Create Account
         </Button>

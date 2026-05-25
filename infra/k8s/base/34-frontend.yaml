@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-${INSTANCE}
+  labels:
+    app: frontend
+    component: frontend
+    instance: ${INSTANCE}
+spec:
+  ports:
+    - port: 80
+      targetPort: 3000
+  selector:
+    app: frontend
+    instance: ${INSTANCE}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-${INSTANCE}
+  labels:
+    app: frontend
+    component: frontend
+    instance: ${INSTANCE}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+      instance: ${INSTANCE}
+  template:
+    metadata:
+      labels:
+        app: frontend
+        instance: ${INSTANCE}
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry
+      containers:
+        - name: frontend
+          image: ${CI_REGISTRY_IMAGE}/frontend:${IMAGE_TAG}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: "3000"
+            - name: NEXT_PUBLIC_PROXY_URL
+              value: https://${APP_HOST}
+            - name: PROXY_HTTPS
+              value: http://proxy-${INSTANCE}:80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10

@@ -6,6 +6,8 @@ using accessify_ai.Server.Domain.Entities;
 using accessify_ai.AccessibilityEngine.Domain.DTOs;
 using accessify_ai.AccessibilityEngine.Domain.Commands.ScannerCommands;
 using System.Security.Claims;
+using Microsoft.Extensions.Caching.Hybrid;
+using JasperFx.Core;
 
 namespace accessify_ai.Server.Presentation.Scanners
 {
@@ -22,6 +24,7 @@ namespace accessify_ai.Server.Presentation.Scanners
                 StartScanRequest req,
                 ClaimsPrincipal user,
                 IMessageBus bus,
+                HybridCache cache,
                 CancellationToken ct
             ) =>
             {
@@ -29,6 +32,9 @@ namespace accessify_ai.Server.Presentation.Scanners
                     ?? throw new InvalidOperationException("User ID claim not found");
                 var cmd = new StartScanCommand(userId, req.UserWebsiteId);
                 var result = await bus.InvokeAsync<PolishedScanResult?>(cmd, ct);
+
+                // Remove old Scan cache
+                await cache.RemoveAsync($"user-{userId}-website-{req.UserWebsiteId}-scanid", ct);
 
                 if (result is not null)
                     return TypedResults.Ok(result);
@@ -59,10 +65,17 @@ namespace accessify_ai.Server.Presentation.Scanners
                 (
                     Guid scanId,
                     IMessageBus bus,
+                    HybridCache cache,
                     CancellationToken ct
                 ) =>
                 {
-                    var result = await bus.InvokeAsync<ScanResponseDto>(new GetScanCommand(scanId), ct);
+                    var cacheKey = $"scan-{scanId}";
+
+                    var result = await cache.GetOrCreateAsync(
+                        cacheKey,
+                        async cancel => await bus.InvokeAsync<ScanResponseDto>(new GetScanCommand(scanId), cancel),
+                        cancellationToken: ct
+                    );
 
                     return result is null
                         ? TypedResults.NotFound()
@@ -76,22 +89,36 @@ namespace accessify_ai.Server.Presentation.Scanners
                     [AsParameters] GetScanRequest req,
                     ClaimsPrincipal user,
                     IMessageBus bus,
+                    HybridCache cache,
                     CancellationToken ct
                 ) =>
                 {
                     var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
                         ?? throw new InvalidOperationException("User ID claim not found");
 
-                    var result = await bus.InvokeAsync<List<ScanUserResponseDto>>(
-                        new GetMyScanCommand(
-                            userId,
-                            req.ScanIds,
-                            req.WebsiteBaseUrls,
-                            req.UserWebsiteIds,
-                            req.From,
-                            req.To,
-                            req.Limit
-                        ), ct);
+                    var scanIdsCombined = req.ScanIds is not null ? string.Join(",", req.ScanIds) : "all";
+                    var userWebsiteIdsCombined = req.UserWebsiteIds is not null ? string.Join(",", req.UserWebsiteIds) : "none";
+                    var cacheKey = $"user-{userId}-scans-{scanIdsCombined}-websites-{userWebsiteIdsCombined}-limit-{req.Limit}";
+
+                    var result = await cache.GetOrCreateAsync(
+                        cacheKey,
+                        async cancel => await bus.InvokeAsync<List<ScanUserResponseDto>>(
+                            new GetMyScanCommand(
+                                userId,
+                                req.ScanIds,
+                                req.WebsiteBaseUrls,
+                                req.UserWebsiteIds,
+                                req.From,
+                                req.To,
+                                req.Limit
+                            ), cancel),
+                        new HybridCacheEntryOptions
+                        {
+                            Expiration = TimeSpan.FromSeconds(5),
+                            LocalCacheExpiration = TimeSpan.FromSeconds(5)
+                        },
+                        cancellationToken: ct
+                    );
 
                     return result is null || result.Count == 0
                         ? TypedResults.NotFound()
@@ -105,12 +132,25 @@ namespace accessify_ai.Server.Presentation.Scanners
                     Guid userWebsiteId,
                     ClaimsPrincipal user,
                     IMessageBus bus,
+                    HybridCache cache,
                     CancellationToken ct
                 ) =>
                 {
                     var userId = user.FindFirstValue(ClaimTypes.NameIdentifier)
                         ?? throw new InvalidOperationException("User ID claim not found");
-                    var result = await bus.InvokeAsync<ScanIdResponseDto>(new GetScanIdCommand(userWebsiteId, userId), ct);
+
+                    var cacheKey = $"user-{userId}-website-{userWebsiteId}-scanid";
+
+                    var result = await cache.GetOrCreateAsync(
+                        cacheKey,
+                        async cancel => await bus.InvokeAsync<ScanIdResponseDto>(new GetScanIdCommand(userWebsiteId, userId), cancel),
+                        new HybridCacheEntryOptions
+                        {
+                            Expiration = TimeSpan.FromSeconds(5),
+                            LocalCacheExpiration = TimeSpan.FromSeconds(5)
+                        },
+                        cancellationToken: ct
+                    );
 
                     return result is null
                         ? TypedResults.NotFound()

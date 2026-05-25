@@ -13,8 +13,20 @@ export async function resetPasswordAction(formData: ResetPasswordRequest) {
   })
 
   if (!result.ok) {
+    if (result.status === 400) {
+      const error = await result.json()
+
+      if (error.errors) {
+        return { success: false, validationErrors: error.errors }
+      }
+    }
+
     return { success: false, message: await result.text() }
   }
 
-  return { success: true, message: await result.text() }
+  const data = await result.json()
+  return {
+    success: true,
+    email: data.email as string
+  }
 }

@@ -9,10 +9,10 @@ import {
 } from "./chart"
 
 const chartConfig = {
-  critical: { label: "Critical", color: "#EE6B6E" },
-  high: { label: "High", color: "#334155" },
-  medium: { label: "Medium", color: "#F4C553" },
-  low: { label: "Low", color: "#8FBC8F" },
+  critical: { label: "Critical", color: "var(--color-pie-lily-bush)" },
+  high: { label: "High", color: "var(--color-ui-grey-text)" },
+  medium: { label: "Medium", color: "var(--color-pie-amber)" },
+  low: { label: "Low", color: "var(--color-pie-olive)" },
 } satisfies ChartConfig
 
 export function IssueSeverityCard({
@@ -27,17 +27,17 @@ export function IssueSeverityCard({
   low: number
 }) {
   const chartData = [
-    { name: "critical", value: critical, fill: "#EE6B6E" },
-    { name: "high", value: high, fill: "#334155" },
-    { name: "medium", value: medium, fill: "#F4C553" },
-    { name: "low", value: low, fill: "#8FBC8F" },
+    { name: "critical", value: critical, fill: "var(--color-pie-lily-bush)" },
+    { name: "high", value: high, fill: "var(--color-ui-grey-text)" },
+    { name: "medium", value: medium, fill: "var(--color-pie-amber)" },
+    { name: "low", value: low, fill: "var(--color-pie-olive)" },
   ]
 
   return (
     <div className="space-y-6 bg-ui-soft-reed p-6 shadow-sm">
       <div>
-        <h2 className="text-xl font-bold">Issue Severity</h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <h2 className="text-xl font-bold text-text-black">Issue Severity</h2>
+        <p className="mt-1 text-xs text-ui-grey-text">
           Types of issue severity based on potential fines and WCAG impact
         </p>
       </div>
@@ -60,31 +60,31 @@ export function IssueSeverityCard({
         </ChartContainer>
         <div className="grid flex-1 grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-[#EE6B6E]" />
+            <span className="h-3 w-3 rounded-full bg-pie-lily-bush" />
             <div>
-              <p className="font-semibold text-slate-900">Critical</p>
-              <p className="text-xs text-slate-500">{critical} issues</p>
+              <p className="font-semibold text-ui-grey-text">Critical</p>
+              <p className="text-xs text-ui-grey-text">{critical} issues</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-slate-700" />
+            <span className="h-3 w-3 rounded-full bg-ui-grey-text" />
             <div>
-              <p className="font-semibold text-slate-900">High</p>
-              <p className="text-xs text-slate-500">{high} issues</p>
+              <p className="font-semibold text-ui-grey-text">High</p>
+              <p className="text-xs text-ui-grey-text">{high} issues</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-[#F4C553]" />
+            <span className="h-3 w-3 rounded-full bg-pie-amber" />
             <div>
-              <p className="font-semibold text-slate-900">Medium</p>
-              <p className="text-xs text-slate-500">{medium} issues</p>
+              <p className="font-semibold text-ui-grey-text">Medium</p>
+              <p className="text-xs text-ui-grey-text">{medium} issues</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-[#8FBC8F]" />
+            <span className="h-3 w-3 rounded-full bg-pie-olive" />
             <div>
-              <p className="font-semibold text-slate-900">Low</p>
-              <p className="text-xs text-slate-500">{low} issues</p>
+              <p className="font-semibold text-ui-grey-text">Low</p>
+              <p className="text-xs text-ui-grey-text">{low} issues</p>
             </div>
           </div>
         </div>

@@ -60,7 +60,7 @@ namespace accessify_ai.Server.Business.Handlers
             messages.Add(new RealtimeMessage(
                 cmd.UserId,
                 "crawl-progress",
-                Id.ToString(),
+                Id,
                 "Crawl Progress",
                 progressPercentage,
                 DateTimeOffset.UtcNow
@@ -100,7 +100,7 @@ namespace accessify_ai.Server.Business.Handlers
             messages.Add(new RealtimeMessage(
                 cmd.UserId,
                 "crawl-finished",
-                Id.ToString(),
+                Id,
                 "Crawl Finished",
                 progressPercentage,
                 DateTimeOffset.UtcNow

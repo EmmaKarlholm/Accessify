@@ -1,23 +1,69 @@
 # Deploy & Cleanup
 # Triggered by parent after Docker builds pass.
+#
+# Environments:
+#   - main branch  -> production  (accessify.cc.k3s.chas-lab.dev)
+#   - dev branch   -> staging     (staging-accessify.cc.k3s.chas-lab.dev)
+#   - MR branches  -> review apps (per-MR, auto-stopped)
 
 stages:
   - deploy
   - cleanup
 
-deploy app:
+variables:
+  KUBE_NAMESPACE: "doe25-group-12"
+
+# Shared template (hidden job, only used via extends)
+.deploy template:
   stage: deploy
-  allow_failure: true
   image: ${CI_REGISTRY_IMAGE}/utils:latest
+  variables:
+    IMAGE_TAG: "$CI_COMMIT_SHA"
+  script:
+    - python3 infra/k8s/scripts/deploy-k8s.py
+
+# Production (main branch)
+deploy prod:
+  extends: .deploy template
+  environment:
+    name: production
+    url: https://$APP_HOST
+  before_script:
+    - export APP_HOST="accessify.cc.k3s.chas-lab.dev"
+    - export INSTANCE="prod"
+    - echo "Deploy URL -> https://$APP_HOST"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# Staging (dev branch)
+deploy staging:
+  extends: .deploy template
+  environment:
+    name: staging
+    url: https://$APP_HOST
+  before_script:
+    - export APP_HOST="staging-accessify.cc.k3s.chas-lab.dev"
+    - export INSTANCE="staging"
+    - echo "Deploy URL -> https://$APP_HOST"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+
+# Review apps (per-MR)
+deploy review:
+  extends: .deploy template
   environment:
     name: review/$CI_COMMIT_REF_SLUG
-    url: https://$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG.doe25.swarm.chas-lab.dev
+    url: https://$APP_HOST
     on_stop: stop review
-  script:
-    - sh infra/scripts/deploy.sh
+    auto_stop_in: 1 week
+  before_script:
+    - SLUG="${CI_COMMIT_REF_SLUG:0:24}"
+    - SLUG="${SLUG%-}"
+    - export APP_HOST="${SLUG}-accessify.cc.k3s.chas-lab.dev"
+    - export INSTANCE="$SLUG"
+    - echo "Deploy URL -> https://$APP_HOST"
   rules:
     - if: $CI_MERGE_REQUEST_IID
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 stop review:
   stage: cleanup
@@ -25,8 +71,12 @@ stop review:
   environment:
     name: review/$CI_COMMIT_REF_SLUG
     action: stop
+  before_script:
+    - SLUG="${CI_COMMIT_REF_SLUG:0:24}"
+    - SLUG="${SLUG%-}"
+    - export INSTANCE="$SLUG"
   script:
-    - sh infra/scripts/delete-stack.sh
+    - python3 infra/k8s/scripts/delete-stack.py
   rules:
     - if: $CI_MERGE_REQUEST_IID
       when: manual

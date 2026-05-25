@@ -16,19 +16,19 @@ export const columns: ColumnDef<AggregatedViolation>[] = [
   },
   {
     accessorKey: "id",
-    header: () => <div className="text-center text-black">Type</div>,
+    header: () => <div className="text-center">Type</div>,
     cell: ({ row }) => <div className="text-center">{row.original.id}</div>,
   },
   {
     accessorKey: "pageCount",
-    header: () => <div className="text-center text-black">Pages</div>,
+    header: () => <div className="text-center">Pages</div>,
     cell: ({ row }) => (
       <div className="text-center">{row.original.pageCount}</div>
     ),
   },
   {
     accessorKey: "impact",
-    header: () => <div className="text-center text-black">Severity</div>,
+    header: () => <div className="text-center">Severity</div>,
     cell: ({ row }) => {
       const impact = row.original.impact
       return (

@@ -27,7 +27,7 @@ export function IssuesAccordion({ results }: { results: AxeResult[] }) {
 
   if (validResults.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center text-gray-500">
+      <div className="flex h-64 items-center justify-center">
         <p className="text-lg">No issues found on any pages!</p>
       </div>
     )
@@ -42,19 +42,19 @@ export function IssuesAccordion({ results }: { results: AxeResult[] }) {
             value={`page-${startIndex + index}`}
             className="border-none bg-transparent"
           >
-            <AccordionTrigger className="py-4 text-[24px] font-semibold text-gray-900 hover:no-underline">
+            <AccordionTrigger className="py-4 text-[24px] font-semibold hover:no-underline">
               {pageResult.url || `Scanned Page ${startIndex + index + 1}`}
             </AccordionTrigger>
 
             <AccordionContent className="pt-2 pb-6">
-              <div className="mb-4 grid grid-cols-[1fr_150px_120px] gap-4 border-b-2 border-gray-200 px-2 pb-2">
-                <div className="font-semibold text-gray-900 underline decoration-2 underline-offset-4">
+              <div className="mb-4 grid grid-cols-[1fr_150px_120px] gap-4 px-2 pb-2">
+                <div className="font-semibold text-text-black underline decoration-2 underline-offset-4">
                   Issue
                 </div>
-                <div className="text-center font-semibold text-gray-900 underline decoration-2 underline-offset-4">
+                <div className="text-center font-semibold underline decoration-2 underline-offset-4">
                   Type
                 </div>
-                <div className="text-center font-semibold text-gray-900 underline decoration-2 underline-offset-4">
+                <div className="text-center font-semibold underline decoration-2 underline-offset-4">
                   Severity
                 </div>
               </div>
@@ -65,12 +65,10 @@ export function IssuesAccordion({ results }: { results: AxeResult[] }) {
                     key={vIndex}
                     className="grid grid-cols-[1fr_150px_120px] items-center gap-4"
                   >
-                    <p className="text-wrap text-gray-700 underline decoration-gray-300 underline-offset-4">
+                    <p className="text-wrap underline underline-offset-4">
                       {violation.description}
                     </p>
-                    <div className="text-center text-gray-600">
-                      {violation.id}
-                    </div>
+                    <div className="text-center">{violation.id}</div>
                     <div
                       className={`text-center ${getSeverityClass(violation.impact)}`}
                     >
@@ -84,8 +82,8 @@ export function IssuesAccordion({ results }: { results: AxeResult[] }) {
         ))}
       </Accordion>
 
-      <div className="mt-4 flex items-center justify-between border-t border-gray-200 py-4">
-        <p className="text-sm text-gray-600">
+      <div className="mt-4 flex items-center justify-between py-4">
+        <p className="text-sm">
           Showing {startIndex + 1} to{" "}
           {Math.min(startIndex + itemsPerPage, validResults.length)} of{" "}
           {validResults.length} pages

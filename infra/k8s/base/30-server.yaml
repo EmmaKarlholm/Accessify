@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: server-${INSTANCE}
+  labels:
+    app: server
+    component: backend
+    instance: ${INSTANCE}
+spec:
+  ports:
+    - port: 80
+      targetPort: 5000
+  selector:
+    app: server
+    instance: ${INSTANCE}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server-${INSTANCE}
+  labels:
+    app: server
+    component: backend
+    instance: ${INSTANCE}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: server
+      instance: ${INSTANCE}
+  template:
+    metadata:
+      labels:
+        app: server
+        instance: ${INSTANCE}
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry
+      containers:
+        - name: server
+          image: ${CI_REGISTRY_IMAGE}/server:${IMAGE_TAG}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Production
+            - name: ASPNETCORE_URLS
+              value: http://+:5000
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: postgres-password
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: rabbitmq-password
+            - name: ConnectionStrings__server-db
+              value: "Host=postgres;Port=5432;Database=server-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+            - name: ConnectionStrings__messageBroker
+              value: "amqp://guest:$(RABBITMQ_PASSWORD)@rabbitmq:5672"
+            - name: ConnectionStrings__cache
+              value: "redis:6379"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+          readinessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 60
+            periodSeconds: 30

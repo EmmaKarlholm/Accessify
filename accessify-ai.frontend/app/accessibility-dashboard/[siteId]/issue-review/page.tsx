@@ -5,6 +5,11 @@ import {
 import { cookies } from "next/headers"
 import { AggregatedViolation } from "./columns"
 import { IssueTabs } from "@/components/ui/issue-tabs"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Issue review",
+}
 
 export default async function IssueReviewPage({
   params,

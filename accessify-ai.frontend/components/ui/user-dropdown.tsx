@@ -19,7 +19,7 @@ export function UserDropdown({
     <div className="relative" onMouseLeave={() => setOpen(false)}>
       <UserIcon
         onMouseEnter={() => setOpen(true)}
-        className="rounded-4xl bg-ui-moss-green p-2 text-text-dark"
+        className="rounded-4xl bg-ui-moss-green p-2"
         width={40}
         height={40}
       />
@@ -30,7 +30,7 @@ export function UserDropdown({
           onMouseLeave={() => setOpen(false)}
           className="-primary absolute top-full right-0 z-50 w-56 overflow-hidden rounded-2xl border border-border bg-ui-white shadow-lg"
         >
-          <div className="bg-brand-primary px-4 py-3">
+          <div className="bg-brand-primary px-4 py-3 dark:bg-accent">
             <p className="text-sm font-semibold">Hello, {userName}</p>
             <p className="text-text-muted text-xs">{email}</p>
           </div>
@@ -53,7 +53,7 @@ export function UserDropdown({
           <div className="px-3 pt-1 pb-3">
             <Button
               onClick={() => SignOutAction()}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-ui-moss-green px-6 transition-opacity hover:opacity-90"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-ui-moss-green px-6 transition-opacity hover:bg-btn-primary-hover hover:opacity-90 active:bg-btn-primary-pressed"
             >
               Sign Out
             </Button>

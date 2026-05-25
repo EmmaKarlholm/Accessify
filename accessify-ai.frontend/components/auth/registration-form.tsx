@@ -19,6 +19,8 @@ import { DialogHeader, DialogTitle } from "../ui/dialog"
 import { CreateUserRequest } from "@/lib/api/generated/models"
 import { registrationAction } from "@/app/actions/auth"
 import { toast } from "sonner"
+import { TosAndGdprModal } from "../ui/tos-gdpr-modal"
+import { Spinner } from "../ui/spinner"
 
 const formSchema = z
   .object({
@@ -32,11 +34,11 @@ const formSchema = z
       .email("Input must be an email")
       .min(1, "You need to fill in an email"),
 
-    checkbox: z.boolean().refine((value) => value === true, {
+    checkbox: z.boolean().refine(value => value === true, {
       error: "You must accept the Terms of Service",
     }),
   })
-  .refine((data) => data.password === data.confirmPassword, {
+  .refine(data => data.password === data.confirmPassword, {
     error: "Passwords do not match.",
     path: ["confirmPassword"],
   })
@@ -50,6 +52,7 @@ export function RegistrationForm({
 }: RegistrationFormProps) {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
+  const [tosOpen, setTosOpen] = useState(false)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -78,7 +81,7 @@ export function RegistrationForm({
     const result = await registrationAction(newUser)
 
     if (!result.success) {
-      result.identityErrors?.map((error) => {
+      result.identityErrors?.map(error => {
         toast.error(`Error: ${error.code}`, { description: error.description })
       })
       setIsLoading(false)
@@ -94,7 +97,7 @@ export function RegistrationForm({
   return (
     <form id="form-register" onSubmit={form.handleSubmit(onSubmit)}>
       <DialogHeader>
-        <DialogTitle className="text-center text-2xl">
+        <DialogTitle className="text-center text-2xl font-bold">
           Create an Accessify account
         </DialogTitle>
       </DialogHeader>
@@ -211,31 +214,40 @@ export function RegistrationForm({
                 onCheckedChange={field.onChange}
               />
               <label htmlFor="form-register-tos">
-                {/*TODO: LINK THIS TO TOS PAGE*/}I accept Accessify{" "}
-                <span className="text-decoration-line: underline">
-                  Terms of Service*
+                <span className="text-text-black">
+                  I accept Accessify{" "}
+                  <Button
+                    type="button"
+                    variant="link"
+                    onClick={() => setTosOpen(true)}
+                    className="h-auto cursor-pointer p-0 text-text-black underline"
+                  >
+                    Terms of Service*
+                  </Button>
                 </span>
               </label>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </div>
           )}
         />
+        <TosAndGdprModal open={tosOpen} onOpenChange={setTosOpen} />
       </FieldGroup>
       <div className="mt-12 flex flex-col justify-center">
         <Button
           disabled={isLoading}
-          className="mx-auto mt-5 rounded-3xl px-4 py-5 text-xl"
+          className="mx-auto mt-5 min-w-48 rounded-3xl bg-ui-moss-green py-5 text-xl hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
           type="submit"
           size="lg"
           form="form-register"
         >
           Create Account
+          {isLoading && <Spinner data-icon="inline-end" className="size-6" />}
         </Button>
         <div className="mt-5 text-center">
           <p>Already a user?</p>
           <Button
             variant="link"
-            className="cursor-pointer underline"
+            className="cursor-pointer text-text-black underline"
             onClick={() => {
               switchToLoginAction()
             }}

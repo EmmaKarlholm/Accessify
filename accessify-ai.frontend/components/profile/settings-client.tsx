@@ -19,12 +19,12 @@ type SettingsClientProps = {
 
 export default function SettingsClient({
   prefilledData,
-  memberSince = "GET THIS FROM BACKEND", // TODO: hook this up from backend, or just remove the default value to hide it from the site
+  memberSince, // TODO: hook this up from backend, all insertion and styling etc has already been made, just insert the date
   pageState,
 }: SettingsClientProps) {
   if (pageState === "deletePage") {
     return (
-      <section className="rounded-[20px] bg-white p-6 shadow-sm">
+      <section className="rounded-[20px] bg-ui-white p-6 shadow-sm">
         <section className="rounded-[20px] bg-ui-soft-reed p-6 md:p-8">
           <div className="mb-2">
             <h1 className="text-2xl font-bold">Account Deletion</h1>
@@ -36,7 +36,7 @@ export default function SettingsClient({
   }
 
   return (
-    <div className="rounded-[20px] bg-white p-6 shadow-sm">
+    <div className="rounded-[20px] bg-ui-white p-6 shadow-sm">
       <Link
         href="/dashboard"
         className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium"

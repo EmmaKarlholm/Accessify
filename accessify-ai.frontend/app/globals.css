@@ -4,144 +4,263 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================
+   LIGHT THEME TOKENS
+   ============================================ */
+
 :root {
+  /* --- Brand --- */
+  --brand-kermit-green: #8bae6b;
+  --brand-accent: #424a3c;
+  --brand-primary: #eceee0;
+
+  /* --- Background --- */
+  --bg-white: #f9fbfa;
+  --bg-anti-flash-white: #f0f0f0;
+  --bg-light-green: #f7fcf6;
+
+  /* --- Text --- */
+  --text-black: #1d1f1c;
+  --text-dark: #333333;
+  --text-grey: #62675f;
+
+  /* --- UI --- */
+  --ui-white: #ffffff;
+  --ui-soft-reed: #eff6ef;
+  --ui-grey-text: #62675f;
+  --ui-disable: #d0d0d0;
+  --ui-moss-green: #bcd4a6;
+  --ui-forest-green: #2b5309;
+  --ui-error: #9a2d2d;
+  --ui-frog-green: #d7e8c7;
+
+  /* --- Issue Type --- */
+  --issue-low: #eceee0;
+  --issue-sunny: #fff2c2;
+  --issue-pink: #efcfcf;
+  --issue-peach: #ffe0d1;
+  --issue-brown: #895d15;
+  --issue-critical: #9a2d2d;
+
+  /* --- Message --- */
+  --message-success: #56a559;
+  --message-info: #333333;
+  --message-success-bg: #eff6ef;
+  --message-info-bg: #e9ebee;
+
+  /* --- Pie Chart --- */
+  --pie-lily-bush: #e69090;
+  --pie-olive: #8fba7b;
+  --pie-amber: #e3b367;
+  --pie-dull-red: #af9693;
+  --pie-sky-blue: #9cdbf2;
+
+  /* --- Website Score --- */
+  --score-gold-lichen: #d1cf39;
+  --score-sage: #78b77a;
+  --score-lily-bush: #e69090;
+  --score-grey: #c4c4c4;
+
+  /* --- Buttons --- */
+  --btn-primary-hover: #a9bf95;
+  --btn-primary-pressed: #96aa85;
+
+  --btn-primary-2-hover: #555c50;
+  --btn-primary-2-pressed: #686e63;
+
+  --btn-secondary-hover: #d4d6ca;
+  --btn-secondary-pressed: #bdbeb3;
+
+  --btn-cancel-hover: #8b2929;
+  --btn-cancel-pressed: #7b2424;
+
+  --btn-cancel-2-hover: #e0e2e1;
+  --btn-cancel-2-pressed: #c7c9c8;
+
+  /* --- Gradients --- */
+  --gradient-radiant:
+    linear-gradient(
+      180deg,
+      #8bae6b 2.41%,
+      #cbfbb5 100%
+    );
+
+  --gradient-hero-radiant:
+    radial-gradient(
+      88.12% 63.33% at 50% 50%,
+      #fbfff6 13.94%,
+      #b8c2af 99.99%
+    );
+
+  /* ============================================
+     SHADCN SEMANTIC TOKENS
+     These reference the palette tokens above. Because the palette
+     tokens are overridden in .dark, these semantic tokens auto-flip
+     in dark mode — no duplicate definitions needed below.
+     ============================================ */
+
   /* Background & Text */
-  --background: var(--color-bg-white);
-  --foreground: var(--color-text-black);
+  --background: var(--bg-white);
+  --foreground: var(--text-black);
 
   /* Cards & Popovers */
-  --card: var(--color-ui-white);
-  --card-foreground: var(--color-text-black);
-  --popover: var(--color-ui-white);
-  --popover-foreground: var(--color-text-black);
+  --card: var(--bg-white);
+  --card-foreground: var(--text-black);
+  --popover: var(--ui-white);
+  --popover-foreground: var(--text-black);
 
   /* Core Palette */
-  --primary: var(--color-brand-primary);
-  --primary-foreground: var(--color-text-black);
-
-  --secondary: var(--color-brand-accent);
-  --secondary-foreground: var(--color-brand-primary);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--text-black);
+  --secondary: var(--brand-accent);
+  --secondary-foreground: var(--brand-primary);
 
   /* UI States */
-  --muted: var(--color-bg-anti-flash-white);
-  --muted-foreground: var(--color-text-grey);
-
-  --accent: var(--color-brand-kermit-green);
-  --accent-foreground: var(--color-text-black);
-
-  --destructive: var(--color-ui-error);
-  --destructive-foreground: var(--color-ui-white);
+  --muted: var(--ui-soft-reed);
+  --muted-foreground: var(--text-grey);
+  --accent: var(--brand-kermit-green);
+  --accent-foreground: var(--text-black);
+  --destructive: var(--ui-error);
+  --destructive-foreground: var(--ui-white);
 
   /* Borders & Inputs */
-  --border: var(--color-ui-disable);
-  --input: var(--color-ui-disable);
-  --ring: var(--color-brand-kermit-green);
+  --border: var(--ui-disable);
+  --input: var(--ui-disable);
+  --ring: var(--ui-moss-green);
 
   /* Charts */
-  --chart-1: var(--color-pie-lily-bush);
-  --chart-2: var(--color-pie-olive);
-  --chart-3: var(--color-pie-amber);
-  --chart-4: var(--color-pie-dull-red);
-  --chart-5: var(--color-pie-sky-blue);
+  --chart-1: var(--pie-lily-bush);
+  --chart-2: var(--pie-olive);
+  --chart-3: var(--pie-amber);
+  --chart-4: var(--pie-dull-red);
+  --chart-5: var(--pie-sky-blue);
 
+  /* Radius */
   --radius: 0.625rem;
 
   /* Sidebar */
-  --sidebar: var(--color-ui-white);
-  --sidebar-foreground: var(--color-text-black);
-  --sidebar-primary: var(--color-brand-primary);
-  --sidebar-primary-foreground: var(--color-text-black);
-  --sidebar-accent: var(--color-bg-light-green);
-  --sidebar-accent-foreground: var(--color-text-black);
-  --sidebar-border: var(--color-ui-disable);
-  --sidebar-ring: var(--color-brand-kermit-green);
+  --sidebar: var(--ui-white);
+  --sidebar-foreground: var(--text-black);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: var(--text-grey);
+  --sidebar-accent: var(--ui-soft-reed);
+  --sidebar-accent-foreground: var(--text-black);
+  --sidebar-border: var(--ui-disable);
+  --sidebar-ring: var(--ui-moss-green);
+
+  /* Foregrounds */
+  --brand-accent-foreground: var(--ui-white);
+  --brand-primary-foreground: var(--text-black);
+  --brand-kermit-green-foreground: var(--text-black);
+  --ui-moss-green-foreground: var(--text-black); 
 }
+
+/* ============================================
+   DARK THEME TOKENS
+   Only palette overrides — semantic tokens auto-flip via var().
+   ============================================ */
 
 .dark {
-  /* Background & Text */
-  --background: var(--color-text-black);
-  --foreground: var(--color-brand-primary);
+  /* --- Brand --- */
+  --brand-kermit-green: #2F362D;
+  --brand-accent: #F1F9EB;
+  --brand-primary: #424a3c;
 
-  /* Cards & Popovers */
-  --card: var(--color-text-dark);
-  --card-foreground: var(--color-brand-primary);
-  --popover: var(--color-text-dark);
-  --popover-foreground: var(--color-brand-primary);
+  /* --- Background --- */
+  --bg-white: #2F362D;
 
-  /* Core Palette (Inverted) */
-  --primary: var(--color-brand-accent);
-  --primary-foreground: var(--color-text-black);
+  /* --- Text --- */
+  --text-black: #F1F9EB;
+  --text-dark: #000000;
+  --text-grey: #F1F9EB;
 
-  --secondary: var(--color-brand-kermit-green);
-  --secondary-foreground: var(--color-text-black);
+  /* --- UI --- */
+  --ui-white: #424a3c;
+  --ui-soft-reed: #2F362D;
+  --ui-grey-text: #F1F9EB;
+  --ui-disable: #62675f;
+  --ui-moss-green: #7E916D;
+  --ui-error: #FF9999;
+  --ui-frog-green: #7A9364;
 
-  /* UI States */
-  --muted: var(--color-text-dark);
-  --muted-foreground: var(--color-text-grey);
+  /* --- Issue Type --- */
+  --issue-pink: #753E3E;
+  --issue-critical: #FF9999;
 
-  --accent: var(--color-brand-kermit-green);
-  --accent-foreground: var(--color-brand-primary);
+  /* --- Message --- */
+  --message-info: #FFFFFF;
 
-  --destructive: var(--color-ui-error);
-  --destructive-foreground: var(--color-ui-white);
+  /* --- Buttons --- */
+  --btn-primary-2-hover: #A1BF8B;
+  --btn-primary-2-pressed: #6C8856;
 
-  /* Borders & Inputs */
-  --border: var(--color-text-grey);
-  --input: var(--color-text-grey);
-  --ring: var(--color-brand-kermit-green);
+  --btn-secondary-hover: #61695B;
+  --btn-secondary-pressed: #BCC4B5;
 
-  /* Charts */
-  --chart-1: var(--color-pie-lily-bush);
-  --chart-2: var(--color-pie-olive);
-  --chart-3: var(--color-pie-amber);
-  --chart-4: var(--color-pie-dull-red);
-  --chart-5: var(--color-pie-sky-blue);
+  --btn-cancel-hover: #FFA1A1;
+  --btn-cancel-pressed: #FFEAEA;
 
-  /* Sidebar */
-  --sidebar: var(--color-text-dark);
-  --sidebar-foreground: var(--color-brand-primary);
-  --sidebar-primary: var(--color-brand-kermit-green);
-  --sidebar-primary-foreground: var(--color-text-black);
-  --sidebar-accent: var(--color-text-black);
-  --sidebar-accent-foreground: var(--color-brand-primary);
-  --sidebar-border: var(--color-text-grey);
-  --sidebar-ring: var(--color-brand-kermit-green);
+  --btn-cancel-2-hover: #585858;
+  --btn-cancel-2-pressed: #FEFEFE;
+
+  /* --- Gradients --- */
+  --gradient-radiant: #121512;
+
+  --gradient-hero-radiant:
+    radial-gradient(
+      circle,
+      #4D534B 0%,
+      #3B4839 37%,
+      #282D28 74%
+    );
 }
 
+/* ============================================
+   TAILWIND THEME — SHADCN SEMANTIC BRIDGE
+   Exposes semantic tokens as Tailwind utilities
+   (bg-background, text-foreground, bg-primary, etc.).
+   ============================================ */
+
 @theme inline {
-  --font-sans: var(--font-sans);
-  --font-heading: var(--font-heading);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -149,80 +268,92 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-brand-accent-foreground: var(--brand-accent-foreground);
+  --color-brand-primary-foreground: var(--brand-primary-foreground);
+  --color-brand-kermit-green-foreground: var(--brand-kermit-green-foreground);
+  --color-ui-moss-green-foreground: var(--ui-moss-green-foreground);
 }
 
-@theme {
-  /* ============================================
-     ACCESSIFY BRAND COLOR PALETTE
-     ============================================ */
+/* ============================================
+   TAILWIND THEME — PALETTE BRIDGE
+   Exposes raw palette tokens as Tailwind utilities
+   (bg-brand-primary, text-text-black, etc.).
+   ============================================ */
 
+@theme inline {
   /* --- Brand --- */
-  --color-brand-kermit-green: #8bae6b;
-  --color-brand-accent: #424a3c;
-  --color-brand-primary: #eceee0;
+  --color-brand-kermit-green: var(--brand-kermit-green);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-primary: var(--brand-primary);
 
   /* --- Background --- */
-  --color-bg-white: #f9fbfa;
-  --color-bg-anti-flash-white: #f0f0f0;
-  --color-bg-light-green: #f7fcf6;
+  --color-bg-white: var(--bg-white);
+  --color-bg-anti-flash-white: var(--bg-anti-flash-white);
+  --color-bg-light-green: var(--bg-light-green);
 
   /* --- Text --- */
-  --color-text-black: #1d1f1c;
-  --color-text-dark: #333333;
-  --color-text-grey: #62675f;
+  --color-text-black: var(--text-black);
+  --color-text-dark: var(--text-dark);
+  --color-text-grey: var(--text-grey);
 
   /* --- UI --- */
-  --color-ui-white: #ffffff;
-  --color-ui-soft-reed: #eff6ef;
-  --color-ui-grey-text: #62675f;
-  --color-ui-disable: #d0d0d0;
-  --color-ui-moss-green: #bcd4a6;
-  --color-ui-forest-green: #2b5309;
-  --color-ui-error: #9a2d2d;
-  --color-ui-frog-green: #d7e8c7;
+  --color-ui-white: var(--ui-white);
+  --color-ui-soft-reed: var(--ui-soft-reed);
+  --color-ui-grey-text: var(--ui-grey-text);
+  --color-ui-disable: var(--ui-disable);
+  --color-ui-moss-green: var(--ui-moss-green);
+  --color-ui-forest-green: var(--ui-forest-green);
+  --color-ui-error: var(--ui-error);
+  --color-ui-frog-green: var(--ui-frog-green);
+  --color-ui-moss-green-foreground: var(--ui-moss-green-foreground);
 
   /* --- Issue Type --- */
-  --color-issue-low: #eceee0;
-  --color-issue-sunny: #fff2c2;
-  --color-issue-pink: #efcfcf;
-  --color-issue-peach: #ffe0d1;
-  --color-issue-brown: #895d15;
-  --color-issue-critical: #9a2d2d;
+  --color-issue-low: var(--issue-low);
+  --color-issue-sunny: var(--issue-sunny);
+  --color-issue-pink: var(--issue-pink);
+  --color-issue-peach: var(--issue-peach);
+  --color-issue-brown: var(--issue-brown);
+  --color-issue-critical: var(--issue-critical);
 
   /* --- Message --- */
-  --color-message-success: #56a559;
-  --color-message-info: #333333;
-  --color-message-success-bg: #eff6ef;
-  --color-message-info-bg: #e9ebee;
+  --color-message-success: var(--message-success);
+  --color-message-info: var(--message-info);
+  --color-message-success-bg: var(--message-success-bg);
+  --color-message-info-bg: var(--message-info-bg);
 
   /* --- Pie Chart --- */
-  --color-pie-lily-bush: #e69090;
-  --color-pie-olive: #8fba7b;
-  --color-pie-amber: #e3b367;
-  --color-pie-dull-red: #af9693;
-  --color-pie-sky-blue: #9cdbf2;
+  --color-pie-lily-bush: var(--pie-lily-bush);
+  --color-pie-olive: var(--pie-olive);
+  --color-pie-amber: var(--pie-amber);
+  --color-pie-dull-red: var(--pie-dull-red);
+  --color-pie-sky-blue: var(--pie-sky-blue);
 
   /* --- Website Score --- */
-  --color-score-gold-lichen: #d1cf39;
-  --color-score-sage: #78b77a;
-  --color-score-lily-bush: #e69090;
-  --color-score-grey: #c4c4c4;
+  --color-score-gold-lichen: var(--score-gold-lichen);
+  --color-score-sage: var(--score-sage);
+  --color-score-lily-bush: var(--score-lily-bush);
+  --color-score-grey: var(--score-grey);
 
   /* --- Buttons --- */
-  --color-btn-primary-hover: #a9bf95;
-  --color-btn-primary-pressed: #96aa85;
-  --color-btn-primary-2-hover: #555c50;
-  --color-btn-primary-2-pressed: #686e63;
-  --color-btn-secondary-hover: #d4d6ca;
-  --color-btn-secondary-pressed: #bdbeb3;
-  --color-btn-cancel-hover: #8b2929;
-  --color-btn-cancel-pressed: #7b2424;
-  --color-btn-cancel-2-hover: #e0e2e1;
-  --color-btn-cancel-2-pressed: #c7c9c8;
+  --color-btn-primary-hover: var(--btn-primary-hover);
+  --color-btn-primary-pressed: var(--btn-primary-pressed);
+
+  --color-btn-primary-2-hover: var(--btn-primary-2-hover);
+  --color-btn-primary-2-pressed: var(--btn-primary-2-pressed);
+
+  --color-btn-secondary-hover: var(--btn-secondary-hover);
+  --color-btn-secondary-pressed: var(--btn-secondary-pressed);
+
+  --color-btn-cancel-hover: var(--btn-cancel-hover);
+  --color-btn-cancel-pressed: var(--btn-cancel-pressed);
+
+  --color-btn-cancel-2-hover: var(--btn-cancel-2-hover);
+  --color-btn-cancel-2-pressed: var(--btn-cancel-2-pressed);
 
   /* --- Gradients --- */
-  --background-image-gradient-radiant: linear-gradient(180deg, #8bae6b 2.41%, #cbfbb5 100%);
-  --background-image-gradient-hero-radiant: radial-gradient(88.12% 63.33% at 50% 50%, #fbfff6 13.94%, #b8c2af 99.99%);
+  --background-image-gradient-radiant: var(--gradient-radiant);
+  --background-image-gradient-hero-radiant: var(--gradient-hero-radiant);
 }
 
 @layer base {
@@ -230,9 +361,13 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background-image: var(--background-image-gradient-radiant);
   }
   html {
     @apply font-sans;
+  }
+  .btn-brand-accent {
+    @apply bg-brand-accent text-ui-white
   }
 }

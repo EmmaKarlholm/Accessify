@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crawler-${INSTANCE}
+  labels:
+    app: crawler
+    component: worker
+    instance: ${INSTANCE}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crawler
+      instance: ${INSTANCE}
+  template:
+    metadata:
+      labels:
+        app: crawler
+        instance: ${INSTANCE}
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry
+      containers:
+        - name: crawler
+          image: ${CI_REGISTRY_IMAGE}/crawler:${IMAGE_TAG}
+          imagePullPolicy: Always
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: postgres-password
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: rabbitmq-password
+            - name: ConnectionStrings__crawler-db
+              value: "Host=postgres;Port=5432;Database=crawler-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+            - name: ConnectionStrings__messageBroker
+              value: "amqp://guest:$(RABBITMQ_PASSWORD)@rabbitmq:5672"
+            - name: ConnectionStrings__cache
+              value: "redis:6379"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 400m
+              memory: 320Mi

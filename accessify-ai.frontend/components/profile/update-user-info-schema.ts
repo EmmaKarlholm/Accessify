@@ -4,32 +4,32 @@ export const formSchema = z
   .object({
     username: z
       .string()
-      .min(3, "Username must be at least 3 characters")
-      .max(50, "Username must be at most 50 characters"),
+      .min(3, "Username must be at least 3 characters long.")
+      .max(50, "Username must be at most 50 characters long."),
     fullname: z
       .string()
-      .min(1, "Name must be at least 1 character")
-      .max(100, "Name must be at most 100 characters"),
+      .min(1, "Name must be at least 1 character.")
+      .max(100, "Name must be at most 100 characters."),
     email: z.email("Please input a valid email").min(1, "Email can't be blank"),
     password: z.union([
       z.literal(""),
       z
         .string()
-        .min(12, "Password must be at least 12 characters")
-        .max(100, "Password must be at most 100 characters")
+        .min(12, "Password must be at least 12 characters.")
+        .max(100, "Password must be at most 100 characters.")
         // Regexp info:
         //   \p{Ll} is all lower case,
         //   \p{Lu} is all upper case,
         //   and adding /u allows for unicode, such as åäö etc
         .regex(
           /(?=.*\p{Ll})/u,
-          "Password must contain at least one lowercase character"
+          "Password must contain at least one lowercase character."
         )
         .regex(
           /(?=.*\p{Lu})/u,
-          "Password must contain at least one uppercase character"
+          "Password must contain at least one uppercase character."
         )
-        .regex(/(?=.*\d)/, "Password must contain at least one digit"),
+        .regex(/(?=.*\d)/, "Password must contain at least one digit."),
     ]),
     currentPassword: z.string(),
     confirmPassword: z.string(),

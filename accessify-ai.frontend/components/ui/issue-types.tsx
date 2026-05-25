@@ -8,7 +8,11 @@ import {
   type ChartConfig,
 } from "./chart"
 
-const colors = ["#F472B6", "#F4C553", "#34D399"]
+const colors = [
+  "var(--color-pie-olive)",
+  "var(--color-pie-dull-red)",
+  "var(--color-pie-amber)",
+]
 
 type IssueType = {
   id: string
@@ -32,8 +36,8 @@ export function IssueTypesCard({ issueTypes }: { issueTypes: IssueType[] }) {
   return (
     <div className="rounded-3x1 space-y-6 bg-ui-soft-reed p-6 shadow-sm">
       <div>
-        <h2 className="text-xl font-bold">Issue Types</h2>
-        <p className="mt-1 text-xs text-slate-500">Types of issues</p>
+        <h2 className="text-xl font-bold text-text-black">Issue Types</h2>
+        <p className="mt-1 text-xs text-ui-grey-text">Types of issues</p>
       </div>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
         <ChartContainer
@@ -60,9 +64,11 @@ export function IssueTypesCard({ issueTypes }: { issueTypes: IssueType[] }) {
                   className="h-3 w-3 shrink-0 rounded-full"
                   style={{ backgroundColor: colors[index] }}
                 />
-                <span className="font-semibold text-slate-900">{item.id}</span>
+                <span className="font-semibold text-ui-grey-text">
+                  {item.id}
+                </span>
               </div>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-ui-grey-text">
                 {item.count} issues
               </span>
             </div>

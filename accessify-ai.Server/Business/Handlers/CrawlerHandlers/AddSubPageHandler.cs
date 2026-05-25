@@ -56,6 +56,7 @@ namespace accessify_ai.Server.Business.Handlers
             messages.Add(new ScanProgressCommand(
                 cmd.JobId,
                 cmd.WebsiteId,
+                cmd.ScanId,
                 cmd.UserId,
                 0,
                 newPages.Count

@@ -1,0 +1,78 @@
+# Proxy är enda entrypoint utåt. Den routar /api/* → server,
+# /realtime/* → real-time, /* → frontend. Se accessify-ai.Proxy/appsettings.json.
+apiVersion: v1
+kind: Service
+metadata:
+  name: proxy-${INSTANCE}
+  labels:
+    app: proxy
+    component: edge
+    instance: ${INSTANCE}
+spec:
+  ports:
+    - port: 80
+      targetPort: 8080
+  selector:
+    app: proxy
+    instance: ${INSTANCE}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proxy-${INSTANCE}
+  labels:
+    app: proxy
+    component: edge
+    instance: ${INSTANCE}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: proxy
+      instance: ${INSTANCE}
+  template:
+    metadata:
+      labels:
+        app: proxy
+        instance: ${INSTANCE}
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry
+      containers:
+        - name: proxy
+          image: ${CI_REGISTRY_IMAGE}/proxy:${IMAGE_TAG}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Production
+            - name: ASPNETCORE_URLS
+              value: http://+:8080
+            - name: services__frontend__http__0
+              value: http://frontend-${INSTANCE}:80
+            - name: services__server__http__0
+              value: http://server-${INSTANCE}:80
+            - name: services__real-time__http__0
+              value: http://real-time-${INSTANCE}:80
+            - name: AllowedOrigins__0
+              value: https://${APP_HOST}
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 30

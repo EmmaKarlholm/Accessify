@@ -8,13 +8,20 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
     {
         public async Task<ScanIdResponseDto?> HandleAsync(GetScanIdCommand cmd, IScanRepository _scanRepository, CancellationToken ct)
         {
-            var scanId = await _scanRepository.GetScanIdByUserWebsiteId(cmd.UserWebsiteId, cmd.UserId, ct)
-                ?? throw new InvalidOperationException($"Scan with ID {cmd.UserWebsiteId} not found");
+            var scanId = await _scanRepository.GetScanIdByUserWebsiteId(cmd.UserWebsiteId, cmd.UserId, ct);
+
+            if (scanId == null)
+            {
+                return null;
+            }
+
+            bool isCompleted = await _scanRepository.GetScanResultIsCompleted(scanId.Value, ct);
 
             return new ScanIdResponseDto
-            {
-                ScanId = scanId
-            };
+            (
+                scanId.Value,
+                isCompleted
+            );
         }
     }
 }
