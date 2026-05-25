@@ -13,11 +13,16 @@ export default function Page() {
   return (
     <div className="flex min-h-svh flex-col">
       <MainHeader />
-      <main className="flex flex-1 flex-col bg-gradient-radiant p-10">
+      <main
+        id="main-content"
+        aria-labelledby="about-page-title"
+        className="flex flex-1 flex-col bg-gradient-radiant p-10"
+      >
         <div className="flex flex-1 flex-col items-center justify-center">
           <div className="w-full max-w-6xl rounded-xl bg-brand-primary p-10 shadow-sm">
             <Link
               className="mb-6 flex w-fit items-center gap-2 rounded-xl px-4 py-2 font-bold text-foreground hover:bg-muted"
+              aria-label="Go back to the home page"
               href="/"
             >
               <ArrowLeft size={20} />
@@ -28,7 +33,10 @@ export default function Page() {
               <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
                 <div className="max-w-2xl text-left">
                   <header>
-                    <h1 className="text-[24px] font-extrabold tracking-tight text-foreground lg:text-[28px]">
+                    <h1
+                      id="about-page-title"
+                      className="text-[24px] font-extrabold tracking-tight text-foreground lg:text-[28px]"
+                    >
                       Accessify: Our Mission
                     </h1>
                   </header>
@@ -83,7 +91,8 @@ export default function Page() {
                   <aside className="mt-6 lg:hidden">
                     <Image
                       src={"/images/brand/frogz.png"}
-                      alt="Decorative frog pond illustration"
+                      alt=""
+                      aria-hidden="true"
                       className="h-auto w-full max-w-sm object-contain"
                       width={454}
                       height={362}
@@ -95,7 +104,8 @@ export default function Page() {
                 <aside className="hidden w-full max-w-sm lg:mt-24 lg:flex lg:justify-end">
                   <Image
                     src={"/images/brand/frogz.png"}
-                    alt="Decorative frog pond illustration"
+                    alt=""
+                    aria-hidden="true"
                     className="h-auto w-full object-contain"
                     width={454}
                     height={362}
