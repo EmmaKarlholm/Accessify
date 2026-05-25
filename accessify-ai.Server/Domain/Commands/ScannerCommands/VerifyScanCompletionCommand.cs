@@ -7,5 +7,5 @@ namespace accessify_ai.Server.Domain.Commands.ScannerCommands
         string UserId,
         Guid WebsiteId,
         Guid ScanId
-    ) : TimeoutMessage(TimeSpan.FromSeconds(30));
+    ) : TimeoutMessage(TimeSpan.FromSeconds(60));
 }
