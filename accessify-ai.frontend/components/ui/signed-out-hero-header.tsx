@@ -10,24 +10,24 @@ import DarkmodeToggleButton from "./darkmode-toggle-button"
 export default async function SignedOutHeroHeader() {
   return (
     <div className="w-full bg-gradient-hero-radiant">
-      <header className="flex h-24 w-full items-center justify-between px-4 sm:px-18">
-        <Link className="flex items-center justify-center gap-3" href="/">
+      <header className="flex h-24 w-full items-center justify-between px-4 py-4 md:px-16">
+        <Link className="flex items-center justify-center gap-2" href="/">
           <Image
             src="/images/loading/frog.png"
             alt="Accessify Logotype"
-            width={65}
-            height={60}
+            width={55}
+            height={50}
           />
           <p className="text-2xl font-bold">Accessify</p>
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 md:gap-2.75">
           <HeaderAuthButtons />
           <DarkmodeToggleButton />
         </div>
       </header>
 
       <div className="w-full px-6 py-10 sm:px-18">
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-center sm:gap-4 sm:text-left">
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-center sm:gap-8 sm:text-left">
           <Image
             src="/images/brand/signed_out_frog.svg"
             alt="Signed-out dashboard preview"
@@ -37,13 +37,20 @@ export default async function SignedOutHeroHeader() {
             priority
           />
           <div className="max-w-xl">
-            <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <p className="text-dark text-[17px] font-bold tracking-tight md:text-[28px]">
               It&apos;s not easy being green.
               <br />
               Being compliant should be.
             </p>
           </div>
         </div>
+        <Image
+          className="ml-auto md:hidden"
+          src="/images/brand/mobile_hero_image.png"
+          alt="lily pads"
+          width={150}
+          height={150}
+        />
       </div>
     </div>
   )
