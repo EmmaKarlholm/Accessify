@@ -28,19 +28,19 @@ export default function Page() {
               <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
                 <div className="max-w-2xl text-left">
                   <header>
-                    <h1 className="text-4xl font-extrabold tracking-tight text-foreground">
+                    <h1 className="text-[24px] font-extrabold tracking-tight text-foreground lg:text-[28px]">
                       Accessify: Our Mission
                     </h1>
                   </header>
 
-                  <div className="mt-6 space-y-4 text-lg text-muted-foreground">
-                    <p>
+                  <div className="mt-6 space-y-4 text-justify text-lg text-muted-foreground">
+                    <p className="text-justify">
                       At Accessify, we believe that digital accessibility should
                       be simple, understandable, and achievable for everyone —
                       not just developers.
                     </p>
 
-                    <p>
+                    <p className="text-justify">
                       Our mission is to empower e-commerce website owners to
                       make their websites accessible and compliant with the
                       European Accessibility Act (EAA), without needing
@@ -51,9 +51,11 @@ export default function Page() {
                       users.
                     </p>
 
-                    <p>That&apos;s why we created Accessify.</p>
+                    <p className="text-justify">
+                      That&apos;s why we created Accessify.
+                    </p>
 
-                    <p>
+                    <p className="text-justify">
                       We provide an easy-to-use website scanner designed
                       specifically for non-technical users. Instead of
                       overwhelming you with complex reports, Accessify clearly
@@ -62,7 +64,7 @@ export default function Page() {
                       to fix it.
                     </p>
 
-                    <p>
+                    <p className="text-justify">
                       Our goal is not just to identify problems, but to guide
                       you toward solutions. With actionable insights and
                       step-by-step support, we help you improve your
@@ -70,7 +72,7 @@ export default function Page() {
                       and potential legal risks.
                     </p>
 
-                    <p>
+                    <p className="text-justify">
                       At its core, Accessify is about inclusion. By making
                       accessibility easier, we help businesses create better
                       experiences for all users — regardless of ability.
@@ -90,7 +92,7 @@ export default function Page() {
                 </div>
 
                 {/* Desktop Frog Image */}
-                <aside className="hidden w-full max-w-sm lg:flex lg:justify-end">
+                <aside className="hidden w-full max-w-sm lg:mt-24 lg:flex lg:justify-end">
                   <Image
                     src={"/images/brand/frogz.png"}
                     alt="Decorative frog pond illustration"
@@ -108,7 +110,7 @@ export default function Page() {
                   <h2 className="mb-4 text-2xl font-bold text-foreground">
                     The Team
                   </h2>
-                  <p className="text-lg leading-relaxed text-muted-foreground">
+                  <p className="text-justify text-lg leading-relaxed text-muted-foreground">
                     The team behind Accessify consists of eight Chas Academy
                     students: Elvira Mariesdotter, Emma Karlholm, Gustav Keller,
                     Jenny Précenth. Johannes Flodin, Sam Jaudat. Theo
