@@ -73,7 +73,7 @@ spec:
               memory: 256Mi
             limits:
               cpu: 300m
-              memory: 512Mi
+              memory: 2Gi
           readinessProbe:
             exec:
               command: ["rabbitmq-diagnostics", "-q", "ping"]
