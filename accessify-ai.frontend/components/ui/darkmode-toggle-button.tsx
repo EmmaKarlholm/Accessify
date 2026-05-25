@@ -4,11 +4,11 @@ import { Sun, Moon } from "lucide-react"
 import { useTheme } from "next-themes"
 
 export default function DarkmodeToggleButton() {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="Toggle dark mode"
       className="relative inline-flex h-10 w-18 items-center rounded-full border-2 border-brand-accent bg-ui-disable p-1 transition-colors duration-300 dark:border-white dark:bg-pie-olive"
     >
