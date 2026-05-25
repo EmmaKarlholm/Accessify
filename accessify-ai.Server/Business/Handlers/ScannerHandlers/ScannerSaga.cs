@@ -133,7 +133,7 @@ namespace accessify_ai.Server.Business.Handlers
                     DateTimeOffset.UtcNow
                 ));
 
-                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId));
+                messages.Add(new FinalizeScanJobCommand(cmd.WebsiteId, cmd.ScanId, cmd.UserId));
                 MarkCompleted();
             }
             else
