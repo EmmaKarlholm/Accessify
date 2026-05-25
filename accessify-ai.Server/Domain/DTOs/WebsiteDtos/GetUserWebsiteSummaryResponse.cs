@@ -6,6 +6,8 @@ namespace accessify_ai.Server.Domain.DTOs.WebsiteDtos
         string BaseUrl,
         Guid SiteId,
         double AccessibilityScore,
-        DateTime LastestScanDateTime
+        DateTime LastestScanDateTime,
+        bool stillScanning,
+        Guid ScanId
     );
 }

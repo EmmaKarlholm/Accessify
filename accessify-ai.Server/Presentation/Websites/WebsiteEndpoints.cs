@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using accessify_ai.Server.Domain.Commands.ScannerCommands;
 using accessify_ai.Server.Domain.Commands.WebsiteCommands;
 using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
 using FluentValidation;
@@ -64,6 +65,9 @@ namespace accessify_ai.Server.Presentation.Websites
                     {
                         return TypedResults.Conflict("Website response was unknown.");
                     }
+
+                    // Start the scan synchronously after the website creation transaction is fully committed
+                    await bus.InvokeAsync(new StartScanCommand(currentUserId, result.Website.siteId), ct);
 
                     await cache.RemoveByTagAsync($"user-{currentUserId}-websites-tag", ct);
 

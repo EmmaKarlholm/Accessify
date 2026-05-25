@@ -1,12 +1,14 @@
 "use client"
 
 import { RefreshCcw } from "lucide-react"
-import { Button } from "./button"
+import { useRouter } from "next/navigation"
 import { useTransition } from "react"
+import { Button } from "./button"
 import { triggerRescan } from "@/app/actions/rescan"
 
 export function RescanButton({ siteId }: { siteId: string }) {
   const [isPending, startTransition] = useTransition()
+  const router = useRouter()
 
   return (
     <Button
@@ -15,7 +17,10 @@ export function RescanButton({ siteId }: { siteId: string }) {
       disabled={isPending}
       onClick={() =>
         startTransition(async () => {
-          await triggerRescan(siteId)
+          const result = await triggerRescan(siteId)
+          if (result?.success) {
+            router.refresh()
+          }
         })
       }
     >

@@ -22,7 +22,7 @@ namespace accessify_ai.Server.Business.Handlers
                     var scan = latestScanByUserWebsiteId[uw.Id];
                     var passes = scan.PolishedScanResult.AxeResults.Sum(ar => ar.Passes);
                     var violations = scan.PolishedScanResult.AxeResults
-                        .Sum(ar => ar.Violations.Sum(v => v.Nodes.Count()));
+                        .Sum(ar => ar.Violations.Count());
                     var total = passes + violations;
                     var accessibilityScore = total == 0 ? 0 : Math.Round(100.0 * passes / total, 1);
 
@@ -31,7 +31,9 @@ namespace accessify_ai.Server.Business.Handlers
                         uw.Website.BaseUrl,
                         uw.Id,
                         accessibilityScore,
-                        scan.ScanDateTime
+                        scan.ScanDateTime,
+                        !scan.IsCompleted,
+                        scan.Id
                     );
                 }).ToList();
 

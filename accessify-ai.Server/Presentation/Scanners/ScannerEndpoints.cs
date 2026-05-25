@@ -24,6 +24,7 @@ namespace accessify_ai.Server.Presentation.Scanners
                 StartScanRequest req,
                 ClaimsPrincipal user,
                 IMessageBus bus,
+                HybridCache cache,
                 CancellationToken ct
             ) =>
             {
@@ -31,6 +32,9 @@ namespace accessify_ai.Server.Presentation.Scanners
                     ?? throw new InvalidOperationException("User ID claim not found");
                 var cmd = new StartScanCommand(userId, req.UserWebsiteId);
                 var result = await bus.InvokeAsync<PolishedScanResult?>(cmd, ct);
+
+                // Remove old Scan cache
+                await cache.RemoveAsync($"user-{userId}-website-{req.UserWebsiteId}-scanid", ct);
 
                 if (result is not null)
                     return TypedResults.Ok(result);
@@ -93,7 +97,8 @@ namespace accessify_ai.Server.Presentation.Scanners
                         ?? throw new InvalidOperationException("User ID claim not found");
 
                     var scanIdsCombined = req.ScanIds is not null ? string.Join(",", req.ScanIds) : "all";
-                    var cacheKey = $"user-{userId}-scans-{scanIdsCombined}-limit-{req.Limit}";
+                    var userWebsiteIdsCombined = req.UserWebsiteIds is not null ? string.Join(",", req.UserWebsiteIds) : "none";
+                    var cacheKey = $"user-{userId}-scans-{scanIdsCombined}-websites-{userWebsiteIdsCombined}-limit-{req.Limit}";
 
                     var result = await cache.GetOrCreateAsync(
                         cacheKey,
@@ -107,6 +112,11 @@ namespace accessify_ai.Server.Presentation.Scanners
                                 req.To,
                                 req.Limit
                             ), cancel),
+                        new HybridCacheEntryOptions
+                        {
+                            Expiration = TimeSpan.FromSeconds(5),
+                            LocalCacheExpiration = TimeSpan.FromSeconds(5)
+                        },
                         cancellationToken: ct
                     );
 
@@ -134,6 +144,11 @@ namespace accessify_ai.Server.Presentation.Scanners
                     var result = await cache.GetOrCreateAsync(
                         cacheKey,
                         async cancel => await bus.InvokeAsync<ScanIdResponseDto>(new GetScanIdCommand(userWebsiteId, userId), cancel),
+                        new HybridCacheEntryOptions
+                        {
+                            Expiration = TimeSpan.FromSeconds(5),
+                            LocalCacheExpiration = TimeSpan.FromSeconds(5)
+                        },
                         cancellationToken: ct
                     );
 
