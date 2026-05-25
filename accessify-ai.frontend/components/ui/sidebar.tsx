@@ -91,13 +91,7 @@ export function Sidebar({ items, userName = "Guest" }: SidebarProps) {
                 {item.children && item.children.length > 0 && isActive && (
                   <ul className="mt-1 space-y-1 pl-4">
                     {item.children.map((child, childIndex) => {
-                      // const isChildActive = pathname === child.href
-                      const isChildActive = child.href.includes("?")
-                        ? pathname === child.href.split("?")[0] &&
-                          searchParams.get(
-                            child.href.split("?")[1].split("=")[0]
-                          ) === child.href.split("?")[1].split("=")[1]
-                        : pathname === child.href
+                      const isChildActive = pathname === child.href
 
                       return (
                         <li key={childIndex}>
