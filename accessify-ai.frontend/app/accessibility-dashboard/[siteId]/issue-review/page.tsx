@@ -56,11 +56,11 @@ export default async function IssueReviewPage({
   )
 
   return (
-    <div className="w-full">
+    <main id="main-content" className="w-full">
       <IssueTabs
         aggregatedViolations={aggregatedViolations}
         axeResults={axeResults}
       />
-    </div>
+    </main>
   )
 }

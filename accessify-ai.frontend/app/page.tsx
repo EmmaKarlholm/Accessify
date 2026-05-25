@@ -22,7 +22,10 @@ export default async function Page({
     <div className="flex min-h-svh flex-col">
       <SignedOutHeroHeader />
 
-      <div className="flex flex-1 flex-col gap-16 p-10 pb-20">
+      <main
+        id="main-content"
+        className="flex flex-1 flex-col gap-16 p-10 pb-20"
+      >
         <DataFlowExplanation />
         <div className="flex flex-row items-start justify-center">
           <div className="w-full max-w-2xl rounded-xl bg-brand-primary p-6 text-center shadow-sm">
@@ -39,7 +42,7 @@ export default async function Page({
             </div>
           </div>
         </div>
-      </div>
+      </main>
       <MainFooter />
       {token && userId && <ResetPasswordForm token={token} userId={userId} />}
       {signin && <SigninModal />}

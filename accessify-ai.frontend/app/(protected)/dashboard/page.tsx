@@ -17,8 +17,8 @@ export default async function Page() {
   }
 
   return (
-    <>
+    <main id="main-content">
       <WebsitesContainer websites={websites} />
-    </>
+    </main>
   )
 }
