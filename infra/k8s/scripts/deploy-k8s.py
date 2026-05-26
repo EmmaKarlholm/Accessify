@@ -138,6 +138,31 @@ def apply_file(path: str, namespace: str, variables: dict[str, str] | None = Non
     kubectl("apply", "-n", namespace, "-f", "-", input_text=content)
 
 
+def dump_migration_failure(namespace: str, migration_job_name: str) -> None:
+    """On migration failure, dump job description and pod logs to the CI log
+    so the root cause is visible without needing to rerun anything."""
+    section("Migration job FAILED — dumping job description and pod logs")
+    subprocess.run(
+        ["kubectl", "describe", "job", migration_job_name, "-n", namespace],
+        check=False,
+    )
+    # Current container logs from every pod the job spawned
+    subprocess.run(
+        ["kubectl", "logs", "-n", namespace,
+         "-l", f"job-name={migration_job_name}",
+         "--all-containers=true", "--prefix=true", "--tail=-1"],
+        check=False,
+    )
+    # Previous-container logs (restartPolicy: OnFailure means containers can
+    # restart in-pod; --previous catches the logs from those earlier attempts)
+    subprocess.run(
+        ["kubectl", "logs", "-n", namespace,
+         "-l", f"job-name={migration_job_name}",
+         "--all-containers=true", "--prefix=true", "--tail=-1", "--previous"],
+        check=False,
+    )
+
+
 # Main flow
 
 def main() -> int:
@@ -210,13 +235,15 @@ def main() -> int:
     apply_file(MIGRATION_MANIFEST, namespace, subst_vars)
 
     section("Waiting for migration job to complete")
-    import shlex
     wait_cmd = (
         f"kubectl wait --for=condition=complete job/{migration_job_name} -n {namespace} --timeout=600s & "
         f"kubectl wait --for=condition=failed   job/{migration_job_name} -n {namespace} --timeout=600s && exit 1 & "
         f"wait -n; code=$?; kill $(jobs -p) 2>/dev/null; exit $code"
     )
-    subprocess.run(["bash", "-c", wait_cmd], check=True)
+    result = subprocess.run(["bash", "-c", wait_cmd])
+    if result.returncode != 0:
+        dump_migration_failure(namespace, migration_job_name)
+        sys.exit(1)
 
     section(f"Applying per-instance application deployments (suffix: -{instance})")
     for f in APP_MANIFESTS:
