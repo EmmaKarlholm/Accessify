@@ -8,7 +8,10 @@ export function TosAndGdprModal({ open, onOpenChange }: {
 }) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent style={{ width: "90vw", maxWidth: "500px" }}>
+        <DialogContent
+          onInteractOutside={e => e.preventDefault()}
+          style={{ width: "90vw", maxWidth: "500px" }}
+        >
           <DialogHeader>
             <DialogTitle className="font-bold">
               Privacy Policy, GDPR & Terms of Service Information for Accessify

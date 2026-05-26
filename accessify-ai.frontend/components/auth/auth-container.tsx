@@ -51,7 +51,10 @@ export default function AuthContainer({
   return (
     <div>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="md:top-1/2 md:right-auto md:left-1/2 md:w-full md:max-w-xl md:-translate-x-1/2 md:-translate-y-1/2 md:px-20 md:py-10">
+        <DialogContent
+          onInteractOutside={e => e.preventDefault()}
+          className="md:top-1/2 md:right-auto md:left-1/2 md:w-full md:max-w-xl md:-translate-x-1/2 md:-translate-y-1/2 md:px-20 md:py-10"
+        >
           {renderForm()}
         </DialogContent>
       </Dialog>
