@@ -365,7 +365,7 @@
     background-image: var(--background-image-gradient-radiant);
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-lexend), var(--font-inter), sans-serif;
   }
   .btn-brand-accent {
     @apply bg-brand-accent text-ui-white
