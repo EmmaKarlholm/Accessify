@@ -7,15 +7,15 @@ metadata:
     component: infra
     instance: ${INSTANCE}
 spec:
-  backoffLimit: 3
-  ttlSecondsAfterFinished: 600
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
   template:
     metadata:
       labels:
         app: migration
         instance: ${INSTANCE}
     spec:
-      restartPolicy: OnFailure
+      restartPolicy: Never
       imagePullSecrets:
         - name: gitlab-registry
       initContainers:
