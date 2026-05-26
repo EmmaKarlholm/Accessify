@@ -17,6 +17,10 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.AddServiceDefaults();
 
 builder.Services.AddHttpClient();
+builder.Services.AddHttpClient("ServerApi", client =>
+{
+    client.BaseAddress = new Uri("https+http://server");
+});
 builder.Services.AddSingleton<IBrowserProvider, RemoteBrowserProvider>();
 builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();
 builder.Services.AddScoped<IScanRepository, ScanRepository>();
