@@ -206,7 +206,7 @@ export default function WebsiteCard({
   return (
     <>
       {/* -= Delete User Website confirmation overlay =- */}
-      <Card className="group relative flex min-h-68 w-68 flex-col rounded-xl bg-card pt-0">
+      <Card className="group relative flex min-h-68 flex-col rounded-xl bg-card pt-0 sm:w-68">
         {cardState === "deleteSiteClicked" && (
           <WebsiteCardDelete
             currentTitle={currentTitle}
