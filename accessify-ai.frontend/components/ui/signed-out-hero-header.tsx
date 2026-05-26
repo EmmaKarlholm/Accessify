@@ -10,8 +10,11 @@ import DarkmodeToggleButton from "./darkmode-toggle-button"
 export default async function SignedOutHeroHeader() {
   return (
     <div className="w-full bg-gradient-hero-radiant">
-      <header className="flex h-24 w-full items-center justify-between px-4 py-4 md:px-16">
-        <Link className="flex items-center justify-center gap-2" href="/">
+      <header className="flex h-24 w-full items-center justify-between px-2 py-2 md:px-16 md:py-4">
+        <Link
+          className="flex items-center justify-center gap-0 md:gap-2"
+          href="/"
+        >
           <Image
             src="/images/loading/frog.png"
             alt="Accessify Logotype"
@@ -20,7 +23,7 @@ export default async function SignedOutHeroHeader() {
           />
           <p className="text-2xl font-bold">Accessify</p>
         </Link>
-        <div className="flex items-center gap-1 md:gap-2.75">
+        <div className="flex items-center gap-0.5 md:gap-2.75">
           <HeaderAuthButtons />
           <DarkmodeToggleButton />
         </div>
@@ -29,7 +32,7 @@ export default async function SignedOutHeroHeader() {
       <div className="w-full px-6 py-10 sm:px-18">
         <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-center sm:gap-8 sm:text-left">
           <Image
-            src="/images/brand/signed_out_frog.svg"
+            src="/images/brand/froggif.gif"
             alt="Signed-out dashboard preview"
             width={320}
             height={240}
@@ -46,7 +49,7 @@ export default async function SignedOutHeroHeader() {
         </div>
         <Image
           className="ml-auto md:hidden"
-          src="/images/brand/mobile_hero_image.png"
+          src="/images/brand/mobile_hero_image.svg"
           alt="lily pads"
           width={150}
           height={150}
