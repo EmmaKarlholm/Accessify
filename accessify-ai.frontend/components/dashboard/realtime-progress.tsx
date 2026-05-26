@@ -11,6 +11,8 @@ export function RealtimeProgress() {
   const [text, setText] = React.useState<string | null>(null)
   const [currentUserId, setCurrentUserId] = React.useState<string | null>(null)
 
+  const [isLoaded, setIsLoaded] = React.useState(false)
+
   // Read user ID from cookie
   React.useEffect(() => {
     try {
@@ -21,17 +23,22 @@ export function RealtimeProgress() {
         const raw = decodeURIComponent(cookie.split("=")[1])
         const parsed = JSON.parse(raw)
         if (parsed && parsed.id) {
-          setTimeout(() => setCurrentUserId(parsed.id), 0)
+          setTimeout(() => {
+            setCurrentUserId(parsed.id)
+            setIsLoaded(true)
+          }, 0)
+          return
         }
       }
     } catch {
       // ignore
     }
+    setIsLoaded(true)
   }, [])
 
   // Connect to service and listen for messages
   React.useEffect(() => {
-    if (!realtimeService) return
+    if (!realtimeService || !isLoaded) return
 
     const connect = async () => {
       try {
@@ -60,7 +67,7 @@ export function RealtimeProgress() {
       unsubscribe()
       void realtimeService.disconnect()
     }
-  }, [realtimeService, currentUserId])
+  }, [realtimeService, currentUserId, isLoaded])
 
   React.useEffect(() => {
     if (progress === null) return
