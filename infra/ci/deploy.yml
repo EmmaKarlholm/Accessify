@@ -55,7 +55,7 @@ deploy review:
     name: review/$CI_COMMIT_REF_SLUG
     url: https://$APP_HOST
     on_stop: stop review
-    auto_stop_in: 1 week
+    auto_stop_in: 24 hours
   before_script:
     - SLUG="${CI_COMMIT_REF_SLUG:0:24}"
     - SLUG="${SLUG%-}"
