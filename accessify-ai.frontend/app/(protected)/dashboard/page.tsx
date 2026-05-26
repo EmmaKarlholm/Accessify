@@ -7,7 +7,7 @@ import { cookies } from "next/headers"
 import { DataFlowCard } from "@/components/dashboard/data-flow-card"
 
 export const metadata: Metadata = {
-  title: "My websites",
+  title: "My Websites",
 }
 
 export default async function Page() {
