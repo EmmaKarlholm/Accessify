@@ -21,8 +21,6 @@ builder.Services
 
 builder.UseWolverine(opts =>
 {
-    opts.Policies.UseDurableInboxOnAllListeners();
-
     opts.UseRabbitMqUsingNamedConnection("messageBroker")
         .AutoProvision()
         .UseConventionalRouting(c =>
