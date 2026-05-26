@@ -19,6 +19,17 @@ builder.Services
         options.PayloadSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsPolicy", policy =>
+    {
+        policy.SetIsOriginAllowed(_ => true)
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
+
 builder.UseWolverine(opts =>
 {
     opts.UseRabbitMqUsingNamedConnection("messageBroker")
@@ -41,6 +52,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapGet("/realtime", () => Results.Ok(new { status = "ok" }));
+
+app.UseCors("CorsPolicy");
 
 // Note: Proxy routes /realtime/* to this service without stripping the prefix,
 // so the hub should be mounted under /realtime.
