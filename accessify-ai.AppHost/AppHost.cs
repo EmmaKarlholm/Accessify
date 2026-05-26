@@ -80,6 +80,7 @@ var playwright = builder
 var accessibilityEngine = builder.AddProject<Projects.accessify_ai_AccessibilityEngine>("accessibility-engine")
     .WithReference(accessibilityEngineDb)
     .WithReference(rabbitmq)
+    .WithReference(server)
     .WithEnvironment("Browserless__Endpoint", playwright.GetEndpoint("ws"))
     .WithEnvironment("Browserless__Token", "accessify-token")
     .WithEnvironment("PROMETHEUS_OTLP_ENDPOINT", prometheus.GetEndpoint("http"))

@@ -88,8 +88,8 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
                 ScanResults = scanResults
             };
 
-            var httpClient = httpClientFactory.CreateClient("");
-            var endpointUrl = "https://localhost:7500/api/scans/results"; //change in prod from hardcoded uri
+            var httpClient = httpClientFactory.CreateClient("ServerApi");
+            var endpointUrl = "/api/scans/results";
 
             try
             {

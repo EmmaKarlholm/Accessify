@@ -166,6 +166,12 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
         private static async Task<bool> IsTargetReachableAsync(IHttpClientFactory httpClientFactory, Uri baseUrl, ILogger logger, CancellationToken ct)
         {
             var httpClient = httpClientFactory.CreateClient();
+
+            // User agent to hopefully not get blocked
+            httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
+            httpClient.DefaultRequestHeaders.Add("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8");
+            httpClient.DefaultRequestHeaders.Add("Accept-Language", "en-US,en;q=0.5");
+
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
             timeoutCts.CancelAfter(TimeSpan.FromSeconds(6));
 
@@ -179,14 +185,10 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                     return true;
                 }
 
-                if (headResponse.StatusCode == HttpStatusCode.MethodNotAllowed)
-                {
-                    using var getRequest = new HttpRequestMessage(HttpMethod.Get, baseUrl);
-                    using var getResponse = await httpClient.SendAsync(getRequest, HttpCompletionOption.ResponseHeadersRead, timeoutCts.Token);
-                    return getResponse.IsSuccessStatusCode;
-                }
-
-                return false;
+                // Try get request if head request fails, some servers don't handle head requests properly or it could be blocked
+                using var getRequest = new HttpRequestMessage(HttpMethod.Get, baseUrl);
+                using var getResponse = await httpClient.SendAsync(getRequest, HttpCompletionOption.ResponseHeadersRead, timeoutCts.Token);
+                return getResponse.IsSuccessStatusCode;
             }
             catch (Exception ex)
             {
