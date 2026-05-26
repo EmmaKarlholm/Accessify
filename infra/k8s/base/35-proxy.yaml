@@ -53,7 +53,7 @@ spec:
               value: http://frontend-${INSTANCE}:80
             - name: services__server__http__0
               value: http://server-${INSTANCE}:80
-            - name: services__real-time__http__0
+            - name: services__realtime__http__0
               value: http://real-time-${INSTANCE}:80
             - name: AllowedOrigins__0
               value: https://${APP_HOST}
