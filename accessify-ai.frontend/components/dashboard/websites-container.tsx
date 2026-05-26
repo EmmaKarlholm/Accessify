@@ -33,11 +33,11 @@ export function WebsitesContainer({
           <div className="relative w-64">
             <Input
               placeholder="Search"
-              className="h-10 rounded-full bg-white px-2.5 pr-9 text-sm"
+              className="h-10 rounded-full bg-ui-white px-2.5 pr-9 text-sm placeholder:text-text-dark dark:bg-[#ffffff]"
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
-            <Search className="absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-text-black" />
+            <Search className="absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-text-dark" />
           </div>
         </div>
       </div>
