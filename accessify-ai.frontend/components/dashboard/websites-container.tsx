@@ -25,7 +25,7 @@ export function WebsitesContainer({
   )
 
   return (
-    <div className="flex-1 space-y-6 rounded-2xl bg-brand-primary p-5 md:p-5">
+    <div className="flex-1 space-y-6 rounded-2xl bg-brand-primary p-5 md:p-7.5">
       <div className="flex flex-col gap-2 md:items-center md:justify-between lg:flex-row">
         <h1 className="text-[21px] font-bold md:text-2xl">My Websites</h1>
         <div className="flex items-center gap-2">
