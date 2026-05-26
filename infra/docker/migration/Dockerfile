@@ -12,6 +12,7 @@ WORKDIR /src
 COPY accessify-ai.Server/*.csproj                                accessify-ai.Server/
 COPY accessify-ai.Crawler/*.csproj                               accessify-ai.Crawler/
 COPY accessify-ai.AccessibilityEngine/*.csproj                   accessify-ai.AccessibilityEngine/
+COPY accessify-ai.ServiceDefaults/*.csproj                       accessify-ai.ServiceDefaults/
 COPY accessify-ai.ServerMigrationService/*.csproj                accessify-ai.ServerMigrationService/
 COPY accessify-ai.CrawlerMigrationService/*.csproj               accessify-ai.CrawlerMigrationService/
 COPY accessify-ai.AccessibilityEngineMigrationService/*.csproj   accessify-ai.AccessibilityEngineMigrationService/
@@ -20,10 +21,12 @@ RUN dotnet restore accessify-ai.ServerMigrationService/accessify-ai.ServerMigrat
     dotnet restore accessify-ai.CrawlerMigrationService/accessify-ai.CrawlerMigrationService.csproj && \
     dotnet restore accessify-ai.AccessibilityEngineMigrationService/accessify-ai.AccessibilityEngineMigrationService.csproj
 
-# Source – migration services depend on the backend projects' DbContexts
+# Source – migration services depend on the backend projects' DbContexts,
+# which in turn depend on ServiceDefaults.
 COPY accessify-ai.Server/                                accessify-ai.Server/
 COPY accessify-ai.Crawler/                               accessify-ai.Crawler/
 COPY accessify-ai.AccessibilityEngine/                   accessify-ai.AccessibilityEngine/
+COPY accessify-ai.ServiceDefaults/                       accessify-ai.ServiceDefaults/
 COPY accessify-ai.ServerMigrationService/                accessify-ai.ServerMigrationService/
 COPY accessify-ai.CrawlerMigrationService/               accessify-ai.CrawlerMigrationService/
 COPY accessify-ai.AccessibilityEngineMigrationService/   accessify-ai.AccessibilityEngineMigrationService/

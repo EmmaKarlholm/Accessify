@@ -12,7 +12,8 @@
         <PackageReference Include="FluentValidation" Version="12.1.1" />
         <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
         <PackageReference Include="MailKit" Version="4.16.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.7" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore"
+            Version="10.0.7" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.7" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.7" />
         <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="10.6.0" />
@@ -29,5 +30,10 @@
         <PackageReference Include="WolverineFx.EntityFrameworkCore" Version="5.33.0" />
         <PackageReference Include="WolverineFx.Postgresql" Version="5.33.0" />
         <PackageReference Include="WolverineFx.RabbitMQ" Version="5.33.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference
+            Include="..\accessify-ai.ServiceDefaults\accessify-ai.ServiceDefaults.csproj" />
     </ItemGroup>
 </Project>

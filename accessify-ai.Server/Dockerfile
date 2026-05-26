@@ -7,11 +7,13 @@ ARG ALPINE_VERSION=3.22
 FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}-alpine${ALPINE_VERSION} AS build
 WORKDIR /src
 
-COPY accessify-ai.Server/*.csproj  accessify-ai.Server/
+COPY accessify-ai.Server/*.csproj           accessify-ai.Server/
+COPY accessify-ai.ServiceDefaults/*.csproj  accessify-ai.ServiceDefaults/
 RUN dotnet restore accessify-ai.Server/accessify-ai.Server.csproj
 
 # Source
-COPY accessify-ai.Server/  accessify-ai.Server/
+COPY accessify-ai.Server/           accessify-ai.Server/
+COPY accessify-ai.ServiceDefaults/  accessify-ai.ServiceDefaults/
 
 RUN dotnet publish accessify-ai.Server/accessify-ai.Server.csproj \
       -c Release -o /app/publish --no-restore -p:UseAppHost=false

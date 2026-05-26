@@ -12,8 +12,10 @@ using Wolverine.Persistence;
 
 var builder = Host.CreateApplicationBuilder(args);
 
+builder.AddServiceDefaults();
+
 builder.AddNpgsqlDbContext<CrawlerDbContext>("crawler-db");
-// TODO enable logging
+
 var crawlerDbConnectionString = builder.Configuration.GetConnectionString("crawler-db");
 
 var postgresDbString = new NpgsqlConnectionStringBuilder(crawlerDbConnectionString)

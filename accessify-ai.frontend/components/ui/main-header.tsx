@@ -13,6 +13,7 @@ import {
 import { MobileSidebarNav } from "@/components/ui/sidebar-mobile-nav"
 import { HeaderAuthButtons } from "../auth/header-auth-buttons"
 import { UserDropdown } from "./user-dropdown"
+import DarkmodeToggleButton from "./darkmode-toggle-button"
 
 export default async function MainHeader() {
   const cookieStore = await cookies()
@@ -49,6 +50,7 @@ export default async function MainHeader() {
             <HeaderAuthButtons />
           </div>
         )}
+        <DarkmodeToggleButton />
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="md:hidden">
@@ -57,7 +59,7 @@ export default async function MainHeader() {
           </SheetTrigger>
           <SheetContent
             side="right"
-            className="w-[85%] border-none bg-ui-soft-reed px-6 pt-12"
+            className="w-[85%] border-none bg-ui-white px-6 pt-12"
           >
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
             <MobileSidebarNav userName={userName} />

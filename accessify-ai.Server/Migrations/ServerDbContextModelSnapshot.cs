@@ -287,6 +287,9 @@ namespace accessifyai.Server.Migrations
                     b.Property<bool>("CompletionCheckScheduled")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("IsCrawlCompleted")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTimeOffset>("LastProgressAt")
                         .HasColumnType("timestamp with time zone");
 

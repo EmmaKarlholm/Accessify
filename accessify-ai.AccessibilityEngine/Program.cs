@@ -14,6 +14,8 @@ using Wolverine.RabbitMQ;
 
 var builder = Host.CreateApplicationBuilder(args);
 
+builder.AddServiceDefaults();
+
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<IBrowserProvider, RemoteBrowserProvider>();
 builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();

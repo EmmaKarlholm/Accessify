@@ -7,15 +7,15 @@ metadata:
     component: infra
     instance: ${INSTANCE}
 spec:
-  backoffLimit: 3
-  ttlSecondsAfterFinished: 600
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
   template:
     metadata:
       labels:
         app: migration
         instance: ${INSTANCE}
     spec:
-      restartPolicy: OnFailure
+      restartPolicy: Never
       imagePullSecrets:
         - name: gitlab-registry
       initContainers:
@@ -42,7 +42,7 @@ spec:
             - name: ConnectionStrings__server-db
               value: "Host=postgres;Port=5432;Database=server-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
             - name: ConnectionStrings__crawler-db
-              value: "Host=postgres;Port=5432;Database=crawler-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
+              value: "Host=postgres;Port=5432;Database=crawler-db;Username=postgres;Password=$(POSTGRES_PASSWORD);Maximum Pool Size=5;Minimum Pool Size=0"
             - name: ConnectionStrings__accessibility-engine-db
               value: "Host=postgres;Port=5432;Database=accessibility-engine-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
           resources:

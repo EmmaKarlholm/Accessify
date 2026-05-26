@@ -68,5 +68,43 @@ export async function CreateWebsiteAction(payload: CreateWebsiteFormValues) {
 
   const data = await response.json()
 
+  let scanResponse: Response | undefined
+
+  try {
+    scanResponse = await fetch(`${proxyUrl}/api/scans`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: userCookies,
+      },
+      body: JSON.stringify({ userWebsiteId: data.siteId }),
+    })
+  } catch {
+    return {
+      success: false,
+      type: "SCAN_START_FAILED",
+      message: "Website added, but scan could not be started.",
+      siteId: data.siteId,
+    }
+  }
+
+  if (scanResponse.status === 503) {
+    return {
+      success: false,
+      type: "SCAN_START_FAILED",
+      message: "Target website could not be reached.",
+      siteId: data.siteId,
+    }
+  }
+
+  if (!scanResponse.ok && scanResponse.status !== 202) {
+    return {
+      success: false,
+      type: "SCAN_START_FAILED",
+      message: "Website added, but scan could not be started.",
+      siteId: data.siteId,
+    }
+  }
+
   redirect(`/accessibility-dashboard/${data.siteId}`)
 }

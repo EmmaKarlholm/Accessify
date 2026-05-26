@@ -1,32 +1,41 @@
 "use client"
 
+import { useEffect, useState, useRef, KeyboardEvent } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useState, KeyboardEvent } from "react"
 import { toast } from "sonner"
 import { ChartCircle } from "@/components/ui/chart-circle"
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card"
-import { Button } from "../ui/button"
-import { Input } from "../ui/input"
-import Link from "next/link"
+import { Button } from "@/components/ui/button"
 import { CalendarWithClockIcon } from "@/components/ui/calendar-with-clock-icon"
+import { useRealtime } from "@/services/realtime-context"
 import { deleteWebsite } from "@/app/actions/delete-userwebsite"
 import { updateWebsiteTitle } from "@/app/actions/update-userwebsite-title"
-import { Pen, Trash2 } from "lucide-react"
+import { WebsiteCardDelete } from "./website-card-delete"
+import { WebsiteCardDropdown } from "./website-card-dropdown"
+import { WebsiteCardRename } from "./website-card-rename"
+import { WebsiteCardScanning } from "./website-card-scanning"
 
 type CardState =
-  | "defaultState"
+  | "presentationState"
   | "dropdownClicked"
   | "changeNameClicked"
   | "deleteSiteClicked"
+  | "scanningState"
+  | "completeScanState"
 
 type WebsiteCardProps = {
   title: string
   baseUrl: string
   imageUrl?: string | null
   guid: string
+  userId: string | null
   accessibilityScore: number | string
   scanDateTime: string
+  scanId: string
+  startingScanProgress?: number
+  initialCardState?: CardState
   onUpdateTitle?: () => void
   onDelete?: () => void
 }
@@ -36,20 +45,67 @@ export default function WebsiteCard({
   baseUrl,
   imageUrl,
   guid,
+  userId,
   accessibilityScore,
   scanDateTime,
+  scanId,
+  startingScanProgress = 0,
+  initialCardState = "presentationState",
   onUpdateTitle,
   onDelete,
 }: WebsiteCardProps) {
   const router = useRouter()
-  const [cardState, setCardState] = useState<CardState>("defaultState")
+  const [cardState, setCardState] = useState<CardState>(initialCardState)
   const [currentTitle, setCurrentTitle] = useState(title)
   const [titleInputField, setTitleInputField] = useState(title)
+  const [scanProgress, setScanProgress] = useState<number>(startingScanProgress)
+  const realtime = useRealtime()
+
+  // -= SignalR connection =-
+
+  const finishedScanToastShownReference = useRef(false) // this is here to ensure the toast doesn't pop twice for some reason
+  useEffect(() => {
+    if (!userId) {
+      return
+    }
+
+    let unsubscribe: () => void = () => {}
+
+    const run = async () => {
+      await realtime.connect(userId)
+      unsubscribe = realtime.onMessage(msg => {
+        if (msg.type === "scan-progress" && msg.subjectId === scanId) {
+          const progressPercent = Math.min(
+            99,
+            Math.round((msg.progress ?? 0) * 100)
+          )
+          setScanProgress(progressPercent)
+          setCardState("scanningState")
+        }
+
+        if (msg.type === "scan-completed" && msg.subjectId === scanId) {
+          setScanProgress(100)
+          setCardState("completeScanState")
+          if (!finishedScanToastShownReference.current) {
+            finishedScanToastShownReference.current = true
+            toast.success(`${currentTitle} finished scanning.`)
+          }
+        }
+      })
+    }
+
+    run()
+
+    return () => {
+      unsubscribe()
+      realtime.disconnect()
+    }
+  }, [userId, guid, realtime, scanId, currentTitle])
 
   // Title handling
   const handleTitleUpdate = async () => {
     if (titleInputField === currentTitle) {
-      setCardState("defaultState")
+      setCardState("presentationState")
       return
     }
 
@@ -64,12 +120,12 @@ export default function WebsiteCard({
       onUpdateTitle?.()
     }
 
-    setCardState("defaultState")
+    setCardState("presentationState")
   }
 
   const handleTitleCancel = () => {
     setTitleInputField(currentTitle)
-    setCardState("defaultState")
+    setCardState("presentationState")
   }
 
   // Keyboard listening event
@@ -96,62 +152,42 @@ export default function WebsiteCard({
     }
   }
 
+  // -= Scanning states =-
+  // ---------------------
+  if (cardState === "scanningState" || cardState === "completeScanState") {
+    return (
+      <WebsiteCardScanning
+        cardState={cardState}
+        baseUrl={baseUrl}
+        guid={guid}
+        scanProgress={scanProgress}
+      />
+    )
+  }
+
   // -= Define TopHalf Contents =-
   // -----------------------------
   const renderTopHalf = () => {
     // DropdownClicked mode
     if (cardState === "dropdownClicked") {
       return (
-        <div className="flex h-48 w-full flex-col items-center justify-center gap-3 pt-12">
-          <Button
-            variant="outline"
-            className="w-48 gap-2 rounded-full bg-brand-accent text-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
-            onClick={() => setCardState("changeNameClicked")}
-          >
-            Change name <Pen />
-          </Button>
-          <Button
-            variant="outline"
-            className="w-48 gap-2 rounded-full bg-brand-accent text-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
-            onClick={() => {
-              setCardState("deleteSiteClicked")
-            }}
-          >
-            Remove Website <Trash2 />
-          </Button>
-        </div>
+        <WebsiteCardDropdown
+          onChangeName={() => setCardState("changeNameClicked")}
+          onDelete={() => setCardState("deleteSiteClicked")}
+        />
       )
     }
 
     // changeNameClicked mode
     if (cardState === "changeNameClicked") {
       return (
-        <div className="flex h-48 w-full flex-col items-center justify-center gap-4 px-6 pt-12">
-          <p className="text-base font-semibold">Edit Name</p>
-          <Input
-            autoFocus
-            value={titleInputField}
-            onChange={t => setTitleInputField(t.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Website name"
-            className="rounded-full text-center"
-          />
-          <div className="flex gap-2">
-            <Button
-              className="rounded-full bg-ui-moss-green px-6 hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
-              onClick={handleTitleUpdate}
-            >
-              Save
-            </Button>
-            <Button
-              variant="outline"
-              className="rounded-full bg-brand-primary px-6 hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
-              onClick={handleTitleCancel}
-            >
-              Cancel
-            </Button>
-          </div>
-        </div>
+        <WebsiteCardRename
+          titleInputField={titleInputField}
+          onTitleChange={t => setTitleInputField(t)}
+          onSave={handleTitleUpdate}
+          onCancel={handleTitleCancel}
+          onKeyDown={handleKeyDown}
+        />
       )
     }
 
@@ -167,36 +203,16 @@ export default function WebsiteCard({
       </div>
     )
   }
-
   return (
     <>
+      {/* -= Delete User Website confirmation overlay =- */}
       <Card className="group relative flex min-h-68 w-68 flex-col rounded-xl bg-card pt-0">
-        {/* -= Delete User Website confirmation overlay =- */}
         {cardState === "deleteSiteClicked" && (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-xl bg-card px-6 text-center">
-            <p className="text-lg font-bold">Remove {currentTitle}?</p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              This action will delete all data <strong>Accessify</strong> has
-              stored about your website, as well as any code generated. Are you
-              sure?
-            </p>
-            <div className="mt-6 flex gap-2">
-              <Button
-                variant="destructive"
-                className="rounded-full bg-ui-error px-6 text-white hover:bg-btn-cancel-hover active:bg-btn-cancel-pressed"
-                onClick={handleDelete}
-              >
-                Delete
-              </Button>
-              <Button
-                variant="outline"
-                className="rounded-full bg-brand-primary px-6 hover:bg-btn-secondary-hover active:bg-btn-secondary-pressed"
-                onClick={() => setCardState("defaultState")}
-              >
-                Cancel
-              </Button>
-            </div>
-          </div>
+          <WebsiteCardDelete
+            currentTitle={currentTitle}
+            onConfirm={handleDelete}
+            onCancel={() => setCardState("presentationState")}
+          />
         )}
 
         {/* -= Dropdown Button =- */}
@@ -207,7 +223,9 @@ export default function WebsiteCard({
             className="data-[state=open]:bg-btn-secondary-pressed-pressed h-10 w-10 rounded-full border-2 border-brand-accent bg-brand-primary hover:to-btn-secondary-hover"
             onClick={() =>
               setCardState(prev =>
-                prev === "dropdownClicked" ? "defaultState" : "dropdownClicked"
+                prev === "dropdownClicked"
+                  ? "presentationState"
+                  : "dropdownClicked"
               )
             }
           >
@@ -250,7 +268,6 @@ export default function WebsiteCard({
           </div>
 
           {/* -= Score display =-*/}
-          {/* TODO: Link the arbitrary number to real data */}
           <ChartCircle
             percent={Number(accessibilityScore)}
             size="small"

@@ -3,9 +3,12 @@ using accessify_ai.Server.Domain.Commands.ScannerCommands;
 using accessify_ai.Server.Domain.DTOs;
 using accessify_ai.Server.Domain.DTOs.WebsiteDtos;
 using accessify_ai.Server.Domain.Entities;
+using accessify_ai.Server.Domain.Exceptions;
 using accessify_ai.Server.Infrastructure.Data.Interfaces;
+using Microsoft.Extensions.Caching.Hybrid;
 using Wolverine;
 using Wolverine.Attributes;
+using System.Net;
 
 namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
 {
@@ -23,7 +26,7 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
         /// <returns></returns>
         /// <exception cref="InvalidOperationException"></exception>
         [Transactional]
-        public async Task<(GetWebsitesResponse?, PolishedScanResultCommand?)> HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, IWebsiteRepository _websiteRepository, IMessageBus bus, ILogger<ScanWebsiteHandler> logger, CancellationToken ct)
+        public async Task<(GetWebsitesResponse?, PolishedScanResultCommand?)> HandleAsync(StartScanCommand cmd, IScanRepository _scanRepository, IWebsiteRepository _websiteRepository, IMessageBus bus, HybridCache cache, ILogger<ScanWebsiteHandler> logger, IHttpClientFactory httpClientFactory, CancellationToken ct)
         {
             // TODO: Future improvement: Move crawl rules and max depth to config file or something
             const int maxCrawlDepth = 5;
@@ -45,6 +48,13 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
             // Also check if the website has no scan result, if not we can assume it was never scanned and we should start a new crawl
             if ((!website.IsScanInProgress && !isCooldownActive) || website.CurrentCrawlDepth < maxCrawlDepth || lastScanResult == null)
             {
+                var baseUrl = new Uri(website.BaseUrl);
+                if (!await IsTargetReachableAsync(httpClientFactory, baseUrl, logger, ct))
+                {
+                    logger.LogWarning("Target website unreachable for Website ID {WebsiteId} at URL {BaseUrl}", website.Id, website.BaseUrl);
+                    throw new TargetUnreachableException("Target website could not be reached.");
+                }
+
                 website.IsScanInProgress = true;
                 website.LastCrawlStart = DateTime.UtcNow;
                 website.CurrentCrawlDepth = maxCrawlDepth;
@@ -78,6 +88,9 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
 
                 // Share id so its easier to correlate messages
                 var sharedJobId = Guid.NewGuid();
+
+                // Clear the cache since the website summary will now show a scan in progress
+                await cache.RemoveByTagAsync($"user-{cmd.UserId}-websites-tag", ct);
 
                 // Start scan for base url
                 var startScannerSagaCommand = new StartScannerSagaCommand(
@@ -133,6 +146,8 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
 
                 _scanRepository.InsertPolishedScanResult(lastScanResult, scan);
 
+                await cache.RemoveByTagAsync($"user-{cmd.UserId}-websites-tag", ct);
+
                 // Return last scan and crawl result if crawl is running or cooldown is active
                 return (new GetWebsitesResponse(
                     userWebsite.Title,
@@ -145,6 +160,38 @@ namespace accessify_ai.Server.Business.Handlers.ScannerHandlers
                     ))]
                 ), polishedScanResultDto);
 
+            }
+        }
+
+        private static async Task<bool> IsTargetReachableAsync(IHttpClientFactory httpClientFactory, Uri baseUrl, ILogger logger, CancellationToken ct)
+        {
+            var httpClient = httpClientFactory.CreateClient();
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(6));
+
+            try
+            {
+                using var headRequest = new HttpRequestMessage(HttpMethod.Head, baseUrl);
+                using var headResponse = await httpClient.SendAsync(headRequest, HttpCompletionOption.ResponseHeadersRead, timeoutCts.Token);
+
+                if (headResponse.IsSuccessStatusCode)
+                {
+                    return true;
+                }
+
+                if (headResponse.StatusCode == HttpStatusCode.MethodNotAllowed)
+                {
+                    using var getRequest = new HttpRequestMessage(HttpMethod.Get, baseUrl);
+                    using var getResponse = await httpClient.SendAsync(getRequest, HttpCompletionOption.ResponseHeadersRead, timeoutCts.Token);
+                    return getResponse.IsSuccessStatusCode;
+                }
+
+                return false;
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Reachability check failed for {BaseUrl}", baseUrl);
+                return false;
             }
         }
     }

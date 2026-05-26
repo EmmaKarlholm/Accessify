@@ -71,7 +71,7 @@ namespace accessify_ai.Server.Business.Handlers
             {
                 logger.LogInformation("Crawl PendingTasks reached 0 for Job ID {JobId}, scheduling completion verification", Id);
                 CompletionCheckScheduled = true;
-                messages.Add(new VerifyCrawlCompletionCommand(Id, cmd.UserId));
+                messages.Add(new VerifyCrawlCompletionCommand(Id, cmd.UserId, cmd.WebsiteId, cmd.ScanId));
             }
 
             return messages;
@@ -105,6 +105,8 @@ namespace accessify_ai.Server.Business.Handlers
                 progressPercentage,
                 DateTimeOffset.UtcNow
             ));
+
+            messages.Add(new CrawlCompletedCommand(Id, cmd.UserId, cmd.WebsiteId, cmd.ScanId));
 
             MarkCompleted();
 

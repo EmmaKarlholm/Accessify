@@ -1,7 +1,7 @@
 "use client"
 
 import { WebsiteActionsContainer } from "./website-form-container"
-import WebsiteCard from "./website-card"
+import WebsiteCard from "./website-card/website-card"
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
 import { useState } from "react"
@@ -9,9 +9,13 @@ import { GetUserWebsiteSummaryResponse } from "@/lib/api/generated/models/getUse
 
 type WebsitesContainerProps = {
   websites: GetUserWebsiteSummaryResponse[]
+  userId: string | null
 }
 
-export function WebsitesContainer({ websites }: WebsitesContainerProps) {
+export function WebsitesContainer({
+  websites,
+  userId,
+}: WebsitesContainerProps) {
   const [query, setQuery] = useState("")
 
   const filteredWebsites = websites.filter(
@@ -50,8 +54,15 @@ export function WebsitesContainer({ websites }: WebsitesContainerProps) {
               guid={website.siteId}
               title={website.title}
               baseUrl={website.baseUrl}
+              initialCardState={
+                website.stillScanning && !website.accessibilityScore
+                  ? "scanningState"
+                  : "presentationState"
+              }
               accessibilityScore={website.accessibilityScore}
               scanDateTime={website.lastestScanDateTime}
+              userId={userId}
+              scanId={website.scanId}
               imageUrl={`https://api.microlink.io/?url=${encodeURIComponent(website.baseUrl)}&screenshot=true&meta=false&embed=screenshot.url`}
             />
           ))}

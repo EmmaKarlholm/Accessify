@@ -36,14 +36,14 @@ deploy prod:
     - if: $CI_COMMIT_BRANCH == "main"
 
 # Staging (dev branch)
-deploy staging:
+deploy dev:
   extends: .deploy template
   environment:
-    name: staging
+    name: dev
     url: https://$APP_HOST
   before_script:
-    - export APP_HOST="staging-accessify.cc.k3s.chas-lab.dev"
-    - export INSTANCE="staging"
+    - export APP_HOST="dev-accessify.cc.k3s.chas-lab.dev"
+    - export INSTANCE="dev"
     - echo "Deploy URL -> https://$APP_HOST"
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
@@ -55,7 +55,7 @@ deploy review:
     name: review/$CI_COMMIT_REF_SLUG
     url: https://$APP_HOST
     on_stop: stop review
-    auto_stop_in: 1 week
+    auto_stop_in: 24 hours
   before_script:
     - SLUG="${CI_COMMIT_REF_SLUG:0:24}"
     - SLUG="${SLUG%-}"

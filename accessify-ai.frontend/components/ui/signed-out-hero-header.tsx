@@ -5,6 +5,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { HeaderAuthButtons } from "../auth/header-auth-buttons"
+import DarkmodeToggleButton from "./darkmode-toggle-button"
 
 export default async function SignedOutHeroHeader() {
   return (
@@ -21,6 +22,7 @@ export default async function SignedOutHeroHeader() {
         </Link>
         <div className="flex items-center gap-3">
           <HeaderAuthButtons />
+          <DarkmodeToggleButton />
         </div>
       </header>
 
