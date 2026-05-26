@@ -37,16 +37,12 @@ const stepData: StepProps[] = [
 
 export function DataFlowCard() {
     return (
-        <div className="md:bg-brand-primary rounded-2xl mb-4 mt-6 md:mt-0 md:py-4 md:px-4">
-            <div className="md:bg-transparent grid grid-cols-2 md:grid-cols-4 text-center gap-4">
-                {stepData.map((step, index) => (
-                    <Step
-                        key={index}
-                        icon={step.icon}
-                        title={step.title}
-                    />
-                ))}
-            </div>
+      <div className="mt-6 mb-4 rounded-2xl md:mt-0 md:bg-brand-primary md:px-4 md:py-4">
+        <div className="grid grid-cols-2 gap-2 text-center md:grid-cols-4 md:bg-transparent">
+          {stepData.map((step, index) => (
+            <Step key={index} icon={step.icon} title={step.title} />
+          ))}
         </div>
+      </div>
     )
 }
