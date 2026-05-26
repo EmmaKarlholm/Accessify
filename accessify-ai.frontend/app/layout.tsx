@@ -47,7 +47,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <RealtimeWrapper>
-            {children}
+            <div>{children}</div>
             <Toaster expand />
             <RealtimeProgress />
           </RealtimeWrapper>

@@ -20,7 +20,10 @@ export default async function Page({
     <main id="main-content" className="flex min-h-svh flex-col">
       <SignedOutHeroHeader />
 
-      <div className="flex flex-1 flex-col gap-4 p-4 pb-20 md:gap-8 md:p-6 md:pb-20">
+      <main
+        id="main-content"
+        className="flex flex-1 flex-col gap-16 p-10 pb-20"
+      >
         <DataFlowExplanation />
         <div className="flex flex-row items-start justify-center">
           <div className="w-full max-w-92.5 rounded-3xl bg-brand-primary px-5 py-4 text-center shadow-sm md:max-w-216 md:py-7.5">
@@ -35,7 +38,7 @@ export default async function Page({
             </div>
           </div>
         </div>
-      </div>
+      </main>
       <MainFooter />
       {token && userId && <ResetPasswordForm token={token} userId={userId} />}
       {signin && <SigninModal />}

@@ -29,9 +29,9 @@ export default async function Page() {
   } catch {}
 
   return (
-    <>
+    <main id="main_content">
       <DataFlowCard />
       <WebsitesContainer websites={websites} userId={userId} />
-    </>
+    </main>
   )
 }
