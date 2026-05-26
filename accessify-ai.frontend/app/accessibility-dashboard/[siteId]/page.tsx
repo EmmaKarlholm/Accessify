@@ -11,6 +11,7 @@ import { GeneralDataCard } from "@/components/ui/dashboard-general-data-card"
 import LoadingContainer from "@/components/loading/loading-container"
 import { Metadata } from "next"
 import { fetchWebsites } from "@/app/actions/get-websites"
+import { RescanButton } from "@/components/ui/rescan-button"
 
 export const metadata: Metadata = {
   title: "Scan overview",
@@ -204,6 +205,9 @@ export default async function AccessibilityDashboardPage({
 
   return (
     <main id="main-content" className="space-y-6 md:space-y-4">
+      <div className="flex justify-start md:hidden">
+        <RescanButton siteId={siteId} />
+      </div>
       <GeneralDataCard
         violationCount={violationCount}
         baseUrl={baseUrl}
@@ -212,10 +216,7 @@ export default async function AccessibilityDashboardPage({
         rescanErrorMessage={rescanErrorMessage}
       />
 
-      <div
-        className="grid gap-6 md:gap-4"
-        style={{ gridTemplateColumns: "1.75fr 1fr" }}
-      >
+      <div className="grid grid-cols-1 gap-4 rounded-2xl bg-ui-soft-reed md:grid-cols-[1.75fr_1fr] md:rounded-none md:bg-transparent">
         <WebsiteScoreCard
           amountPassedPercent={Number(amountPassedPercent)}
           siteId={siteId}
@@ -224,7 +225,7 @@ export default async function AccessibilityDashboardPage({
         <LearnAboutRegulationsCard />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 md:gap-4">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-0 md:rounded-b-2xl md:bg-ui-soft-reed">
         <IssueSeverityCard
           critical={severityCounts.critical}
           high={severityCounts.high}
