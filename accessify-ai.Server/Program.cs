@@ -94,7 +94,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.Name = "accessify_auth";
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-    options.Cookie.SameSite = SameSiteMode.Strict;
+    options.Cookie.SameSite = SameSiteMode.Lax;
 
     options.Events.OnRedirectToLogin = context =>
     {
