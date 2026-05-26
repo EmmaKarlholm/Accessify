@@ -21,7 +21,9 @@ export default function AuthContainer({
   const [mode, setMode] = React.useState<AuthForm>(initialMode)
 
   React.useEffect(() => {
-    if (open) setMode(initialMode)
+    if (open) {
+      setTimeout(() => setMode(initialMode), 0)
+    }
   }, [open, initialMode])
 
   const renderForm = () => {
