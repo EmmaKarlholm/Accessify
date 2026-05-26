@@ -1,6 +1,6 @@
 "use client"
 
-import { RefreshCcw, X } from "lucide-react"
+import { RotateCw, X } from "lucide-react"
 import { Button } from "./button"
 import { useState, useTransition } from "react"
 import { triggerRescan } from "@/app/actions/rescan"
@@ -26,7 +26,7 @@ export function RescanButton({
           <span>{errorMessage}</span>
           <button
             type="button"
-            className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-bold uppercase tracking-wide hover:bg-ui-error/10"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-bold tracking-wide uppercase hover:bg-ui-error/10"
             onClick={() => setErrorMessage(null)}
             aria-label="Dismiss scan error"
           >
@@ -36,8 +36,7 @@ export function RescanButton({
         </div>
       ) : null}
       <Button
-        variant="outline"
-        className="w-fit rounded-full bg-brand-accent pr-3 pl-4 text-ui-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
+        className="flex items-center justify-center rounded-full bg-brand-accent px-4 py-4 text-[17px] font-normal text-ui-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
         disabled={isPending}
         onClick={() =>
           startTransition(async () => {
@@ -61,7 +60,7 @@ export function RescanButton({
         }
       >
         Rescan
-        <RefreshCcw
+        <RotateCw
           className={`ml-2 h-4 w-4 ${isPending ? "animate-spin" : ""}`}
         />
       </Button>
