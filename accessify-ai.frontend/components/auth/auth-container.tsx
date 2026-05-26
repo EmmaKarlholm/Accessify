@@ -2,7 +2,7 @@
 import { LoginForm } from "@/components/auth/login-form"
 import { RegistrationForm } from "./registration-form"
 import * as React from "react"
-import { Dialog, DialogContent } from "../ui/dialog"
+import { Dialog, DialogContent, DialogTitle } from "../ui/dialog"
 import { ForgotPasswordForm } from "./forgot-password-form"
 
 type AuthForm = "login" | "register" | "forgot-password"
@@ -55,6 +55,7 @@ export default function AuthContainer({
           onInteractOutside={e => e.preventDefault()}
           className="md:top-1/2 md:right-auto md:left-1/2 md:w-full md:max-w-xl md:-translate-x-1/2 md:-translate-y-1/2 md:px-20 md:py-10"
         >
+          <DialogTitle className="sr-only">Authentication</DialogTitle>
           {renderForm()}
         </DialogContent>
       </Dialog>
