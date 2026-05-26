@@ -4,9 +4,10 @@ import { WebsitesContainer } from "@/components/dashboard/websites-container"
 import { GetUserWebsiteSummaryResponse } from "@/lib/api/generated/models/getUserWebsiteSummaryResponse"
 import { Metadata } from "next"
 import { cookies } from "next/headers"
+import { DataFlowCard } from "@/components/dashboard/data-flow-card"
 
 export const metadata: Metadata = {
-  title: "My websites",
+  title: "My Websites",
 }
 
 export default async function Page() {
@@ -28,7 +29,8 @@ export default async function Page() {
   } catch {}
 
   return (
-    <main id="main-content">
+    <>
+      <DataFlowCard />
       <WebsitesContainer websites={websites} userId={userId} />
     </main>
   )
