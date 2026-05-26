@@ -1,7 +1,7 @@
 import Image from "next/image"
 import MainFooter from "@/components/ui/main-footer"
 import MainHeader from "@/components/ui/main-header"
-import Frogz2 from "@/public/images/brand/frogz2.png"
+import WcagFrog from "@/public/images/brand/wcag_frog.svg"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Metadata } from "next"
@@ -71,7 +71,7 @@ export default function Page() {
 
                   <div className="flex justify-center sm:order-3 sm:col-span-2">
                     <Image
-                      src={Frogz2}
+                      src={WcagFrog}
                       alt="Accessify branding illustration"
                       width={614}
                       height={168}
