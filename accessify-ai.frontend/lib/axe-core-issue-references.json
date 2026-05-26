@@ -27,16 +27,16 @@
         "text": "Examples:"
       },
       {
-        "type": "paragraph",
-        "text": "- <img alt=\"drawing of a dog\" src=\"...\">"
+        "type": "unordered-list-item",
+        "text": "<img alt=\"drawing of a dog\" src=\"...\">"
       },
       {
-        "type": "paragraph",
-        "text": "- <img aria-label=\"drawing of a dog\" src=\"...\">"
+        "type": "unordered-list-item",
+        "text": "<img aria-label=\"drawing of a dog\" src=\"...\">"
       },
       {
-        "type": "paragraph",
-        "text": "- <img arialabelledby=\"someID\" src=\"...\">"
+        "type": "unordered-list-item",
+        "text": "<img arialabelledby=\"someID\" src=\"...\">"
       }
     ]
   },
