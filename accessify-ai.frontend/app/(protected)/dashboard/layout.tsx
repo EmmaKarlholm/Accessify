@@ -30,10 +30,8 @@ export default async function DashboardLayout({
           <ProfileSidebarNav userName={userName} />
         </aside>
 
-        <main className="flex-1 rounded-2xl bg-brand-primary p-4 md:p-6">
-          <RealtimeProvider>
-            {children}
-          </RealtimeProvider>
+        <main className="w-full">
+          <RealtimeProvider>{children}</RealtimeProvider>
         </main>
       </div>
 
