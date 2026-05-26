@@ -36,7 +36,9 @@ export function IssueSeverityCard({
   return (
     <div className="space-y-6 rounded-2xl bg-ui-soft-reed p-6 md:bg-transparent">
       <div>
-        <h2 className="text-xl font-bold text-text-black">Issue Severity</h2>
+        <h2 className="text-[21px] font-bold text-text-black md:text-2xl">
+          Issue Severity
+        </h2>
         <p className="mt-1 text-xs text-ui-grey-text">
           Types of issue severity based on potential fines and WCAG impact
         </p>

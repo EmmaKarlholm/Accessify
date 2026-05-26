@@ -6,7 +6,9 @@ import { PersonStanding } from "lucide-react"
 export function LearnAboutRegulationsCard() {
   return (
     <div className="space-y-6 rounded-2xl bg-transparent p-6 md:rounded-none md:bg-ui-soft-reed">
-      <h2 className="text-xl font-bold">Learn about regulations</h2>
+      <h2 className="text-[21px] font-bold md:text-2xl">
+        Learn about regulations
+      </h2>
       <div className="flex flex-row items-center gap-4 md:flex-col md:items-start">
         <Link href={"/wcag"}>
           <Button

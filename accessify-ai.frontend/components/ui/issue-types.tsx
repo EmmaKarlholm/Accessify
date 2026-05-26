@@ -36,7 +36,9 @@ export function IssueTypesCard({ issueTypes }: { issueTypes: IssueType[] }) {
   return (
     <div className="space-y-6 rounded-2xl bg-ui-soft-reed p-6 md:bg-transparent">
       <div>
-        <h2 className="text-xl font-bold text-text-black">Issue Types</h2>
+        <h2 className="text-[21px] font-bold text-text-black md:text-2xl">
+          Issue Types
+        </h2>
         <p className="mt-1 text-xs text-ui-grey-text">Types of issues</p>
       </div>
       <div className="flex flex-row gap-4 sm:items-center">

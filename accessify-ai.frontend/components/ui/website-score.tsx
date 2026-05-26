@@ -11,7 +11,7 @@ export function WebsiteScoreCard({
 }) {
   return (
     <div className="space-y-6 rounded-2xl bg-transparent p-6 md:rounded-none md:bg-ui-soft-reed">
-      <h2 className="text-xl font-bold">Website Score</h2>
+      <h2 className="text-[21px] font-bold md:text-2xl">Website Score</h2>
       <div className="flex flex-row gap-6 sm:items-center">
         <div className="xl:hidden">
           <ChartCircle percent={Number(amountPassedPercent)} size="small" />
