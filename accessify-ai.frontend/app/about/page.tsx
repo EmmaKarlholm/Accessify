@@ -103,7 +103,7 @@ export default function Page() {
                 {/* Desktop Frog Image */}
                 <aside className="hidden w-full max-w-sm lg:mt-24 lg:flex lg:justify-end">
                   <Image
-                    src={"/images/brand/frogz.png"}
+                    src={"/images/brand/about_us_frogs.svg"}
                     alt=""
                     aria-hidden="true"
                     className="h-auto w-full object-contain"
