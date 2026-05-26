@@ -1,4 +1,4 @@
-import { Geist_Mono, Lexend, Playfair_Display } from "next/font/google"
+import { Geist_Mono, Lexend, Inter, Playfair_Display } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -20,7 +20,8 @@ const playfairDisplayHeading = Playfair_Display({
   variable: "--font-heading",
 })
 
-const lexend = Lexend({ subsets: ["latin"], variable: "--font-sans" })
+const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -39,8 +40,8 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         fontMono.variable,
-        "font-sans",
         lexend.variable,
+        inter.variable,
         playfairDisplayHeading.variable
       )}
     >
