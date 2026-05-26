@@ -27,6 +27,10 @@ export async function triggerRescan(siteId: string) {
       return { success: true, message: "Scan job started" }
     }
 
+    if (response.status === 503) {
+      return { success: false, message: "Target website could not be reached." }
+    }
+
     if (!response.ok) {
       return { success: false, message: "Scan failed" }
     }

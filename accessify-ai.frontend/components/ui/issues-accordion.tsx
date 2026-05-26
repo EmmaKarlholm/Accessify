@@ -10,10 +10,23 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import issueReference from "@/lib/axe-core-issue-references.json"
+import { severityOrder } from "@/components/ui/issue-tabs"
 
 type AxeResult = NonNullable<ScanUserResponseDto["axeResults"]>[number]
+type AxeViolation = NonNullable<AxeResult["violations"]>[number]
 
-export function IssuesAccordion({ results }: { results: AxeResult[] }) {
+export function IssuesAccordion({
+  results,
+  onViolationClick,
+}: {
+  results: AxeResult[]
+  onViolationClick?: (
+    violation: AxeViolation,
+    pageViolations: AxeViolation[],
+    pageUrl: string
+  ) => void
+}) {
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 5
 
@@ -48,34 +61,59 @@ export function IssuesAccordion({ results }: { results: AxeResult[] }) {
 
             <AccordionContent className="pt-2 pb-6">
               <div className="mb-4 grid grid-cols-[1fr_150px_120px] gap-4 px-2 pb-2">
-                <div className="font-semibold text-text-black underline decoration-2 underline-offset-4">
+                <div className="text-xl font-normal text-text-black underline underline-offset-2">
                   Issue
                 </div>
-                <div className="text-center font-semibold underline decoration-2 underline-offset-4">
+                <div className="text-center text-xl font-normal text-text-black underline underline-offset-2">
                   Type
                 </div>
-                <div className="text-center font-semibold underline decoration-2 underline-offset-4">
+                <div className="text-center text-xl font-normal text-text-black underline underline-offset-2">
                   Severity
                 </div>
               </div>
 
               <div className="space-y-6 px-2">
-                {pageResult.violations!.map((violation, vIndex) => (
-                  <div
-                    key={vIndex}
-                    className="grid grid-cols-[1fr_150px_120px] items-center gap-4"
-                  >
-                    <p className="text-wrap underline underline-offset-4">
-                      {violation.description}
-                    </p>
-                    <div className="text-center">{violation.id}</div>
-                    <div
-                      className={`text-center ${getSeverityClass(violation.impact)}`}
-                    >
-                      {violation.impact}
-                    </div>
-                  </div>
-                ))}
+                {(() => {
+                  const sorted = [...pageResult.violations!].sort(
+                    (oneViolation, anotherViolation) =>
+                      (severityOrder[oneViolation.impact ?? ""] ?? 4) -
+                      (severityOrder[anotherViolation.impact ?? ""] ?? 4)
+                  )
+                  return sorted.map((violation, vIndex) => {
+                    const reference = issueReference.find(
+                      r => r.axeCoreRuleID === violation.id
+                    )
+                    return (
+                      <div
+                        key={vIndex}
+                        className={
+                          onViolationClick
+                            ? "grid cursor-pointer grid-cols-[1fr_150px_120px] items-center gap-4 hover:opacity-70"
+                            : "grid grid-cols-[1fr_150px_120px] items-center gap-4"
+                        }
+                        onClick={() =>
+                          onViolationClick?.(
+                            violation,
+                            pageResult.violations!,
+                            pageResult.url || ""
+                          )
+                        }
+                      >
+                        <p className="text-wrap text-text-dark underline underline-offset-2">
+                          {reference?.headline || violation.description}
+                        </p>
+                        <div className="text-center text-text-dark">
+                          {reference?.category || violation.id}
+                        </div>
+                        <div
+                          className={`text-center ${getSeverityClass(violation.impact)}`}
+                        >
+                          {violation.impact}
+                        </div>
+                      </div>
+                    )
+                  })
+                })()}
               </div>
             </AccordionContent>
           </AccordionItem>

@@ -9,8 +9,6 @@ import { CreateAccountFormButton } from "@/components/ui/create-account-form-but
 export const metadata: Metadata = {
   title: "Make your website accessible",
 }
-
-//TODO: add theos new buttons he is creating for the global header here so it looks the same.
 export default async function Page({
   searchParams,
 }: {
@@ -19,7 +17,7 @@ export default async function Page({
   const { token, userId, signin } = await searchParams
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <main id="main-content" className="flex min-h-svh flex-col">
       <SignedOutHeroHeader />
 
       <main
@@ -28,17 +26,15 @@ export default async function Page({
       >
         <DataFlowExplanation />
         <div className="flex flex-row items-start justify-center">
-          <div className="w-full max-w-2xl rounded-xl bg-brand-primary p-6 text-center shadow-sm">
+          <div className="w-full max-w-92.5 rounded-3xl bg-brand-primary px-5 py-4 text-center shadow-sm md:max-w-216 md:py-7.5">
             <p className="text-2xl font-extrabold tracking-tight">
               Ready to hop into compliance?
             </p>
-            <p className="mt-2 text-sm sm:text-base">
+            <p className="mt-4 text-sm md:text-lg">
               Create an account and begin to improve your website!
             </p>
-            <div className="px-4">
-              <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:max-w-2xl sm:items-center">
-                <CreateAccountFormButton btnText="Get Started" />
-              </div>
+            <div className="mt-8 justify-center">
+              <CreateAccountFormButton btnText="Get Started" />
             </div>
           </div>
         </div>
@@ -46,6 +42,6 @@ export default async function Page({
       <MainFooter />
       {token && userId && <ResetPasswordForm token={token} userId={userId} />}
       {signin && <SigninModal />}
-    </div>
+    </main>
   )
 }

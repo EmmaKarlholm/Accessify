@@ -18,7 +18,7 @@ The project helps teams find accessibility issues earlier and inspect scan resul
 
 ## Requirements
 
-- .NET 8 SDK
+- .NET 10 SDK
 - Node.js 18 or newer
 - PostgreSQL
 - RabbitMQ

@@ -20,9 +20,11 @@ export function RealtimeProgress() {
       if (cookie) {
         const raw = decodeURIComponent(cookie.split("=")[1])
         const parsed = JSON.parse(raw)
-        if (parsed && parsed.id) setCurrentUserId(parsed.id)
+        if (parsed && parsed.id) {
+          setTimeout(() => setCurrentUserId(parsed.id), 0)
+        }
       }
-    } catch (e) {
+    } catch {
       // ignore
     }
   }, [])
@@ -35,7 +37,7 @@ export function RealtimeProgress() {
       try {
         await realtimeService.connect(currentUserId)
         setConnected(true)
-      } catch (e) {
+      } catch {
         setConnected(false)
       }
     }
@@ -76,7 +78,7 @@ export function RealtimeProgress() {
   const percent = progress !== null ? Math.round(progress * 100) : undefined
 
   return (
-    <div className="fixed left-4 bottom-6 z-50 w-80 rounded-lg bg-white/90 p-3 shadow-lg backdrop-blur-sm dark:bg-black/70">
+    <div className="fixed bottom-6 left-4 z-50 w-80 rounded-lg bg-white/90 p-3 shadow-lg backdrop-blur-sm dark:bg-black/70">
       <div className="flex items-center justify-between">
         <div className="text-sm font-medium">Real-time scan</div>
         <div className="text-xs text-muted-foreground">
@@ -96,7 +98,9 @@ export function RealtimeProgress() {
       )}
 
       {percent !== undefined && (
-        <div className="mt-2 text-right text-xs text-muted-foreground">{percent}%</div>
+        <div className="mt-2 text-right text-xs text-muted-foreground">
+          {percent}%
+        </div>
       )}
     </div>
   )
