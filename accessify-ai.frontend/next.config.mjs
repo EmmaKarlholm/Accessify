@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: [
+    "proxy-accessify_ai.dev.localhost",
+    "frontend-accessify_ai.dev.localhost",
+  ],
   output: "standalone",
   env: {
     NEXT_PUBLIC_PROXY_URL:
