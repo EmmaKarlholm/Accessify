@@ -25,12 +25,12 @@ export default async function DashboardLayout({
     <div className="flex min-h-screen flex-col">
       <MainHeader />
 
-      <div className="flex flex-1 flex-col gap-4 p-4 md:flex-row md:gap-6 md:p-6">
+      <div className="flex flex-1 flex-col gap-4 p-4 md:flex-row md:gap-6 items-stretch md:p-6">
         <aside className="hidden h-fit w-56 shrink-0 rounded-2xl bg-sidebar p-4 md:block">
           <ProfileSidebarNav userName={userName} />
         </aside>
 
-        <main className="w-full">
+        <main className="w-full flex-1 h-full">
           <RealtimeProvider>{children}</RealtimeProvider>
         </main>
       </div>
