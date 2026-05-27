@@ -56,10 +56,10 @@ spec:
                   key: rabbitmq-password
             - name: ConnectionStrings__messageBroker
               value: "amqp://guest:$(RABBITMQ_PASSWORD)@rabbitmq:5672"
-          resources:
-            requests:
-              cpu: 200m
-              memory: 384Mi
-            limits:
-              cpu: "1"
-              memory: 768Mi
+          #resources:
+           # requests:
+            #  cpu: 200m
+             # memory: 384Mi
+            #limits:
+             # cpu: "1"
+              #memory: 768Mi

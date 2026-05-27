@@ -50,10 +50,10 @@ spec:
                   key: browserless-token
             - name: services__server__http__0
               value: http://server-${INSTANCE}:80
-          resources:
-            requests:
-              cpu: 300m
-              memory: 512Mi
-            limits:
-              cpu: "1"
-              memory: 1Gi
+         # resources:
+          #  requests:
+           #   cpu: 300m
+            #  memory: 512Mi
+            #limits:
+             # cpu: "1"
+              #memory: 1Gi
