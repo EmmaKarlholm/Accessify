@@ -34,6 +34,7 @@ INFRA_MANIFESTS = [
     "infra/k8s/base/12-redis.yaml",
     "infra/k8s/base/13-browserless.yaml",
     "infra/k8s/base/14-aspire-dashboard.yaml",
+    "infra/k8s/base/15-pgadmin.yaml",
 ]
 
 MIGRATION_MANIFEST = "infra/k8s/base/20-migration-job.yaml"
