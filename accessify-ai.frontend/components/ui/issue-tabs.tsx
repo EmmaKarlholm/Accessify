@@ -145,16 +145,16 @@ export function IssueTabs({
       onValueChange={tab => router.push(`?tab=${tab}`)}
       className="w-full"
     >
-      <TabsList className="flex h-auto w-full justify-start space-x-2 bg-transparent p-0">
+        <TabsList className="mb-4 flex h-auto w-fill justify-start space-x-2 bg-transparent p-0">
         <TabsTrigger
           value="all-issues"
-          className="rounded-t-2xl rounded-b-none border-none bg-ui-moss-green px-8 py-3 text-lg font-semibold data-[state=active]:bg-ui-white"
+          className="rounded-full border border-brand-accent bg-brand-primary px-6 py-2 text-sm font-semibold text-text-black hover:bg-btn-secondary-hover data-[state=active]:bg-ui-moss-green data-[state=active]:text-text-black"
         >
           All Issues
         </TabsTrigger>
         <TabsTrigger
           value="issues-by-page"
-          className="rounded-t-2xl rounded-b-none border-none bg-ui-moss-green px-8 py-3 text-lg font-semibold data-[state=active]:bg-ui-white"
+          className="rounded-full border border-brand-accent bg-brand-primary px-6 py-2 text-sm font-semibold text-text-black hover:bg-btn-secondary-hover data-[state=active]:bg-ui-moss-green data-[state=active]:text-text-black"
         >
           Issues by Page
         </TabsTrigger>
@@ -162,7 +162,7 @@ export function IssueTabs({
 
       <TabsContent
         value="all-issues"
-        className="mt-0 rounded-tr-3xl rounded-b-3xl bg-ui-soft-reed p-6 shadow-sm"
+        className="mt-0 rounded-3xl bg-ui-soft-reed p-6 shadow-sm"
       >
         <DataTable
           columns={columns}
@@ -173,7 +173,7 @@ export function IssueTabs({
 
       <TabsContent
         value="issues-by-page"
-        className="mt-0 rounded-tr-3xl rounded-b-3xl bg-ui-soft-reed p-6 shadow-sm"
+        className="mt-0 rounded-3xl bg-ui-soft-reed p-6 shadow-sm"
       >
         <IssuesAccordion
           results={axeResults || []}
