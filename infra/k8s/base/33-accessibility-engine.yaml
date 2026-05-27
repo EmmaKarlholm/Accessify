@@ -25,6 +25,8 @@ spec:
           image: ${CI_REGISTRY_IMAGE}/accessibility-engine:${IMAGE_TAG}
           imagePullPolicy: Always
           env:
+            - name: DOTNET_USE_POLLING_FILE_WATCHER
+              value: "true"
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
