@@ -94,6 +94,22 @@ spec:
               value: "http://aspire-dashboard:18889"
             - name: OTEL_EXPORTER_OTLP_PROTOCOL
               value: "grpc"
+            - name: SMTP_URI
+              value: "smtps://smtp.gmail.com:465"
+            - name: SMTP_FROM_ADDRESS
+              value: "accessify.chas@gmail.com"
+            - name: SMTP_FROM_NAME
+              value: "Accessify AI"
+            - name: SMTP_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: smtp-username
+            - name: SMTP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: smtp-password
           volumeMounts:
             - name: dpkeys
               mountPath: /home/appuser/.aspnet/DataProtection-Keys
