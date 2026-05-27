@@ -21,6 +21,7 @@ import { registrationAction } from "@/app/actions/auth"
 import { toast } from "sonner"
 import { TosAndGdprModal } from "../ui/tos-gdpr-modal"
 import { Spinner } from "../ui/spinner"
+import { Tooltip } from "../ui/tooltip"
 
 const formSchema = z
   .object({
@@ -160,7 +161,8 @@ export function RegistrationForm({
                 htmlFor="form-register-email"
                 className="text-xs md:text-sm"
               >
-                Email<span className="-ml-2 text-issue-critical">*</span>
+                Email<span className="-ml-2 text-issue-critical">*</span>{" "}
+                <Tooltip text="A valid email address is required, ensure it follows the following structure: name@domain.com" />
               </FieldLabel>
               <Input
                 {...field}
@@ -185,6 +187,7 @@ export function RegistrationForm({
                 className="text-xs md:text-sm"
               >
                 Password<span className="-ml-2 text-issue-critical">*</span>
+                <Tooltip text="The password needs to fulfill the following requirements: 12-100 characters, and consist of uppercase letters, lowercase letters and numbers." />
               </FieldLabel>
               <Input
                 {...field}
@@ -225,6 +228,7 @@ export function RegistrationForm({
             </Field>
           )}
         />
+
         <Controller
           name="checkbox"
           control={form.control}
