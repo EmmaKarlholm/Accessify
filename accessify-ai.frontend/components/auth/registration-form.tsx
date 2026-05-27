@@ -21,6 +21,7 @@ import { registrationAction } from "@/app/actions/auth"
 import { toast } from "sonner"
 import { TosAndGdprModal } from "../ui/tos-gdpr-modal"
 import { Spinner } from "../ui/spinner"
+import { Tooltip } from "../ui/tooltip"
 
 const formSchema = z
   .object({
@@ -97,25 +98,30 @@ export function RegistrationForm({
   return (
     <form id="form-register" onSubmit={form.handleSubmit(onSubmit)}>
       <DialogHeader>
-        <DialogTitle className="text-center text-2xl font-bold">
+        <DialogTitle className="mt-5 text-center text-[21px] font-bold md:text-2xl">
           Create an Accessify account
         </DialogTitle>
       </DialogHeader>
 
-      <FieldGroup className="mt-10">
+      <FieldGroup className="mt-4 gap-2">
         <Controller
           name="username"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-register-username">Username</FieldLabel>
+              <FieldLabel
+                htmlFor="form-register-username"
+                className="text-xs md:text-sm"
+              >
+                Username<span className="-ml-2 text-issue-critical">*</span>
+              </FieldLabel>
               <Input
                 {...field}
                 id="form-register-username"
                 aria-invalid={fieldState.invalid}
                 placeholder="Type in a username..."
                 autoComplete="off"
-                className="py-6 text-lg"
+                className="rounded-none border border-text-black py-6 text-sm"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -127,8 +133,11 @@ export function RegistrationForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-register-fullname">
-                Full name
+              <FieldLabel
+                htmlFor="form-register-fullname"
+                className="text-xs md:text-sm"
+              >
+                Full name<span className="-ml-2 text-issue-critical">*</span>
               </FieldLabel>
               <Input
                 {...field}
@@ -136,7 +145,7 @@ export function RegistrationForm({
                 aria-invalid={fieldState.invalid}
                 placeholder="Type in your full name..."
                 autoComplete="off"
-                className="py-6 text-lg"
+                className="rounded-none border border-text-black py-6 text-sm"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -148,14 +157,20 @@ export function RegistrationForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-register-email">Email</FieldLabel>
+              <FieldLabel
+                htmlFor="form-register-email"
+                className="text-xs md:text-sm"
+              >
+                Email<span className="-ml-2 text-issue-critical">*</span>{" "}
+                <Tooltip text="A valid email address is required, ensure it follows the following structure: name@domain.com" />
+              </FieldLabel>
               <Input
                 {...field}
                 id="form-register-email"
                 aria-invalid={fieldState.invalid}
                 placeholder="Type in an email..."
                 autoComplete="off"
-                className="py-6 text-lg"
+                className="rounded-none border border-text-black py-6 text-sm"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -167,7 +182,13 @@ export function RegistrationForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-register-password">Password</FieldLabel>
+              <FieldLabel
+                htmlFor="form-register-password"
+                className="text-xs md:text-sm"
+              >
+                Password<span className="-ml-2 text-issue-critical">*</span>
+                <Tooltip text="The password needs to fulfill the following requirements: 12-100 characters, and consist of uppercase letters, lowercase letters and numbers." />
+              </FieldLabel>
               <Input
                 {...field}
                 id="form-register-password"
@@ -175,7 +196,7 @@ export function RegistrationForm({
                 aria-invalid={fieldState.invalid}
                 placeholder="Type in a secure password..."
                 autoComplete="off"
-                className="py-6 text-lg"
+                className="rounded-none border border-text-black py-6 text-sm"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -187,8 +208,12 @@ export function RegistrationForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-register-confirmpw">
+              <FieldLabel
+                htmlFor="form-register-confirmpw"
+                className="text-xs md:text-sm"
+              >
                 Repeat Password
+                <span className="-ml-2 text-issue-critical">*</span>
               </FieldLabel>
               <Input
                 {...field}
@@ -197,12 +222,13 @@ export function RegistrationForm({
                 aria-invalid={fieldState.invalid}
                 placeholder="Repeat the password..."
                 autoComplete="off"
-                className="py-6 text-lg"
+                className="rounded-none border border-text-black py-6 text-sm"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />
+
         <Controller
           name="checkbox"
           control={form.control}
@@ -220,9 +246,10 @@ export function RegistrationForm({
                     type="button"
                     variant="link"
                     onClick={() => setTosOpen(true)}
-                    className="h-auto cursor-pointer p-0 text-text-black underline"
+                    className="h-auto cursor-pointer p-0 font-normal text-text-black underline"
                   >
-                    Terms of Service*
+                    Terms of Service
+                    <span className="-ml-1.5 text-brand-kermit-green">*</span>
                   </Button>
                 </span>
               </label>
@@ -232,10 +259,10 @@ export function RegistrationForm({
         />
         <TosAndGdprModal open={tosOpen} onOpenChange={setTosOpen} />
       </FieldGroup>
-      <div className="mt-12 flex flex-col justify-center">
+      <div className="flex flex-col justify-center">
         <Button
           disabled={isLoading}
-          className="mx-auto mt-5 min-w-48 rounded-3xl bg-ui-moss-green py-5 text-xl hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
+          className="mx-auto mt-5 min-w-48 rounded-3xl bg-ui-moss-green px-4 py-5 text-[17px] font-normal hover:bg-btn-primary-hover active:bg-btn-primary-pressed md:px-6 md:text-xl"
           type="submit"
           size="lg"
           form="form-register"
@@ -243,7 +270,7 @@ export function RegistrationForm({
           Create Account
           {isLoading && <Spinner data-icon="inline-end" className="size-6" />}
         </Button>
-        <div className="mt-5 text-center">
+        <div className="mt-2 text-center">
           <p>Already a user?</p>
           <Button
             variant="link"
@@ -254,6 +281,13 @@ export function RegistrationForm({
           >
             Sign In
           </Button>
+        </div>
+        <div className="text-dark mt-4 hidden border border-brand-kermit-green bg-bg-anti-flash-white p-2.5 text-foreground md:-mx-15 md:block dark:border-brand-accent dark:bg-accent">
+          <p>
+            To protect your reports and keep your scans private, Accessify
+            requires a free account before scanning a website. You stay in
+            control of your data and can delete your account at any time.
+          </p>
         </div>
       </div>
     </form>
