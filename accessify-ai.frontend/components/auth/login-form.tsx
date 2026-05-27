@@ -72,7 +72,7 @@ export function LoginForm({
           Sign in to Accessify
         </DialogTitle>
       </DialogHeader>
-      <FieldGroup className="mt-4">
+      <FieldGroup className="mt-4 gap-2">
         <Controller
           name="username"
           control={form.control}
@@ -117,7 +117,7 @@ export function LoginForm({
             </Field>
           )}
         />
-        <div className="-mt-4 flex w-full items-center justify-between">
+        <div className="flex w-full items-center justify-between">
           <Controller
             name="keepSignedIn"
             control={form.control}
