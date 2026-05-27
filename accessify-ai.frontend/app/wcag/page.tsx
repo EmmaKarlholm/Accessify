@@ -17,10 +17,10 @@ export default function Page() {
       <main
         id="main-content"
         aria-labelledby="wcag-page-title"
-        className="flex flex-1 flex-col gap-8 p-10"
+        className="flex flex-1 flex-col gap-8 p-4"
       >
         <div className="flex flex-1 flex-row items-start justify-center">
-          <div className="relative min-h-160 w-full max-w-7xl rounded-xl bg-brand-primary p-10 shadow-sm">
+          <div className="relative min-h-160 w-full max-w-7xl rounded-xl bg-brand-primary p-5 lg:p-6 shadow-sm">
                  <Link
               className="mb-6 flex w-fit items-center gap-2 rounded-xl px-4 py-2 font-bold text-foreground hover:bg-muted"
               aria-label="Go back to the home page"

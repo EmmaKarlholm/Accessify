@@ -59,7 +59,7 @@ export default async function MainHeader() {
             <HeaderAuthButtons />
           </div>
         )}
-        <div className="hidden md:block">
+        <div>
           <DarkmodeToggleButton />
         </div>
         {isLoggedIn && (

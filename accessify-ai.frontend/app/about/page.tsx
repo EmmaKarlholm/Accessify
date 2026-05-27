@@ -16,10 +16,10 @@ export default function Page() {
       <main
         id="main-content"
         aria-labelledby="about-page-title"
-        className="flex flex-1 flex-col bg-gradient-radiant p-10"
+        className="flex flex-1 flex-col bg-gradient-radiant p-4"
       >
         <div className="flex flex-1 flex-col items-center justify-center">
-          <div className="w-full max-w-6xl rounded-xl bg-brand-primary p-10 shadow-sm">
+          <div className="w-full max-w-6xl rounded-xl bg-brand-primary lg:p-6 p-5 shadow-sm">
             <Link
               className="mb-6 flex w-fit items-center gap-2 rounded-xl px-4 py-2 font-bold text-foreground hover:bg-muted"
               aria-label="Go back to the home page"
@@ -135,10 +135,9 @@ export default function Page() {
                   <ul className="space-y-1 text-lg text-muted-foreground">
                     <li>Pond icons created by IconBaandar - Flaticon</li>
                     <li>Frog icons created by Freepik - Flaticon</li>
-                    <li>
-                      Lotus icons created by amonrat rungreangfangsai - Flaticon
-                    </li>
+                    <li>Lotus icons created by amonrat rungreangfangsai - Flaticon</li>
                     <li>Lotus icons created by Freepik - Flaticon</li>
+                    <li>Legal icons created by Freepik - Flaticon</li>
                   </ul>
                 </section>
               </div>

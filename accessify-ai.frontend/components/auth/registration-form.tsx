@@ -27,13 +27,13 @@ import Link from "next/link"
 const formSchema = z
   .object({
     username: z.string().min(1, "You need to fill in a username."),
-    fullname: z.string().min(1, "You need to fill in a name"),
+    fullname: z.string().min(1, "You need to fill in a name."),
     password: z.string().min(12, "Password must be at least 12 characters."),
     confirmPassword: z
       .string()
       .min(12, "Password must be at least 12 characters."),
     email: z
-      .email("Input must be an email")
+      .email("Input must be an email.")
       .min(1, "You need to fill in an email"),
 
     checkbox: z.boolean().refine(value => value === true, {
