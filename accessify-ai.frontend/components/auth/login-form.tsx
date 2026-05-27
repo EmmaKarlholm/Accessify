@@ -53,7 +53,7 @@ export function LoginForm({
       form.setError("password", {
         type: "server",
         message:
-          "The email or password you entered doesn't match our records. Please check and try again",
+          "The username or password you entered doesn't match our records. Please check and try again",
       })
       setIsLoading(false)
       return
@@ -68,24 +68,26 @@ export function LoginForm({
   return (
     <form id="form-login" onSubmit={form.handleSubmit(onSubmit)}>
       <DialogHeader className="text-center">
-        <DialogTitle className="text-3xl font-bold">
+        <DialogTitle className="text-2xl font-bold md:text-[28px]">
           Sign in to Accessify
         </DialogTitle>
       </DialogHeader>
-      <FieldGroup className="mt-10">
+      <FieldGroup className="mt-4 gap-2">
         <Controller
           name="username"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-login">Username</FieldLabel>
+              <FieldLabel htmlFor="form-login" className="text-xs md:text-sm">
+                Username<span className="-ml-2 text-issue-critical">*</span>
+              </FieldLabel>
               <Input
                 {...field}
                 id="form-login-username"
                 aria-invalid={fieldState.invalid}
                 placeholder="Type in your username..."
                 autoComplete="off"
-                className="py-6 text-lg"
+                className="rounded-none border border-text-black py-6 text-sm"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -96,7 +98,12 @@ export function LoginForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-login-title">Password</FieldLabel>
+              <FieldLabel
+                htmlFor="form-login-title"
+                className="text-xs md:text-sm"
+              >
+                Password<span className="-ml-2 text-issue-critical">*</span>
+              </FieldLabel>
               <Input
                 {...field}
                 id="form-login-password"
@@ -104,7 +111,7 @@ export function LoginForm({
                 placeholder="Type in your password..."
                 autoComplete="off"
                 type="password"
-                className="py-6 text-lg"
+                className="rounded-none border border-text-black py-6 text-sm"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -115,7 +122,7 @@ export function LoginForm({
             name="keepSignedIn"
             control={form.control}
             render={({ field }) => (
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2 text-xs md:text-sm">
                 <Checkbox
                   id="form-login-signedin"
                   checked={field.value}
@@ -129,7 +136,7 @@ export function LoginForm({
             type="button"
             onClick={switchToForgotPasswordAction}
             variant="link"
-            className="m-0 cursor-pointer self-start p-0 text-text-black underline"
+            className="m-0 cursor-pointer self-start p-0 text-xs font-normal text-text-black underline md:text-sm"
           >
             Forgot Password?
           </Button>
@@ -139,19 +146,19 @@ export function LoginForm({
           type="submit"
           form="form-login"
           size="lg"
-          className="mx-auto mt-5 min-w-48 rounded-3xl bg-ui-moss-green py-5 text-xl hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
+          className="mx-auto rounded-3xl bg-ui-moss-green px-6 py-5 text-[17px] font-normal hover:bg-btn-primary-hover active:bg-btn-primary-pressed md:text-xl"
         >
           Sign In
           {isLoading && <Spinner data-icon="inline-end" className="size-6" />}
         </Button>
       </FieldGroup>
-      <div className="mt-5 flex flex-col text-center">
-        <p>New user?</p>
+      <div className="mt-2 flex flex-col text-center">
+        <p className="text-xs md:text-sm">New user?</p>
         <Button
           type="button"
           onClick={switchToRegisterAction}
           variant="link"
-          className="cursor-pointer text-text-black underline"
+          className="cursor-pointer text-xs font-normal text-text-black underline md:text-sm"
         >
           Register an Account
         </Button>
