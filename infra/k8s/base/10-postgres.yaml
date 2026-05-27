@@ -11,7 +11,6 @@ data:
     CREATE DATABASE "crawler-db";
     CREATE DATABASE "accessibility-engine-db";
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
@@ -66,6 +65,9 @@ spec:
           volumeMounts:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data
+            - name: postgres-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
           resources:
             requests:
               cpu: 200m
@@ -83,6 +85,10 @@ spec:
               command: ["pg_isready", "-U", "postgres"]
             initialDelaySeconds: 30
             periodSeconds: 15
+      volumes:
+        - name: postgres-init
+          configMap:
+            name: postgres-init
   volumeClaimTemplates:
     - metadata:
         name: postgres-data
