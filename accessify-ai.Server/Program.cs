@@ -139,6 +139,11 @@ builder.Host.UseWolverine(opts =>
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
 
+    opts.Policies.OnException<ObjectDisposedException>()
+        .RetryWithCooldown(
+            200.Milliseconds(), 500.Milliseconds(), 1.Seconds()
+        ).Then.MoveToErrorQueue();
+
     opts.PublishMessage<StartCrawlCommand>()
         .ToRabbitQueue("accessify_seed_queue");
 

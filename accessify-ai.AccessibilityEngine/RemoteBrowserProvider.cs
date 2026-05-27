@@ -1,20 +1,17 @@
 using accessify_ai.AccessibilityEngine.Infrastructure.Interfaces;
-using Deque.AxeCore.Commons;
-using Deque.AxeCore.Playwright;
 using Microsoft.Playwright;
 namespace accessify_ai.AccessibilityEngine
 {
     public class RemoteBrowserProvider : IBrowserProvider, IAsyncDisposable
     {
         private IPlaywright? _playwright;
-        private IBrowser? _browser;
-        private readonly SemaphoreSlim _lock = new(1, 1);
+        private readonly SemaphoreSlim _initLock = new(1, 1);
         private readonly string _endpoint;
 
         public RemoteBrowserProvider(IConfiguration config)
         {
             var endpoint = config["Browserless:Endpoint"]
-            ?? throw new ArgumentNullException("Browserless:Endpoint configuration is required");
+                ?? throw new ArgumentNullException("Browserless:Endpoint configuration is required");
             var token = config["Browserless:Token"];
 
             if (string.IsNullOrEmpty(token))
@@ -24,43 +21,34 @@ namespace accessify_ai.AccessibilityEngine
 
             _endpoint = $"{endpoint.Replace("http", "ws").TrimEnd('/')}/chromium/playwright?token={token}";
         }
-        public async Task<IBrowser> GetBrowserAsync()
+
+        public async Task<IBrowser> ConnectAsync(CancellationToken ct = default)
         {
-            if (_browser != null && _browser.IsConnected)
+            if (_playwright == null)
             {
-                return _browser;
-            }
-
-            // Create async safe lock with semaphore to ensure that there is only one singled shared connection
-
-            await _lock.WaitAsync();
-            try
-            {
-                if (_browser != null && _browser.IsConnected)
+                await _initLock.WaitAsync(ct);
+                try
                 {
-                    return _browser;
+                    _playwright ??= await Playwright.CreateAsync();
                 }
+                finally
+                {
+                    _initLock.Release();
+                }
+            }
 
-                _playwright = await Playwright.CreateAsync();
-                _browser = await _playwright.Chromium.ConnectAsync(_endpoint);
-                return _browser;
-            }
-            finally
+            return await _playwright.Chromium.ConnectAsync(_endpoint, new BrowserTypeConnectOptions
             {
-                _lock.Release();
-            }
+                Timeout = 15000
+            });
         }
-        public async ValueTask DisposeAsync()
-        {
-            // Clean up the browser connection when the provider is disposed
-            if (_browser != null)
-            {
-                await _browser.DisposeAsync();
-            }
 
+        public ValueTask DisposeAsync()
+        {
             _playwright?.Dispose();
-            _lock.Dispose();
+            _initLock.Dispose();
             GC.SuppressFinalize(this);
+            return ValueTask.CompletedTask;
         }
     }
 }
