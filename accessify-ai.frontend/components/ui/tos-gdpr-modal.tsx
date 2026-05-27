@@ -20,7 +20,7 @@ export function TosAndGdprModal({ open, onOpenChange }: {
           <div className="max-h-180 space-y-6 overflow-y-auto text-sm">
             {/* Privacy Policy Section */}
             <section>
-              <p className="mb-4 text-xs text-gray-600">
+              <p className="mb-4 text-xs text-ui-grey-text">
                 Last updated: May 15, 2026
               </p>
 
@@ -243,7 +243,7 @@ export function TosAndGdprModal({ open, onOpenChange }: {
             {/* Terms of Service Section */}
             <section className="mt-8">
               <h2 className="mb-4 text-lg font-bold">Terms of Service</h2>
-              <p className="mb-4 text-xs text-gray-600">
+              <p className="mb-4 text-xs text-ui-grey-text">
                 Last updated: May 14, 2026
               </p>
 
