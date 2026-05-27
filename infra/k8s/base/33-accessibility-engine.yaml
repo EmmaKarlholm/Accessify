@@ -52,8 +52,8 @@ spec:
               value: http://server-${INSTANCE}:80
           resources:
             requests:
-              cpu: 100m
-              memory: 128Mi
+              cpu: 300m
+              memory: 512Mi
             limits:
-              cpu: 500m
-              memory: 384Mi
+              cpu: "1"
+              memory: 1Gi
