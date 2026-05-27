@@ -22,7 +22,7 @@ export default async function Page({
 
       <main
         id="main-content"
-        className="flex flex-1 flex-col gap-16 p-10 pb-20"
+        className="flex flex-1 flex-col gap-6 p-5 pb-20"
       >
         <DataFlowExplanation />
         <div className="flex flex-row items-start justify-center">

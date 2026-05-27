@@ -25,7 +25,7 @@ export default function Page() {
               aria-label="Go back to the home page"
               href="/"
             >
-              <ArrowLeft size={20} />
+              <ArrowLeft/>
               Home
             </Link>
 
@@ -35,7 +35,7 @@ export default function Page() {
                   <header>
                     <h1
                       id="about-page-title"
-                      className="text-[24px] font-extrabold tracking-tight text-foreground lg:text-[28px]"
+                      className="text-4xl font-extrabold tracking-tight text-foreground"
                     >
                       Accessify: Our Mission
                     </h1>
@@ -123,7 +123,7 @@ export default function Page() {
                   <p className="text-justify text-lg leading-relaxed text-muted-foreground">
                     The team behind Accessify consists of eight Chas Academy
                     students: Elvira Mariesdotter, Emma Karlholm, Gustav Keller,
-                    Jenny Précenth. Johannes Flodin, Sam Jaudat. Theo
+                    Jenny Précenth, Johannes Flodin, Sam Jaudat, Theo
                     Lilliesköld, and Rabbiya Waqar.
                   </p>
                 </section>
@@ -132,7 +132,7 @@ export default function Page() {
                   <h2 className="mb-4 text-2xl font-bold text-foreground">
                     Credit
                   </h2>
-                  <ul className="space-y-2 text-lg text-muted-foreground">
+                  <ul className="space-y-1 text-lg text-muted-foreground">
                     <li>Pond icons created by IconBaandar - Flaticon</li>
                     <li>Frog icons created by Freepik - Flaticon</li>
                     <li>
