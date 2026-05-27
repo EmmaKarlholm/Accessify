@@ -4,7 +4,6 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import { Toaster } from "sonner"
-import { RealtimeProgress } from "@/components/dashboard/realtime-progress"
 import { RealtimeWrapper } from "@/components/realtime-wrapper"
 import type { Metadata } from "next"
 
@@ -50,7 +49,6 @@ export default function RootLayout({
           <RealtimeWrapper>
             <div>{children}</div>
             <Toaster expand />
-            <RealtimeProgress />
           </RealtimeWrapper>
         </ThemeProvider>
       </body>
