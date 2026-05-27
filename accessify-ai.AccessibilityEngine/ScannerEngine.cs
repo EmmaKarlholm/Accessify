@@ -22,14 +22,14 @@ namespace accessify_ai.AccessibilityEngine
             var browser = await _browserProvider.GetBrowserAsync();
 
             await using var context = await browser.NewContextAsync();
-            var page = await browser.NewPageAsync();
+            var page = await context.NewPageAsync();
 
             try
             {
                 await page.GotoAsync(url, new PageGotoOptions
                 {
-                    WaitUntil = WaitUntilState.NetworkIdle,
-                    Timeout = 60000
+                    WaitUntil = WaitUntilState.DOMContentLoaded,
+                    Timeout = 30000
                 });
                 return await page.RunAxe();
             }
