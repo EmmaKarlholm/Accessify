@@ -1,10 +1,9 @@
-import { Geist_Mono, Inter, Playfair_Display } from "next/font/google"
+import { Geist_Mono, Lexend, Inter, Playfair_Display } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import { Toaster } from "sonner"
-import { RealtimeProgress } from "@/components/dashboard/realtime-progress"
 import { RealtimeWrapper } from "@/components/realtime-wrapper"
 import type { Metadata } from "next"
 
@@ -20,7 +19,8 @@ const playfairDisplayHeading = Playfair_Display({
   variable: "--font-heading",
 })
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -39,7 +39,7 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         fontMono.variable,
-        "font-sans",
+        lexend.variable,
         inter.variable,
         playfairDisplayHeading.variable
       )}
@@ -47,9 +47,8 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <RealtimeWrapper>
-            {children}
+            <div>{children}</div>
             <Toaster expand />
-            <RealtimeProgress />
           </RealtimeWrapper>
         </ThemeProvider>
       </body>

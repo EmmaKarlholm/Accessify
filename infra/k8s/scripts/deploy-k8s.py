@@ -33,6 +33,8 @@ INFRA_MANIFESTS = [
     "infra/k8s/base/11-rabbitmq.yaml",
     "infra/k8s/base/12-redis.yaml",
     "infra/k8s/base/13-browserless.yaml",
+    "infra/k8s/base/14-aspire-dashboard.yaml",
+    "infra/k8s/base/15-pgadmin.yaml",
 ]
 
 MIGRATION_MANIFEST = "infra/k8s/base/20-migration-job.yaml"
@@ -47,6 +49,11 @@ APP_MANIFESTS = [
 ]
 
 INGRESS_MANIFEST = "infra/k8s/base/40-ingress.yaml"
+
+# Monitoring (ServiceMonitor, PrometheusRule, Grafana dashboard ConfigMap).
+# Applied once for prod — the cluster's kube-prometheus-stack picks these up
+# automatically via the `release: monitoring` label.
+MONITORING_MANIFEST = "infra/k8s/base/50-monitoring.yaml"
 
 # Base names of app deployments. Suffix with INSTANCE at runtime.
 APP_DEPLOYMENT_BASES = [
@@ -252,6 +259,12 @@ def main() -> int:
 
     section("Applying per-instance ingress")
     apply_file(INGRESS_MANIFEST, namespace, subst_vars)
+
+    if instance in ("prod", "dev"):
+        section(f"Applying monitoring for instance={instance!r}")
+        apply_file(MONITORING_MANIFEST, namespace, subst_vars)
+    else:
+        print(f"  ℹ Skipping monitoring manifest (instance={instance!r}, only applied for prod/dev)")
 
     section("Rolling restart so new image tag is applied (if same tag already exists)")
     for d in app_deployments:

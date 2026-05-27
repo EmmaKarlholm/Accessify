@@ -9,7 +9,7 @@ export function RealtimeProgress() {
   const [connected, setConnected] = React.useState(false)
   const [progress, setProgress] = React.useState<number | null>(null)
   const [text, setText] = React.useState<string | null>(null)
-  const [currentUserId, setCurrentUserId] = React.useState<string | null>(null)
+  const [currentUserId, setCurrentUserId] = React.useState<string | null | undefined>(undefined)
 
   // Read user ID from cookie
   React.useEffect(() => {
@@ -20,22 +20,26 @@ export function RealtimeProgress() {
       if (cookie) {
         const raw = decodeURIComponent(cookie.split("=")[1])
         const parsed = JSON.parse(raw)
-        if (parsed && parsed.id) setCurrentUserId(parsed.id)
+        if (parsed && parsed.id) {
+          setTimeout(() => setCurrentUserId(parsed.id), 0)
+          return
+        }
       }
-    } catch (e) {
+    } catch {
       // ignore
     }
+    setTimeout(() => setCurrentUserId(null), 0)
   }, [])
 
   // Connect to service and listen for messages
   React.useEffect(() => {
-    if (!realtimeService) return
+    if (!realtimeService || currentUserId === undefined) return
 
     const connect = async () => {
       try {
         await realtimeService.connect(currentUserId)
         setConnected(true)
-      } catch (e) {
+      } catch {
         setConnected(false)
       }
     }
@@ -76,7 +80,7 @@ export function RealtimeProgress() {
   const percent = progress !== null ? Math.round(progress * 100) : undefined
 
   return (
-    <div className="fixed left-4 bottom-6 z-50 w-80 rounded-lg bg-white/90 p-3 shadow-lg backdrop-blur-sm dark:bg-black/70">
+    <div className="fixed bottom-6 left-4 z-50 w-80 rounded-lg bg-white/90 p-3 shadow-lg backdrop-blur-sm dark:bg-black/70">
       <div className="flex items-center justify-between">
         <div className="text-sm font-medium">Real-time scan</div>
         <div className="text-xs text-muted-foreground">
@@ -96,7 +100,9 @@ export function RealtimeProgress() {
       )}
 
       {percent !== undefined && (
-        <div className="mt-2 text-right text-xs text-muted-foreground">{percent}%</div>
+        <div className="mt-2 text-right text-xs text-muted-foreground">
+          {percent}%
+        </div>
       )}
     </div>
   )

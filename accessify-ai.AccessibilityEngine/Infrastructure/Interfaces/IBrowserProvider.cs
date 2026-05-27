@@ -3,6 +3,6 @@ namespace accessify_ai.AccessibilityEngine.Infrastructure.Interfaces
 {
     public interface IBrowserProvider
     {
-        Task<IBrowser> GetBrowserAsync();
+        Task<IBrowser> ConnectAsync(CancellationToken ct = default);
     }
 }

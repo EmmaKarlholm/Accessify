@@ -24,8 +24,8 @@ const setColour = (value: number) => {
 const sizeConfig = {
   small: {
     canvasSize: 80,
-    containerSize: "h-20 w-20",
-    textSize: "text-sm",
+    containerSize: "h-35.5 w-35.5",
+    textSize: "text-[17px]",
     backgroundInnerRadius: "65%",
     backgroundOuterRadius: "90%",
     foregroundInnerRadius: "65%",
@@ -33,8 +33,8 @@ const sizeConfig = {
   },
   large: {
     canvasSize: 144,
-    containerSize: "h-56 w-56",
-    textSize: "text-2xl",
+    containerSize: "h-55 w-55",
+    textSize: "text-[28px]",
     backgroundInnerRadius: "80%",
     backgroundOuterRadius: "100%",
     foregroundInnerRadius: "75%",
@@ -128,7 +128,16 @@ export function ChartCircle({
           )}
         >
           {percent}
-          {size === "large" ? "%" : ""}
+          {size === "large" ? (
+            "%"
+          ) : (
+            <>
+              /
+              <span className="relative translate-y-1 text-muted-foreground">
+                100
+              </span>
+            </>
+          )}
         </span>
       </div>
 

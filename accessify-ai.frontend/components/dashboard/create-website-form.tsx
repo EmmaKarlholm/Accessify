@@ -88,7 +88,7 @@ export function CreateWebsiteForm({
     <>
       <Dialog open={open} onOpenChange={onOpenChangeAction}>
         <form id="form-create-website" onSubmit={form.handleSubmit(onSubmit)}>
-          <DialogContent>
+          <DialogContent onInteractOutside={e => e.preventDefault()}>
             <DialogHeader>
               <DialogTitle className="text-center text-2xl font-bold">
                 Add a website to Accessify

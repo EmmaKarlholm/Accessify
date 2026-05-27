@@ -1,7 +1,7 @@
 import Image from "next/image"
 import MainFooter from "@/components/ui/main-footer"
 import MainHeader from "@/components/ui/main-header"
-import Frogz2 from "@/public/images/brand/frogz2.png"
+import WcagFrog from "@/public/images/brand/wcag_frog.svg"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Metadata } from "next"
@@ -17,12 +17,20 @@ export default function Page() {
       <main
         id="main-content"
         aria-labelledby="wcag-page-title"
-        className="flex flex-1 flex-col gap-8 p-10"
+        className="flex flex-1 flex-col gap-8 p-4"
       >
         <div className="flex flex-1 flex-row items-start justify-center">
-          <div className="relative min-h-160 w-full max-w-7xl rounded-xl bg-brand-primary p-10 shadow-sm">
+          <div className="relative min-h-160 w-full max-w-7xl rounded-xl bg-brand-primary p-5 lg:p-6 shadow-sm">
+                 <Link
+              className="mb-6 flex w-fit items-center gap-2 rounded-xl px-4 py-2 font-bold text-foreground hover:bg-muted"
+              aria-label="Go back to the home page"
+              href="/"
+            >
+              <ArrowLeft/>
+              Home
+            </Link>
             <div className="flex h-full flex-col gap-10">
-              <div className="pt-12">
+              <div>
                 <h1
                   id="wcag-page-title"
                   className="mb-6 text-4xl font-extrabold tracking-tight text-foreground"
@@ -30,14 +38,6 @@ export default function Page() {
                   WCAG, and Why it Matters
                 </h1>
 
-                <Link
-                  className="absolute top-4 left-4 flex items-center gap-2 rounded-xl px-4 py-2 font-bold text-foreground"
-                  aria-label="Go back to the home page"
-                  href="/"
-                >
-                  <ArrowLeft />
-                  Home
-                </Link>
 
                 <div className="grid gap-10 sm:grid-cols-2 sm:items-start">
                   <div className="max-w-2xl text-left">
@@ -71,7 +71,7 @@ export default function Page() {
 
                   <div className="flex justify-center sm:order-3 sm:col-span-2">
                     <Image
-                      src={Frogz2}
+                      src={WcagFrog}
                       alt="Accessify branding illustration"
                       width={614}
                       height={168}

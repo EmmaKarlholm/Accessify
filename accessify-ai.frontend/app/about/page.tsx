@@ -16,16 +16,16 @@ export default function Page() {
       <main
         id="main-content"
         aria-labelledby="about-page-title"
-        className="flex flex-1 flex-col bg-gradient-radiant p-10"
+        className="flex flex-1 flex-col bg-gradient-radiant p-4"
       >
         <div className="flex flex-1 flex-col items-center justify-center">
-          <div className="w-full max-w-6xl rounded-xl bg-brand-primary p-10 shadow-sm">
+          <div className="w-full max-w-6xl rounded-xl bg-brand-primary lg:p-6 p-5 shadow-sm">
             <Link
               className="mb-6 flex w-fit items-center gap-2 rounded-xl px-4 py-2 font-bold text-foreground hover:bg-muted"
               aria-label="Go back to the home page"
               href="/"
             >
-              <ArrowLeft size={20} />
+              <ArrowLeft/>
               Home
             </Link>
 
@@ -35,7 +35,7 @@ export default function Page() {
                   <header>
                     <h1
                       id="about-page-title"
-                      className="text-[24px] font-extrabold tracking-tight text-foreground lg:text-[28px]"
+                      className="text-4xl font-extrabold tracking-tight text-foreground"
                     >
                       Accessify: Our Mission
                     </h1>
@@ -88,7 +88,7 @@ export default function Page() {
                   </div>
 
                   {/* Mobile Frog Image */}
-                  <aside className="mt-6 lg:hidden">
+                  <aside className="mt-6 lg:hidden flex items-center justify-center">
                     <Image
                       src={"/images/brand/frogz.png"}
                       alt=""
@@ -103,7 +103,7 @@ export default function Page() {
                 {/* Desktop Frog Image */}
                 <aside className="hidden w-full max-w-sm lg:mt-24 lg:flex lg:justify-end">
                   <Image
-                    src={"/images/brand/frogz.png"}
+                    src={"/images/brand/about_us_frogs.svg"}
                     alt=""
                     aria-hidden="true"
                     className="h-auto w-full object-contain"
@@ -123,7 +123,7 @@ export default function Page() {
                   <p className="text-justify text-lg leading-relaxed text-muted-foreground">
                     The team behind Accessify consists of eight Chas Academy
                     students: Elvira Mariesdotter, Emma Karlholm, Gustav Keller,
-                    Jenny Précenth. Johannes Flodin, Sam Jaudat. Theo
+                    Jenny Précenth, Johannes Flodin, Sam Jaudat, Theo
                     Lilliesköld, and Rabbiya Waqar.
                   </p>
                 </section>
@@ -132,13 +132,12 @@ export default function Page() {
                   <h2 className="mb-4 text-2xl font-bold text-foreground">
                     Credit
                   </h2>
-                  <ul className="space-y-2 text-lg text-muted-foreground">
+                  <ul className="space-y-1 text-lg text-muted-foreground">
                     <li>Pond icons created by IconBaandar - Flaticon</li>
                     <li>Frog icons created by Freepik - Flaticon</li>
-                    <li>
-                      Lotus icons created by amonrat rungreangfangsai - Flaticon
-                    </li>
+                    <li>Lotus icons created by amonrat rungreangfangsai - Flaticon</li>
                     <li>Lotus icons created by Freepik - Flaticon</li>
+                    <li>Legal icons created by Freepik - Flaticon</li>
                   </ul>
                 </section>
               </div>

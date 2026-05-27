@@ -25,29 +25,29 @@ export function WebsitesContainer({
   )
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 md:items-center md:justify-between lg:flex-row">
-        <h1 className="text-2xl font-bold">My Websites</h1>
-        <div className="flex items-center gap-3">
+    <div className="min-h-[50vh] flex-1 space-y-6 rounded-2xl bg-brand-primary p-5 md:p-7.5">
+      <div className="flex flex-col gap-2 md:items-center md:justify-between lg:flex-row">
+        <h1 className="text-[21px] font-bold md:text-2xl">My Websites</h1>
+        <div className="flex items-center gap-2">
           <WebsiteActionsContainer />
           <div className="relative w-64">
             <Input
-              placeholder="Search websites"
-              className="h-10 rounded-full bg-white px-6 pr-9 text-sm"
+              placeholder="Search"
+              className="h-10 rounded-full bg-ui-white px-2.5 pr-9 text-sm placeholder:text-text-dark"
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
-            <Search className="absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-text-dark" />
           </div>
         </div>
       </div>
 
       {filteredWebsites.length === 0 ? (
         <p className="flex justify-center text-muted-foreground">
-          No Search Results
+          Please click &quot;Add Website&quot; to get started.
         </p>
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fit,17rem)] justify-center gap-4 sm:justify-start">
+        <div className="grid justify-center gap-4 sm:grid-cols-[repeat(auto-fit,17rem)] sm:justify-start">
           {filteredWebsites.map(website => (
             <WebsiteCard
               key={website.baseUrl}

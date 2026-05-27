@@ -58,7 +58,11 @@ public static class Extensions
             {
                 metrics.AddAspNetCoreInstrumentation()
                     .AddHttpClientInstrumentation()
-                    .AddRuntimeInstrumentation();
+                    .AddRuntimeInstrumentation()
+                    // Prometheus pull-based exporter — exposes the /metrics
+                    // scrape endpoint mapped in MapDefaultEndpoints below.
+                    // This is what kube-prometheus-stack's ServiceMonitor scrapes.
+                    .AddPrometheusExporter();
             })
             .WithTracing(tracing =>
             {
@@ -126,6 +130,11 @@ public static class Extensions
 
     public static WebApplication MapDefaultEndpoints(this WebApplication app)
     {
+        // Prometheus scrape endpoint at /metrics — must be available in
+        // all environments (including Production) since the cluster's
+        // kube-prometheus-stack scrapes this endpoint via the ServiceMonitor.
+        app.MapPrometheusScrapingEndpoint();
+
         // Adding health checks endpoints to applications in non-development environments has security implications.
         // See https://aka.ms/dotnet/aspire/healthchecks for details before enabling these endpoints in non-development environments.
         if (app.Environment.IsDevelopment())

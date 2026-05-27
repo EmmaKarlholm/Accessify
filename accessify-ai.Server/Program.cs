@@ -24,6 +24,7 @@ using accessify_ai.Server.Presentation.Scanners;
 using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
 using Humanizer;
+using accessify_ai.Server.Domain.Commands.ScannerCommands;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -94,7 +95,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.Name = "accessify_auth";
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-    options.Cookie.SameSite = SameSiteMode.Strict;
+    options.Cookie.SameSite = SameSiteMode.Lax;
 
     options.Events.OnRedirectToLogin = context =>
     {
@@ -126,11 +127,22 @@ builder.Host.UseWolverine(opts =>
             // Exclude saga types, this prevents doubling of messages
             c.ExcludeTypes(t =>
                 t == typeof(ScanProgressCommand) ||
-                t == typeof(LinksDiscoveredCommand));
+                t == typeof(LinksDiscoveredCommand) ||
+                t == typeof(StartScannerSagaCommand) ||
+                t == typeof(StartCrawlSagaCommand) ||
+                t == typeof(VerifyScanCompletionCommand) ||
+                t == typeof(VerifyCrawlCompletionCommand) ||
+                t == typeof(CrawlCompletedCommand) ||
+                t == typeof(FinalizeScanJobCommand));
         });
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
         .RetryTimes(3).Then.MoveToErrorQueue();
+
+    opts.Policies.OnException<ObjectDisposedException>()
+        .RetryWithCooldown(
+            200.Milliseconds(), 500.Milliseconds(), 1.Seconds()
+        ).Then.MoveToErrorQueue();
 
     opts.PublishMessage<StartCrawlCommand>()
         .ToRabbitQueue("accessify_seed_queue");

@@ -20,14 +20,15 @@ RUN dotnet publish accessify-ai.AccessibilityEngine/accessify-ai.AccessibilityEn
 FROM mcr.microsoft.com/dotnet/aspnet:${DOTNET_VERSION}-alpine${ALPINE_VERSION} AS runtime
 WORKDIR /app
 
-RUN apk add --no-cache curl tzdata
+RUN apk add --no-cache curl tzdata nodejs
 RUN addgroup -S appgroup && adduser -S -G appgroup appuser
 
 COPY --from=build --chown=appuser:appgroup /app/publish .
 
 ENV ASPNETCORE_ENVIRONMENT=Production \
     DOTNET_NOLOGO=true \
-    DOTNET_CLI_TELEMETRY_OPTOUT=true
+    DOTNET_CLI_TELEMETRY_OPTOUT=true \
+    PLAYWRIGHT_NODEJS_PATH=/usr/bin/node
 
 USER appuser
 ENTRYPOINT ["dotnet", "accessify-ai.AccessibilityEngine.dll"]

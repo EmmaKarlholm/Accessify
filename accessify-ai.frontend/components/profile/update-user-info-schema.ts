@@ -40,7 +40,11 @@ export const formSchema = z
   })
   .refine(
     data => data.password === "" || data.password === data.confirmPassword,
-    { message: "Passwords do not match", path: ["confirmPassword"] }
+    {
+      message:
+        "The passwords you provided do not match. Ensure they are identical and try again",
+      path: ["confirmPassword"],
+    }
   )
 
 export type FormValues = z.infer<typeof formSchema>

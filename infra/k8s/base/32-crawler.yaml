@@ -25,6 +25,8 @@ spec:
           image: ${CI_REGISTRY_IMAGE}/crawler:${IMAGE_TAG}
           imagePullPolicy: Always
           env:
+            - name: DOTNET_USE_POLLING_FILE_WATCHER
+              value: "true"
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -41,10 +43,7 @@ spec:
               value: "amqp://guest:$(RABBITMQ_PASSWORD)@rabbitmq:5672"
             - name: ConnectionStrings__cache
               value: "redis:6379"
-          resources:
-            requests:
-              cpu: 100m
-              memory: 128Mi
-            limits:
-              cpu: 400m
-              memory: 320Mi
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://aspire-dashboard:18889"
+            - name: OTEL_EXPORTER_OTLP_PROTOCOL
+              value: "grpc"

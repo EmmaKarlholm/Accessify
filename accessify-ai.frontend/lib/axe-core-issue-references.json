@@ -1,0 +1,2472 @@
+[
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "image-alt",
+    "headline": "Images missing alt text",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Screen readers cannot automatically understand images, even when the image contains text. Alternative text helps describe the image so users who rely on assistive technologies can understand its content and purpose."
+      },
+      {
+        "type": "paragraph",
+        "text": "Without alt text, important visual information may be missed completely by people who are blind or have low vision. Adding clear and short descriptions allows screen readers to present the information as speech or braille, making the website easier to use and understand."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Images should include alternative text so screen reader users can understand the content and purpose of the image."
+      },
+      {
+        "type": "paragraph",
+        "text": "Informative images should have short and clear descriptions. Decorative images that do not add important information should use an empty alt=\"\" attribute so they can be ignored by assistive technologies. There are three main ways to add alternate text to an image: with an alt attribute, using aria-label, and using aria-labelledby."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<img alt=\"drawing of a dog\" src=\"...\">"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<img aria-label=\"drawing of a dog\" src=\"...\">"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<img arialabelledby=\"someID\" src=\"...\">"
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "input-image-alt",
+    "headline": "Image buttons missing alt text",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Image buttons need alternative text so screen reader users can understand what the button does. Without it, the button may only be announced as “image” or “button,” which can make the website difficult to use."
+      },
+      {
+        "type": "paragraph",
+        "text": "Adding visible text near a form field or button is not always enough. Assistive technologies need proper labels written in the code so they can correctly identify and describe the element to users. Without clear labels, screen readers may guess the meaning incorrectly, which can cause confusion."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Image buttons need accessible text so screen readers can explain what the button does. Without a label, users may not understand the purpose of the button."
+      },
+      {
+        "type": "paragraph",
+        "text": "Make sure every <input type=\"image\"> either has alt, aria-label or aria-labelledby. The text should clearly describe the action of the button, such as “Search”, “Submit order”, or “Add to cart”. Avoid describing the image itself."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<input type=\"image\" src=\"submit.png\" name=\"submit\" height=\"36\" width=\"113\" alt=\"Submit\">"
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "area-alt",
+    "headline": "Image map areas missing alt text",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Screen readers cannot understand images on their own, so images need alternative text to explain their meaning and purpose. This also applies to image maps and clickable images."
+      },
+      {
+        "type": "paragraph",
+        "text": "If alt text is missing, screen readers may read the image filename instead, which is usually unclear and unhelpful for users. Adding short, descriptive alt text makes images easier to understand for people using assistive technologies."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure that each clickable <area> within the image map has one of these values that describe the purpose of the link: alt, aria-label, or aria-labelledby."
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep alt text short, meaningful, and focused on the information the image provides. Avoid phrases like “image of” or “picture of” unless they add useful context."
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "object-alt",
+    "headline": "Object elements missing alt text",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Screen readers cannot interpret embedded non-text content directly. Instead, they rely on alternative text to describe what the content is and why it is there."
+      },
+      {
+        "type": "paragraph",
+        "text": "The <object> element is used to embed things like media, documents, or external content inside a page. Because this content may not be accessible to screen readers on its own, it must include a clear text alternative."
+      },
+      {
+        "type": "paragraph",
+        "text": "The alternative text should explain the purpose and meaning of the object, not just describe its appearance. A good description gives screen reader users the same understanding a sighted user would get from viewing the content."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "All <object> elements need alternative text so screen reader users can understand what the embedded content represents."
+      },
+      {
+        "type": "paragraph",
+        "text": "You can provide this by including title, aria-label, or aria-labelledby in the object."
+      },
+      {
+        "type": "paragraph",
+        "text": "If an <object> is purely decorative, you can mark it so assistive technologies ignore it using role=\"presentation\" or role=\"none\"."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<object data=\"path/to/content\" title=\"This object has text\"></object>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<object data=\"path/to/content\" aria-label=\"this object has text\"></object>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<object data=\"path/to/content\" aria-labelledby=\"label1\"></object>"
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "svg-img-alt",
+    "headline": "SVG images missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The purpose of this is to ensure that all non-text content, including images and SVGs, has a text alternative that communicates the same information."
+      },
+      {
+        "type": "paragraph",
+        "text": "Text alternatives are important because they can be presented in different ways depending on the user’s needs. For example, they can be read aloud by a screen reader, displayed as text, or converted into braille. This flexibility makes content usable for people with different types of disabilities."
+      },
+      {
+        "type": "paragraph",
+        "text": "For instance, someone who cannot see an image can still understand it through a screen reader. Someone who cannot hear audio content can read a written description instead. In the future, these text alternatives can also support translation into simpler language or even sign language."
+      },
+      {
+        "type": "paragraph",
+        "text": "Overall, the goal is to make sure no information is lost when content cannot be seen, heard, or directly interpreted in its original form."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "SVG graphics need an accessible name so screen reader users can understand what they represent. Since SVGs are visual by nature, they must include a text alternative that describes their meaning."
+      },
+      {
+        "type": "paragraph",
+        "text": "You can provide an accessible name by using a title attribute or element inside the SVG, or with aria-label or aria-labelledby."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<svg role=\"img\"><title>A descriptive title for the SVG element</title><path d=\"....\" /></svg>"
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "frame-title",
+    "headline": "Frames/iframes missing title",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "People who use screen readers rely on frame titles to understand what each embedded section of a page contains."
+      },
+      {
+        "type": "paragraph",
+        "text": "Web pages can include multiple frames (or iframes), and without clear titles, it becomes hard to tell them apart. Screen reader users often jump between frames using a list of frame titles — so these titles act like labels or navigation shortcuts."
+      },
+      {
+        "type": "paragraph",
+        "text": "If a frame does not have a proper title, the screen reader may announce unhelpful information like “frame,” a file name, or a URL. This does not clearly explain what the content is, which makes navigation confusing and slower."
+      },
+      {
+        "type": "paragraph",
+        "text": "Clear and unique frame titles make it much easier for users to quickly find the right content and understand what each section of the page is for."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Every frame or embedded page (called an iframe) must have a clear title so users know what it contains before opening it. Screen reader users rely on this title to understand what the embedded content is about, since they cannot see it visually."
+      },
+      {
+        "type": "paragraph",
+        "text": "The title inside the iframe should match the page title inside it. This is because some screen readers replace the outer title with the internal page title. Always add a short, clear description using the title attribute."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<iframe title=\"Checkout payment page\"></iframe>"
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "frame-tested",
+    "headline": "Frame content not properly accessible",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Without axe-core running inside iframes, the tool cannot fully check embedded content, and accessibility issues inside frames may be missed. This will lead scan results to not reflect the true accessibility of the full page."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each iframe must be “reachable” by axe-core so it can check everything inside it, not just the main page."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "To properly test accessibility across a page that contains iframes or frames, each frame must also load the axe-core script. This is needed because axe-core can only check accessibility inside an iframe if it is able to “enter” that frame and run its checks there as well."
+      },
+      {
+        "type": "paragraph",
+        "text": "Think of each iframe as a separate mini web page inside your page. If axe-core is not running inside that mini page, it cannot check it for accessibility problems."
+      },
+      {
+        "type": "paragraph",
+        "text": "Make sure every iframe includes or loads the axe-core script, ensure your testing setup allows axe-core to run inside nested frames, and when enabled, make sure results from all frames are combined into one report for the whole page."
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "label",
+    "headline": "Form input missing label",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Every form field should have a clear label so users understand what information needs to be entered. Labels are especially important for people using screen readers, because assistive technologies rely on them to identify form fields correctly."
+      },
+      {
+        "type": "paragraph",
+        "text": "Without proper labels, screen reader users may not know what a field is for, what information they need to enter, or which checkbox or option they are selecting."
+      },
+      {
+        "type": "paragraph",
+        "text": "Labels also make forms easier to use for people with motor disabilities, because clicking the label can activate the related field or checkbox. Clear labels reduce confusion, improve usability, and make forms more accessible for everyone."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Form elements that usually need labels are text, password, textareas, radio buttons and checkboxes. The best and most common method is to connect a label to the form field using matching \"for\" and \"id\" attributes. You can also use aria-label or aria-labelledby."
+      },
+      {
+        "type": "paragraph",
+        "text": "Make sure every form field has only one clear label, and that the ID values are unique. Use the labels that clearly describe the expected input. Please note that visible text next to a field is not enough. Hidden inputs do not need labels, and buttons usually label themselves automatically."
+      },
+      {
+        "type": "paragraph",
+        "text": "Also keep in mind that placeholder text disappears when users start typing, which can make forms confusing and harder to use, so avoid using placeholder text to describe input."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<label for=\"firstname\">First name</label>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<input type=\"text\" id=\"firstname\">"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<input type=\"text\" aria-labelledby=\"searchLabel\">"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "form-field-multiple-labels",
+    "headline": "Form field has multiple labels",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Different screen readers and browsers handle multiple labels differently. Some may read the first label, others may read the last one, and some may read all labels together."
+      },
+      {
+        "type": "paragraph",
+        "text": "This inconsistency can confuse users and make forms harder to understand and complete."
+      },
+      {
+        "type": "paragraph",
+        "text": "Using one clear label helps ensure form fields are announced correctly and consistently across different devices and assistive technologies."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Every form field should have one clear label connected to it. Make sure to avoid duplicate or nested labels, and keep the IDs unique."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<label for=\"firstname\">First name</label> <input type=\"text\" id=\"firstname\">"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<label>First name<input type=\"text\"></label>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<label>Choose an option<select><option>Option 1</option></select></label>"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "autocomplete-valid",
+    "headline": "Invalid autocomplete attribute",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Autocomplete values help screen readers explain form fields more clearly, users to fill out forms faster and more accurately, and browsers to offer helpful autofill suggestions."
+      },
+      {
+        "type": "paragraph",
+        "text": "Without proper autocomplete values, some assistive technologies may not correctly identify the purpose of a form field, making forms harder to navigate and complete. Using the correct autocomplete values improves accessibility, usability, and the overall form experience for all users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Form fields that collect personal information should include the correct autocomplete attribute. This helps browsers and assistive technologies understand what type of information the field expects."
+      },
+      {
+        "type": "paragraph",
+        "text": "Personal data fields include name, email, phone number, street address, postal code, and credit card details."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<input type=\"email\" autocomplete=\"email\">"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "select-name",
+    "headline": "Select element missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Without proper labels, screen reader users may not understand what the dropdown is for, what kind of selection is expected, and which field they are currently interacting with."
+      },
+      {
+        "type": "paragraph",
+        "text": "Clear labels make forms easier to complete, reduce confusion, and improve accessibility for everyone."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "The best method is to connect a label to the dropdown using matching \"for\" and \"id\" attributes. Make sure every dropdown has one clear label, and keep the ID values unique and descriptive."
+      },
+      {
+        "type": "paragraph",
+        "text": "You can also wrap the dropdown inside the label, or use aria-label or aria-labelledby attributes. Visible text placed next to a dropdown is not enough unless it is properly connected in the code."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<label for=\"state\">State</label>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<select id=\"state\"></select>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<select aria-label=\"State\"></select>"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "input-button-name",
+    "headline": "Input button missing name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Dropdown menus (<select> elements) should have a proper label so users understand what the field is asking for. Screen readers rely on these labels to explain the purpose of the dropdown to users."
+      },
+      {
+        "type": "paragraph",
+        "text": "Without a clear label, screen reader users may not know what the button does, what action will happen when it is clicked, or whether the button is important or safe to use. Clear button names make websites easier to navigate and improve accessibility for everyone."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Buttons created with input types button, submit or reset should have a clear and accessible name so users understand what the button does. Screen readers rely on this text to announce the button’s purpose."
+      },
+      {
+        "type": "paragraph",
+        "text": "Make sure button labels are short and clear, and that they describe the action of the button, such as \"Search\" or \"Submit\". Avoid empty labels and make sure that referenced labels actually exist on the page."
+      },
+      {
+        "type": "paragraph",
+        "text": "You can for example use \"value\", \"aria-label\", \"title\", or \"id\" attributes."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<input type=\"button\" value=\"Save changes\">"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<input type=\"button\" aria-label=\"Search\">"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div id=\"searchLabel\">Search</div>"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "aria-input-field-name",
+    "headline": "ARIA input missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "Some custom input elements (built with div and ARIA roles) need a clear label so screen reader users understand what they are for. This applies to interactive elements like searchboxes, sliders, and textboxes."
+      },
+      {
+        "type": "paragraph",
+        "text": "Without a label, screen readers might not understand what they are interacting with. Forms and controls become confusing and important actions may be missed entirely. Screen readers rely on accessible names to explain what an input field does."
+      },
+      {
+        "type": "paragraph",
+        "text": "Adding clear labels ensures every interactive element is understandable and usable for everyone."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "You can add an accessible name with aria-label or aria-labelledby. If you are using the latter, a the referenced element must exist. Every ARIA input field must have a label."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"slider\" aria-label=\"Choose volume level\"></div>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"slider\" aria-labelledby=\"volumeLabel\"></div>"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "aria-toggle-field-name",
+    "headline": "Toggle field missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "Without a proper label users may not understand what the toggle controls, which leads to forms and settings becoming confusing or unusable. Clear labels ensure all interactive controls are understandable for everyone. Elements with roles like checkbox, radio, radiogroup, switch, menuitemcheckbox, and menuitemradio all need these labels."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Every toggle element must have a clear name using either aria-label, aria-labelledby, or in some cases, title. The name needs to describe the action or option it is referring to, as screen readers rely in this text."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"switch\" aria-checked=\"true\" aria-label=\"Enable dark mode\"></div>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"checkbox\" aria-labelledby=\"label\"></div>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"radio\" title=\"Regular crust\"></div>"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "aria-meter-name",
+    "headline": "Meter missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "Elements with role=\"meter\" show a value or level (like progress, rating, or status). Screen reader users need a clear label to understand what the meter represents. Without a label, users will hear an empty or meaningless control, which makes it impossible to understand its purpose."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Every meter must have an accessible name using either aria-label, aria-labelledby, or title. The name should describe the value it represents, such as \"Battery Level\" or \"Storage Used\"."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"meter\" aria-labelledby=\"label\"></div>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"meter\" aria-label=\"Battery level\"></div>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"meter\" title=\"Battery level\"></div>"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "aria-progressbar-name",
+    "headline": "Progress bar missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "A progress bar shows how much of a task is completed (for example: file upload, checkout steps, or loading progress). Screen reader users need a clear label to understand what the progress bar is tracking: without it the bar has no meaning and becomes confusing."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Every progress bar element must have an accessible name using either aria-label, aria-labelledby, or title. The name should describe the process it represents, such as \"Checkout Progress\" or \"File Upload Progress\"."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"progressbar\" aria-labelledby=\"label\"></div>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"progressbar\" aria-label=\"Upload progress\"></div>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"progressbar\" title=\"Upload progress\"></div>"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "aria-required-attr",
+    "headline": "Required ARIA attribute missing",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "Some ARIA elements (called “widgets”) need extra information to describe their current state or behavior. These details help screen readers explain what is happening and how the element works. If these required attributes are missing, assistive technologies may not understand the element correctly."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Depending on the component, you may need different attributes. For example, state attributes are labels that explains what it is doing right now: such as aria-checked or aria-disabled. Value/properties are descriptions of what it represents, such as aria-valuemin or aria-readonly."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<div role=\"slider\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"></div>"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "aria-required-children",
+    "headline": "Required child elements missing",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "Certain ARIA features are used to link elements together (for example: labels, menus, lists, or controls). These links help screen readers understand what an element belongs to, what it controls, what it describes, and where it fits in a group. Without these connections, the structure becomes unclear."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "These ARIA attributes must point to existing, correct elements: aria-labelledby, aria-describedby, aria-owns, aria-controls, aria-activedescendant, and aria-flowto."
+      },
+      {
+        "type": "paragraph",
+        "text": "Some roles, such as combobox, and list or tree-like components, also depend on proper structure. Make sure their references exist and are labelled correctly."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<p id=\"label\">Search</p><input aria-labelledby=\"label\">"
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "aria-required-parent",
+    "headline": "Required parent element missing",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "ARIA is sometimes used to describe relationships between elements (like menus, lists, or grouped controls). These relationships only work if the elements are structured correctly. Screen readers need this structure to understand what belongs together, what is grouped inside what, and how users should navigate the content"
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure the element is placed inside the correct parent container required by HTML standards and accessibility rules. For example, list items should be inside a <ul> or <ol>, and table rows should be inside a <table>. Fixing the page structure helps screen readers correctly understand and announce the content to users."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<ul role=\"menu\"><li role=\"menuitem\">Home</li><li role=\"menuitem\">Settings</li></ul>"
+      }
+    ]
+  },
+  {
+    "category": "Interactive Elements",
+    "axeCoreRuleID": "button-name",
+    "headline": "Button missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Every button on a page must have a clear label so screen reader users understand what it does. Without a label, users may only hear “button” with no explanation of its purpose. Without proper labels buttons become meaningless, user cannot predict actions, and important functionality becomes inaccessible."
+      },
+      {
+        "type": "paragraph",
+        "text": "Clear button names make interfaces usable, predictable, and accessible for everyone."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Every button must have either visible text inside the button; aria-label attribute; aria-labelledby attribute; or a title attribute. The title is less preferred."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<button aria-label=\"Search\"></button>"
+      }
+    ]
+  },
+  {
+    "category": "Interactive Elements",
+    "axeCoreRuleID": "link-name",
+    "headline": "Link missing accessible text",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Links must be clearly labeled and fully accessible so that all users, including screen reader and keyboard users, can understand and interact with them."
+      },
+      {
+        "type": "paragraph",
+        "text": "A link is only accessible if users can read its purpose, focus on it using a keyboard, and activate it without needing a mouse."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure every link has visible, meaningful text, or an accessible label. Ensure it is not hidden from screen readers, and can be reached using keyboard navigation."
+      }
+    ]
+  },
+  {
+    "category": "Interactive Elements",
+    "axeCoreRuleID": "link-in-text-block",
+    "headline": "Make Links Easy to See",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Links should be easy to identify even for users who cannot see or distinguish colors well. Some users have low vision or color blindness, so they may not notice a link if it only looks different because of color."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure that the links have a clear visual style, such as an underline or another visible difference, so users can easily recognize them as clickable elements."
+      }
+    ]
+  },
+  {
+    "category": "Interactive Elements",
+    "axeCoreRuleID": "identical-links-same-purpose",
+    "headline": "Same links behave differently",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Links that go to the same page should always have the same purpose and be described in a consistent way. This helps users understand what each link does, especially when they see a list of links without surrounding content."
+      },
+      {
+        "type": "paragraph",
+        "text": "If link text is unclear or inconsistent, users may not know whether different links lead to the same place or different places."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Unclear links can be solved in two main ways: using descriptive link text, or with aria-label. With aria-label, you can keep the button text short, and add an accessible label for screen readers."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<a href=\"article.html\">Read more about website accessibility</a>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<a href=\"article.html\" aria-label=\"Read more about website accessibility\">Read more</a>"
+      }
+    ]
+  },
+  {
+    "category": "Interactive Elements",
+    "axeCoreRuleID": "nested-interactive",
+    "headline": "Interactive elements nested incorrectly",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "When an interactive element (like a button or link) is placed inside another interactive element it creates confusing or unpredictable behavior for keyboard and screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Avoid putting interactive elements inside other interactive elements. Instead, use a single clear interactive element or restructure the markup so only one element handles the interaction."
+      }
+    ]
+  },
+  {
+    "category": "Interactive Elements",
+    "axeCoreRuleID": "aria-command-name",
+    "headline": "ARIA command missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When an interactive ARIA command (like a button, menu item, or similar control) does not have an accessible name, users may not understand what the control does."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Provide a clear accessible name using visible text, aria-label, or aria-labelledby so screen readers can describe the control’s purpose."
+      }
+    ]
+  },
+  {
+    "category": "Interactive Elements",
+    "axeCoreRuleID": "summary-name",
+    "headline": "Summary element missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "When a <summary> element inside a <details> component does not have a meaningful accessible name, it makes it unclear what the section contains."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure the <summary> contains clear, descriptive text that explains what will be shown or hidden when it is activated."
+      }
+    ]
+  },
+  {
+    "category": "Keyboard Navigation & Focus",
+    "axeCoreRuleID": "accesskeys",
+    "headline": "Access keys may conflict with assistive tech",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "When keyboard shortcut attributes are used on a page, they can conflict with browser, screen reader, or operating system shortcuts, making navigation confusing or unpredictable."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Avoid using accesskey unless absolutely necessary. If used, ensure they are documented and do not conflict with common system or browser shortcuts."
+      }
+    ]
+  },
+  {
+    "category": "Keyboard Navigation & Focus",
+    "axeCoreRuleID": "focus-order-semantics",
+    "headline": "Focus order does not match layout",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "When the visual order of elements does not match the keyboard focus order, it can make navigation confusing for keyboard users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure the order or your page's elements matches the visual layout so users move through the page in a logical sequence when pressing Tab."
+      }
+    ]
+  },
+  {
+    "category": "Keyboard Navigation & Focus",
+    "axeCoreRuleID": "tabindex",
+    "headline": "Incorrect tabindex usage",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "When tabindex is used incorrectly, such as giving elements a positive value or making non-interactive elements focusable without reason, it can disrupt natural keyboard navigation."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use tabindex=\"0\" only when needed to make elements focusable, avoid positive values, and let native HTML elements handle focus by default whenever possible."
+      }
+    ]
+  },
+  {
+    "category": "Keyboard Navigation & Focus",
+    "axeCoreRuleID": "skip-link",
+    "headline": "Missing skip navigation link",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "When there is no quick way for keyboard users to skip repetitive content like navigation menus and go straight to the main content, it causes them to unnecessarily go through the same content over again."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add a visible or screen-reader-only “Skip to main content” link at the top of the page that jumps users directly to the main content area."
+      }
+    ]
+  },
+  {
+    "category": "Keyboard Navigation & Focus",
+    "axeCoreRuleID": "scrollable-region-focusable",
+    "headline": "Scrollable area not keyboard accessible",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "When a scrollable area cannot receive keyboard focus, it prevents keyboard users from accessing content inside scrollable containers."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make scrollable regions keyboard accessible by adding tabindex=\"0\" or ensuring interactive content inside the region can be focused."
+      }
+    ]
+  },
+  {
+    "category": "Keyboard Navigation & Focus",
+    "axeCoreRuleID": "focusable-content",
+    "headline": "Non-accessible focusable content",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "When non-interactive elements inside hidden or inactive regions can still receive keyboard focus it creates confusing navigation for keyboard and screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove focusability from elements that should not be interactive, or hide inactive content properly so it cannot be reached with the keyboard."
+      }
+    ]
+  },
+  {
+    "category": "Keyboard Navigation & Focus",
+    "axeCoreRuleID": "focus-visible",
+    "headline": "Focus indicator missing or unclear",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "When keyboard focus indicators are missing or unclear, keyboard users may not know which element is currently selected."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure focused elements have a clear visual outline or style so users can easily see where they are on the page when navigating with the keyboard."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-allowed-attr",
+    "headline": "Invalid ARIA attribute used",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When an ARIA attribute is used on an element or role that does not support it. Unsupported ARIA attributes can confuse assistive technologies."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Only use ARIA attributes that are valid for the element or ARIA role they are applied to. Remove unsupported or unnecessary ARIA attributes."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-allowed-role",
+    "headline": "Invalid ARIA role used",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When an element is assigned an ARIA role that is not permitted for that type of element, it can create incorrect accessibility information."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use only ARIA roles that are valid for the specific HTML element, or use semantic HTML elements that already provide the correct role automatically."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-dialog-name",
+    "headline": "Dialog missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When a dialog does not have an accessible name, screen reader users may not understand the purpose of the dialog."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Provide a descriptive accessible name for dialogs using visible headings, aria-label, or aria-labelledby."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-hidden-body",
+    "headline": "Body hidden from screen readers",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When the <body> element is hidden from assistive technologies using aria-hidden=\"true\", it can make the entire page inaccessible to screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Do not apply aria-hidden=\"true\" to the <body> element. Only hide specific content that should truly be ignored by assistive technologies."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-hidden-focus",
+    "headline": "Focusable element hidden from screen readers",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When an element is hidden from assistive technologies with aria-hidden=\"true\" but still contains focusable elements like buttons or links, it creates inconsistent behavior for keyboard and screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove focusable elements from hidden content, or remove aria-hidden=\"true\" if users still need to interact with the content."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-input-field-name",
+    "headline": "Input missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "If an input field does not have an accessible name, screen reader users may not know what information the field is asking for."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Provide a clear accessible name for input fields using a <label>, aria-label, or aria-labelledby."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-valid-attr",
+    "headline": "Invalid ARIA attribute",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When an invalid or misspelled ARIA attribute is used, it will be ignored by assistive technologies and may cause accessibility problems."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use only valid ARIA attributes spelled correctly according to the ARIA specification. Remove any invalid or unnecessary ARIA attributes."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-valid-attr-value",
+    "headline": "Invalid ARIA attribute value",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When an ARIA attribute has an invalid or unsupported value, it can prevent assistive technologies from understanding the element properly."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use only valid values for ARIA attributes based on the ARIA specification. Check that attributes like aria-hidden, aria-expanded, and others contain supported values."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-required-children",
+    "headline": "Required child roles missing",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When an element with a specific ARIA role is missing the child elements that role requires, assistive technologies may not interpret the component correctly."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure elements using ARIA roles include all required child roles or elements. Follow the expected ARIA structure for widgets and components."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-required-parent",
+    "headline": "Required parent role missing",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When an element with a specific ARIA role is not contained within the parent role it requires, it can break accessibility relationships and navigation."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Place ARIA roles inside the correct parent container roles so the component structure matches accessibility requirements."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-roledescription",
+    "headline": "Invalid role description",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When a custom role description is missing, empty, or used incorrectly, it can confuse screen reader users about what an element does."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use aria-roledescription only when necessary and provide a clear, meaningful description that accurately explains the element’s purpose."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-text",
+    "headline": "Invalid ARIA text role usage",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When text alternatives provided through ARIA are empty, unclear, or improperly used it can prevent screen reader users from understanding the content or purpose of an element."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Provide clear and meaningful accessible text for elements using ARIA labels or descriptions. Make sure the text accurately communicates the element’s purpose."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-tooltip-name",
+    "headline": "Tooltip missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When a tooltip does not have an accessible name, screen reader users may not understand the tooltip’s content or purpose."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure tooltips have accessible text that can be announced by assistive technologies, usually through visible tooltip content or appropriate ARIA labeling."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "duplicate-id-aria",
+    "headline": "Duplicate IDs used in ARIA references",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "When multiple elements share the same id value and that ID is referenced by ARIA attributes, there are conflicts. Duplicate IDs can cause assistive technologies to associate labels and relationships incorrectly."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure every id value on the page is unique, especially when referenced by ARIA attributes like aria-labelledby or aria-describedby."
+      }
+    ]
+  },
+  {
+    "category": "Color & Visual Contrast",
+    "axeCoreRuleID": "color-contrast",
+    "headline": "Insufficient text contrast",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The color-contrast issue happens when text does not have enough contrast against its background color. This can make content difficult to read for users with low vision or color vision deficiencies."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use text and background colors with sufficient contrast so content is easier to read. Typically, darker text on a light background (or vice versa) improves accessibility."
+      }
+    ]
+  },
+  {
+    "category": "Color & Visual Contrast",
+    "axeCoreRuleID": "color-contrast-enhanced",
+    "headline": "Enhanced contrast requirement failed",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "This issue happens when text does not meet the higher contrast requirements for enhanced accessibility. While standard contrast may pass basic requirements, some users still need stronger contrast for readability."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Increase the contrast between text and background colors beyond the minimum standard to improve readability for more users, especially those with low vision."
+      }
+    ]
+  },
+  {
+    "category": "Color & Visual Contrast",
+    "axeCoreRuleID": "meta-viewport",
+    "headline": "Zoom disabled or restricted",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The meta-viewport issue happens when a page prevents users from zooming or scaling content on mobile devices. This can make content difficult to read for users who need to enlarge text or interface elements."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Allow users to zoom and scale the page by using a responsive viewport configuration and avoiding settings like user-scalable=\"no\" or restrictive maximum scale values."
+      }
+    ]
+  },
+  {
+    "category": "Color & Visual Contrast",
+    "axeCoreRuleID": "target-size",
+    "headline": "Touch targets too small",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The target-size issue happens when interactive elements like buttons or links are too small or too close together. Small touch targets can be difficult for users with limited dexterity or those using touch devices."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make interactive elements large enough and spaced far enough apart so users can easily tap or select them without accidentally activating nearby controls."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "heading-order",
+    "headline": "Incorrect heading order",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The heading-order issue happens when headings are used in the wrong order, such as jumping from an <h1> to an <h3> without an <h2> in between. This can make the page structure confusing for screen reader users who rely on headings to navigate content."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use headings in a logical, nested order that reflects the page structure. For example, follow <h1> with <h2>, then <h3> as needed, without skipping levels."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "page-has-heading-one",
+    "headline": "Missing H1 heading",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The page-has-heading-one issue happens when a page does not contain a main <h1> heading. Without a clear top-level heading, screen reader users may have trouble understanding the main purpose of the page."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add one clear and descriptive <h1> heading that represents the main topic or purpose of the page. Most pages should have a single primary <h1>."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "list",
+    "headline": "Invalid list structure",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The list issue happens when content is visually presented like a list, but proper list elements (<ul>, <ol>, or <dl>) are not used. This can make it harder for assistive technologies to understand and announce grouped items correctly."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use semantic list elements for grouped content. Use <ul> for unordered lists, <ol> for ordered lists, and <dl> for definition lists."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "listitem",
+    "headline": "List item outside list",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "This issue happens when <li> elements are used outside of a proper list container like <ul> or <ol>. This creates invalid structure and can confuse assistive technologies."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure every <li> is placed inside a <ul> or <ol> element so the list structure is correctly defined."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "definition-list",
+    "headline": "Invalid definition list",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The definition-list issue happens when a definition list (<dl>) contains content other than valid definition terms (<dt>) and definitions (<dd>). This can make the relationship between terms and descriptions unclear."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use only <dt> and <dd> elements inside a <dl>. Keep terms and their definitions properly paired and structured."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "dlitem",
+    "headline": "Invalid definition list item",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The dlitem issue happens when <dt> or <dd> elements are used outside of a <dl> container. This breaks the expected structure of a definition list."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Place all <dt> and <dd> elements inside a <dl> element so assistive technologies can correctly interpret the definitions."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "landmark-one-main",
+    "headline": "Missing main element",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The landmark-one-main issue happens when a page is missing a main landmark element or has more than one <main> element. This can make it harder for screen reader users to identify the primary content area."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure the page has exactly one <main> element that wraps the primary content of the page."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "landmark-no-duplicate-main",
+    "headline": "Multiple main element",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "This issue happens when multiple main elements are exposed to assistive technologies at the same time. This can create confusion about which section is the true main content."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Use only one visible and accessible <main> element per page. Remove or hide duplicate main regions from assistive technologies."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "landmark-unique",
+    "headline": "Duplicate landmark labels",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The landmark-unique issue happens when multiple landmarks of the same type (like <nav> or <aside>) do not have unique labels. This can make navigation difficult for screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Give landmarks unique and descriptive labels using aria-label or aria-labelledby when there are multiple landmarks of the same type on a page."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "region",
+    "headline": "Content not inside landmarks",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The region issue happens when page content is not grouped into clear landmark regions, such as <main>, <nav>, or <footer>. Without these regions, screen reader users can have a harder time understanding the page layout and quickly navigating between sections."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Wrap important sections of the page in semantic landmark elements like <main>, <nav>, <header>, <footer>, or <section> with accessible labels when needed. This helps assistive technologies identify and navigate the different parts of the page more easily."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "bypass",
+    "headline": "No way to bypass repeated blocks",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The bypass issue happens when a page does not provide an easy way for keyboard and screen reader users to skip repeated content like navigation menus and jump straight to the main content. Without this, users may have to tab through the same links and controls on every page."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add a clear way to skip repetitive content, usually by using a <main> landmark or a “Skip to main content” link. This helps users quickly reach the primary content without navigating through the full page header and navigation every time."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "p-as-heading",
+    "headline": "Paragraph styled as heading",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The <p> element should not be used for headings. Elements are used to convey a certain structure of a website, and <p> is for regular paragraph text."
+      },
+      {
+        "type": "paragraph",
+        "text": "When you follow this structure, your page will be easier to navigate, but also easier for search engines, leading to your page being more findable."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "If you have a heading, use a headings element such as <h1>, and use <p> for regular text."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "presentation-role-conflict",
+    "headline": "Presentation role conflicts with semantics",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The presentation-role-conflict issue happens when an element is marked with role=\"presentation\" or role=\"none\" (meaning it should be ignored by screen readers), but it also has attributes or behavior that make it interactive or meaningful. This creates conflicting information for assistive technologies and can confuse screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "If an element should truly be ignored by screen readers, remove anything that makes it focusable or interactive, such as tabindex, buttons, or ARIA attributes. If the element actually needs to be interactive or announced to users, remove the role=\"presentation\" or role=\"none\" instead."
+      }
+    ]
+  },
+  {
+    "category": "Tables & Data",
+    "axeCoreRuleID": "table-duplicate-name",
+    "headline": "Table names duplicated",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "A table of data should not have an identical summary and caption text. If these are the same, it makes navigation difficult for screen readers."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Caption elements is used to display a table's title on screen. Use the summary attribute to describe the table's structure: this will only be read by screen readers."
+      }
+    ]
+  },
+  {
+    "category": "Tables & Data",
+    "axeCoreRuleID": "td-headers-attr",
+    "headline": "Table cell headers invalid",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "This issue happens when a table cell, <td>, uses a header attribute that points to an incorrect header cell. This breaks the relationship between data cells and their headers, which makes tables confusing for screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure each table cell, <td>, is connected to the correct header. In most cases, you can do this by using proper header cells, <th>, instead of manually linking cells with header attributes."
+      }
+    ]
+  },
+  {
+    "category": "Tables & Data",
+    "axeCoreRuleID": "th-has-data-cells",
+    "headline": "Table header not associated with data",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "In tables of data, each row or column should have a relevant header of its data. Correctly labeling data will make your website easier to navigate, and will give your users the correct information."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure that \"th\" elements, for Table Header, are matching the actual column or row that they represent."
+      },
+      {
+        "type": "paragraph",
+        "text": "Use the scope \"col\", for Column, if the header describes a column's contents. Do the same with \"row\" if instead the header represents a row."
+      },
+      {
+        "type": "heading",
+        "text": "Examples:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<th scope=\"col\">Muppet Character</th>"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<th scope=\"row\">Sesame Street Episodes</th>"
+      }
+    ]
+  },
+  {
+    "category": "Tables & Data",
+    "axeCoreRuleID": "empty-table-header",
+    "headline": "Empty table header",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Tables of data should have discernable headers that describe the purpose of its row or colum. This will make it easier to navigate the table for all your users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure the table includes the element \"th\", for Table Header, containing the header title."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<table><tr><th>Muppet Characters</th></tr></table>"
+      }
+    ]
+  },
+  {
+    "category": "Tables & Data",
+    "axeCoreRuleID": "scope-attr-valid",
+    "headline": "Invalid scope attribute",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "If the attribute \"scope\" is used in a table of data, make sure its value is either \"row\" or \"col\", nothing else. This makes it much easier for users with screen readers to navigate and use your website."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Make sure the attribute \"scope\" only has a value of \"row\" or \"col\" in tables of data."
+      }
+    ]
+  },
+  {
+    "category": "Tables & Data",
+    "axeCoreRuleID": "table-fake-caption",
+    "headline": "Table missing proper caption",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "A table of data with a caption needs to include this in an caption element. If a caption is visually styled to look like a caption, users with screen readers won't be able to discern it from actual data."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add a caption element in the table for your caption text."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<table class=\"data\"><caption>Best Muppet Characters - Rating</caption>"
+      }
+    ]
+  },
+  {
+    "category": "Multimedia & Motion",
+    "axeCoreRuleID": "no-autoplay-audio",
+    "headline": "Audio plays automatically",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Video or audio elements should not autoplay for more than 3 seconds without displaying a mechanism to stop the media or mute it."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "You can resolve this by either stopping the autoplay after 3 seconds, provide the user with clear controls, or let the user choose to start the audio. The latter is strongly preferred."
+      }
+    ]
+  },
+  {
+    "category": "Multimedia & Motion",
+    "axeCoreRuleID": "meta-refresh",
+    "headline": "Automatic page refresh",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "A page should not refresh while the user is navigating it- this can be disorienting and make the user lose their place on the website."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove all meta elements with refresh times shorter than 20 hours."
+      }
+    ]
+  },
+  {
+    "category": "Multimedia & Motion",
+    "axeCoreRuleID": "marquee",
+    "headline": "Marquee content used",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Marquee elements are outdated and should not be used. These text elements are difficult to read, navigate and are distracting for users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove all marquee elements; replace them with regular text."
+      }
+    ]
+  },
+  {
+    "category": "Multimedia & Motion",
+    "axeCoreRuleID": "blink",
+    "headline": "Blinking content used",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Flashing text is difficult for some users to read and not easily to navigate. No blink elements should exist on the site."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove all blinking elements; replace them with regular text."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "landmark-complementary-is-top-level",
+    "headline": "Sidebar Content is \"Trapped\" Inside the Main Content",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Website code uses special labels called landmarks to help screen readers (tools used by visually impaired users) jump to different sections of a page—like the navigation bar, the main article, or the sidebar."
+      },
+      {
+        "type": "paragraph",
+        "text": "The tool found an aside element (which is used for sidebar or secondary information) tucked inside another major section, like the main content area."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "To fix this, you need to pull the sidebar content out of the main container so they sit side-by-side as equals, rather than one being inside the other."
+      },
+      {
+        "type": "paragraph",
+        "text": "Move the <aside> completely outside and below the </main> closing tag:"
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<main><p>This is the main article text.</p></main> <aside><p>This is extra sidebar info, now free and easy to find!</p></aside>"
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "duplicate-id ",
+    "headline": "Duplicate element IDs on the page",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "On a webpage, an ID attribute is a unique name tag given to a specific element (like a text box, a button, or a table header). Think of it like a Social Security Number or a passport number—no two elements on the same page should ever share the same ID."
+      },
+      {
+        "type": "paragraph",
+        "text": "The testing tool found that the same ID name has been used more than once on this page."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "To fix this issue, you need to find the duplicate IDs and change them so that every single ID on the page is entirely unique."
+      },
+      {
+        "type": "paragraph",
+        "text": "Change the text inside the id=\"...\" so they are completely different from one another."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<input type=\"checkbox\" id=\"newsletter-weekly\"> Weekly Updates"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<input type=\"checkbox\" id=\"newsletter-monthly\"> Monthly Updates"
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "duplicate-id-active",
+    "headline": "Duplicate active element IDs",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "An active element is anything on a webpage that a user can interact with, click on, or type into—such as buttons, links, checkboxes, and text fields."
+      },
+      {
+        "type": "paragraph",
+        "text": "Two or more of these interactive, clickable elements are sharing the exact same ID name."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "To fix this, you must ensure that every single interactive or focusable element on the page has its own unique ID name. Look at the clickable elements and rename the IDs so they are completely different from one another."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<button type=\"button\" id=\"cart-button-shoes\">Add Shoes to Cart</button> <button type=\"button\" id=\"cart-button-socks\">Add Socks to Cart</button>"
+      }
+    ]
+  },
+  {
+    "category": "Multimedia & Motion",
+    "axeCoreRuleID": "audio-caption",
+    "headline": "Audio missing captions",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "An audio player (like a podcast, a voice recording, or a music track) on the website doesn't have text captions attached to it. People who are deaf or hard of hearing cannot listen to the audio on your website. To understand what is happening, they rely on a text file that scrolls along with the audio."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "You can resolve this by creating  a caption text file and use the <track> setting in your code to tell the webpage where it is. Inside your audio player code, you need to add a line called a <track>. Make sure to set the kind setting to \"captions\"."
+      },
+      {
+        "type": "heading",
+        "text": "Example:"
+      },
+      {
+        "type": "unordered-list-item",
+        "text": "<audio><source src=\"interview.mp3\" type=\"audio/mp3\"><track src=\"interview_captions.vtt\" kind=\"captions\" srclang=\"en\" label=\"English Captions\"></audio>"
+      }
+    ]
+  },
+  {
+    "category": "Tables & Data",
+    "axeCoreRuleID": "td-has-header",
+    "headline": "Table data cells missing headers",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Table cells do not have associated header information, making it difficult for screen reader users to understand what each cell represents."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add proper table headers using <th> elements and associate them with data cells using scope, headers, or id/headers attributes so relationships are clear."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-braille-equivalent",
+    "headline": "Missing or incorrect Braille equivalent for ARIA label",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "The accessible name provided for an element does not include a proper Braille translation or equivalent, which can affect users who rely on Braille displays."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure ARIA labels are meaningful and correctly structured so they are properly translated by assistive technologies, and avoid using unclear or non-text-based labels that cannot be rendered in Braille."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-conditional-attr",
+    "headline": "Invalid conditional ARIA attributes",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "ARIA attributes are being used in a way that depends on conditions where they are not allowed or may not be valid in certain states, which can confuse assistive technologies."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure ARIA attributes are only applied when valid for the element and state, and follow WAI-ARIA specifications for when each attribute is allowed."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-deprecated-role",
+    "headline": "Deprecated ARIA role used",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "A role is used that has been marked as outdated and may no longer be supported by assistive technologies in the future."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Replace deprecated roles with their modern equivalent as defined in the current WAI-ARIA specification."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-prohibited-attr",
+    "headline": "Prohibited ARIA attribute used",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "An ARIA attribute is being applied to an element where it is not allowed, which can break accessibility semantics."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove the prohibited attribute or move it to a valid element where the attribute is supported according to ARIA rules."
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "label-content-name-mismatch",
+    "headline": "Label text does not match accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The visible label text differs from the accessible name announced by screen readers, causing confusion for users relying on assistive technology."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure the visible label and accessible name are consistent, or update aria-label or aria-labelledby so both match the same meaningful text."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-roles",
+    "headline": "Invalid or unsupported ARIA role used",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "An incorrect or non-existent ARIA role is applied, which may be ignored or misinterpreted by assistive technologies."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Replace the role with a valid WAI-ARIA role that matches the element’s purpose, or remove the role if it is unnecessary."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "aria-tab-name",
+    "headline": "Tab element missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "A tab in a tabbed interface does not have a readable label, so screen reader users cannot understand what the tab controls."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add an accessible name using visible text or aria-label or aria-labelledby so each tab clearly describes its content."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "document-title",
+    "headline": "Missing or invalid page title",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The page does not have a proper <title> tag, or the title is empty or unclear, making it harder for users to understand the page context."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add a meaningful and descriptive <title> element in the <head> section that clearly describes the page content or purpose."
+      }
+    ]
+  },
+  {
+    "category": "Screen Reader & ARIA Issues",
+    "axeCoreRuleID": "hidden-content",
+    "headline": "Content hidden from accessibility tools incorrectly",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Content is hidden in a way that removes it from assistive technologies even though it may still be relevant or needed by users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Only use aria-hidden=\"true\" or similar techniques for decorative or irrelevant content, and ensure important content is not hidden from screen readers."
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "frame-focusable-content",
+    "headline": "Frame contains focusable content",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "An iframe or frame contains interactive elements that can receive focus, but may not be properly accessible or labeled for screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure the iframe has a proper accessible name (title attribute), and verify that focusable content inside is fully keyboard and screen reader accessible."
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "frame-title-unique",
+    "headline": "Frame title is not unique",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Multiple frames use the same title, making it difficult for screen reader users to distinguish between them."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Give each frame a unique, descriptive title that clearly explains its purpose or content."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "html-has-lang",
+    "headline": "Missing language attribute on HTML",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The page does not define the primary language, so screen readers and search engines cannot correctly interpret the content language."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add a lang attribute to the <html> tag (e.g., <html lang=\"en\">) that matches the main language of the page."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "html-lang-valid",
+    "headline": "Invalid language code in HTML lang attribute",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The language code used in the lang attribute is not valid or not recognized, which can cause assistive technologies to misinterpret the page language."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Update the lang attribute to a valid ISO language code (e.g., en, sv-SE, en-GB) that correctly represents the page language."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "html-xml-lang-mismatch",
+    "headline": "HTML lang and XML lang mismatch",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The language declared in lang and xml:lang attributes does not match, which can confuse assistive technologies about the correct language to use."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure both lang and xml:lang (if used) have identical and correct values, or remove xml:lang if it is not needed."
+      }
+    ]
+  },
+  {
+    "category": "Keyboard Navigation & Focus",
+    "axeCoreRuleID": "css-orientation-lock",
+    "headline": "Content locked to specific screen orientation",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The page forces a specific screen orientation (portrait or landscape), which can prevent users from accessing content comfortably on their device."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove orientation restrictions so users can rotate their device freely, or only lock orientation when absolutely necessary for functionality."
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "role-img-alt",
+    "headline": "Image role missing alternative text",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "An image is marked with a role (such as role=\"img\") but does not have alternative text, making it inaccessible to screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add meaningful alt text or an aria-label to describe the image purpose, or remove the unnecessary role=\"img\" if not required."
+      }
+    ]
+  },
+  {
+    "category": "Keyboard Navigation & Focus",
+    "axeCoreRuleID": "meta-refresh-no-exceptions",
+    "headline": "Page refreshes automatically via meta tag",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The page is set to automatically reload after a certain time, which can interrupt users and cause them to lose their place or entered data."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove the meta refresh tag, or only use it when absolutely necessary. If needed, replace it with a user-initiated refresh option instead of automatic reloading."
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "server-side-image-map",
+    "headline": "Server-side image map used",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The page uses a server-side image map, which is not reliably accessible for keyboard users and screen readers."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Replace server-side image maps with standard HTML image maps or better, use separate clickable elements (like buttons or links) with proper labels."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "valid-lang",
+    "headline": "Invalid or unsupported language value",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The language attribute (lang) contains an incorrect or unrecognized language code, which prevents assistive technologies from correctly interpreting the page language."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Correct the lang attribute to use a valid ISO language code (e.g., en, en-GB, sv-SE) and ensure it matches the actual page language."
+      }
+    ]
+  },
+  {
+    "category": "Multimedia & Motion",
+    "axeCoreRuleID": "video-caption",
+    "headline": "Video missing captions",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Video content does not include captions, making it inaccessible to users who are deaf or hard of hearing."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add accurate closed captions or subtitles to all video content, ensuring they are synchronized with the audio."
+      }
+    ]
+  },
+  {
+    "category": "Color & Visual Contrast",
+    "axeCoreRuleID": "avoid-inline-spacing",
+    "headline": "Inline spacing styles used instead of proper CSS",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "Spacing (like margins or padding) is applied directly in HTML instead of using CSS, which can reduce maintainability and affect accessibility consistency."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Move all spacing-related styling into CSS classes or stylesheets instead of using inline styles, to ensure consistent and accessible layout control."
+      }
+    ]
+  },
+  {
+    "category": "Interactive Elements",
+    "axeCoreRuleID": "aria-treeitem-name",
+    "headline": "Tree item missing accessible name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "ARIA labels are extra descriptions added to buttons, links, form fields, and other page elements so screen readers can explain them to users who rely on assistive technology. They help when something on the screen doesn’t have clear visible text, like an icon-only button or search field."
+      },
+      {
+        "type": "paragraph",
+        "text": "A tree view item (such as in a folder or menu structure) does not have a readable label for screen readers, making it unclear what the item represents."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Add a clear accessible name using visible text or an aria-label or aria-labelledby so assistive technologies can properly identify the tree item."
+      }
+    ]
+  },
+  {
+    "category": "Color & Visual Contrast",
+    "axeCoreRuleID": "meta-viewport-large",
+    "headline": "Viewport meta tag allows large scaling issues",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The page’s viewport settings allow users to zoom too much, which can cause layout and usability issues on small screens."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Update the viewport meta tag to restrict excessive scaling, for example by setting appropriate maximum-scale and ensuring user-scalable is handled carefully to maintain usability."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "empty-heading",
+    "headline": "Heading element is empty",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "A heading tag (like h1, h2, etc.) exists but contains no text, which creates confusion for screen reader users and disrupts page structure."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove empty heading elements or add meaningful text that clearly describes the section it introduces."
+      }
+    ]
+  },
+  {
+    "category": "Images & Frames",
+    "axeCoreRuleID": "image-redundant-alt",
+    "headline": "Redundant or unnecessary image alt text",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The image alternative text repeats information that is already obvious or duplicated, making it less useful for screen reader users."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Simplify alt text so it only describes the essential meaning or function of the image, and remove redundant wording."
+      }
+    ]
+  },
+  {
+    "category": "Forms & Input",
+    "axeCoreRuleID": "label-title-only",
+    "headline": "Label relies only on title attribute for name",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "A form label is only provided through the title attribute, which is not reliably announced by all assistive technologies."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Provide a proper visible <label> element or use aria-label or aria-labelledby to ensure the form control has a consistent accessible name."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "landmark-banner-is-top-level",
+    "headline": "Banner landmark not at top level",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The site header (banner) should be placed at the top level of the page structure so screen readers can easily find it."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure the site’s banner (header) landmark is placed at the top level of the page structure (typically directly under the <body>). Do not nest it inside other landmark regions like main or section."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "landmark-contentinfo-is-top-level",
+    "headline": "Contentinfo landmark not at top level",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The footer section should be placed at the top level of the page structure so assistive technologies can correctly identify it."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Move the footer (contentinfo) landmark so it sits at the top level of the page structure (directly under <body>). Avoid placing it inside other landmark regions such as main."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "landmark-main-is-top-level",
+    "headline": "Main landmark not at top level",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "The main content area should be directly accessible at the top level so users of screen readers can quickly reach the primary content."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure the main content area uses a single main landmark placed directly under <body>, not nested inside other landmarks."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "landmark-no-duplicate-banner",
+    "headline": "Duplicate banner landmarks",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "There should only be one main header (banner) per page to avoid confusion for assistive technologies."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Remove extra banner landmarks so only one header exists per page. If multiple headers are needed visually, only one should use the banner role."
+      }
+    ]
+  },
+  {
+    "category": "Structure",
+    "axeCoreRuleID": "landmark-no-duplicate-contentinfo",
+    "headline": "Duplicate contentinfo landmarks",
+    "ourDescription": [
+      {
+        "type": "paragraph",
+        "text": "There should only be one footer (contentinfo) per page to ensure a clear and consistent page structure for screen readers."
+      }
+    ],
+    "howToFix": [
+      {
+        "type": "paragraph",
+        "text": "Ensure only one footer uses the contentinfo landmark per page. Merge or remove additional footer landmarks if present."
+      }
+    ]
+  }
+]

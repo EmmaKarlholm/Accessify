@@ -25,6 +25,8 @@ spec:
           image: ${CI_REGISTRY_IMAGE}/accessibility-engine:${IMAGE_TAG}
           imagePullPolicy: Always
           env:
+            - name: DOTNET_USE_POLLING_FILE_WATCHER
+              value: "true"
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -46,10 +48,9 @@ spec:
                 secretKeyRef:
                   name: app-secrets
                   key: browserless-token
-          resources:
-            requests:
-              cpu: 100m
-              memory: 128Mi
-            limits:
-              cpu: 500m
-              memory: 384Mi
+            - name: services__server__http__0
+              value: "http://server-${INSTANCE}:80"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://aspire-dashboard:18889"
+            - name: OTEL_EXPORTER_OTLP_PROTOCOL
+              value: "grpc"

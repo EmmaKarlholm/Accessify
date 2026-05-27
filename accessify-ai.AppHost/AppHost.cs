@@ -56,7 +56,7 @@ var server = builder.AddProject<Projects.accessify_ai_Server>("server")
     .WaitFor(serverMigrator)
     .WaitFor(rabbitmq);
 
-var realTime = builder.AddProject<Projects.accessify_ai_RealTime>("real-time")
+var realTime = builder.AddProject<Projects.accessify_ai_RealTime>("realtime")
     .WithReference(rabbitmq)
     .WithEnvironment("PROMETHEUS_OTLP_ENDPOINT", prometheus.GetEndpoint("http"))
     .WaitFor(rabbitmq);
@@ -80,6 +80,7 @@ var playwright = builder
 var accessibilityEngine = builder.AddProject<Projects.accessify_ai_AccessibilityEngine>("accessibility-engine")
     .WithReference(accessibilityEngineDb)
     .WithReference(rabbitmq)
+    .WithReference(server)
     .WithEnvironment("Browserless__Endpoint", playwright.GetEndpoint("ws"))
     .WithEnvironment("Browserless__Token", "accessify-token")
     .WithEnvironment("PROMETHEUS_OTLP_ENDPOINT", prometheus.GetEndpoint("http"))
@@ -97,7 +98,8 @@ var proxy = builder.AddProject<Projects.accessify_ai_Proxy>("proxy")
     .WithReference(realTime)
     .WithEnvironment("AllowedOrigins__0", webfrontend.GetEndpoint("http"))
     .WaitFor(webfrontend)
-    .WaitFor(server);
+    .WaitFor(server)
+    .WaitFor(realTime);
 
 webfrontend.WithReference(proxy);
 server.WithReference(proxy);

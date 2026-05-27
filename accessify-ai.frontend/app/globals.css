@@ -171,7 +171,7 @@
 
   /* --- Text --- */
   --text-black: #F1F9EB;
-  --text-dark: #000000;
+  --text-dark: #F1F9EB;
   --text-grey: #F1F9EB;
 
   /* --- UI --- */
@@ -365,7 +365,7 @@
     background-image: var(--background-image-gradient-radiant);
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-lexend), var(--font-inter), sans-serif;
   }
   .btn-brand-accent {
     @apply bg-brand-accent text-ui-white

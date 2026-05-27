@@ -8,7 +8,9 @@ import setCookieParser, { Cookie } from "set-cookie-parser"
 async function setCookiesFromResponse(result: Response) {
   const rawCookies = result.headers.getSetCookie()
   const loginUserResult: UserResponse = await result.json()
-  const parsedCookies = setCookieParser.parse(rawCookies)
+  const parsedCookies = setCookieParser.parse(rawCookies, {
+    decodeValues: false,
+  })
 
   // Set cookies returned by backend
   const cookieStore = await cookies()
@@ -21,7 +23,7 @@ async function setCookiesFromResponse(result: Response) {
       maxAge: c.maxAge,
       path: c.path,
       expires: c.expires,
-      sameSite: c.sameSite as CookieSameSite,
+      sameSite: (c.sameSite?.toLowerCase() || "lax") as CookieSameSite,
     })
   })
 

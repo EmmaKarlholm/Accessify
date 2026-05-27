@@ -17,15 +17,11 @@ export function CreateAccountFormButton({ btnText }: { btnText: string }) {
         {btnText}
       </Button>
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="md:top-1/2 md:right-auto md:left-1/2 md:w-full md:max-w-xl md:-translate-x-1/2 md:-translate-y-1/2 md:px-20 md:py-10">
-          <AuthContainer
-            open={open}
-            onOpenChange={setOpen}
-            initialMode="register"
-          />
-        </DialogContent>
-      </Dialog>
+      <AuthContainer
+        open={open}
+        onOpenChange={setOpen}
+        initialMode="register"
+      />
     </>
   )
 }

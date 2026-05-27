@@ -17,6 +17,10 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.AddServiceDefaults();
 
 builder.Services.AddHttpClient();
+builder.Services.AddHttpClient("ServerApi", client =>
+{
+    client.BaseAddress = new Uri("http://server");
+});
 builder.Services.AddSingleton<IBrowserProvider, RemoteBrowserProvider>();
 builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();
 builder.Services.AddScoped<IScanRepository, ScanRepository>();
@@ -50,13 +54,13 @@ builder.UseWolverine(opts =>
             c.QueueNameForListener(type => $"accessify_engine_{type.Name}");
             c.ConfigureListeners((listener, context) =>
             {
-                listener.MaximumParallelMessages(5);
+                listener.MaximumParallelMessages(2);
             });
         });
 
     opts.BatchMessagesOf<PageDiscoveredEvent>(batching =>
     {
-        batching.BatchSize = 5;
+        batching.BatchSize = 2;
         batching.TriggerTime = 500.Milliseconds();
     });
 

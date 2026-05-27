@@ -34,15 +34,17 @@ export function IssueTypesCard({ issueTypes }: { issueTypes: IssueType[] }) {
   ) satisfies ChartConfig
 
   return (
-    <div className="rounded-3x1 space-y-6 bg-ui-soft-reed p-6 shadow-sm">
+    <div className="space-y-6 rounded-2xl bg-ui-soft-reed p-6 md:bg-transparent">
       <div>
-        <h2 className="text-xl font-bold text-text-black">Issue Types</h2>
+        <h2 className="text-[21px] font-bold text-text-black md:text-2xl">
+          Issue Types
+        </h2>
         <p className="mt-1 text-xs text-ui-grey-text">Types of issues</p>
       </div>
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+      <div className="flex flex-row gap-4 sm:items-center">
         <ChartContainer
           config={ChartConfig}
-          className="aspect-square h-42 w-42 shrink-0"
+          className="aspect-square h-43.75 w-43.75 shrink-0 2xl:h-70.25 2xl:w-70.25"
         >
           <PieChart>
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />
@@ -58,7 +60,7 @@ export function IssueTypesCard({ issueTypes }: { issueTypes: IssueType[] }) {
         </ChartContainer>
         <div className="flex w-full flex-1 flex-col gap-4 text-sm">
           {issueTypes.map((item, index) => (
-            <div key={item.id} className="flex items-center justify-between">
+            <div key={item.id} className="flex flex-col justify-between">
               <div className="flex items-center gap-2">
                 <span
                   className="h-3 w-3 shrink-0 rounded-full"

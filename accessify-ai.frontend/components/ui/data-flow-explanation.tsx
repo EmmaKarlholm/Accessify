@@ -1,5 +1,11 @@
 import React from "react"
-import { Link2, FileSearch, ShieldCheck, LucideIcon } from "lucide-react"
+import {
+  Link,
+  FileSearch2,
+  BadgeCheck,
+  LucideIcon,
+  PencilRuler,
+} from "lucide-react"
 
 interface StepCardProps {
   icon: LucideIcon
@@ -9,10 +15,10 @@ interface StepCardProps {
 
 function StepCard({ icon: Icon, title, description }: StepCardProps) {
   return (
-    <div className="flex h-full flex-col items-center text-center md:rounded-3xl md:bg-brand-primary md:p-8 md:shadow-sm">
-      <Icon className="mb-2 h-6 w-6 md:mb-4 md:h-8 md:w-8" strokeWidth={1.5} />
-      <h3 className="mb-2 text-sm font-bold md:mb-3 md:text-xl">{title}</h3>
-      <p className="text-xs leading-relaxed text-muted-foreground md:text-base">
+    <div className="flex flex-col items-center rounded-3xl bg-brand-primary px-2 py-2 text-center shadow-sm md:py-4">
+      <Icon className="mb-1 h-5 w-5 md:h-6 md:w-6" strokeWidth={1.5} />
+      <h3 className="mb-1 text-sm font-bold md:text-lg">{title}</h3>
+      <p className="text-xs font-normal text-muted-foreground md:text-sm">
         {description}
       </p>
     </div>
@@ -21,31 +27,41 @@ function StepCard({ icon: Icon, title, description }: StepCardProps) {
 
 const stepsData: StepCardProps[] = [
   {
-    icon: Link2,
+    icon: Link,
     title: "1. Paste your URL",
-    description:
-      "Drop in your website home address. Any e-commerce site works.",
+    description: "Type in your website address. Any e-commerce site works.",
   },
   {
-    icon: FileSearch,
+    icon: FileSearch2,
     title: "2. We scan it",
     description:
-      "Our engines crawl and scan every page, checking against EU WCAG 2.1 rules.",
+      "Our engine crawls every page, checking against EU WCAG 2.1 rules. You will get an overview of the result.",
   },
   {
-    icon: ShieldCheck,
-    title: "3. Stay compliant",
+    icon: PencilRuler,
+    title: "3. Review and fix",
+    description: (
+      <>
+        Review each accessibility issue in the sidebar{" "}
+        <strong>&ldquo;Issue Review&rdquo;</strong> and follow the suggested fix
+        instructions.
+      </>
+    ),
+  },
+  {
+    icon: BadgeCheck,
+    title: "4. Stay compliant",
     description: "Avoid EU fines. Help every customer shop with ease.",
   },
 ]
 
 export default function DataFlowExplanation() {
   return (
-    <div className="mx-auto w-full max-w-3xl max-md:rounded-3xl max-md:bg-brand-primary max-md:px-4 max-md:py-8 max-md:shadow-sm">
-      <h2 className="mb-6 text-center text-2xl font-extrabold md:mb-10 md:text-4xl">
+    <div className="mx-auto mt-4 w-full max-w-216 md:mt-10">
+      <h2 className="text-dark mb-3 text-center text-[21px] font-bold md:mb-4 md:text-2xl">
         How it works
       </h2>
-      <div className="grid grid-cols-3 gap-3 md:gap-8">
+      <div className="grid auto-rows-[129px] grid-cols-[repeat(2,180px)] justify-center gap-1 md:auto-rows-[204px] md:grid-cols-[repeat(4,192px)] md:gap-8">
         {stepsData.map((step, index) => (
           <StepCard
             key={index}

@@ -8,16 +8,19 @@ export function TosAndGdprModal({ open, onOpenChange }: {
 }) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent style={{ width: "90vw", maxWidth: "500px" }}>
-          <DialogHeader>
-            <DialogTitle className="font-bold">
+        <DialogContent
+          onInteractOutside={e => e.preventDefault()}
+          style={{ width: "90vw", maxWidth: "500px" }}
+        >
+          <DialogHeader className="pt-5">
+            <DialogTitle className="font-bold text-center">
               Privacy Policy, GDPR & Terms of Service Information for Accessify
             </DialogTitle>
           </DialogHeader>
-          <div className="max-h-180 space-y-6 overflow-y-auto text-sm">
+          <div className="max-h-180 space-y-6 text-sm">
             {/* Privacy Policy Section */}
             <section>
-              <p className="mb-4 text-xs text-gray-600">
+              <p className="mb-4 text-xs text-ui-grey-text">
                 Last updated: May 15, 2026
               </p>
 
@@ -240,7 +243,7 @@ export function TosAndGdprModal({ open, onOpenChange }: {
             {/* Terms of Service Section */}
             <section className="mt-8">
               <h2 className="mb-4 text-lg font-bold">Terms of Service</h2>
-              <p className="mb-4 text-xs text-gray-600">
+              <p className="mb-4 text-xs text-ui-grey-text">
                 Last updated: May 14, 2026
               </p>
 

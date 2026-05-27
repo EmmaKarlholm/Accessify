@@ -13,9 +13,9 @@ export function WebsiteActionsContainer() {
       <Button
         size="lg"
         onClick={() => setIsModalOpen(true)}
-        className="h-10 rounded-full bg-ui-moss-green px-6 text-sm hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
+        className="h-10 rounded-full bg-ui-moss-green px-4 text-[17px] font-normal text-text-dark hover:bg-btn-primary-hover active:bg-btn-primary-pressed md:px-6"
       >
-        Add Website <Plus />
+        Add Website <Plus className="h-5 w-5" />
       </Button>
 
       <CreateWebsiteForm

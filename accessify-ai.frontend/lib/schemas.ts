@@ -36,7 +36,8 @@ export const requestAccountDeletionSchema = z
       .min(1, { message: "You must confirm your password." }),
   })
   .refine(data => data.password === data.confirmPassword, {
-    message: "Passwords do not match.",
+    message:
+      "The passwords you provided do not match. Ensure they are identical and try again",
     path: ["confirmPassword"],
   })
 
