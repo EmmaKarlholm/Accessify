@@ -19,7 +19,7 @@ builder.AddServiceDefaults();
 builder.Services.AddHttpClient();
 builder.Services.AddHttpClient("ServerApi", client =>
 {
-    client.BaseAddress = new Uri("https+http://server");
+    client.BaseAddress = new Uri("http://server");
 });
 builder.Services.AddSingleton<IBrowserProvider, RemoteBrowserProvider>();
 builder.Services.AddScoped<IAccessibilityScanner, ScannerEngine>();
