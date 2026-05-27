@@ -68,7 +68,7 @@ export function LoginForm({
   return (
     <form id="form-login" onSubmit={form.handleSubmit(onSubmit)}>
       <DialogHeader className="text-center">
-        <DialogTitle className="text-[28px] font-bold">
+        <DialogTitle className="text-2xl font-bold md:text-[28px]">
           Sign in to Accessify
         </DialogTitle>
       </DialogHeader>
@@ -78,7 +78,7 @@ export function LoginForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-login">
+              <FieldLabel htmlFor="form-login" className="text-xs md:text-sm">
                 Username<span className="-ml-2 text-issue-critical">*</span>
               </FieldLabel>
               <Input
@@ -98,7 +98,10 @@ export function LoginForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-login-title">
+              <FieldLabel
+                htmlFor="form-login-title"
+                className="text-xs md:text-sm"
+              >
                 Password<span className="-ml-2 text-issue-critical">*</span>
               </FieldLabel>
               <Input
@@ -119,7 +122,7 @@ export function LoginForm({
             name="keepSignedIn"
             control={form.control}
             render={({ field }) => (
-              <div className="flex items-center space-x-2 text-sm">
+              <div className="flex items-center space-x-2 text-xs md:text-sm">
                 <Checkbox
                   id="form-login-signedin"
                   checked={field.value}
@@ -133,7 +136,7 @@ export function LoginForm({
             type="button"
             onClick={switchToForgotPasswordAction}
             variant="link"
-            className="m-0 cursor-pointer self-start p-0 text-sm font-normal text-text-black underline"
+            className="m-0 cursor-pointer self-start p-0 text-xs font-normal text-text-black underline md:text-sm"
           >
             Forgot Password?
           </Button>
@@ -143,19 +146,19 @@ export function LoginForm({
           type="submit"
           form="form-login"
           size="lg"
-          className="mx-auto rounded-3xl bg-ui-moss-green px-6 py-5 text-xl font-normal hover:bg-btn-primary-hover active:bg-btn-primary-pressed"
+          className="mx-auto rounded-3xl bg-ui-moss-green px-6 py-5 text-[17px] font-normal hover:bg-btn-primary-hover active:bg-btn-primary-pressed md:text-xl"
         >
           Sign In
           {isLoading && <Spinner data-icon="inline-end" className="size-6" />}
         </Button>
       </FieldGroup>
       <div className="mt-2 flex flex-col text-center">
-        <p className="text-sm">New user?</p>
+        <p className="text-xs md:text-sm">New user?</p>
         <Button
           type="button"
           onClick={switchToRegisterAction}
           variant="link"
-          className="cursor-pointer text-sm font-normal text-text-black underline"
+          className="cursor-pointer text-xs font-normal text-text-black underline md:text-sm"
         >
           Register an Account
         </Button>
