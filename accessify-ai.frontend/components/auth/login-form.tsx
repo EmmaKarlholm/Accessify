@@ -53,7 +53,7 @@ export function LoginForm({
       form.setError("password", {
         type: "server",
         message:
-          "The email or password you entered doesn't match our records. Please check and try again",
+          "The username or password you entered doesn't match our records. Please check and try again",
       })
       setIsLoading(false)
       return
