@@ -16,14 +16,14 @@ export function WebsiteCardDropdown({
     <div className="flex h-48 w-full flex-col items-center justify-center gap-3 pt-12">
       <Button
         variant="outline"
-        className="w-48 gap-2 rounded-full bg-brand-accent text-ui-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
+        className="w-48 gap-2 rounded-full bg-brand-accent text-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
         onClick={() => onChangeName()}
       >
         Change name <Pen />
       </Button>
       <Button
         variant="outline"
-        className="w-48 gap-2 rounded-full bg-brand-accent text-ui-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
+        className="w-48 gap-2 rounded-full bg-brand-accent text-white hover:bg-btn-primary-2-hover active:bg-btn-primary-2-pressed"
         onClick={() => {
           onDelete()
         }}
