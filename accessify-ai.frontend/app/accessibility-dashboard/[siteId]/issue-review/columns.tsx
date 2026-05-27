@@ -48,7 +48,7 @@ export const columns: ColumnDef<AggregatedViolation>[] = [
   {
     accessorKey: "pageCount",
     header: () => (
-      <div className="text-left text-xl font-normal text-text-black underline">
+      <div className="text-center text-xl font-normal text-text-black underline">
         Pages
       </div>
     ),

@@ -72,7 +72,7 @@ export function IssuesAccordion({
                 </div>
               </div>
 
-              <div className="space-y-6 px-2">
+              <div className="space-y-2">
                 {(() => {
                   const sorted = [...pageResult.violations!].sort(
                     (oneViolation, anotherViolation) =>
@@ -88,8 +88,8 @@ export function IssuesAccordion({
                         key={vIndex}
                         className={
                           onViolationClick
-                            ? "grid cursor-pointer grid-cols-[1fr_150px_120px] items-center gap-4 hover:opacity-70"
-                            : "grid grid-cols-[1fr_150px_120px] items-center gap-4"
+                            ? "grid cursor-pointer grid-cols-[1fr_150px_120px] items-center gap-4 py-2 hover:bg-ui-frog-green"
+                            : "grid grid-cols-[1fr_150px_120px] items-center gap-4 py-2"
                         }
                         onClick={() =>
                           onViolationClick?.(
@@ -99,16 +99,19 @@ export function IssuesAccordion({
                           )
                         }
                       >
-                        <p className="text-wrap text-text-dark underline underline-offset-2">
+                        <div className="text-wrap self-center text-text-dark underline underline-offset-2">
                           {reference?.headline || violation.description}
-                        </p>
+                        </div>
                         <div className="text-center text-text-dark">
                           {reference?.category || violation.id}
                         </div>
+                        <div className="flex justify-center">
+
                         <div
-                          className={`text-center ${getSeverityClass(violation.impact)}`}
+                          className={`${getSeverityClass(violation.impact)}`}
                         >
                           {violation.impact}
+                        </div>
                         </div>
                       </div>
                     )
