@@ -44,7 +44,7 @@ export function WebsitesContainer({
 
       {filteredWebsites.length === 0 ? (
         <p className="flex justify-center text-muted-foreground">
-          No Search Results
+          Please click &quot;Add Website&quot; to get started.
         </p>
       ) : (
         <div className="grid justify-center gap-4 sm:grid-cols-[repeat(auto-fit,17rem)] sm:justify-start">
