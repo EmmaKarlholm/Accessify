@@ -24,6 +24,7 @@ using accessify_ai.Server.Presentation.Scanners;
 using accessify_ai.Crawler.Domain.Commands.CrawlerCommands;
 using accessify_ai.Server.Domain.Commands.CrawlerCommands;
 using Humanizer;
+using accessify_ai.Server.Domain.Commands.ScannerCommands;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -126,7 +127,13 @@ builder.Host.UseWolverine(opts =>
             // Exclude saga types, this prevents doubling of messages
             c.ExcludeTypes(t =>
                 t == typeof(ScanProgressCommand) ||
-                t == typeof(LinksDiscoveredCommand));
+                t == typeof(LinksDiscoveredCommand) ||
+                t == typeof(StartScannerSagaCommand) ||
+                t == typeof(StartCrawlSagaCommand) ||
+                t == typeof(VerifyScanCompletionCommand) ||
+                t == typeof(VerifyCrawlCompletionCommand) ||
+                t == typeof(CrawlCompletedCommand) ||
+                t == typeof(FinalizeScanJobCommand));
         });
 
     opts.Policies.OnException<Npgsql.NpgsqlException>()
