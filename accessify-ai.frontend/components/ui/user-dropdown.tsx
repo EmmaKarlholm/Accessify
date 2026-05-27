@@ -22,7 +22,7 @@ export function UserDropdown({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <UserIcon
-          className="rounded-4xl bg-ui-moss-green p-2.5 text-text-dark dark:bg-[#bcd4a6]"
+          className="rounded-4xl bg-ui-moss-green p-2.5 text-text-dark dark:bg-[#424A3C]"
           width={40}
           height={40}
         />

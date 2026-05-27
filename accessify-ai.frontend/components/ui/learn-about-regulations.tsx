@@ -24,7 +24,14 @@ export function LearnAboutRegulationsCard() {
             alt="document icon"
             width={124}
             height={124}
-            className="w-16.25 md:w-31"
+            className="w-16.25 md:w-31 block dark:hidden"
+          />
+          <Image
+            src="/images/learnaboutregulations_icon_dark.svg"
+            alt="document icon"
+            width={124}
+            height={124}
+            className="w-16.25 md:w-31 hidden dark:block"
           />
         </div>
       </div>
