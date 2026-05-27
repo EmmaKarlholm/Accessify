@@ -4,10 +4,10 @@ import { useState } from "react"
 import { UseFormReturn } from "react-hook-form"
 import { Controller } from "react-hook-form"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import { Info } from "lucide-react"
 import { FormValues } from "@/components/profile/update-user-info-schema"
 import { InputToggleable } from "@/components/ui/input-toggleable"
 import { EditToggleButton } from "@/components/ui/edit-toggle-button"
+import { Tooltip } from "../ui/tooltip"
 
 interface PasswordChangeProps {
   form: UseFormReturn<FormValues>
@@ -33,12 +33,7 @@ export function PasswordChange({ form }: PasswordChangeProps) {
         <FieldLabel className="text-base font-bold">
           <span className="flex items-center gap-1.5">
             Password
-            <span className="group relative inline-flex items-center">
-              <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-brand-accent-foreground" />
-              <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-black p-3 text-center text-xs font-normal text-white group-hover:visible">
-                {passwordTooltip}
-              </span>
-            </span>
+            <Tooltip text={passwordTooltip} />
           </span>
         </FieldLabel>
         <div className="flex w-full max-w-98.5 items-center gap-4">
@@ -97,12 +92,7 @@ export function PasswordChange({ form }: PasswordChangeProps) {
             <FieldLabel className="text-base font-bold">
               <span className="flex items-center gap-1.5">
                 New Password
-                <span className="group relative inline-flex items-center">
-                  <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-brand-accent-foreground" />
-                  <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-black p-3 text-center text-xs font-normal text-white group-hover:visible">
-                    {passwordTooltip}
-                  </span>
-                </span>
+                <Tooltip text={passwordTooltip} />
               </span>
             </FieldLabel>
             <div className="flex w-full max-w-98.5 items-center gap-4">
@@ -133,12 +123,7 @@ export function PasswordChange({ form }: PasswordChangeProps) {
               <FieldLabel className="text-base font-bold">
                 <span className="flex items-center gap-1.5">
                   Confirm New Password
-                  <span className="group relative inline-flex items-center">
-                    <Info className="h-6 w-6 cursor-pointer fill-brand-accent text-brand-accent-foreground" />
-                    <span className="invisible absolute top-1/2 left-full z-10 ml-2 w-48 -translate-y-1/2 rounded-xl bg-black p-3 text-center text-xs font-normal text-white group-hover:visible">
-                      {passwordTooltip}
-                    </span>
-                  </span>
+                  <Tooltip text={passwordTooltip} />
                 </span>
               </FieldLabel>
               <div className="flex w-full max-w-98.5 items-center gap-4">
