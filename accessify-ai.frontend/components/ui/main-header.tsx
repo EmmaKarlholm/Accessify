@@ -34,7 +34,7 @@ export default async function MainHeader() {
   return (
     <header className="flex sticky h-18.5 w-full items-center justify-between bg-gradient-hero-radiant px-4 py-4 sm:px-16">
       <a
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-primary focus:px-4 focus:py-2 focus:font-bold focus:text-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-brand-primary focus:px-4 focus:py-2 focus:font-bold focus:text-foreground"
         href="#main-content"
       >
         Skip to main content
@@ -59,25 +59,27 @@ export default async function MainHeader() {
         <div className="hidden md:block">
           <DarkmodeToggleButton />
         </div>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              aria-label="Open navigation menu"
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
+        {isLoggedIn && (
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button
+                aria-label="Open navigation menu"
+                variant="ghost"
+                size="icon"
+                className="md:hidden"
+              >
+                <Menu width={10} height={14} />
+              </Button>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="w-[85%] border-none bg-ui-white px-6 pt-12"
             >
-              <Menu width={10} height={14} />
-            </Button>
-          </SheetTrigger>
-          <SheetContent
-            side="right"
-            className="w-[85%] border-none bg-ui-white px-6 pt-12"
-          >
-            <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-            <MobileSidebarNav userName={userName} />
-          </SheetContent>
-        </Sheet>
+              <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+              <MobileSidebarNav userName={userName} />
+            </SheetContent>
+          </Sheet>
+        )}
       </div>
     </header>
   )
