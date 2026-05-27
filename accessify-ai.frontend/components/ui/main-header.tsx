@@ -32,14 +32,17 @@ export default async function MainHeader() {
   } catch {}
 
   return (
-    <header className="flex sticky h-18.5 w-full items-center justify-between bg-gradient-hero-radiant px-4 py-4 sm:px-16">
+    <header className="flex h-18 w-full items-center justify-between bg-gradient-hero-radiant px-4 py-4 sm:px-16">
       <a
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-primary focus:px-4 focus:py-2 focus:font-bold focus:text-foreground"
         href="#main-content"
       >
         Skip to main content
       </a>
-      <Link className="flex items-center justify-center gap-2" href="/">
+      <Link
+          className="flex items-center justify-center gap-0 md:gap-2"
+          href="/"
+        >
         <Image
           src="/images/loading/frog.png"
           alt="Accessify Logotype"
@@ -48,11 +51,11 @@ export default async function MainHeader() {
         />
         <p className="text-2xl font-bold">Accessify</p>
       </Link>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-0.5 md:gap-2.75">
         {isLoggedIn ? (
           <UserDropdown userName={userName} email={userEmail} />
         ) : (
-          <div className="flex items-center">
+        <div className="flex items-center gap-0.5 md:gap-2.75">
             <HeaderAuthButtons />
           </div>
         )}

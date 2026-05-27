@@ -10,7 +10,7 @@ import DarkmodeToggleButton from "./darkmode-toggle-button"
 export default async function SignedOutHeroHeader() {
   return (
     <div className="w-full bg-gradient-hero-radiant">
-      <header className="flex h-24 w-full items-center justify-between px-2 py-2 md:px-16 md:py-4">
+      <header className="flex h-18 w-full items-center justify-between px-4 py-4 md:px-16 md:py-4">
         <Link
           className="flex items-center justify-center gap-0 md:gap-2"
           href="/"
