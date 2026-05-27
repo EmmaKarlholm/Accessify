@@ -48,13 +48,13 @@ spec:
                   key: browserless-token
             - name: TIMEOUT
               value: "60000"
-          resources:
-            requests:
-              cpu: 200m
-              memory: 512Mi
-            limits:
-              cpu: "1"
-              memory: 1Gi
+          #resources:
+           # requests:
+            #  cpu: 200m
+             # memory: 512Mi
+            #limits:
+             # cpu: "1"
+              #memory: 1Gi
           readinessProbe:
             tcpSocket:
               port: 3000

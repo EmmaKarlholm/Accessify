@@ -52,12 +52,12 @@ spec:
             - name: PROXY_HTTPS
               value: http://proxy-${INSTANCE}:80
           resources:
-            requests:
-              cpu: 50m
-              memory: 128Mi
-            limits:
-              cpu: 300m
-              memory: 512Mi
+            #requests:
+             # cpu: 50m
+              #memory: 128Mi
+            #limits:
+             # cpu: 300m
+              #memory: 512Mi
           readinessProbe:
             httpGet:
               path: /
