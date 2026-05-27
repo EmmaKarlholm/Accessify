@@ -88,7 +88,7 @@ export default function Page() {
                   </div>
 
                   {/* Mobile Frog Image */}
-                  <aside className="mt-6 lg:hidden">
+                  <aside className="mt-6 lg:hidden flex items-center justify-center">
                     <Image
                       src={"/images/brand/frogz.png"}
                       alt=""

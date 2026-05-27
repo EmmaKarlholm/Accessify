@@ -88,7 +88,7 @@ export function ForgotPasswordForm({
                 aria-invalid={fieldState.invalid}
                 placeholder="Type in your email..."
                 autoComplete="off"
-                className="py-6 text-lg"
+                className="rounded-none border border-text-black py-6 text-sm"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>

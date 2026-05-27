@@ -22,6 +22,7 @@ import { toast } from "sonner"
 import { TosAndGdprModal } from "../ui/tos-gdpr-modal"
 import { Spinner } from "../ui/spinner"
 import { Tooltip } from "../ui/tooltip"
+import Link from "next/link"
 
 const formSchema = z
   .object({
@@ -243,15 +244,14 @@ export function RegistrationForm({
               <label htmlFor="form-register-tos">
                 <span className="text-text-black">
                   I accept Accessify{" "}
-                  <Button
-                    type="button"
-                    variant="link"
+                  <Link
+                    href={""}
                     onClick={() => setTosOpen(true)}
                     className="h-auto cursor-pointer p-0 font-normal text-text-black underline"
                   >
                     Terms of Service
-                    <span className="-ml-1.5 text-brand-kermit-green">*</span>
-                  </Button>
+                  </Link>
+                  <span className="ml-0.5 text-brand-kermit-green">*</span>
                 </span>
               </label>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
