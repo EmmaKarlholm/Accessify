@@ -282,7 +282,7 @@ export function RegistrationForm({
             Sign In
           </Button>
         </div>
-        <div className="mt-4 hidden border border-brand-kermit-green bg-bg-anti-flash-white p-2.5 text-sm md:-mx-15 md:block">
+        <div className="text-dark mt-4 hidden border border-brand-kermit-green bg-bg-anti-flash-white p-2.5 text-foreground md:-mx-15 md:block dark:border-brand-accent dark:bg-accent">
           <p>
             To protect your reports and keep your scans private, Accessify
             requires a free account before scanning a website. You stay in
