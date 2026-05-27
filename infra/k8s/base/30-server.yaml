@@ -67,8 +67,6 @@ spec:
           ports:
             - containerPort: 5000
           env:
-            - name: DOTNET_USE_POLLING_FILE_WATCHER
-              value: "true"
             - name: ASPNETCORE_ENVIRONMENT
               value: Production
             - name: ASPNETCORE_URLS
