@@ -43,6 +43,8 @@ spec:
           ports:
             - containerPort: 5001
           env:
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://aspire-dashboard:18889"
             - name: ASPNETCORE_ENVIRONMENT
               value: Production
             - name: ASPNETCORE_URLS

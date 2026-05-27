@@ -25,6 +25,8 @@ spec:
           image: ${CI_REGISTRY_IMAGE}/crawler:${IMAGE_TAG}
           imagePullPolicy: Always
           env:
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://aspire-dashboard:18889"
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:

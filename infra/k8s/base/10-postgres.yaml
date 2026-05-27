@@ -62,6 +62,7 @@ spec:
                   key: postgres-password
             - name: PGDATA
               value: /var/lib/postgresql/data/pgdata
+          args: ["-c", "max_connections=200"]
           volumeMounts:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data
