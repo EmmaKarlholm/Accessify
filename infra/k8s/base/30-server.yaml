@@ -73,6 +73,8 @@ spec:
               value: http://+:5000
             - name: HOME
               value: /home/appuser
+            - name: PROXY_HTTPS
+              value: "https://${APP_HOST}"
             - name: DOTNET_USE_POLLING_FILE_WATCHER
               value: "true"
             - name: POSTGRES_PASSWORD
