@@ -24,6 +24,8 @@ KEYS = {
     "postgres-password": "POSTGRES_PASSWORD",
     "rabbitmq-password": "RABBITMQ_PASSWORD",
     "browserless-token": "BROWSERLESS_TOKEN",
+    "smtp-username": "SMTP_USERNAME",
+    "smtp-password": "SMTP_PASSWORD",
 }
 
 
