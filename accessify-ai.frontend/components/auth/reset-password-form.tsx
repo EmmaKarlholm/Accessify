@@ -29,7 +29,8 @@ const formSchema = z
       .min(12, "Password must be at least 12 characters."),
   })
   .refine(data => data.password === data.confirmPassword, {
-    error: "Passwords do not match.",
+    error:
+      "The passwords you provided do not match. Ensure they are identical and try again",
     path: ["confirmPassword"],
   })
 
