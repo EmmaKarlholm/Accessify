@@ -54,13 +54,13 @@ builder.UseWolverine(opts =>
             c.QueueNameForListener(type => $"accessify_engine_{type.Name}");
             c.ConfigureListeners((listener, context) =>
             {
-                listener.MaximumParallelMessages(5);
+                listener.MaximumParallelMessages(2);
             });
         });
 
     opts.BatchMessagesOf<PageDiscoveredEvent>(batching =>
     {
-        batching.BatchSize = 5;
+        batching.BatchSize = 2;
         batching.TriggerTime = 500.Milliseconds();
     });
 

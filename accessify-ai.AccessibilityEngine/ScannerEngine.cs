@@ -6,21 +6,24 @@ namespace accessify_ai.AccessibilityEngine
 {
     public class ScannerEngine : IAccessibilityScanner
     {
-        /// <summary>
-        /// Launches a Playwright Chromium browser, and injects axe-core to scan for WCAG results.
-        /// </summary>
-        /// <param name="urls">A list of all Urls that should be scanned, root + subpages</param>
-        /// <returns>A list of AxeResults</returns>
+        private static readonly TimeSpan PerScanBudget = TimeSpan.FromSeconds(45);
 
         private readonly IBrowserProvider _browserProvider;
-        public ScannerEngine(IBrowserProvider browserProvider)
+        private readonly ILogger<ScannerEngine> _logger;
+
+        public ScannerEngine(IBrowserProvider browserProvider, ILogger<ScannerEngine> logger)
         {
             _browserProvider = browserProvider;
+            _logger = logger;
         }
-        public async Task<AxeResult> ScanAsync(string url)
-        {
-            var browser = await _browserProvider.GetBrowserAsync();
 
+        public async Task<AxeResult> ScanAsync(string url, CancellationToken ct = default)
+        {
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            cts.CancelAfter(PerScanBudget);
+            var scanCt = cts.Token;
+
+            await using var browser = await _browserProvider.ConnectAsync(scanCt);
             await using var context = await browser.NewContextAsync();
             var page = await context.NewPageAsync();
 
@@ -31,12 +34,22 @@ namespace accessify_ai.AccessibilityEngine
                     WaitUntil = WaitUntilState.DOMContentLoaded,
                     Timeout = 30000
                 });
-                return await page.RunAxe();
+
+                using (scanCt.Register(() =>
+                {
+                    _logger.LogWarning("Scan budget exceeded for {Url}; tearing down browser", url);
+                    _ = browser.CloseAsync();
+                }))
+                {
+                    return await page.RunAxe();
+                }
             }
             finally
             {
-                await page.CloseAsync();
-            }
+                try { await page.CloseAsync(); }
+                catch
+                {
+                }
         }
     }
 }

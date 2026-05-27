@@ -18,7 +18,7 @@ namespace accessify_ai.AccessibilityEngine.Business.Handlers
             {
                 try
                 {
-                    var result = await scanner.ScanAsync(subpage.Url);
+                    var result = await scanner.ScanAsync(subpage.Url, ct);
 
                     await _respository.CreateScanResult
                     (
