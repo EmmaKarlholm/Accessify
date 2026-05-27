@@ -50,6 +50,7 @@ namespace accessify_ai.AccessibilityEngine
                 catch
                 {
                 }
+            }
         }
     }
 }
