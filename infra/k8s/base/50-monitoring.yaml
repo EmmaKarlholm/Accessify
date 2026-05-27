@@ -1,0 +1,201 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: accessify-server-prod
+  namespace: doe25-group-12
+  labels:
+    app: server
+    instance: prod
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: server
+      instance: prod
+  endpoints:
+    - port: http          # named port on the Service (see 30-server.yaml)
+      path: /metrics      # served by OpenTelemetry.Exporter.Prometheus.AspNetCore
+      interval: 30s
+      scrapeTimeout: 10s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: accessify-server-alerts-prod
+  namespace: doe25-group-12
+  labels:
+    app: server
+    instance: prod
+    release: monitoring
+spec:
+  groups:
+    - name: accessify-server.rules
+      rules:
+        - alert: AccessifyServerHighErrorRate
+          expr: |
+            sum(rate(http_server_request_duration_seconds_count{
+              namespace="doe25-group-12",
+              service="server-prod",
+              http_response_status_code=~"5..",
+              http_route!="/metrics"
+            }[5m]))
+            /
+            sum(rate(http_server_request_duration_seconds_count{
+              namespace="doe25-group-12",
+              service="server-prod",
+              http_route!="/metrics"
+            }[5m])) > 0.05
+          for: 5m
+          labels:
+            severity: warning
+            service: accessify-server
+            instance: prod
+          annotations:
+            summary: "accessify-server (prod) 5xx rate above 5% for 5m"
+            description: "More than 5% of requests to accessify-server are returning 5xx for the last 5 minutes."
+
+        - alert: AccessifyServerNoTraffic
+          expr: |
+            sum(rate(http_server_request_duration_seconds_count{
+              namespace="doe25-group-12",
+              service="server-prod",
+              http_route!="/metrics"
+            }[10m])) == 0
+          for: 15m
+          labels:
+            severity: info
+            service: accessify-server
+            instance: prod
+          annotations:
+            summary: "accessify-server (prod) has received no traffic for 15m"
+            description: "No HTTP requests have been processed in the last 15 minutes. Check ingress and pod health."
+
+        - alert: AccessifyServerHighLatencyP95
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(http_server_request_duration_seconds_bucket{
+                namespace="doe25-group-12",
+                service="server-prod",
+                http_route!="/metrics"
+              }[5m]))
+            ) > 2
+          for: 10m
+          labels:
+            severity: warning
+            service: accessify-server
+            instance: prod
+          annotations:
+            summary: "accessify-server (prod) p95 latency above 2s for 10m"
+            description: "95th percentile request latency exceeded 2 seconds for at least 10 minutes."
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: accessify-server-dashboard-prod
+  namespace: doe25-group-12
+  labels:
+    grafana_dashboard: "1"
+    app: server
+    instance: prod
+data:
+  accessify-server.json: |
+    {
+      "title": "Accessify AI – Server (doe25-group-12 / prod)",
+      "uid": "accessify-server-doe25-group-12-prod",
+      "schemaVersion": 39,
+      "time": { "from": "now-1h", "to": "now" },
+      "refresh": "30s",
+      "tags": ["chas-academy", "doe25", "doe25-group-12", "accessify-ai"],
+      "panels": [
+        {
+          "id": 1,
+          "type": "timeseries",
+          "title": "Request rate (req/s) by route",
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+          "targets": [
+            {
+              "expr": "sum by (http_route) (rate(http_server_request_duration_seconds_count{namespace=\"doe25-group-12\",service=\"server-prod\",http_route!=\"/metrics\"}[1m]))",
+              "legendFormat": "{{http_route}}",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": { "defaults": { "unit": "reqps" } }
+        },
+        {
+          "id": 2,
+          "type": "timeseries",
+          "title": "5xx error rate (share of total)",
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+          "targets": [
+            {
+              "expr": "sum(rate(http_server_request_duration_seconds_count{namespace=\"doe25-group-12\",service=\"server-prod\",http_response_status_code=~\"5..\",http_route!=\"/metrics\"}[5m])) / clamp_min(sum(rate(http_server_request_duration_seconds_count{namespace=\"doe25-group-12\",service=\"server-prod\",http_route!=\"/metrics\"}[5m])), 1)",
+              "legendFormat": "5xx ratio",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0 } }
+        },
+        {
+          "id": 3,
+          "type": "timeseries",
+          "title": "Latency p95 (s) by route",
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+          "targets": [
+            {
+              "expr": "histogram_quantile(0.95, sum by (http_route, le) (rate(http_server_request_duration_seconds_bucket{namespace=\"doe25-group-12\",service=\"server-prod\",http_route!=\"/metrics\"}[5m])))",
+              "legendFormat": "{{http_route}}",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": { "defaults": { "unit": "s" } }
+        },
+        {
+          "id": 4,
+          "type": "stat",
+          "title": "Requests last 5m by status",
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+          "targets": [
+            {
+              "expr": "sum by (http_response_status_code) (increase(http_server_request_duration_seconds_count{namespace=\"doe25-group-12\",service=\"server-prod\",http_route!=\"/metrics\"}[5m]))",
+              "legendFormat": "{{http_response_status_code}}",
+              "refId": "A"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "type": "timeseries",
+          "title": ".NET GC heap size at last collection (bytes) by pod",
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+          "targets": [
+            {
+              "expr": "sum by (pod) (dotnet_gc_last_collection_heap_size_bytes{namespace=\"doe25-group-12\",service=\"server-prod\"})",
+              "legendFormat": "{{pod}}",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": { "defaults": { "unit": "bytes" } }
+        },
+        {
+          "id": 6,
+          "type": "timeseries",
+          "title": "CPU usage by pod (cores)",
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+          "targets": [
+            {
+              "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"doe25-group-12\",pod=~\"server-prod.*\",container!=\"\",container!=\"POD\"}[2m]))",
+              "legendFormat": "{{pod}}",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": { "defaults": { "unit": "none" } }
+        }
+      ]
+    }

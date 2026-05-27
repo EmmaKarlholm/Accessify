@@ -50,6 +50,9 @@ APP_MANIFESTS = [
 
 INGRESS_MANIFEST = "infra/k8s/base/40-ingress.yaml"
 
+
+MONITORING_MANIFEST = "infra/k8s/base/50-monitoring.yaml"
+
 # Base names of app deployments. Suffix with INSTANCE at runtime.
 APP_DEPLOYMENT_BASES = [
     "server", "real-time", "crawler",
@@ -254,6 +257,12 @@ def main() -> int:
 
     section("Applying per-instance ingress")
     apply_file(INGRESS_MANIFEST, namespace, subst_vars)
+
+    if instance == "prod":
+        section("Applying monitoring (ServiceMonitor / PrometheusRule / Grafana dashboard)")
+        apply_file(MONITORING_MANIFEST, namespace)
+    else:
+        print(f"  ℹ Skipping monitoring manifest (instance={instance!r}, only applied for 'prod')")
 
     section("Rolling restart so new image tag is applied (if same tag already exists)")
     for d in app_deployments:
