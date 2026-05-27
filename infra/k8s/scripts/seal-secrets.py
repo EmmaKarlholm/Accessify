@@ -28,6 +28,7 @@ KEYS = {
     "smtp-password": "SMTP_PASSWORD",
 }
 
+REQUIRED_KEYS = {"smtp-username", "smtp-password"}
 
 # ─── Helpers ───────────────────────────────────────────────────────────
 
@@ -83,15 +84,17 @@ def ensure_cert() -> None:
 
 
 def resolve_values() -> dict[str, str]:
-    """Return dict[secret-key, plaintext-value], from env or random."""
     values: dict[str, str] = {}
     for key, env_var in KEYS.items():
         if env_var in os.environ and os.environ[env_var]:
             values[key] = os.environ[env_var]
             print(f"  {key}: ← ${env_var} (env var)")
+        elif key in REQUIRED_KEYS:
+            print(f"ERROR: ${env_var} måste sättas — {key} kan inte vara random.", file=sys.stderr)
+            sys.exit(1)
         else:
             values[key] = random_secret()
-            print(f"  {key}: generated random value (len={len(values[key])})")
+            print(f"  {key}: generated random (len={len(values[key])})")
     return values
 
 
