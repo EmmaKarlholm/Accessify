@@ -17,7 +17,7 @@ export function TosAndGdprModal({ open, onOpenChange }: {
               Privacy Policy, GDPR & Terms of Service Information for Accessify
             </DialogTitle>
           </DialogHeader>
-          <div className="max-h-180 space-y-6 overflow-y-auto text-sm">
+          <div className="max-h-180 space-y-6 text-sm">
             {/* Privacy Policy Section */}
             <section>
               <p className="mb-4 text-xs text-ui-grey-text">
