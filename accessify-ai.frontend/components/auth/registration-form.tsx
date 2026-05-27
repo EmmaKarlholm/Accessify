@@ -243,7 +243,7 @@ export function RegistrationForm({
               />
               <label htmlFor="form-register-tos">
                 <span className="text-text-black">
-                  I accept Accessify{" "}
+                  I accept Accessify&apos;s{" "}
                   <Link
                     href={""}
                     onClick={() => setTosOpen(true)}

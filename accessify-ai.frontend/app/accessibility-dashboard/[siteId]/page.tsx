@@ -125,16 +125,12 @@ export default async function AccessibilityDashboardPage({
 
   const axeResults = scanData[0].axeResults
 
-  const violationCount =
-    axeResults?.reduce(
-      (total, axeResult) =>
-        total +
-        (axeResult.violations?.reduce(
-          (sum, violation) => sum + (violation.nodes?.length ?? 0),
-          0
-        ) ?? 0),
-      0
-    ) ?? 0
+const violationCount =
+  axeResults?.reduce(
+    (total, axeResult) =>
+      total + (axeResult.violations?.length ?? 0),
+    0
+  ) ?? 0
 
   const passesCount =
     axeResults?.reduce(
