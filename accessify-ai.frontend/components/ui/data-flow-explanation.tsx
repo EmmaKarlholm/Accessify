@@ -58,10 +58,10 @@ const stepsData: StepCardProps[] = [
 export default function DataFlowExplanation() {
   return (
     <div className="mx-auto mt-4 w-full max-w-216 md:mt-10">
-      <h2 className="text-dark mb-6 text-center text-[21px] font-bold md:mb-4 md:text-2xl">
+      <h2 className="text-dark mb-3 text-center text-[21px] font-bold md:mb-4 md:text-2xl">
         How it works
       </h2>
-      <div className="grid auto-rows-[129px] grid-cols-[repeat(2,181px)] justify-center gap-2 md:auto-rows-[204px] md:grid-cols-[repeat(4,192px)] md:gap-8">
+      <div className="grid auto-rows-[129px] grid-cols-[repeat(2,180px)] justify-center gap-1 md:auto-rows-[204px] md:grid-cols-[repeat(4,192px)] md:gap-8">
         {stepsData.map((step, index) => (
           <StepCard
             key={index}

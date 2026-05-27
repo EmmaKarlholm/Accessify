@@ -32,7 +32,7 @@ export default async function MainHeader() {
   } catch {}
 
   return (
-    <header className="flex h-18.5 w-full items-center justify-between bg-gradient-hero-radiant px-4 py-4 sm:px-16">
+    <header className="flex sticky h-18.5 w-full items-center justify-between bg-gradient-hero-radiant px-4 py-4 sm:px-16">
       <a
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-primary focus:px-4 focus:py-2 focus:font-bold focus:text-foreground"
         href="#main-content"

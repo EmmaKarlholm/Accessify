@@ -12,8 +12,8 @@ export function TosAndGdprModal({ open, onOpenChange }: {
           onInteractOutside={e => e.preventDefault()}
           style={{ width: "90vw", maxWidth: "500px" }}
         >
-          <DialogHeader>
-            <DialogTitle className="font-bold">
+          <DialogHeader className="pt-5">
+            <DialogTitle className="font-bold text-center">
               Privacy Policy, GDPR & Terms of Service Information for Accessify
             </DialogTitle>
           </DialogHeader>

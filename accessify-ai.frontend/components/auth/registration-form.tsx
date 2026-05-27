@@ -271,7 +271,7 @@ export function RegistrationForm({
           Create Account
           {isLoading && <Spinner data-icon="inline-end" className="size-6" />}
         </Button>
-        <div className="mt-2 text-center">
+        <div className="mt-2 text-center *:text-xs *:md:text-sm">
           <p>Already a user?</p>
           <Button
             variant="link"
