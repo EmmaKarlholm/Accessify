@@ -168,6 +168,20 @@ builder.Host.UseWolverine(opts =>
             5.Seconds(), 5.Seconds(), 5.Seconds(), 5.Seconds()
         ).Then.Requeue();
 
+    opts.Policies.OnException<Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException>()
+        .RetryWithCooldown(
+            50.Milliseconds(), 100.Milliseconds(), 250.Milliseconds(),
+            500.Milliseconds(), 1.Seconds(), 2.Seconds(),
+            5.Seconds(), 5.Seconds(), 5.Seconds(), 5.Seconds()
+        ).Then.Requeue();
+
+    opts.Policies.OnException<Microsoft.EntityFrameworkCore.DbUpdateException>()
+        .RetryWithCooldown(
+            50.Milliseconds(), 100.Milliseconds(), 250.Milliseconds(),
+            500.Milliseconds(), 1.Seconds(), 2.Seconds(),
+            5.Seconds(), 5.Seconds(), 5.Seconds(), 5.Seconds()
+        ).Then.Requeue();
+
 });
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
