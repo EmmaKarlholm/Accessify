@@ -166,7 +166,7 @@ namespace accessify_ai.Server.Business.Handlers
 
             var staleDuration = DateTimeOffset.UtcNow - LastProgressAt;
             // Force completion so we dont wait indefinitely if we suddenly stop receiving progress updates
-            if (staleDuration > TimeSpan.FromMinutes(2))
+            if (staleDuration > TimeSpan.FromMinutes(5))
             {
                 logger.LogWarning(
                     "Scan saga {JobId} stale for {Duration}. Forcing completion with {PagesFinished}/{TotalPages} pages.",
