@@ -54,10 +54,3 @@ spec:
               value: "http://aspire-dashboard:18889"
             - name: OTEL_EXPORTER_OTLP_PROTOCOL
               value: "grpc"
-          resources:
-            requests:
-              cpu: 500m
-              memory: 512Mi
-            limits:
-              cpu: "2"
-              memory: 4Gi

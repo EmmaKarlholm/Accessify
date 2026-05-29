@@ -69,13 +69,13 @@ spec:
             - name: postgres-init
               mountPath: /docker-entrypoint-initdb.d
               readOnly: true
-          resources:
-            requests:
-              cpu: 500m
-              memory: 1Gi
-            limits:
-              cpu: "2"
-              memory: 4Gi
+          #resources:
+           # requests:
+            #  cpu: 200m
+             # memory: 512Mi
+            #limits:
+             # cpu: 1000m
+              #memory: 1Gi
           readinessProbe:
             exec:
               command: ["pg_isready", "-U", "postgres"]
@@ -97,4 +97,4 @@ spec:
         accessModes: ["ReadWriteOnce"]
         resources:
           requests:
-            storage: 10Gi
+            storage: 2Gi
