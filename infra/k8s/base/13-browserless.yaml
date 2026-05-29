@@ -49,12 +49,12 @@ spec:
             - name: TIMEOUT
               value: "60000"
           resources:
-            requests:
-              cpu: 500m
-              memory: 1Gi
-            limits:
-              cpu: "4"
-              memory: 8Gi
+            #requests:
+              #cpu: 500m
+              #memory: 1Gi
+            #limits:
+              #cpu: "4"
+              #memory: 8Gi
           readinessProbe:
             tcpSocket:
               port: 3000
