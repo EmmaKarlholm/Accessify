@@ -157,6 +157,8 @@ builder.Host.UseWolverine(opts =>
         {
             topology.MessagesImplementing<LinksDiscoveredCommand>();
             topology.MessagesImplementing<ScanProgressCommand>();
+            topology.MessagesImplementing<CrawlCompletedCommand>();
+            topology.MessagesImplementing<VerifyScanCompletionCommand>();
         });
 
     opts.Policies.OnException<Wolverine.SagaConcurrencyException>()
