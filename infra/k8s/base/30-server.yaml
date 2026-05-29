@@ -116,6 +116,13 @@ spec:
           volumeMounts:
             - name: dpkeys
               mountPath: /home/appuser/.aspnet/DataProtection-Keys
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 4Gi
           readinessProbe:
             tcpSocket:
               port: 5000

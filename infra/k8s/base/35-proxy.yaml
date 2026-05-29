@@ -57,13 +57,13 @@ spec:
               value: http://real-time-${INSTANCE}:80
             - name: AllowedOrigins__0
               value: https://${APP_HOST}
-          #resources:
-           # requests:
-            #  cpu: 50m
-             # memory: 128Mi
-            #limits:
-             # cpu: 300m
-              #memory: 512Mi
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
           readinessProbe:
             httpGet:
               path: /

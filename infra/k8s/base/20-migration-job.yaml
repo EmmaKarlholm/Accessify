@@ -45,10 +45,10 @@ spec:
               value: "Host=postgres;Port=5432;Database=crawler-db;Username=postgres;Password=$(POSTGRES_PASSWORD);Maximum Pool Size=5;Minimum Pool Size=0"
             - name: ConnectionStrings__accessibility-engine-db
               value: "Host=postgres;Port=5432;Database=accessibility-engine-db;Username=postgres;Password=$(POSTGRES_PASSWORD)"
-          #resources:
-           # requests:
-            #  cpu: 100m
-             # memory: 128Mi
-            #limits:
-             #  cpu: 500m
-              #memory: 384Mi
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi

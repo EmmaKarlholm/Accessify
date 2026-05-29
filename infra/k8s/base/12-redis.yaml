@@ -9,7 +9,7 @@ spec:
   accessModes: ["ReadWriteOnce"]
   resources:
     requests:
-      storage: 512Mi
+      storage: 2Gi
 ---
 apiVersion: v1
 kind: Service
@@ -53,13 +53,13 @@ spec:
           volumeMounts:
             - name: redis-data
               mountPath: /data
-          #resources:
-           # requests:
-            #  cpu: 50m
-             # memory: 64Mi
-            #limits:
-              #cpu: 200m
-              #memory: 128Mi
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
           readinessProbe:
             tcpSocket:
               port: 6379
