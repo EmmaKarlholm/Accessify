@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: false,
   allowedDevOrigins: [
     "proxy-accessify_ai.dev.localhost",
     "frontend-accessify_ai.dev.localhost",

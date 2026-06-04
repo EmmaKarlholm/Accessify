@@ -13,6 +13,7 @@ function ThemeProvider({
       defaultTheme="system"
       enableSystem
       disableTransitionOnChange
+      scriptProps={{ "data-cfasync": "false" }}
       {...props}
     >
       <ThemeHotkey />
@@ -47,7 +48,7 @@ function ThemeHotkey() {
         return
       }
 
-        if (!event.key || event.key.toLowerCase() !== "d") {
+      if (!event.key || event.key.toLowerCase() !== "d") {
         return
       }
 
